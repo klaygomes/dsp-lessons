@@ -191,8 +191,8 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
 .k-steps .why { grid-column: 2; font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-ui); color: var(--ink-soft); }
 .k-steps .why::before { content: "Why: "; font-weight: var(--weight-bold); }
 @media (max-width: 520px) { .k-steps > ol > li { grid-template-columns: var(--space-5) minmax(0, 1fr); } }
-.k-nowrap { white-space: nowrap; }
-.k-nowrap.k-loose { white-space: normal; }
+:is(p, li, td) .k-nowrap, :is(p, li, td) .k-nowrap .katex { white-space: nowrap; }
+:is(p, li, td) .k-nowrap.k-loose, :is(p, li, td) .k-nowrap.k-loose .katex { white-space: normal; }
 .table { --under: var(--paper); background: linear-gradient(to right, var(--under) 30%, transparent) 0 0 / 40px 100%, linear-gradient(to left, var(--under) 30%, transparent) 100% 0 / 40px 100%, radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 28%, transparent), transparent) 0 0 / 14px 100%, radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 28%, transparent), transparent) 100% 0 / 14px 100%; background-repeat: no-repeat; background-attachment: local, local, scroll, scroll; }
 @media (max-width: 520px) { table.worked { font-size: 0.82rem; } table.worked th, table.worked td { padding-right: var(--space-2); } table.worked:has(th:nth-child(5)) { font-size: 0.7rem; letter-spacing: -0.04em; } table.worked:has(th:nth-child(5)) :is(th, td) { padding-right: var(--space-1); } pre.code, pre.output { font-size: 0.75rem; } }
 @media screen { .k-concealed { display: none !important; } }
