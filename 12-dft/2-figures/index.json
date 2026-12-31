@@ -28,13 +28,8 @@
   "shadows": {
     "title": "Three starts, one length",
     "caption": "Each walk, drawn as one arrow from start to end, points where the tone’s dot started, and all three are 4 long.",
-    "animated": true,
-    "phone": true,
-    "notes": [
-      "Two starts, at the right and 45° below it, and the walk for each.",
-      "Start the dot at the bottom, and the walk points down.",
-      "All three walks end 4 from where they began."
-    ]
+    "animated": false,
+    "phone": true
   },
   "sample-arrow": {
     "title": "One sample's arrow",
@@ -45,14 +40,8 @@
   "unspin": {
     "title": "Pile up or curl away",
     "caption": "Left: at the tone's speed the forward half's arrows line up into one walk of N ÷ 2 = 4, while the mirror half goes back and forth and ends at the start. Right: at another speed the arrows curl back to the start. The match is how far the walk ends from its start.",
-    "animated": true,
-    "phone": true,
-    "notes": [
-      "The forward half stands still, so its arrows all point the same way.",
-      "Eight half arrows make a walk of 4, the match.",
-      "The mirror half steps out and back, and ends where it started.",
-      "Against a 1,000 Hz test wheel, the forward half curls back to the start too."
-    ]
+    "animated": false,
+    "phone": true
   },
   "mirror-arrows": {
     "title": "A real tone is two half arrows",
@@ -90,13 +79,13 @@
   },
   "bins": {
     "title": "Longer blocks put the bins closer together",
-    "caption": "Each line is one row of the table: bins as ticks, the four row tones joined to their nearest bin. Only at 205 samples does every row tone get its own bin with an empty bin (shaded) on each side.",
+    "caption": "Each line is one block length: bins as ticks, the four row tones joined to their nearest bin. At 100 samples every row tone has a bin of its own, but with no empty bin between them.",
     "animated": false,
     "phone": true
   },
   "spill": {
     "title": "How much a bin picks up",
-    "caption": "A tone's own bin is at most half a bin away, so it gets at least about 63%. A rival past an empty bin is at least 1.5 bins away and gets about 22% at most.",
+    "caption": "A tone's own bin is at most half a bin away, so it gets about 64% or more. A rival past an empty bin is at least 1.5 bins away and gets about 21% of that tone.",
     "animated": false,
     "phone": true
   },

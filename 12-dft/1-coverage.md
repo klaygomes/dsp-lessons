@@ -20,16 +20,16 @@ Every point of the first version, and where it went.
 | Turning the recording back | Lab, act 1 | moved | After Which test wheels?, so its questions are about taught things |
 | Which test wheels? | Octagon, whole turns cancel, bins, bin tone, DFT, mirror bins, alias, figures | kept | Which test wheels?; the word block is now defined here |
 | Tones that fall in the same bin | N = 8 all in bin 1, resolution, listen longer, 73 Hz | kept | Tones that fall in the same bin; 73 Hz is in the figure and the guess uses 82 Hz |
-| Tones that fall in the same bin | Table of N = 8, 40, 100, 205 | dropped | The bins figure shows it; N = 40 is now a guess |
+| Tones that fall in the same bin | Table of N = 8, 40, 100, 205 | dropped | The bins figure shows N = 8, 40 and 100; N = 205 is left for the lab; N = 40 is now a guess |
 | Tones that fall in the same bin | Spill table, spill figure, empty-bin argument, 77% and 48% | kept | Halfway case first, then the figure; numbers proven in a fold |
-| Tones that fall in the same bin | 205 classic, bins, 25.6 ms inside 40 ms | kept | Tones that fall in the same bin |
+| Tones that fall in the same bin | 205 classic, bins, 25.6 ms inside 40 ms | moved | Decoding the key 5, after the lab, so the lab’s answer isn’t given; with its reason |
 | Decoding the key 5 | 205 samples, share of 102.5, eight matches, decode, phase change 88% and 91% | kept | Decoding the key 5; the table is in a fold |
 | Decoding the key 5 | First samples 2.00, 1.32, −0.15 | dropped | Nothing uses them; the key5-bars figure draws the beep |
-| Decoding the key 5 | Bar, silence, 86% and 16%, a third of full strength, rivals are keypad bins only | kept | Decoding the key 5 |
+| Decoding the key 5 | Bar, silence, 86% and 16%, a third of full strength, rivals are keypad bins only | moved | The rule in Silence needs a bar, before the lab; the measured numbers in Decoding the key 5 |
 | Decoding the key 5 | 19.7 turns, spill into 19 and 21, leakage | kept | Decoding the key 5, without naming a later lesson |
 | Your turn | Lab act 2, instructions, loudness | kept | Read the account number |
-| Why whole turns cancel exactly | W_N, X[k], forward arrow, same and different speed, geometric series, real tone, z-transform, circle figure | moved | X[k] in the main path as a formula; the proof and the circle in two folds after Which test wheels? |
-| What people get wrong | The DFT is not an ear | changed | A question in Decoding the key 5; “cannot tell them apart at all” now says it of the nearest-bin decoder |
+| Why whole turns cancel exactly | W_N, X[k], forward arrow, same and different speed, geometric series, real tone, z-transform, circle figure | moved | X[k] named in Which test wheels?; the book’s formula and the proof in folds there; the circle in a fold after Decoding the key 5 |
+| What people get wrong | The DFT is not an ear | changed | The answer in the third fold of Before you go on |
 | Recap | Five points | kept | Recap |
 | Next on the line | Voices fake a key, check all 103 bins, 42,230, 1.65 million against a million | kept | Next on the line, ending in a question |
 | new | The walk, the proof that the phase doesn't matter, the spill formula, a block that starts mid-press, two formula blocks, three questions to guess, spot the bug, exercises, build a decoder, start and finished files | added | Through the lesson |

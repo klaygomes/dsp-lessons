@@ -38,9 +38,9 @@ Only two products aren’t zero: +1 at sample 0 and −1 at sample 4. They cance
 
 [[diagram:test-tone]]
 
-::: /guess
-
 Try 0 Hz (a tone that never turns, so 1, 1, 1 and so on), or 3,000 Hz, or 4,000 Hz, and you’ll get zero each time. So far it looks as if you’ve built a perfect tone detector in one line of arithmetic.
+
+::: /guess
 
 ## The same tone, a moment later
 
@@ -57,9 +57,9 @@ Every single product is zero, so your detector swears there’s no 2,000 Hz in a
 
 [[diagram:hidden-tone]]
 
-::: /guess
-
 The figure shows why. Wherever the recording is busy, your copy happens to be resting at zero, and the other way round. A detector that only works when the caller presses the key at the right instant isn’t much of a detector.
+
+::: /guess
 
 ## Turn it into a walk
 
@@ -76,17 +76,16 @@ You end up 2 steps to the right of where you began.
 
 [[diagram:sample-arrow]]
 
-::: pencil
+Look at what those steps are. The right and left ones are the products with your first test tone, 1, 0, −1, 0, because that’s the test wheel’s left-right position. Steps up and down would be the products with a second test tone, the wheel’s up-down position: 0, −1, 0, 1. So a walk is two tests at once, one to say how far right you end up (the **left-right sum**) and one to say how far up (the **up-down sum**, negative when you end up below).
+
+::: guess
 Your turn, with the four samples that hid: 0, 1, 0, −1. Same wheel, so it points right, down, left, up. Where do you end up?
-
-:::: answer Check your answer
-Two steps **down**. Sample 1 is one step down. At sample 3 the wheel points up and the sample is −1, so that’s one more step down.
-::::
+- Back where you started: That’s what the first test said. Now take the steps one at a time, up and down included.
++ 2 steps down: Yes.
+- 2 steps right: Samples 0 and 2 are zero now, so nothing moves you sideways.
+---
+Sample 1 is one step down. At sample 3 the wheel points up and the sample is −1, so that’s one more step down. You’ve just caught the tone that hid.
 :::
-
-If you got that, you’ve just caught the tone that hid. It didn’t vanish, it walked off in another direction.
-
-Look at what the walk really does. Its right and left steps are the products with your first test tone, 1, 0, −1, 0, because that’s the test wheel’s left-right position. Its up and down steps are the products with a second test tone, the wheel’s up-down position: 0, −1, 0, 1. So you’re running two tests at once, one to say how far right you end up (the **left-right sum**) and one to say how far up (the **up-down sum**, negative when you end up below). Whatever slips past one test gets caught by the other.
 
 Now let’s go back to eight samples and add a third recording, a tone that starts halfway between the other two, 45° below the right. Its samples are 0.71, 0.71, −0.71, −0.71, and again.
 
@@ -96,11 +95,13 @@ Now let’s go back to eight samples and add a third recording, a tone that star
 | 45° below | 2.83 | −2.83 |
 | at the bottom | 0 | −4 |
 
-The third row’s walk goes diagonally, and Pythagoras says how far it got: √(2.83² + 2.83²) is 4. So all three walks end 4 from where they began, each in the direction where its tone’s dot started.
+The middle row’s walk goes diagonally, and Pythagoras says how far it got: √(2.83² + 2.83²) is 4. So all three walks end 4 from where they began, each in the direction where its tone’s dot started.
 
 [[diagram:shadows]]
 
-That’s the number we were after. How far the walk ends from its start says how strongly the recording agrees with the test wheel, and we’ll call it the **match**. The direction it ends in tells you the phase, which a keypad decoder can happily ignore.
+::: /guess
+
+How far a walk ends from its start says how strongly the recording agrees with the test wheel, and we’ll call it the **match**. The direction it ends in tells you the phase, which a keypad decoder can happily ignore.
 
 ## Why turn the wheel backward?
 
@@ -108,9 +109,19 @@ The walk works, but a backward wheel is an odd thing to reach for. Lesson 6 expl
 
 [[diagram:mirror-arrows]]
 
-Your walk multiplies each sample by the test wheel’s arrow, and multiplying arrows adds their angles. So both halves get turned by wherever the test wheel points. Now watch each of them on a 2,000 Hz tone:
+Your walk multiplies each sample by the test wheel’s arrow, and multiplying arrows adds their angles, so both halves get turned by wherever the test wheel points. Do it once with numbers. Take the 2,000 Hz tone 1, 0, −1, 0 at sample 1. Its forward half, 0.5 long, has turned 90° forward and points up. The test wheel has turned 90° back. Together that’s 0°, so the half points right. Its mirror half points down, and another 90° back leaves it pointing left. Half a step right and half a step left make no step, which is what a sample of 0 should do.
 
-- The **forward half** turns 90° forward every sample, and the test wheel turns it 90° back. It stands still, like a fan under a strobe light that flashes once per turn. All of its little steps point the same way and pile up.
+::: pencil
+Now sample 2. Both halves have turned 180°, one each way, and so has the test wheel. Which way does each half step?
+
+:::: answer Check your answer
+The forward half turns 180° forward and 180° back, so it points right again. The mirror half turns 180° back and 180° back, a whole turn, so it points right too. That’s one step right, the step you walked.
+::::
+:::
+
+The same thing happens at every sample:
+
+- The **forward half** turns 90° forward, and the test wheel turns it 90° back. It stands still, like a fan under a strobe light that flashes once per turn. All of its little steps point the same way and pile up.
 - The **mirror half** was already turning backward, and now it gets turned back even more, 180° a sample. It steps out, steps back, steps out, steps back, and goes nowhere.
 
 [[diagram:unspin]]
@@ -123,19 +134,29 @@ There are two odd ones out. A tone at 0 Hz never turns, and one at 4,000 Hz just
 
 You could build a test wheel for any tone you like, 1,000 Hz, 1,001 Hz, 1,001.5 Hz. Which ones are worth building? Your own guess from earlier has the clue. The 1,000 Hz test didn’t just give a small number on that 2,000 Hz tone. It gave exactly zero.
 
-Watch it as a walk. A 1,000 Hz test wheel turns back 45° a sample, against a forward half that turns 90°, which leaves 45° a sample. Over eight samples that’s exactly one whole turn, so the eight little steps point in eight evenly spread directions. Tip to tail they draw an octagon, and you finish where you started. The mirror half, left turning 135° a sample, makes three whole turns and gets home too.
+Watch it as a walk. A 1,000 Hz test wheel turns back 45° a sample, against a forward half that turns 90°, which leaves 45° a sample. Over eight samples that’s exactly one whole turn, so the eight little steps point in eight evenly spread directions. Tip to tail they draw an octagon, and you finish where you started. The mirror half is left with 135° a sample to turn, which makes three whole turns, so it gets home too.
 
 [[diagram:polygon]]
 
-That works whenever the tone and the test wheel make **different whole numbers of turns** in the recording: the walk closes, and the match is zero. (One pair of turns needs care, the mirror ones below.) So the natural set of test wheels is the one where each makes a whole number of turns, and a tone that sits on one of them leaves the others silent.
+That works whenever the tone and the test wheel make **different whole numbers of turns** in the recording: the walk closes, and the match is zero. So the natural set of test wheels is the one where each makes a whole number of turns, and a tone that sits on one of them leaves the others silent.
 
 We’ll call the number of samples you test together a **block**, and its length N. The wheel that makes k turns in a block turns k × 360° ÷ N a sample, which is the tone k × 8,000 ÷ N Hz. For N = 8 that’s 0, 1,000, 2,000, 3,000 and 4,000 Hz.
 
 [[diagram:bin-wheels]]
 
-Each of these gets a numbered slot, called a **bin**. Bin k holds the wheel that makes k turns, and the match the recording got against it. The list of the matches of all N bins, k from 0 to N − 1, is the **DFT**, the discrete Fourier transform.
+Each of these gets a numbered slot, called a **bin**. Bin k is for the wheel that makes k turns in a block.
 
-And here’s your walk as a program, for one bin:
+::: pencil
+Your recording is N = 16 samples long. Which tone is bin 3, and which bin is 2,000 Hz?
+
+:::: answer Check your answer
+Bin 3 is 3 × 8,000 ÷ 16 = 1,500 Hz. And 2,000 Hz makes 4 turns in 16 samples, so it’s bin 4.
+::::
+:::
+
+Walk the block against bin k’s wheel and draw one arrow from the start to the end of the walk. That arrow is written X[k], and its length is the bin’s match. The list of the arrows X[0] to X[N − 1], one for each of the N bins, is the **DFT**, the discrete Fourier transform.
+
+Here’s one walk as a program:
 
 ::: formula
 \[ \begin{aligned} \part{lr}{\text{left-right}} &= \sum_{n=0}^{N-1} x[n] \part{cos}{\cos\part{angle}{(2\pi k n / N)}} \\ \part{ud}{\text{up-down}} &= -\sum_{n=0}^{N-1} x[n] \part{sin}{\sin(2\pi k n / N)} \\ \part{match}{\text{match}} &= \sqrt{\text{left-right}^2 + \text{up-down}^2} \end{aligned} \]
@@ -173,7 +194,12 @@ print(round(match, 2))
 - all: One bin is two sums and a square root.
 :::
 
-The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), writes the same walk in one line, in chapter 8. Each sample gets the arrow \(e^{-j 2\pi k n / N}\), and X[k] is where the walk ends. (So the book’s DFT keeps the whole arrow, and the match is its length.)
+One thing looks wrong. There are eight bins for N = 8, but bin 6 would sit at 6,000 Hz, beyond the limit. Its wheel turns back 6 × 45° = 270° a sample, and turning back 270° lands exactly where turning forward 90° does. So bin 6 is really a forward 2,000 Hz wheel, and it freezes the mirror half. That’s lesson 4’s alias again. **In a recording of ordinary numbers, bin N − k always matches exactly as strongly as bin k**, so you only need bins 0 to N ÷ 2.
+
+[[diagram:dft-bars]]
+
+::: fold How the book writes it
+The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), writes the same walk in one line, in chapter 8. Each sample gets the arrow \(e^{-j 2\pi k n / N}\), and X[k] is where the walk ends. That’s the arrow of the DFT, and the match is its length.
 
 ::: formula
 \[ \part{end}{X[k]} = \part{sum}{\sum_{n=0}^{N-1}} \part{step}{x[n]\, \part{wheel}{e^{-j 2\pi k n / N}}} \]
@@ -203,13 +229,10 @@ print(round(<<end|abs(X)>>, 2))
 - end: X[k] is an arrow, and its length, abs(X), is the match.
   Here: 4.
 :::
-
-One thing looks wrong. There are eight bins for N = 8, but bin 6 would sit at 6,000 Hz, beyond the limit. Its wheel turns back 6 × 45° = 270° a sample, and turning back 270° lands exactly where turning forward 90° does. So bin 6 is really a forward 2,000 Hz wheel, and it freezes the mirror half. That’s lesson 4’s alias again. **In a recording of ordinary numbers, bin N − k always matches exactly as strongly as bin k**, so you only need bins 0 to N ÷ 2.
-
-[[diagram:dft-bars]]
+:::
 
 ::: fold Why the walk closes, and why the phase doesn’t matter, step by step
-**What we show.** For a tone that makes m whole turns in N samples, only bins m and N − m are not zero, and their match doesn’t depend on where the tone’s dot started.
+**What we show.** For a tone that makes m whole turns in N samples, with m more than 0 and less than N ÷ 2, only bins m and N − m are not zero, and their match is N ÷ 2 wherever the tone’s dot started. The two ends, m = 0 and m = N ÷ 2, come out differently.
 
 *Proof.*
 
@@ -232,10 +255,10 @@ Why: m − k is a whole number, so N steps make whole turns. This is the closed 
 The mirror half works the same way with m + k in place of m − k, so it piles up only in bin N − m.
 Why: it turns the other way.
 
-With m not 0 or N ÷ 2, bin m therefore holds \(\tfrac12 e^{-j\varphi} N\), whose length is N ÷ 2.
+With m between 0 and N ÷ 2, bin m therefore holds \(\tfrac12 e^{-j\varphi} N\), whose length is N ÷ 2.
 Why: turning an arrow by φ doesn’t change its length. Its direction is where the dot started.
 
-With m = 0 or N ÷ 2 both halves land in one bin, and it holds N cos φ.
+At the two ends, m = 0 or N ÷ 2, both halves land in one bin, and it holds N cos φ, which does depend on φ.
 Why: the two half arrows are mirrors, so their up-down parts cancel.
 
 For any recording of ordinary numbers, bin N − k is bin k’s mirror arrow.
@@ -245,12 +268,6 @@ Why: its test wheel is bin k’s wheel flipped top to bottom, so every step is f
 \(\blacksquare\)
 
 The book calls one N-th of a turn backward \(W_N = e^{-j 2\pi / N}\), and writes each step as \(x[n]\, W_N^{kn}\). It’s the same arrow.
-:::
-
-::: fold The DFT sits on lesson 6’s unit circle
-Lesson 6 gave you H(z), the number a tone \(z^n\) is multiplied by. A recording has something similar, called its z-transform: add up \(x[n]\, z^{-n}\) over its samples. Put \(z = e^{j 2\pi k / N}\), one of N evenly spaced points on the unit circle, and the sum is exactly X[k]. So the bins are N readings around the circle where you placed your zeros and poles.
-
-[[diagram:circle-bins]]
 :::
 
 That’s enough theory to play with. The lab walks the samples for you, one little arrow each, and lets you change the tone, where it starts, the block length and the test wheel. It asks you three things before it hands over all the controls.
@@ -276,27 +293,45 @@ Take N = 40, so the bins are 200 Hz apart. Do 770 Hz and 852 Hz, the rows of the
 
 ::: /guess
 
-The figure shows four block lengths. At 100 samples each row tone has a bin of its own, but the bins are next door to each other, and at 205 there’s an empty bin between every pair. Is that gap worth doubling the block for?
+The figure shows three block lengths. At 100 samples each row tone has a bin of its own, but the bins are next door to each other. Is it worth going longer, to leave an empty bin between them?
 
-It depends on what a tone does to a bin it isn’t on. Take a tone exactly halfway between two bins. Neither wheel makes the right number of turns, so neither walk piles up fully, and neither one closes. Each of the two bins gets about 64% of a full match. We’ll call this overflow into other bins **spill**. It gets weaker further away:
+It depends on what a tone does to a bin it isn’t on. Take a tone exactly halfway between two bins. Neither wheel makes the right number of turns, so neither walk piles up fully, and neither one closes. In a long block, and away from 0 and 4,000 Hz, each of the two bins gets about 64% of a full match. We’ll call this overflow into other bins **spill**. It gets weaker further away:
 
 [[diagram:spill]]
 
 ::: fold Where the 64%, 21% and 13% come from
-Take one forward half arrow and a test wheel that’s d bins off. Over the block, the steps turn through d whole turns, so they form d turns’ worth of an arc, N steps long. Summing them is step four of the proof above, with \(r^N\) a turn of d × 360° and r a turn of d × 360° ÷ N. The distance between two points of a radius-1 wheel that are an angle θ apart is 2 sin(θ ÷ 2), so as a share of the full N the match is
+Take one forward half arrow and a test wheel that’s d bins off. Over the block, the steps turn through d turns, so they form d turns’ worth of an arc, N steps long. Summing them is step four of the proof above, with \(r^N\) a turn of d × 360° and r a turn of d × 360° ÷ N. The distance between two points of a radius-1 wheel that are an angle θ apart is 2 sin(θ ÷ 2), so as a share of the full N the match is
 
 \[ \frac{|\sin(180^\circ \times d)|}{N \sin(180^\circ \times d / N)} \]
 
-For N = 205 that gives 63.7% at d = 0.5, 21.2% at 1.5 and 12.7% at 2.5, and 0 at whole numbers of bins. The mirror half adds or takes away a percent or so, which is why the text says “about”.
+In a long block that gives about 64% at d = 0.5, 21% at 1.5 and 13% at 2.5, and 0 at whole numbers of bins other than 0. The mirror half adds or takes away a percent or so, which is why the text says “about”.
 :::
 
-Now the empty bin pays off. A tone is never more than half a bin from its nearest bin, so its own bin gets at least about 63%. If the next row’s bin is two or more further on, it’s at least one and a half bins from your tone, and gets about 22% at most. That’s nearly three to one. With no empty bin, the rival can be much closer. At 100 samples, the key 5 gives its own row bin 77% and the 697 Hz bin next door 48%, which is too close for comfort.
+So here’s what an empty bin buys. A tone is never more than half a bin from its nearest bin, so its own bin gets about 64% or more. If the next row’s bin is two or more further on, it’s at least one and a half bins from your tone, and gets about 21% of that tone. That’s three to one. With no empty bin, the rival can be much closer. At 100 samples, the key 5 gives its own row bin 77% and the 697 Hz bin next door 48%, which is too close for comfort.
 
-So the classic choice for keypad detectors is 205 samples. The eight tones land on bins 18, 20, 22, 24 and 31, 34, 38, 42, each with room around it. The block lasts 25.6 ms, and a keypad press lasts at least about 40 ms.
+## Silence needs a bar
+
+Most of the time nobody is pressing anything, and “take the strongest row and the strongest column” would still name a key, because in a block of faint hiss some bin is always the strongest. So give the detector a **bar**: a tone counts only when its bin’s match clears it, and a key counts only when exactly one row and exactly one column clear it. Silence clears nothing.
+
+From here on, read every match as a share of a full one, the N ÷ 2 that a tone of height 1 gets when it sits dead on its bin. Where should the bar go? Below what a key’s own bins get, about 64% or more, and above what leaks past an empty bin, about 21%. The key’s other tone adds a few percent of its own on top of that, so **25%** doesn’t leave a lot of room underneath, but it leaves plenty above, for a quiet caller.
+
+## Read the account number
+
+The support line asks callers for their four-digit account number, and the digits arrive as four beeps. You don’t know them. Pick a block length, then read each press by choosing the row bin and the column bin that clear the bar, and the lab looks up the key.
+
+Callers aren’t all equally loud, so some presses will match lower than others. In the lab each block begins when its press does. Start at N = 40, where the rows at 770 and 852 Hz share a bin, and lengthen the block until every keypad tone has room.
+
+[[lab-act2]]
+
+::: broccoli
+A press won’t read? Look at what’s under each little triangle. Two tones with the same bin number need a longer block, and so does a pair with no empty bin between them. If the lab says the block is too long, shorten it.
+:::
 
 ## Decoding the key 5
 
-A customer presses 5. Your line takes 205 samples of 770 Hz plus 1,336 Hz, each of height 1, both starting at the right of the wheel, and walks them against just the eight bins it cares about. A tone of height 1 sitting dead on a bin would match at N ÷ 2 = 102.5, so it’s handy to read every match as a share of that.
+So you found a length. Why, then, is **205** samples the classic pick for keypad detectors? Any length with an empty bin between the tones will tell them apart. But at 8,000 samples a second, 205 also puts all eight tones close to the middle of their bins, where little spills (the [MathWorks example](https://www.mathworks.com/help/signal/ug/dft-estimation-with-the-goertzel-algorithm.html) chooses it for that reason). They land on bins 18, 20, 22, 24 and 31, 34, 38, 42, and the block lasts 25.6 ms. A receiver has to accept presses as short as about 40 ms, so that fits.
+
+So let a customer press 5. Your line takes 205 samples of 770 Hz plus 1,336 Hz, each of height 1, both starting at the right of the wheel, and walks them against just the eight bins it cares about. A full match is N ÷ 2 = 102.5.
 
 Bin 20, for 770 Hz, comes out at 90%. Bin 34, for 1,336 Hz, comes out at 92%. None of the other six gets past 13%. Row 770, column 1,336: that’s your 5. If both tones start a quarter turn behind instead, the winners read 88% and 91%, so the phase hardly matters.
 
@@ -317,9 +352,7 @@ Why not 100%? A 770 Hz tone turns about 19.7 times in 205 samples, not a whole n
 The bins’ own tones are 702.4, 780.5, 858.5, 936.6, 1,209.8, 1,326.8, 1,482.9 and 1,639.0 Hz.
 :::
 
-There’s still one hole. Most of the time nobody is pressing anything, and “take the strongest row and the strongest column” would still name a key, because in a block of faint hiss some bin is always the strongest. So give the detector a **bar**: a tone counts only when its bin’s match clears it, and a key counts only when exactly one row and exactly one column clear it. Silence clears nothing.
-
-Where should the bar go? Try all sixteen keys, at every phase, at full strength and with no other noise. A key’s own two bins never drop below 86%, and no other keypad bin gets above about 16%. A bar of **25%** sits between them with room on both sides, so a key can arrive at a third of its full strength, where its bins still read about 29%, and count.
+At this length, try all sixteen keys, at every phase, at full strength and with no other noise. A key’s own two bins never drop below 86%, and no other keypad bin gets above about 16%. The 25% bar sits between them with room on both sides, so a key can arrive at a third of its full strength, where its bins still read about 29%, and count, as long as the block lies wholly inside the press.
 
 [[diagram:key5-bars]]
 
@@ -328,31 +361,21 @@ Only the eight keypad bins are ever checked. Bin 19 sits above the bar in that p
 :::
 
 ::: fold What if a block starts in the middle of a press?
-A detector on a live line takes one block after another, and it can’t know when a key will go down. A 40 ms press is 320 samples, though, so wherever the blocks fall, at least one of them has 160 or more of the press in it, more than three quarters. A simulation of all sixteen keys, with 200 random pairs of phases each and a block that holds 160 samples of the press and silence for the rest, reads every one correctly: the key’s own bins stayed at 69% or more, and the other keypad bins at 21% or less.
+A detector on a live line takes one block after another, and it can’t know when a key will go down. A 40 ms press is 320 samples, though, so wherever the blocks fall, at least one of them has 160 or more of the press in it, more than three quarters. A simulation of all sixteen keys at full strength, with 200 random pairs of phases each and a block that holds 160 samples of the press and silence for the rest, reads every one correctly: the key’s own bins stayed at 69% or more, and the other keypad bins at 21% or less.
 :::
 
-::: questions
-**So the DFT finds the tones in a recording?** Not quite. It tells you how well the recording matches N test wheels that were fixed in advance. Feed it 770 Hz and it never says “770”. It says that bin 20, at 780.5 Hz, matches at 90%, and that bin 19 matches at 32%. Your detector reads only the nearest bin for each keypad tone, so two tones that share that bin look alike to it until the block gets longer.
-:::
+::: fold The DFT sits on lesson 6’s unit circle
+Lesson 6 gave you H(z), the number a tone \(z^n\) is multiplied by. A recording has something similar, called its z-transform: add up \(x[n]\, z^{-n}\) over its samples. Put \(z = e^{j 2\pi k / N}\), one of N evenly spaced points on the unit circle, and the sum is exactly X[k]. So the bins are N readings around the circle where you placed your zeros and poles.
 
-## Read the account number
-
-The support line asks callers for their four-digit account number, and the digits arrive as four beeps. You don’t know them. Pick a block length, then read each press by choosing the row bin and the column bin that clear the bar, and the lab looks up the key.
-
-Callers aren’t all equally loud, so some presses will match lower than your key 5 did. In the lab each block begins when its press does. Start at N = 40, watch the keys 5 and 8 collide, and lengthen the block until every keypad tone has room.
-
-[[lab-act2]]
-
-::: broccoli
-A press won’t read? Look at what’s under each little triangle. Two tones with the same bin number need a longer block, and a warning about the shortest press means you’ve gone too long.
+[[diagram:circle-bins]]
 :::
 
 ## Recap
 
 ::: recap
 - **DTMF:** a key is its row’s low tone plus its column’s high tone.
-- The **match** is how far you end up when each sample is a step along a backward **test wheel**. It works wherever the tone’s dot started.
-- **Bin** k uses the wheel that makes k turns in N samples, at k × 8,000 ÷ N Hz. The **DFT** is the list of all N matches.
+- The **match** is how far you end up when each sample is a step along a backward **test wheel**. For a tone that sits on a bin, it’s the same wherever the dot started.
+- **Bin** k uses the wheel that makes k turns in N samples, at k × 8,000 ÷ N Hz. The **DFT** is the list of the N arrows X[k], and their lengths are the matches.
 - The **frequency resolution** is 8,000 ÷ N Hz, so close tones need a long block.
 - A key counts when exactly one row and one column clear the **bar**.
 :::
@@ -368,7 +391,7 @@ Every one halves, own bins and spill alike, because the walk’s steps are all h
 :::
 
 ::: fold Bin 20 reads 90%. Is the tone at 780.5 Hz?
-Not necessarily. Bin 20’s wheel is at 780.5 Hz, and a 770 Hz tone matches it at 90%. One match says the tone is near that bin, not where exactly.
+Not necessarily. The DFT never says where a tone is, only how well the recording matches wheels fixed in advance. A 770 Hz tone matches bin 20’s, at 780.5 Hz, at 90%, and bin 19’s at 32%.
 :::
 
 ## Can you spot the bug?
@@ -390,14 +413,14 @@ for tone in (697, 770, 852, 941):
 
 1. You want bins 50 Hz apart. How long is the block, and how long does it last?
 2. Walk 0, −1, 0, 1 against the 2,000 Hz test wheel. Where do you end up?
-3. Run the file you start with, from the top of this page. It dials a number and reads it back with blocks that are too short. Change one line until it says done.
+3. Run the file you start with, from the top of this page. It dials a number and reads it back with blocks that are too short. Change one line, and find the shortest block that makes it say done.
 
 ::: fold Check your answers
 **The first one.** 8,000 ÷ 50 = 160 samples, which is 20 ms.
 
 **The second one.** Two steps up. Sample 1 is −1 while the wheel points down, and sample 3 is 1 while it points up.
 
-**The file.** It’s the `N = 40` line. The finished file uses 205. Try 100 as well, where two presses still fail. (128 happens to read this number, but other keys trip it up.)
+**The file.** It’s the `N = 40` line, and the shortest that says done is 166. The program asks for the number to read correctly, for an empty bin between neighboring tones, and for a block no longer than a 40 ms press.
 :::
 
 ::: fold Build it: a keypad decoder of your own
@@ -414,15 +437,17 @@ function decode(block):
     return no key
 ```
 
-One bin costs two multiplications per sample. How many is a block of 205 samples, with eight bins?
+One bin costs two multiplications per sample. How many is a block of 205 samples, with eight bins? When you’ve counted, extend your decoder to say how sure it is, and feed it two keys pressed at once.
+:::
 
-The answer: 8 × 205 × 2 = 3,280. Now extend your decoder to say how sure it is, and feed it two keys pressed at once.
+::: fold The count, for the decoder you built
+8 × 205 × 2 = 3,280 multiplications a block.
 :::
 
 ## Next on the line
 
 The detector reads account numbers, and billing is happy for about a week. Then they report that some callers get transferred in the middle of a sentence. Every so often a voice happens to be strong at a row tone and a column tone at once, and your detector hears a key that nobody pressed.
 
-A real key press has almost nothing outside its two tones, while a voice has energy all over, so you can tell them apart if you look at every bin, 0 to 102. Each of those 103 bins takes 2 multiplications for each of 205 samples, which is 42,230 per block, and with about 39 blocks a second it comes to 1.65 million. The chip from lesson 9 manages about a million.
+A real key press has little away from its two tones, while a voice has energy all over, so you can tell them apart if you look at every bin, 0 to 102. Each of those 103 bins takes 2 multiplications for each of 205 samples, which is 42,230 per block, and with about 39 blocks a second it comes to 1.65 million. And here’s the number nobody has needed until today: the cheap chip from lesson 9 can do only about a million multiplications a second.
 
 So it falls further behind with every call. But are those really 1.65 million *different* multiplications?

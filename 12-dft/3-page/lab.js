@@ -7,7 +7,8 @@
   const num = v => (Number.isInteger(v) ? v.toLocaleString('en-US') : v.toFixed(1));
   const ms = N => `${num(N / 8)} ms`;
   const apart = N => `${Number.isInteger(FS / N) ? hz(FS / N) : (FS / N).toFixed(1)} Hz`;
-  const nearBin = (f, N) => Math.round(f * N / FS);
+  const pyRound = v => { const r = Math.round(v); return r - v === 0.5 && r % 2 ? r - 1 : r; };
+  const nearBin = (f, N) => pyRound(f * N / FS);
   const joinList = a => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
   const where = d => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (KEYS[i][j] === d) return [i, j]; return null; };
 
@@ -37,7 +38,7 @@
 
   const CASES = [
     { limitMs: 40, lo: 60, hi: 100, text: 'A caller is keying in a four-digit account number, and each block starts when a press does. First find a block length N that gives all eight keypad tones their own bin, with room between them. Then read each press by picking the row bin and the column bin that clear the 25% bar.' },
-    { limitMs: 25, lo: 34, hi: 70, text: 'Here’s a second exchange, and its keypads are in a hurry: a press can be as short as 25 ms, so your block has to fit inside that. Can you still give every tone room of its own? Find N, then read the number.' },
+    { limitMs: 25, lo: 34, hi: 70, text: 'Here’s a second exchange, and its keypads are in a hurry: a press can be as short as 25 ms, so your block has to fit inside that. Can you still give every tone room of its own? Lengths with room don’t come in one unbroken stretch, and some are shorter than you’d think, so if you see a warning, try a few samples down as well as up.' },
     { limitMs: 40, lo: 60, hi: 100, text: 'You’re back on your own line, with a new caller, a new account number and new loudness. Set N and read it.' },
   ];
 
@@ -54,8 +55,35 @@
     if (shared.length) return { kind: 'collide', rb, cb, text: `Too short: ${joinList(shared)}, so the detector can’t tell those keys apart. Try a longer block.` };
     const tight = [];
     groups.forEach(([tones, bins]) => bins.forEach((b, i) => { if (i < 3 && bins[i + 1] - b === 1) tight.push(`${hz(tones[i])} and ${hz(tones[i + 1])} Hz sit in neighboring bins ${b} and ${b + 1}`); }));
-    if (tight.length) return { kind: 'tight', rb, cb, tight, text: `You’re closer. Every tone has its own bin now, but ${joinList(tight.slice(0, 2))}${tight.length > 2 ? ', among others,' : ''} with no empty bin between, so spill from one tone can lift its neighbor’s bin over the bar.` };
+    if (tight.length) {
+      const some = `${joinList(tight.slice(0, 2))}${tight.length > 2 ? ', among others,' : ''}`;
+      return { kind: 'tight', rb, cb, tight, get text() { return `You’re closer. Every tone has its own bin now, but ${some} with no empty bin between${canFail(N) ? ', so spill from one tone can lift its neighbor’s bin over the bar' : '. That’s little room to spare, so give them a gap'}.`; } };
+    }
     return { kind: 'good', rb, cb, text: `Every keypad tone has its own bin with an empty bin on each side, and a block lasts ${ms(N)}, inside the shortest press (${c.limitMs} ms).` };
+  }
+
+  const failing = {};
+  function canFail(N) {
+    if (N in failing) return failing[N];
+    const phases = Array.from({ length: 36 }, (_, q) => TAU * q / 36), bins = [...ROWS, ...COLS].map(f => nearBin(f, N));
+    const halves = (f, k) => [1, -1].map(sign => {
+      let re = 0, im = 0;
+      for (let n = 0; n < N; n++) { const a = (sign * f / FS - k / N) * TAU * n; re += Math.cos(a); im += Math.sin(a); }
+      return [re, im];
+    });
+    const turned = f => bins.map(k => {
+      const [[a, b], [c, d]] = halves(f, k);
+      return phases.map(p => { const x = Math.cos(p), y = Math.sin(p); return [a * x - b * y + c * x + d * y, b * x + a * y + d * x - c * y]; });
+    });
+    const rows = ROWS.map(turned), cols = COLS.map(turned);
+    failing[N] = rows.some((row, i) => cols.some((col, j) => bins.some((k, q) => {
+      const own = q === i || q === 4 + j;
+      return row[q].some(u => col[q].some(v => {
+        const share = Math.hypot(u[0] + v[0], u[1] + v[1]) / N;
+        return own ? 0.55 * share <= BAR : share > BAR;
+      }));
+    })));
+    return failing[N];
   }
 
   function pressBlock(p, N) {
@@ -232,7 +260,7 @@
       const t = st.f * st.N / FS, fits = Math.abs(t - Math.round(t)) < 1e-9, hit = fits && Math.round(t) === st.k && st.k > 0 && st.k < st.N / 2;
       if (p.f === st.f && p.N === st.N && p.k === st.k) tail = fits && st.k > 0 && st.k < st.N / 2 ? 'Same tone, another start: the walk turns, and its length stays.' : 'Same tone, another start.';
       else if (p.f === st.f && st.N > p.N && hit) tail = 'A longer block gives the forward half more arrows to pile up, so the matching wheel gets more.';
-      else if (p.N === st.N && p.k !== st.k) tail = 'Same block, another test wheel. Only a wheel making the tone’s own number of turns piles up fully.';
+      else if (p.f === st.f && p.N === st.N && p.k !== st.k) tail = 'Same block, another test wheel. Only a wheel making the tone’s own number of turns piles up fully.';
       return `Pinned ${d}: match ${fmt(p.m)}. Now ${hz(st.f)} Hz, N = ${st.N}, ${turnsText(st.k)}: match ${fmt(m)}. ${tail}`;
     }
 
@@ -246,7 +274,7 @@
       $('k').max = Math.floor(st.N / 2); $('k').value = st.k;
       $('k-out').textContent = `${turnsText(st.k)} in the block, ${hz(st.k * FS / st.N)} Hz`;
       $('bars').hidden = !st.barsOn; $('bars-note').hidden = !st.barsOn;
-      $('bars-note').textContent = `This chart is the DFT: one match for each bin from 0 up to N ÷ 2.${st.stage >= 3 ? ' A tone between two bins spreads over its neighbors, and the next section puts that to work.' : ''}`;
+      $('bars-note').textContent = `This chart shows the DFT’s arrows by their lengths: one match for each bin from 0 up to N ÷ 2.${st.stage >= 3 ? ' A tone between two bins spreads over its neighbors, and the next section puts that to work.' : ''}`;
       $('key').innerHTML = keyHtml();
       if (on) {
         $('result').textContent = `left-right ${fmt(re)} · up-down ${fmt(im)} · match `;
@@ -289,7 +317,7 @@
       const rm = mates(ss.rb, ROWS, i), cm = mates(ss.cb, COLS, j);
       if (rm.length || cm.length) {
         const [tones, bins, ix, others] = rm.length ? [ROWS, ss.rb, i, rm] : [COLS, ss.cb, j, cm];
-        st.fb = `Bin ${bins[ix]} is the nearest bin for ${joinList([tones[ix], ...others].sort((a, b) => a - b).map(hz))} Hz, so this press could be ${joinList([tones[ix], ...others].sort((a, b) => a - b).map(f => `the ${hz(f)} Hz ${rm.length ? 'row' : 'column'}`))}: the detector cannot tell. Lengthen the block until each tone has a bin of its own.`;
+        st.fb = `Bin ${bins[ix]} is the nearest bin for ${joinList([tones[ix], ...others].sort((a, b) => a - b).map(hz))} Hz, so this press could be ${[tones[ix], ...others].sort((a, b) => a - b).map(f => `the ${hz(f)} Hz ${rm.length ? 'row' : 'column'}`).join(' or ')}: the detector cannot tell. Lengthen the block until each tone has a bin of its own.`;
         return;
       }
       if (rs[i] < BAR || cs[j] < BAR) {
@@ -304,7 +332,7 @@
         return;
       }
       const key = KEYS[i][j];
-      if (ss.kind === 'tight') { st.fb = `This press would read ${key}, but only by luck: ${ss.tight[0]}. With no empty bin between them, the next caller's press can push two rows or two columns over the bar. Make room for an empty bin, then read it again.`; return; }
+      if (ss.kind === 'tight') { st.fb = `This press would read ${key}, but ${ss.tight[0]}. ${canFail(st.N) ? 'With no empty bin between them, another press can push two rows or two columns over the bar.' : 'That leaves little room to spare.'} Find a length with an empty bin between, then read it again.`; return; }
       if (key !== p.d) { st.fb = `That reads ${key}, but the chart says otherwise for this press: check which ${i !== p.i ? 'row' : 'column'} bin is tallest.`; return; }
       st.decoded[st.block / 2] = key;
       st.fb = `Press ${st.block / 2 + 1} reads ${key}: row ${hz(ROWS[i])} Hz (bin ${ss.rb[i]}, ${pct(rs[i])}) and column ${hz(COLS[j])} Hz (bin ${ss.cb[j]}, ${pct(cs[j])}).`;
@@ -373,7 +401,7 @@
           question: 'Here’s the 2,000 Hz tone started half a turn behind: −1, 0, 1, 0, and so on. Walk its 8 samples against the 2,000 Hz test wheel. Where do you end up?',
           options: [['right', '4 steps to the right'], ['left', '4 steps to the left'], ['up', '4 steps up'], ['home', 'back at the start']], right: 'left',
           hints: { right: 'At sample 0 the wheel points right and the sample is −1. Which way do you step?', up: 'Up and down steps come from samples 1, 3, 5 and 7. What are those samples?', home: 'Take the first four samples one at a time. Do any of your steps undo each other?' },
-          explain: `Every step goes left, so the left-right sum is ${MINUS}4 and the up-down sum 0. The match is 4, because a distance is never negative. The controls are yours now.`,
+          explain: `Every step goes left, so the left-right sum is ${MINUS}4 and the up-down sum 0. The match is 4, because a distance is never negative.`,
           reveal: 'Skip: show me',
           onSolved: () => { st.revealed = true; st.stage = 1; buildAsks(); render(); }, focusAfter: () => $('tone'),
         });
@@ -386,10 +414,10 @@
           onSolved: () => { Object.assign(st, { barsOn: true, stage: 2 }); render(); }, focusAfter: () => $('n'),
         });
         if (st.stage >= 2 && st.saw16 && !$('ask3').childElementCount) K.ask($('ask3'), {
-          question: 'One more. You’ll set N back to 8 and slide the tone from 2,000 to 1,500 Hz, halfway between two bins. Before you do, what happens to the matches in the chart?',
+          question: 'One more. Stay at N = 16 and slide the tone from 2,000 to 2,250 Hz, halfway between two bins. Before you do, what happens to the matches in the chart?',
           options: [['moves', 'The big one moves, the others stay 0'], ['same', 'The big one stays put, the others stay 0'], ['spread', 'The big one shrinks, the others grow'], ['vanish', 'The big one vanishes, the others stay 0']], right: 'spread',
-          hints: { moves: 'With N = 8 the bins sit at 0, 1,000, 2,000, 3,000 and 4,000 Hz. Is there one at 1,500?', same: '1,500 Hz makes one and a half turns in 8 samples. Does its walk against the 2,000 Hz wheel still go one way?', vanish: 'The tone is still there at full height. Can every walk close when no wheel makes its number of turns?' },
-          explain: 'No wheel makes one and a half turns in 8 samples, so no walk piles up fully and none closes. Now set N = 8 and the tone to 1,500 Hz, and read the chart.',
+          hints: { moves: 'With N = 16 the bins sit every 500 Hz. Is there one at 2,250?', same: '2,250 Hz makes four and a half turns in 16 samples. Does its walk against the 2,000 Hz wheel still go one way?', vanish: 'The tone is still there at full height. Can every walk close when no wheel makes its number of turns?' },
+          explain: 'No wheel makes four and a half turns in 16 samples, so no walk piles up fully and none closes. Now set the tone to 2,250 Hz and read the chart. The controls are all yours.',
           reveal: 'Skip: show me',
           onSolved: () => { st.stage = 3; render(); }, focusAfter: () => $('n'),
         });

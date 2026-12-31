@@ -114,7 +114,7 @@ The course follows the book in order. Each lesson assumes only the lessons befor
 - match: how strongly the recording agrees with the test tone, whatever the phase: the length of the walk of samples turned by the test wheel (lesson 12)
 - test wheel: a wheel turning backward, clockwise, at the test tone's speed (lesson 12)
 - bin: a numbered slot; bin k holds the wheel that makes k turns in N samples, at the tone k × 8,000 ÷ N Hz, and the match the recording gets against it (lesson 12)
-- DFT (discrete Fourier transform): the list of the matches of all N bins, one match per bin (lesson 12)
+- DFT (discrete Fourier transform): the list of the arrows X[0] to X[N - 1], one per bin; each arrow's length is that bin's match (lesson 12)
 - frequency resolution: the spacing between neighboring bins, 8,000 ÷ N Hz (lesson 12)
 - bar: the match a bin must clear for its tone to count; a key counts only when exactly one row tone and exactly one column tone clear it (lesson 12)
 - multiplication: one number times another, the one cost unit the chip cares about; a sample turned into an arrow costs two, an arrow turned by an arrow costs four (lesson 13)

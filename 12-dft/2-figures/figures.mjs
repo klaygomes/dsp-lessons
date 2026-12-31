@@ -163,7 +163,7 @@ export default k => {
     const radius = path(`M${r2(at(8)[0])} ${r2(at(8)[1])}A${4 * u} ${4 * u} 0 0 1 ${r2(at(-90)[0])} ${r2(at(-90)[1])}`, { cls: 'l12-ref' });
     return [
       heads(L.slug),
-      step(1, 'the wheel with the dot\'s starting point, and the two sums drawn as an arrow',
+      g({},
         text(W.cx, W.cy - W.R - 30, 'where the dot starts', { cls: 'k-name' }),
         rim(W.cx, W.cy, W.R),
         circle(...dotAt(0), 5, { cls: 'l12-ring-soft' }), circle(...dotAt(-45), 5, { cls: 'l12-ring-soft' }),
@@ -177,10 +177,10 @@ export default k => {
         line(o[0], o[1], gx, o[1], { cls: 'l12-ref' }), line(gx, o[1], gx, gy, { cls: 'l12-ref' }),
         text(ex - 4, ey - 10, '(4, 0)', { anchor: 'end', cls: 'k-tick' }),
         text(gx + 10, gy + 4, `(2.83, ${M}2.83)`, { anchor: 'start', cls: 'k-tick' })),
-      step(2, 'the start at the bottom, and the arrow that goes with it',
+      g({},
         line(W.cx, W.cy, ...dotAt(-90), { cls: 'l12-vec-thin' }), circle(...dotAt(-90), 7, { cls: 'l12-dot-accent' }),
         vec(L.slug, ...o, fx, fy, 'accent')),
-      step(3, 'every arrow has length 4 and points where the dot started',
+      g({},
         g({},
           text(fx, fy + 28, `(0, ${M}4)`, { cls: 'k-num-accent' }),
           text(L.phone ? 180 : (P.x0 + P.x1) / 2, P.y1 + 40, 'length 4 every time', { cls: 'k-note-accent' }),
@@ -245,18 +245,18 @@ export default k => {
       heads(L.slug),
       text(A.tx, A.ty, L.phone ? "test wheel at the tone's speed" : "test wheel at the tone's speed, 2,000 Hz", { anchor: 'start', cls: 'k-name' }),
       text(A.tx, A.ty + 20, 'forward half: eight arrows of 0.5 pile up', { anchor: 'start', cls: 'k-label' }),
-      step(1, 'the forward half arrows, turned back by the test wheel, all point right and pile up', walk(L.slug, A.x, A.y, fwd, s, 'ink')),
-      step(2, 'the walk is 4 long: the match',
+      g({}, walk(L.slug, A.x, A.y, fwd, s, 'ink')),
+      g({},
         g({}, vec(L.slug, A.x, A.y + 22, endX, A.y + 22, 'accent'),
           text((A.x + endX) / 2, A.y + 44, 'match 4 (N ÷ 2)', { cls: 'k-num-accent' }),
-          L.phone ? g({}, fan(262, 330), text(262, 372, 'a fan under a strobe', { cls: 'l12-small' }))
+          L.phone ? g({}, fan(312, 166), text(312, 196, 'a fan under', { cls: 'l12-small' }), text(312, 210, 'a strobe', { cls: 'l12-small' }))
             : g({}, fan(endX + 40, A.y + 4), text(endX + 40, A.y + 40, 'a fan under a strobe', { cls: 'l12-small' })))),
       text(B.x, B.ty, L.phone ? 'mirror half: turns 180° a sample' : 'mirror half: turns 180° a sample against it', { anchor: 'start', cls: 'k-label' }),
-      step(3, 'the mirror half goes right, then back, and ends where it started', zig,
+      g({}, zig,
         g({}, text(B.x + s * half + 16, B.y + 36, 'ends where it started: 0', { anchor: 'start', cls: 'k-tick' }))),
       text(C.tx, C.ty, L.phone ? 'test wheel at 1,000 Hz' : 'test wheel at 1,000 Hz', { anchor: 'start', cls: 'k-name' }),
       text(C.tx, C.ty + 20, 'forward half: turns 45° a sample', { anchor: 'start', cls: 'k-label' }),
-      step(4, 'at a different speed the arrows curl back to the start', walk(L.slug, octStart[0], octStart[1], oct, s, 'ink'),
+      g({}, walk(L.slug, octStart[0], octStart[1], oct, s, 'ink'),
         g({}, circle(octStart[0], octStart[1], 5, { cls: 'l12-ring' }),
           text(C.cx, octStart[1] + 26, 'curls back to the start: match 0', { cls: 'k-num' }))),
       L.phone ? g({}, text(180, 668, 'each arrow: a half arrow of the tone,', { cls: 'k-tick' }), text(180, 686, 'turned back by the test wheel', { cls: 'k-tick' }))
@@ -390,8 +390,8 @@ export default k => {
   };
 
   const binsFig = L => {
-    const Ns = [[8, '1,000 Hz apart'], [40, '200 Hz apart'], [100, '80 Hz apart'], [205, '39.0 Hz apart']];
-    const verdict = ['all four tones share bin 1', '770 and 852 Hz collide on bin 4', 'own bins, but no empty bin between', 'an empty bin between each pair'];
+    const Ns = [[8, '1,000 Hz apart'], [40, '200 Hz apart'], [100, '80 Hz apart']];
+    const verdict = ['all four tones share bin 1', '770 and 852 Hz collide on bin 4', 'own bins, but no empty bin between'];
     const x0 = L.phone ? 30 : 170, x1 = L.phone ? 336 : 690, f0 = 580, f1 = 1060;
     const X = f => x0 + (f - f0) / (f1 - f0) * (x1 - x0);
     const yAt = i => (L.phone ? 140 + i * 112 : 106 + i * 96);
@@ -403,10 +403,7 @@ export default k => {
       Ns.map(([N, apart], i) => {
         const y = yAt(i), ticks = range(Math.ceil(f0 * N / 8000), Math.floor(f1 * N / 8000));
         const used = ROWS.map(f => near(f, N));
-        const empty = N === 205 ? [19, 21, 23] : [];
-        const good = i === 3;
         return g({},
-          empty.map(kk => rect(X(kk * 8000 / N) - 9, y - 9, 18, 18, { cls: 'l12-tint', rx: 3 })),
           line(x0, y, x1, y, { cls: 'k-axis' }),
           ticks.map(kk => line(X(kk * 8000 / N), y - 6, X(kk * 8000 / N), y + 6, { cls: 'l12-vec-thin' })),
           [...new Set(used)].map(kk => text(X(kk * 8000 / N), y + 22, String(kk), { cls: 'k-num' })),
@@ -414,17 +411,17 @@ export default k => {
           L.phone
             ? g({}, text(x0, y - 50, `N = ${N} · ${apart}`, { anchor: 'start', cls: 'k-label' }))
             : g({}, text(x0 - 150, y - 4, `N = ${N}`, { anchor: 'start', cls: 'k-name' }), text(x0 - 150, y + 14, apart, { anchor: 'start', cls: 'k-tick' })),
-          good ? ok(x1 - 8 - (L.phone ? 0 : 0), y + 34) : bad(x1 - 8, y + 34),
-          text(x1 - 24, y + 38, verdict[i], { anchor: 'end', cls: good ? 'k-num' : 'k-label' }));
+          bad(x1 - 8, y + 34),
+          text(x1 - 24, y + 38, verdict[i], { anchor: 'end', cls: 'k-label' }));
       }),
-      L.phone ? text(30, yAt(3) + 66, 'ticks: bins; shaded: the empty bins', { anchor: 'start', cls: 'k-tick' }) : text(x0, yAt(3) + 64, 'ticks: bins, numbered where a tone lands; shaded: the empty bins between row tones', { anchor: 'start', cls: 'k-tick' }),
+      text(L.phone ? 30 : x0, yAt(2) + 66, 'ticks: bins, numbered where a tone lands', { anchor: 'start', cls: 'k-tick' }),
     ];
   };
 
   const spill = L => {
     const P = L.phone ? plot({ x: 52, y: 92, w: 286, h: 190, xs: [0, 3], ys: [0, 1.05] }) : plot({ x: 90, y: 74, w: 560, h: 210, xs: [0, 3], ys: [0, 1.05] });
     const sinc = d => (d < 1e-9 ? 1 : Math.abs(Math.sin(Math.PI * d) / (Math.PI * d)));
-    const pts = [[0, '100%'], [0.5, 'about 63%'], [1.5, 'about 21%'], [2.5, 'about 13%']];
+    const pts = [[0, '100%'], [0.5, 'about 64%'], [1.5, 'about 21%'], [2.5, 'about 13%']];
     return [
       rect(P.X(0), P.y0, P.X(0.5) - P.X(0), P.h, { cls: 'l12-tint' }),
       rect(P.X(1.5), P.y0, P.X(3) - P.X(1.5), P.h, { cls: 'l12-tint' }),
@@ -532,7 +529,7 @@ export default k => {
       desc: 'The recording 0, 1, 0, minus 1 repeated, a 2,000 Hz tone a quarter turn behind, against the 2,000 Hz test tone 1, 0, minus 1, 0. Every product is zero. Two wheels show why: at sample 0 the recording\'s dot is at the bottom, shadow 0, while the test dot is at the right; at sample 1 the recording\'s dot is at the right while the test dot is at the top, shadow 0.',
       caption: 'The same 2,000 Hz tone, a quarter turn behind, against the 2,000 Hz test tone. At every sample one of the two dots sits at the top or bottom of the wheel, where its left-right shadow is zero, so every product is zero.',
       body: (k, L) => hiddenTone(L) },
-    { name: 'shadows', w: 720, h: 380, phone: { w: 360, h: 600 }, steps: 3, notes: ["Two starts, at the right and 45° below it, and the walk for each.", "Start the dot at the bottom, and the walk points down.", "All three walks end 4 from where they began."], css: CSS,
+    { name: 'shadows', w: 720, h: 380, phone: { w: 360, h: 600 }, css: CSS,
       title: 'Three starts, one length',
       desc: 'Left: a wheel with three starting points of the dot, at the right, 45 degrees below it and at the bottom. Right: for each, the walk from start to end as one arrow, ending at (4, 0), (2.83, minus 2.83) and (0, minus 4), all on a dashed circle of radius 4.',
       caption: 'Each walk, drawn as one arrow from start to end, points where the tone\u2019s dot started, and all three are 4 long.',
@@ -542,7 +539,7 @@ export default k => {
       desc: 'Three steps. One: the 2,000 Hz test wheel at sample 1, turned back 90 degrees clockwise, points down. Two: a sample of 0.7 gives an arrow of length 0.7 pointing down. Three: a sample of minus 0.7 flips the arrow to point up.',
       caption: 'The test wheel sets the direction, the sample sets the length, and a negative sample flips the arrow to the opposite side.',
       body: (k, L) => sampleArrow(L) },
-    { name: 'unspin', w: 720, h: 380, phone: { w: 360, h: 720 }, steps: 4, notes: ["The forward half stands still, so its arrows all point the same way.", "Eight half arrows make a walk of 4, the match.", "The mirror half steps out and back, and ends where it started.", "Against a 1,000 Hz test wheel, the forward half curls back to the start too."], css: CSS,
+    { name: 'unspin', w: 720, h: 380, phone: { w: 360, h: 720 }, css: CSS,
       title: 'Pile up or curl away',
       desc: 'Left: against the test wheel at the tone\'s speed, the forward half\'s eight arrows of 0.5 all point right and pile up into a walk of length 4, the match; the mirror half goes right and back and ends where it started. Right: against a 1,000 Hz test wheel the forward half\'s arrows turn 45 degrees a sample and curl back to the start, match 0.',
       caption: 'Left: at the tone\'s speed the forward half\'s arrows line up into one walk of N ÷ 2 = 4, while the mirror half goes back and forth and ends at the start. Right: at another speed the arrows curl back to the start. The match is how far the walk ends from its start.',
@@ -567,15 +564,15 @@ export default k => {
       desc: 'A bar chart of the eight matches for the recording 1, 0, minus 1, 0 repeated: 4 at bins 2 and 6, zero elsewhere. Bins 5 to 7 are beyond the limit and mirror bins 3 to 1; bin 6 is hatched. Beside it, bin 6\'s test wheel: turning back 270 degrees lands where turning forward 90 degrees does.',
       caption: 'All eight matches. Bin 2 holds the tone; bin 6 (hatched) holds its mirror, because turning back 270° a sample lands in the same spot as turning forward 90°.',
       body: (k, L) => dftBars(L) },
-    { name: 'bins', w: 720, h: 470, phone: { w: 360, h: 550 }, css: CSS,
+    { name: 'bins', w: 720, h: 374, phone: { w: 360, h: 438 }, css: CSS,
       title: 'Longer blocks put the bins closer together',
-      desc: 'Four number lines for blocks of 8, 40, 100 and 205 samples. Ticks mark the bins; the four row tones, 697, 770, 852 and 941 Hz, each with its own marker shape, connect to their nearest bin. At 8 all four share bin 1; at 40, 770 and 852 Hz share bin 4; at 100 each has its own bin with no gap; at 205 they land on 18, 20, 22 and 24 with an empty bin between each pair.',
-      caption: 'Each line is one row of the table: bins as ticks, the four row tones joined to their nearest bin. Only at 205 samples does every row tone get its own bin with an empty bin (shaded) on each side.',
+      desc: 'Three number lines for blocks of 8, 40 and 100 samples. Ticks mark the bins; the four row tones, 697, 770, 852 and 941 Hz, each with its own marker shape, connect to their nearest bin. At 8 all four share bin 1; at 40, 770 and 852 Hz share bin 4; at 100 each has its own bin, with no empty bin between them.',
+      caption: 'Each line is one block length: bins as ticks, the four row tones joined to their nearest bin. At 100 samples every row tone has a bin of its own, but with no empty bin between them.',
       body: (k, L) => binsFig(L) },
     { name: 'spill', w: 720, h: 340, phone: { w: 360, h: 340 }, css: CSS,
       title: 'How much a bin picks up',
-      desc: 'A curve of the share a bin picks up against its distance from the tone, 0 to 3 bins: 100% at 0, about 63% at half a bin, about 21% at 1.5 bins, about 13% at 2.5 bins, and 0% at whole-bin distances. Shaded zones: the own bin, at most half a bin away, and a rival past an empty bin, at least 1.5 bins away.',
-      caption: 'A tone\'s own bin is at most half a bin away, so it gets at least about 63%. A rival past an empty bin is at least 1.5 bins away and gets about 22% at most.',
+      desc: 'A curve of the share a bin picks up against its distance from the tone, 0 to 3 bins: 100% at 0, about 64% at half a bin, about 21% at 1.5 bins, about 13% at 2.5 bins, and 0% at whole-bin distances. Shaded zones: the own bin, at most half a bin away, and a rival past an empty bin, at least 1.5 bins away.',
+      caption: 'A tone\'s own bin is at most half a bin away, so it gets about 64% or more. A rival past an empty bin is at least 1.5 bins away and gets about 21% of that tone.',
       body: (k, L) => spill(L) },
     { name: 'key5-bars', w: 720, h: 540, phone: { w: 360, h: 640 }, css: CSS,
       title: 'Decoding the key 5',

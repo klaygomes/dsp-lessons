@@ -51,6 +51,15 @@ def decode(block):
     return "?"
 
 
+def has_room():
+    """An empty bin between neighboring tones?"""
+    for tones in (ROWS, COLS):
+        bins = [round(f * N / RATE) for f in tones]
+        if any(b - a < 2 for a, b in zip(bins, bins[1:])):
+            return False
+    return True
+
+
 def save(name, samples):
     with wave.open(name, "wb") as file:
         file.setnchannels(1)
@@ -69,8 +78,12 @@ def report():
         sound += [0.4 * s for s in signal] + [0.0] * GAP
     print(f"blocks of {N} samples, {1000 * N / RATE} ms")
     print(f"dialed {NUMBER}, heard {heard}")
-    done = heard == NUMBER and N <= PRESS
-    print("done!" if done else "not yet")
+    if heard != NUMBER or N > PRESS:
+        print("not yet")
+    elif not has_room():
+        print("not yet: two tones sit in neighboring bins")
+    else:
+        print("done!")
     save("keypad.wav", sound)
 
 
