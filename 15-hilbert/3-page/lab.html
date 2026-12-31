@@ -6,11 +6,11 @@
     <span><i class="h-k-top"></i>top arrow</span>
     <span><i class="h-k-mirror"></i>mirror arrow</span>
     <span><i class="h-k-ghostarrow"></i>arrows that make the ghost (thick, dashed)</span>
-    <span><i class="h-k-faint"></i>faint: the call’s own arrows</span>
+    <span id="a1-key-faint"><i class="h-k-faint"></i>faint: the call’s own arrows</span>
     <span><i class="h-k-call"></i>the call tone (dashed)</span>
     <span><i class="h-k-wanted"></i>wanted copy</span>
     <span><i class="h-k-ghost"></i>ghost</span>
-    <span><i class="h-k-tick"></i>teal tick: the wheel’s tone (voice only)</span>
+    <span id="a1-key-tick" hidden><i class="h-k-tick"></i>teal tick: the wheel’s tone</span>
     <span id="a1-key-pin" hidden><i class="h-k-pin"></i>pinned</span>
   </div>
   <div class="readout" aria-live="polite">
@@ -28,6 +28,9 @@
       <label for="a1-shift">Shift: <output id="a1-shift-out">+300 Hz</output></label>
       <input id="a1-shift" type="range" min="-500" max="500" step="25" value="300" disabled>
     </div>
+  </div>
+  <div class="row">
+    <button type="button" id="a1-all" aria-pressed="false" hidden>Show all four arrows</button>
   </div>
   <div class="row" role="group" aria-label="The multiplier">
     <button type="button" data-mode="tone" aria-pressed="true" disabled>× a tone (two arrows)</button>

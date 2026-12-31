@@ -16,7 +16,7 @@
 #a2-meter .bar { position: relative; }
 #a2-meter .bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--target, 50%); border-left: 2px dashed var(--ink); }
 #a2-meter .scale { position: relative; }
-#a2-target-label { white-space: nowrap; position: absolute; left: var(--target, 50%); transform: translateX(-50%); }
+#a2-target-label { white-space: nowrap; position: absolute; left: max(var(--target, 50%), 32px); transform: translateX(-50%); }
 .key .h-k-call { width: 16px; height: 12px; border: 1.5px dashed var(--ink-soft); }
 .key .h-k-wanted { width: 16px; height: 12px; background: var(--ink); }
 .key .h-k-ghost { width: 16px; height: 12px; border: 1.5px solid var(--accent); background: repeating-linear-gradient(45deg, var(--accent) 0 2px, var(--accent-soft) 2px 6px); }

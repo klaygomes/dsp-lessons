@@ -51,3 +51,4 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 16 | `4-video/storyboard.md`, “Departures” | “the real call”, old sentences | “The partner’s call”, rewritten |
 | 14 | on screen | “full pile: 100%”, “long chain: 64%” | “full match”, “chain” and “mirror chain” |
 | 14 | `4-video/vo.txt`, line 8 | “decodes every press” | only when a block lies inside the press |
+| 15 | `4-video/vo.txt`, line 10 | “Delay the plain call” | the page calls it the cosine path |

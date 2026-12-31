@@ -32,7 +32,16 @@
 
   const RAW = K.wav(window.LESSON_CALL);
   const RAW_PEAK = RAW.reduce((m, v) => Math.max(m, Math.abs(v)), 1e-6);
-  const VOICE = Float32Array.from({ length: RAW.length + FS / 4 }, (_, i) => (i < RAW.length ? RAW[i] / RAW_PEAK : 0));
+  const HP = Array.from({ length: 511 }, (_, k) => {
+    const n = k - 255, low = n ? Math.sin(2 * Math.PI * 300 * n / FS) / (Math.PI * n) : 600 / FS;
+    return (n ? 0 : 1) - low * (0.54 + 0.46 * Math.cos(Math.PI * n / 255));
+  });
+  let cut = null;
+  const voice = () => (cut ||= Float32Array.from({ length: RAW.length + FS / 4 }, (_, i) => {
+    let s = 0;
+    for (let k = 0; k < HP.length; k++) { const j = i + 255 - k; if (j >= 0 && j < RAW.length) s += HP[k] * RAW[j]; }
+    return s / RAW_PEAK;
+  }));
   function fir(x, list) {
     const y = new Float32Array(x.length);
     for (let n = 0; n < x.length; n++) { let s = 0; for (const [k, h] of list) { const i = n - k; if (i >= 0) s += h * x[i]; } y[n] = s; }
@@ -68,7 +77,7 @@
     ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.setLineDash(dash); ctx.strokeRect(x, y, w, h); ctx.restore();
   }
 
-  const a1 = { revealed: false, tone: 1000, shift: 300, mode: 'tone', src: 'tone', raw: false, paused: false, pinned: null, t: 1 };
+  const a1 = { revealed: false, tone: 1000, shift: 300, mode: 'tone', src: 'tone', all: false, raw: false, paused: false, pinned: null, t: 1 };
   const multName = q => {
     if (q.shift === 0) return 'with no shift';
     if (q.mode === 'tone') return `× a ${hz(Math.abs(q.shift))} Hz tone, shift ${sgnHz(q.shift)}`;
@@ -100,11 +109,13 @@
     s.pen.ring(cx, cy, R, c.soft, 1);
     const at = (F, len) => { const a = turnOf(F) * t * Math.PI / 180; return [cx + len * R * Math.cos(a), cy - len * R * Math.sin(a)]; };
     const callA = turnOf(a1.tone) * t * Math.PI / 180, callL = drawLen(0.5) * R, faint = a1.revealed ? 0.35 : 0.9;
-    arrowTo(ctx, cx, cy, cx + callL * Math.cos(callA), cy - callL * Math.sin(callA), c.soft, { width: 1.2, alpha: faint });
-    arrowTo(ctx, cx, cy, cx + callL * Math.cos(callA), cy + callL * Math.sin(callA), c.soft, { width: 1.2, dotted: true, open: true, alpha: faint });
-    s.pen.text(a1.revealed ? 'faint: the call’s own arrows' : 'the call’s own two arrows', cx, cy + R + 26, { color: c.soft, size: 11 });
+    const own = !a1.revealed || a1.all;
+    if (own) arrowTo(ctx, cx, cy, cx + callL * Math.cos(callA), cy - callL * Math.sin(callA), c.soft, { width: 1.2, alpha: faint });
+    if (own) arrowTo(ctx, cx, cy, cx + callL * Math.cos(callA), cy + callL * Math.sin(callA), c.soft, { width: 1.2, dotted: true, open: true, alpha: faint });
+    if (own) s.pen.text(a1.revealed ? 'faint: the call’s own arrows' : 'the call’s own two arrows', cx, cy + R + 26, { color: c.soft, size: 11 });
     if (a1.revealed) {
-      o.arrows.forEach((a, i) => {
+      const shown = a1.mode === 'tone' && !a1.all ? o.arrows.filter((a, i) => i === 0 || i === 2) : o.arrows;
+      shown.forEach((a, i) => {
         const [x, y] = at(a.F, drawLen(a.size));
         if (still) {
           const r0 = R * (0.14 + 0.05 * i), end = turnOf(a.F) * Math.PI / 180;
@@ -191,22 +202,17 @@
 
   function a1Why() {
     const f = a1.tone, s = a1.shift, top = turnOf(f + s), mir = turnOf(-f + s), end = Math.abs(s) === 500 ? ' That is the slider’s end.' : '';
-    const voice = a1.src === 'voice' ? ` The recorded voice does this to every tone from ${hz(VOICE_LO)} to ${hz(VOICE_HI)} Hz at once; the wheel follows one of them, marked by the teal ticks.` : '';
-    const crossed = f + s < 0
-      ? `The top arrow slowed right through zero and now turns clockwise, ${degText(top)} per sample: it is a negative tone, ${sgnHz(f + s)}, and a negative tone’s shadow sounds like the positive one. So the wanted copy sounds at ${hz(-(f + s))} Hz, not ${hz(-s)} Hz below the call.`
+    const voice = a1.src === 'voice' ? ' The voice does this to every tone at once, and the wheel follows one of them (teal ticks).' : '';
+    const hzOf = v => `${hz(Math.abs(v))} Hz`;
+    const crossed = f + s < 0 ? `The top arrow slowed through zero and now turns clockwise, a negative tone that sounds like the positive one: the wanted copy is at ${hzOf(f + s)}.`
       : f + s === 0 ? 'The top arrow stops dead: the wanted copy is a 0 Hz tone, a steady offset.' : '';
-    if (a1.mode === 'analytic') {
-      if (s === 0) return `No mirror arrows and no shift: only the call’s top arrow is left, at its own ${hz(f)} Hz. One copy, no ghost.${voice}`;
-      return `No mirror arrows: only the call’s top arrow is left. ${crossed || `It now turns ${degText(top)} per sample, ${sgnHz(f + s)}: one copy, ${hz(Math.abs(s))} Hz ${s > 0 ? 'up' : 'down'}.`} Nothing is left to make a ghost. Further down you build this signal.${end}${voice}`;
-    }
-    const inside = a1.mode === 'tone' ? 'The wheel shows four arrows: each of the call’s two, times each of the multiplier’s two. A one-arrow multiplier makes just two, and the line hears the same shadows either way.' : 'One arrow makes just two arrows; a tone multiplier would make four. The line hears the same shadows either way.';
-    if (s === 0) return `No shift: multiplying by a 0 Hz tone, the number 1, changes nothing. Both copies land on the call tone and add back up.${voice}`;
-    if (s > 0 && s < f) return `The top arrow speeds up to ${degText(top)} per sample, ${sgnHz(f + s)}: the wanted copy. The mirror arrow slows from ${degText(turnOf(-f))} to ${degText(mir)}, ${sgnHz(s - f)}, and its shadow, the ghost, sounds at ${hz(f - s)} Hz, ${hz(s)} Hz below the call. ${inside}${end}${voice}`;
-    if (s === f) return `The mirror arrow stops dead: ${sgnHz(-f)} plus ${hz(s)} Hz is 0 Hz. Its shadow never moves, so the ghost is a 0 Hz tone, a steady offset. ${inside}${end}${voice}`;
-    if (s > f) return `The mirror arrow slowed right through zero and now turns counter-clockwise, ${degText(mir)} per sample, ${sgnHz(s - f)}. Its shadow still sounds: the ghost is at ${hz(s - f)} Hz. ${inside}${end}${voice}`;
-    const same = a1.mode === 'tone' ? ` A tone multiplier has both arrows, +${hz(-s)} and ${MINUS}${hz(-s)} Hz, so a shift of ${sgnHz(s)} uses the very same multiplier as +${hz(-s)} Hz. Only the names swap: “wanted” always means the copy made from the call’s top arrow.` : '';
-    const wantedPart = crossed || `The top arrow now turns ${degText(top)} per sample, ${sgnHz(f + s)}: the wanted copy, ${hz(-s)} Hz down.`;
-    return `A negative shift turns every arrow clockwise. ${wantedPart} The mirror speeds up to ${degText(mir)}, ${sgnHz(s - f)}, so the ghost now sits above the call, at ${hz(f - s)} Hz.${same} ${inside}${end}${voice}`;
+    if (a1.mode === 'analytic') return `${crossed || `Only the call’s top arrow is left: one copy at ${hzOf(f + s)}.`} No mirror arrow, so no ghost.${voice}`;
+    if (s === 0) return `No shift: multiplying by the number 1 changes nothing.${voice}`;
+    if (s > 0 && s < f) return `The top arrow speeds up to ${degText(top)} per sample: the wanted copy. The mirror arrow slows to ${degText(mir)}, and its shadow, the ghost, sounds at ${hzOf(f - s)}.${end}${voice}`;
+    if (s === f) return `The mirror arrow stops dead, so the ghost is a 0 Hz tone, a steady offset.${end}${voice}`;
+    if (s > f) return `The mirror arrow slowed through zero and now turns counter-clockwise, ${degText(mir)} per sample. Its shadow still sounds: the ghost is at ${hzOf(s - f)}.${end}${voice}`;
+    const wantedPart = crossed || `The top arrow now turns ${degText(top)} per sample: the wanted copy, ${hzOf(f + s)}.`;
+    return `A negative shift adds a clockwise turn to every arrow. ${wantedPart} The mirror speeds up to ${degText(mir)}, so the ghost is at ${hzOf(f - s)}. “Wanted” still means the copy made from the top arrow.${end}${voice}`;
   }
   function a1Compare() {
     const p = a1.pinned, o = outputs(), name = q => `${hz(q.tone)} Hz ${multName(q)}`;
@@ -216,8 +222,9 @@
     if (p.tone === a1.tone && p.shift === a1.shift && p.mode !== a1.mode && p.mode !== 'analytic' && a1.mode !== 'analytic') tail = 'Same two shadows either way: on the line, one arrow and a tone multiplier are the same.';
     else if (!ng && pg) tail = 'Now no ghost at all: with the mirror arrows gone, nothing slows down.';
     else if (ng && !pg) tail = p.mode === 'analytic' ? 'The ghost is back: the mirror arrows are back.' : 'The ghost appeared because the shift moved off zero.';
-    else if (ng && pg && p.tone === a1.tone) tail = `The ghost moved from ${hz(pg.f)} to ${hz(ng.f)} Hz as the wanted copy moved the other way: they always sit either side of the call tone, ${hz(Math.abs(2 * a1.shift))} Hz apart now.`;
-    else tail = 'A different call tone: the wanted copy and the ghost always sit the shift above and below it.';
+    else if (ng && pg && p.tone === a1.tone && Math.abs(p.shift) <= p.tone && Math.abs(a1.shift) <= a1.tone) tail = `The ghost moved from ${hz(pg.f)} to ${hz(ng.f)} Hz as the wanted copy moved the other way: they always sit either side of the call tone, ${hz(Math.abs(2 * a1.shift))} Hz apart now.`;
+    else if (Math.abs(a1.shift) <= a1.tone) tail = 'The wanted copy and the ghost sit the shift above and below the call tone.';
+    else tail = 'The shift is bigger than the call tone, so one copy has bounced off 0 Hz and no longer sits the shift away.';
     if (p.tone === a1.tone && p.shift === a1.shift && p.mode === a1.mode) return `Pinned: ${name(p)}. Move a control to compare.`;
     return `Pinned: ${name(p)}. Now: ${name(a1)}. ${tail}`;
   }
@@ -228,6 +235,11 @@
     ['a1-tone', 'a1-shift', 'a1-play', 'a1-raw', 'a1-pin'].forEach(id => { $(id).disabled = !a1.revealed; });
     document.querySelectorAll('[data-mode]').forEach(b => { b.disabled = !a1.revealed; b.setAttribute('aria-pressed', String(b.dataset.mode === a1.mode)); });
     document.querySelectorAll('[data-src]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.src === a1.src)));
+    const voiced = a1.src === 'voice';
+    $('a1-tone').min = voiced ? VOICE_LO : 100;
+    $('a1-all').hidden = !a1.revealed || a1.mode !== 'tone'; $('a1-all').textContent = a1.all ? 'Show two arrows' : 'Show all four arrows';
+    $('a1-all').setAttribute('aria-pressed', String(a1.all));
+    $('a1-key-faint').hidden = a1.revealed && !a1.all; $('a1-key-tick').hidden = !voiced;
     $('a1-raw').setAttribute('aria-pressed', String(a1.raw)); $('a1-raw').textContent = `Unshifted: ${a1.raw ? 'on' : 'off'}`;
     $('a1-pause').textContent = a1.paused ? 'Resume the arrows' : 'Pause the arrows';
     $('a1-pause').hidden = reducedNow();
@@ -255,9 +267,9 @@
   function render1() {
     let x;
     if (a1.src === 'voice') {
-      if (a1.raw) x = VOICE;
-      else if (a1.mode === 'analytic') x = ssb(VOICE, 63, true, 31, a1.shift);
-      else x = plainMul(VOICE, a1.shift);
+      if (a1.raw) x = voice();
+      else if (a1.mode === 'analytic') x = ssb(voice(), 63, true, 31, a1.shift);
+      else x = plainMul(voice(), a1.shift);
     } else {
       const wf = 2 * Math.PI * a1.tone / FS, ws = 2 * Math.PI * a1.shift / FS;
       x = Float32Array.from({ length: FS }, (_, n) => (a1.raw ? Math.cos(wf * n) : a1.mode === 'analytic' ? Math.cos((wf + ws) * n) : Math.cos(wf * n) * Math.cos(ws * n)));
@@ -290,28 +302,29 @@
   $('a1-tone').addEventListener('input', () => { a1.tone = Number($('a1-tone').value); a1Render(); });
   $('a1-shift').addEventListener('input', () => { a1.shift = Number($('a1-shift').value); a1Render(); });
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { a1.mode = b.dataset.mode; a1Render(); }));
-  document.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => { a1.src = b.dataset.src; a1Render(); }));
+  document.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => { a1.src = b.dataset.src; if (a1.src === 'voice') a1.tone = Math.max(a1.tone, VOICE_LO); a1Render(); }));
   $('a1-raw').addEventListener('click', () => { a1.raw = !a1.raw; a1Render(); });
+  $('a1-all').addEventListener('click', () => { a1.all = !a1.all; a1Render(); });
   $('a1-pause').addEventListener('click', () => { a1.paused = !a1.paused; a1Render(); });
   $('a1-pin').addEventListener('click', () => { a1.pinned = { tone: a1.tone, shift: a1.shift, mode: a1.mode, bars: outputs().bars }; a1Render(); });
   $('a1-play').addEventListener('click', () => (audio1.playing ? audio1.stop() : audio1.play(render1)));
   $('a1-reset').addEventListener('click', () => {
     audio1.stop();
-    Object.assign(a1, { tone: 1000, shift: a1.revealed ? -300 : 300, mode: 'tone', raw: false, pinned: null, paused: false, t: 1 });
+    Object.assign(a1, { tone: 1000, shift: a1.revealed ? -300 : 300, mode: 'tone', src: 'tone', all: false, raw: false, pinned: null, paused: false, t: 1 });
     a1Render(); $('a1-reset').focus();
   });
   K.reduced.addEventListener('change', a1Render);
   a1Render();
 
   const CASES = [
-    { text: 'The tip line: shift every caller up 300 Hz, and keep the ghost under 5% of the wanted copy for every tone from 300 to 3,400 Hz. Use the shortest Hilbert transformer that does it: every coefficient adds delay.', shift: 300, lo: 300, hi: 3400, target: 0.05, start: { N: 31, win: true, d: 0, s: 300 } },
+    { text: 'The tip line: shift every caller up 300 Hz, and keep the ghost under 5% of the wanted copy for every tone from 300 to 3,400 Hz. Use the shortest Hilbert transformer that does it: every coefficient adds delay.', shift: 300, lo: 300, hi: 3400, target: 0.05, start: { N: 31, win: true, d: 14, s: 300 } },
     { text: 'The newsroom wants a cleaner disguise for its star source: still 300 Hz up, but the ghost must stay under 2% from 300 to 3,400 Hz. Shortest Hilbert transformer that does it.', shift: 300, lo: 300, hi: 3400, target: 0.02, start: { N: 35, win: true, d: 15, s: 300 } },
     { text: 'A community radio phone-in: good handsets reach down to 250 Hz. Shift the callers down 200 Hz, with the ghost under 3% from 250 to 3,400 Hz.', shift: -200, lo: 250, hi: 3400, target: 0.03, start: { N: 31, win: true, d: 15, s: 0 } },
     { text: 'An old exchange whose lines carry nothing below 400 Hz: shift up 450 Hz, with the ghost under 5% from 400 to 3,400 Hz.', shift: 450, lo: 400, hi: 3400, target: 0.05, start: { N: 19, win: true, d: 9, s: 0 } },
     { text: 'A radio studio line that reaches down to 200 Hz: shift up 250 Hz, with the ghost under 5% from 200 to 3,400 Hz.', shift: 250, lo: 200, hi: 3400, target: 0.05, start: { N: 39, win: true, d: 12, s: 250 } },
   ];
   const shortestFor = c => { for (let N = 7; N <= 63; N += 4) if (worst(N, true, (N - 1) / 2, c.lo, c.hi).v < c.target) return N; return 63; };
-  const a2 = { caseIx: 0, N: 31, win: true, d: 0, s: 300, unlocked: false, matched: false, solved: false, out: 'shifter' };
+  const a2 = { caseIx: 0, N: 31, win: true, d: 14, s: 300, unlocked: false, matched: false, solved: false, out: 'shifter' };
   const pctT = c => `${Math.round(c.target * 100)}%`;
 
   const stage2 = K.stage($('a2-stage'), s => {
@@ -329,7 +342,7 @@
     for (let f = 0; f <= 4000; f += 10) { const v = ghostAt(a2.N, a2.win, a2.d, f); pts.push([X(f), Y(isFinite(v) ? v : top)]); if (!(v <= top)) over.push(f); }
     pen.line(pts, c.ink, 2);
     over.filter((f, i) => i % 20 === 10).forEach(f => { const x = X(f); pen.line([[x - 4, P.y + 6], [x, P.y], [x + 4, P.y + 6]], c.ink, 1.5); });
-    if (over.length) pen.text('▲ flat at the top: the ghost is past 20% there', P.x + P.w, P.y - 4, { align: 'right', color: c.soft, size: 10 });
+    if (over.length) pen.text('▲ past 20%', P.x + P.w, P.y - 4, { align: 'right', color: c.soft, size: 10 });
     const wv = worst(a2.N, a2.win, a2.d, cs.lo, cs.hi);
     pen.dot(X(wv.f), Y(wv.v), 5, c.accent);
     const label = `worst: ${pctText(wv.v)} at ${hz(wv.f)} Hz`, lw = label.length * 6.6;
@@ -355,22 +368,22 @@
     const { cs, m, wv } = e, where = `${pctText(wv.v)} at ${hz(wv.f)} Hz`;
     if (e.solved) {
       const ms = (e.D / 8).toFixed(3).replace(/0+$/, '');
-      if (a2.caseIx === 0) return `Fixed. Every caller comes out 300 Hz up, and the ghost is ${where} at its worst, and far less through the rest of the voice. ${a2.N} coefficients cost ${e.D} samples of delay, ${ms} ms, which nobody hears. The reporters hear one thin, unfamiliar voice, and the tip line goes live.`;
+      if (a2.caseIx === 0) return `Fixed. Every caller comes out 300 Hz up, and the ghost is ${where} at its worst, and under 0.5% for every tone from 500 Hz up. ${a2.N} coefficients cost ${e.D} samples of delay, ${ms} ms, which nobody hears. The reporters hear one thin, unfamiliar voice, and the tip line goes live.`;
       return `Fixed: ${a2.N} coefficients with the delay box at ${e.D} samples (${ms} ms), shifting ${sgnHz(a2.s)}. The worst ghost is ${where}, under the ${pctT(cs)} target.`;
     }
     const parts = [];
     if (a2.s === 0) return `${shiftMsg(cs)} With no shift there is no wanted copy and no ghost to measure, so the meter waits for a shift.`;
     if (m !== 0) {
       const big = !isFinite(wv.v) || wv.v >= 10 ? ` The ghost runs off the scale near ${hz(wv.f)} Hz, where the wanted copy itself cancels.` : ` The ghost reaches ${where}.`;
-      if (a2.d === 0) parts.push(`The delay box holds nothing, so the plain path arrives before the Hilbert transformer’s output.${big}`);
+      if (a2.d === 0) parts.push(`The delay box holds nothing, so the cosine path arrives before the Hilbert transformer’s output.${big}`);
       else if (a2.d === a2.N - 1 || a2.d === a2.N) parts.push(`Wrong place: ${a2.d} samples is about the Hilbert transformer’s whole length. Its output is late only by the distance to its middle coefficient, the one at n = 0.${big}`);
-      else if (Math.abs(m) === 1) parts.push(`Off by one: the plain path is one sample too ${m < 0 ? 'early' : 'late'}. Even one sample turns the mirror arrows out of line.${big}`);
-      else if (m < 0) parts.push(`The plain path is still early: the Hilbert transformer’s output arrives later than your delay box. ${a2.last === 'len' ? 'A longer Hilbert transformer is a later one. ' : ''}Make the delay longer.${big}`);
-      else parts.push(`The plain path is now late: your delay box holds it back more than the Hilbert transformer delays its output. Make the delay shorter.${big}`);
+      else if (Math.abs(m) === 1) parts.push(`Off by one: the cosine path is one sample too ${m < 0 ? 'early' : 'late'}. Even one sample turns the mirror arrows out of line.${big}`);
+      else if (m < 0) parts.push(`The cosine path is still early: the Hilbert transformer’s output arrives later than your delay box. ${a2.last === 'len' ? 'A longer Hilbert transformer is a later one. ' : ''}Make the delay longer.${big}`);
+      else parts.push(`The cosine path is now late: your delay box holds it back more than the Hilbert transformer delays its output. Make the delay shorter.${big}`);
     } else if (!a2.win) {
       parts.push(e.pass
         ? `Paths in step, and under the target with ${where} at worst, but with no window it takes ${a2.N} coefficients. The Hann window gets there with fewer: switch it on and find the shortest.`
-        : `Paths in step, but no window: the plain cut’s ripple, lesson 10’s Gibbs phenomenon, leaves a ghost of ${where}.`);
+        : `Paths in step, but no window: the ripple of a list cut with no window,, lesson 10’s Gibbs phenomenon, leaves a ghost of ${where}.`);
     } else if (!e.pass) {
       parts.push(`Paths in step. The ghost is ${where}${wv.f === cs.lo ? ', right at the bottom of the band' : ''}, over the ${pctT(cs)} target: this Hilbert transformer is too short, so its transition band still reaches into the voice. Make it longer, and keep the delay box in step.`);
     } else if (a2.N > e.shortest) {
@@ -389,15 +402,15 @@
     document.querySelectorAll('[data-win]').forEach(b => { b.disabled = !a2.unlocked; b.setAttribute('aria-pressed', String((b.dataset.win === 'hann') === a2.win)); });
     document.querySelectorAll('[data-out]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.out === a2.out)));
     $('a2-c-delay').textContent = `${a2.d} sample${a2.d === 1 ? '' : 's'}`;
-    $('a2-c-hilbert').textContent = `${a2.N}, ${a2.win ? 'Hann' : 'plain cut'}`;
+    $('a2-c-hilbert').textContent = `${a2.N}, ${a2.win ? 'Hann' : 'no window'}`;
     $('a2-c-cos').textContent = sgnHz(a2.s); $('a2-c-sin').textContent = sgnHz(a2.s);
     $('a2-c-delay').classList.toggle('bad', a2.unlocked && e.m !== 0);
-    $('a2-meter').style.setProperty('--target', `${cs.target / 0.1 * 100}%`); $('a2-target-label').textContent = `${pctT(cs)} target`;
+    $('a2-meter').style.setProperty('--target', `${cs.target / 0.1 * 100}%`); $('a2-target-label').textContent = pctT(cs);
     $('a2-meter-label').textContent = `Ghost meter, ${hz(cs.lo)} to ${hz(cs.hi)} Hz (target ${pctT(cs)})`;
     if (a2.unlocked) {
       if (a2.s === 0) K.meter($('a2-meter'), 0, { max: 0.1, text: 'no shift' });
       else K.meter($('a2-meter'), Math.min(e.wv.v, 1), { max: 0.1, text: `${pctText(e.wv.v)}${e.wv.v > 0.1 ? ', past the bar' : ''}` });
-      $('a2-result').textContent = `${a2.N} coefficients, ${a2.win ? 'Hann' : 'plain cut'} · delay box ${a2.d} · shift ${sgnHz(a2.s)} · worst ghost `;
+      $('a2-result').textContent = `${a2.N} coefficients, ${a2.win ? 'Hann' : 'no window'} · delay box ${a2.d} · shift ${sgnHz(a2.s)} · worst ghost `;
       const sp = document.createElement('span'); sp.className = e.pass ? '' : 'changed'; sp.textContent = a2.s === 0 ? 'none: no shift' : pctText(e.wv.v);
       $('a2-result').append(sp);
       $('a2-why').textContent = a2Message(e);
@@ -417,9 +430,9 @@
     $('a2-now').textContent = now2();
   }
   function render2() {
-    if (a2.out === 'raw') return level(VOICE);
-    if (a2.out === 'plain') return level(plainMul(VOICE, a2.s));
-    return level(ssb(VOICE, a2.N, a2.win, a2.d, a2.s));
+    if (a2.out === 'raw') return level(voice());
+    if (a2.out === 'plain') return level(plainMul(voice(), a2.s));
+    return level(ssb(voice(), a2.N, a2.win, a2.d, a2.s));
   }
   function now2() {
     if (!audio2.playing) return 'Not playing.';
@@ -444,7 +457,7 @@
         none: '31 coefficients are a cut copy of an endless list. Will its gain be exactly 1 everywhere?',
       },
       explain: 'The controls are yours. Set the delay box and watch where the worst-tone dot lands on the curve. The reason comes right after this lab.',
-      onSolved: () => { a2.unlocked = true; a2Render(); stage2.resize(); },
+      onSolved: () => { a2.unlocked = true; a2Render(); stage2.resize(); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'a2-predict' })); },
       focusAfter: () => $('a2-delay'),
     });
   }

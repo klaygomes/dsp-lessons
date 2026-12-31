@@ -31,11 +31,9 @@ Is that the 3,000 Hz tone you ordered? Its dot turns 135° per sample, and its s
 Something is mixed in with it. Add the 3,000 Hz samples above to the 1,000 Hz samples (the “times” column), one pair at a time, and halve every sum. What list do you get?
 
 :::: answer Check your answer
-1, 0, 0, 0, −1, 0, 0, 0. That’s your product, all eight samples of it. At sample 1, for instance, −0.71 and 0.71 cancel.
+1, 0, 0, 0, −1, 0, 0, 0. That’s your product, all eight samples of it. At sample 1, for instance, −0.71 and 0.71 cancel. So the product is half a 3,000 Hz tone plus half a 1,000 Hz tone: you asked for one tone and got two.
 ::::
 :::
-
-So the product is half a 3,000 Hz tone plus half a 1,000 Hz tone. You asked for one tone, 1,000 Hz above the caller’s, and you got a second one, 1,000 Hz below it, for free.
 
 ::: guess
 Now your real program. The caller sends a 1,000 Hz tone, and you multiply by 300 Hz. What comes out?
@@ -47,13 +45,13 @@ Now your real program. The caller sends a 1,000 Hz tone, and you multiply by 300
 Check it at sample 1. The call is 0.707 and the 300 Hz tone is 0.972, so the product is about 0.69. A 1,300 Hz tone reads 0.52 there and a 700 Hz tone reads 0.85, and half of each makes 0.69 again. So a voice with one tone in it comes out with two.
 :::
 
+**Multiplying by a tone turns every tone in the call into two copies at half size, one the shift above it and one the shift below.** (That’s for a call tone between 300 and 3,700 Hz, which covers your voices. Past either end, a copy bounces back off the edge of the band.)
+
 ::: /guess
 
-**Multiplying by a tone turns every tone in the call into two copies at half size, one the shift above it and one the shift below.** (That’s for a call tone between 300 and 3,700 Hz, which covers your voices. Past either end, a copy bounces back off the edge of the band.) We’ll call the upper one the **wanted copy**, because it’s what you were after, and the lower one the **ghost**. A whole voice is many tones at once, each gets the same treatment, and so the reporters hear two voices.
+That explains the reporters. A whole voice is many tones at once, and each gets the same treatment, so they hear two voices. We’ll call the one you were after the **wanted copy** and the other one the **ghost**.
 
-::: questions
-**Didn’t lesson 1 say that new tones can’t appear?** It said so for systems that are both linear and time-invariant. Multiplying by a tone keeps the first promise: double the call, or add two calls, and the output follows. It breaks the second one. The same sample gets multiplied by a different number depending on when it arrives, as with lesson 1’s fader.
-:::
+You may remember from lesson 1 that new tones can’t appear. That was for systems that are both linear and time-invariant. Multiplying by a tone keeps the first promise: double the call, or add two calls, and the output follows. It breaks the second one, because the same sample gets multiplied by a different number depending on when it arrives, as with lesson 1’s fader.
 
 ## Can’t you filter it out?
 
@@ -67,9 +65,9 @@ The ghost has to be stopped before it’s made, and for that we need to see what
 
 ## Every tone is two arrows
 
-You already own both pictures that we need. A tone is a dot turning counter-clockwise, and the line carries only its left-right position, which is its **shadow**. And in lesson 6, a real tone turned out to be two half-size arrows: one turning counter-clockwise, which we’ll call the **top arrow** because it starts out over the upper half, and its **mirror arrow**, turning clockwise. Their up-down parts cancel, and their shadows add up to the sample you hear.
+To see where the ghost comes from, we need two pictures from earlier lessons. A tone is a dot turning counter-clockwise, and the line carries only its left-right position, which is its **shadow**. And in lesson 6, a real tone turned out to be two half-size arrows turning opposite ways. We’ll call the counter-clockwise one the **top arrow**, because one sample after they set off from the right it’s above the line. The other one, below the line and turning clockwise, is its **mirror arrow**. Their up-down parts cancel, and their shadows add up to the sample you hear.
 
-A dot turning clockwise needs a name of its own today. We’ll call it a **negative tone**: −1,000 Hz turns −45° per sample. It casts exactly the same shadow as +1,000 Hz, so on the line the two sound the same. A mirror arrow, then, is a negative tone at half size.
+A dot turning clockwise is called a **negative tone**: −1,000 Hz turns −45° per sample. On the line it sounds the same as +1,000 Hz, and if the two dots start at mirrored spots their shadows match sample for sample. A mirror arrow, then, is a negative tone at half size.
 
 [[diagram:negative-tone]]
 
@@ -77,53 +75,33 @@ Now multiply in arrows. Multiplying two arrows adds their turns, the way points 
 
 Take the +13.5° one first. The call’s top arrow turns 45° per sample, so the product turns 45 + 13.5 = 58.5° per sample. That’s 1,300 Hz, your wanted copy.
 
-::: pencil
-Now do the mirror arrow with the same +13.5°. It turns −45° per sample. Which way does the product turn, how fast, and what will you hear?
-
-:::: answer Check your answer
-−45 + 13.5 = −31.5° per sample. It still turns clockwise, but more slowly: it’s a negative tone, −700 Hz, and its shadow sounds at 700 Hz. That’s the ghost.
-::::
-:::
-
-The other arrow of the 300 Hz tone, the −13.5° one, makes the same two sounds with the directions swapped, so nothing new comes of it.
-
-::: fold All four products, arrow by arrow
-| call arrow | times | gives | tone |
-|---|---|---|---|
-| +45° | +13.5° | +58.5° | +1,300 Hz |
-| +45° | −13.5° | +31.5° | +700 Hz |
-| −45° | +13.5° | −31.5° | −700 Hz |
-| −45° | −13.5° | −58.5° | −1,300 Hz |
-
-The turns are per sample. Four arrows make two real tones, 1,300 and 700 Hz, each a top arrow with its mirror.
-:::
-
 ::: guess
-It looks as if the multiplier’s own mirror arrow might be to blame. Suppose you could multiply by one single arrow, turning +300 Hz. Is the ghost gone?
-- Yes, it’s gone: The multiplier has no mirror arrow now, but the call still does. What does +13.5° per sample do to −45°?
-+ No, it’s still there: Right.
-- It moves up to 1,300 Hz: 1,300 Hz is where the top arrow goes. Add 13.5° to the mirror arrow’s −45°.
+Now the call’s mirror arrow, which turns −45° per sample, times the same +13.5° arrow. Where does the product’s shadow sound?
+- At 1,300 Hz: That would need it to turn 58.5° per sample one way or the other. Add +13.5 to −45.
++ At 700 Hz: Yes.
+- At 1,000 Hz: The multiplication does change how fast it turns. Add +13.5 to −45.
+- Nowhere, it cancels: Nothing here is added to anything yet. Multiplying only adds the turns.
 ---
-You’ve already done the sum: the call’s mirror arrow slows from −45° to −31.5° per sample, and its shadow is 700 Hz. **The ghost comes from the call itself.** Every tone in a voice carries a mirror arrow. Your shift pushes all arrows counter-clockwise, which speeds up the top ones and slows down the mirrors, so the mirrors’ shadows slide down.
+−45 + 13.5 = −31.5° per sample. It still turns clockwise, only more slowly: a negative tone, −700 Hz, whose shadow sounds at 700 Hz. That’s the ghost, and **it comes from the call itself.** Every tone in a voice carries a mirror arrow. Your shift pushes all arrows counter-clockwise, which speeds up the top ones and slows down the mirrors. So a multiplier made of a single arrow wouldn’t save you.
 
 [[diagram:ghost-arrows]]
+
+The multiplier’s other arrow, at −13.5°, turns the call’s two arrows into +700 and −1,300 Hz. Those are the missing partners. The +700 and −700 Hz arrows make one 700 Hz tone, and +1,300 and −1,300 Hz make one 1,300 Hz tone. Each of the four arrows is a quarter of the size (a half times a half), so each tone comes out at half size.
 :::
 
 ::: /guess
 
-::: questions
-**Can a chip multiply by one arrow at all?** Yes. An arrow is two numbers, its left-right part and its up-down part, and inside the chip you may keep as many numbers per sample as you like. Only what goes out on the line has to be a single number, the shadow. Turning the line’s one number into an arrow’s two is the part we still have to work out.
-:::
+Could a chip even multiply by one arrow? Yes. An arrow is two numbers, its left-right part and its up-down part, and inside the chip you may keep as many numbers per sample as you like. Only what goes out on the line has to be a single number, the shadow. Turning the line’s one number into an arrow’s two is the part we still have to work out.
 
 [[diagram:chip-boundary]]
 
-Have a go at this in the lab. It asks one question first, then hands you the shift and lets you watch the arrows move.
+Have a go at this in the lab. It asks one question first, then hands you the shift and lets you watch the arrows move. (A phone line carries nothing below 300 Hz, so both labs cut that off the recorded voice before anything else.)
 
 [[lab]]
 
 ## A voice with no mirror arrows
 
-If the mirror arrows make the ghost, then we want a version of the call that has none. That version has a name. The **analytic signal** is a version of the signal made only of positive tones, with every mirror arrow removed. (The name, and the whole method below, are in chapter 10 of Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing*, 1989.)
+If the mirror arrows make the ghost, then we want a version of the call that has none. It’s called the **analytic signal**: a version of the signal made only of positive tones, with every mirror arrow removed.
 
 For a single tone, that’s the top arrow alone at full size, which is simply the dot itself. You already store its left-right part, the cosine. What you’re missing is its up-down part, the sine. For a 1,000 Hz tone:
 
@@ -132,18 +110,43 @@ For a single tone, that’s the top arrow alone at full size, which is simply th
 | cosine (stored) | 1 | 0.71 | 0 | −0.71 |
 | sine (needed) | 0 | 0.71 | 1 | 0.71 |
 
-Two reminders from lesson 6, and then we can write the dot down. **j** means a quarter turn counter-clockwise, so j × j = −1, and c + js is an arrow with left-right part c and up-down part s. Turns can be counted in radians, where the turn per sample is \(\omega = 2\pi \times \text{tone} / 8000\). For one tone, the analytic signal is then
-
-\[ x_a[n] = \cos(\omega n) + j \sin(\omega n) = e^{j\omega n} \]
-
-and \(e^{j\omega n}\) is the dot after n samples.
+Look at the second row. It’s the first row, two samples late: the same numbers, a quarter turn behind.
 
 [[diagram:analytic]]
 
-So where do you get the sine? Look at the second row of the table. It’s the first row, two samples late: the same numbers, a quarter turn behind.
+So suppose you had a filter that turns a tone back a quarter turn. Because the chip would run it with ordinary numbers, lesson 6 says what it does to the mirror arrow: the reflection of whatever it does to the top one. A turn clockwise, seen in a mirror, is a turn counter-clockwise, so the mirror arrow gets turned forward.
+
+Here is what to do with it. Run the call through the filter, turn the result one more quarter turn forward (lesson 6’s **j**), and add it to the call. Try it at sample 0, where both of the half arrows point right. The top arrow goes into the filter pointing right and comes out pointing down. The extra quarter turn brings it back to pointing right. Add the original, which also points right, and you have an arrow **twice as long**.
 
 ::: guess
-Then why not make the sine by delaying the call 2 samples? Think of what the same 2 samples do to a 2,000 Hz tone.
+Now the mirror arrow, through the same two turns. It starts out pointing right. Which way does it point at the end?
+- Right: That’s where the top arrow ended. The mirror starts with a turn the other way.
++ Left: Yes.
+- Up: That’s after the filter. There’s still one quarter turn forward to go.
+- Down: The filter turns the mirror forward, which is counter-clockwise. Start there, then turn once more.
+---
+The filter turns it forward, so it points up, and the next quarter turn points it left. The original points right, so the two cancel to **nothing**. It’s the same at every sample, because all the arrows turn together. In numbers, a quarter turn back is times −j:
+
+- top arrow: \(1 + j \cdot (-j) = 1 + 1 = 2\), doubled
+- mirror arrow: \(1 + j \cdot (+j) = 1 - 1 = 0\), gone
+
+[[diagram:hilbert]]
+
+The top arrow was half size, so doubled it’s the full dot, and the mirror arrow is gone.
+:::
+
+::: /guess
+
+The filter we supposed is the **Hilbert transformer**: an all-pass filter that turns every positive tone back a quarter turn and every negative tone forward a quarter turn. All-pass is lesson 8’s word, so only the phase changes. The two tones at the very ends, 0 and 4,000 Hz, have no direction to tell apart, and the filter gives nothing for them. We’ll write \(\hat x\), “x hat”, for what comes out of it. The analytic signal is then the call plus j times that:
+
+\[ x_a[n] = x[n] + j\,\hat x[n] \]
+
+::: fold The same for one tone in symbols, and where the method is written down
+Lesson 6 writes an arrow with left-right part c and up-down part s as c + js. For the tone \(\cos\omega n\), the analytic signal is \(\cos\omega n + j\sin\omega n = e^{j\omega n}\), the dot after n samples. The method is in chapter 10 of Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989).
+:::
+
+::: guess
+The sine was the cosine two samples late. So why not build no filter at all, and just delay the call by 2 samples? Think of what that does to a 2,000 Hz tone.
 - A quarter turn behind, too: A 2,000 Hz dot turns twice as fast as a 1,000 Hz one. How far does it get in 2 samples?
 + Half a turn behind: Yes. It turns 90° a sample, so 2 samples are 180°.
 - An eighth of a turn: That’s what happens at 500 Hz, where the dot is slow. At 2,000 Hz it’s fast.
@@ -154,33 +157,6 @@ A delay turns every tone in proportion to its frequency, which is lesson 8’s l
 :::
 
 ::: /guess
-
-What we need is a filter that leaves every tone at full strength and puts each one a quarter turn behind, fast or slow. The **Hilbert transformer** is an all-pass filter that turns every positive tone back a quarter turn and every negative tone forward a quarter turn. (All-pass is lesson 8’s word: only the phase changes. The two tones at the very ends, 0 and 4,000 Hz, have no direction to tell apart, and the filter gives nothing for them.) We’ll write \(\hat x\), “x hat”, for what comes out of it.
-
-Why forward for negative tones? Because the chip will run this filter with ordinary numbers, and lesson 6 showed what such a filter does: whatever it does to an arrow, it does the reflection of that to the mirror arrow. A turn clockwise, seen in a mirror, is a turn counter-clockwise.
-
-Now here’s the trick. Run the call through the Hilbert transformer, turn the result one more quarter turn forward (that’s times j), and add it to the call. Try it at sample 0, where both of a tone’s half arrows point right:
-
-- The top arrow goes into the filter pointing right and comes out pointing down. Times j turns it to point right again. Added to the original, which also points right, it’s **twice as long**.
-
-::: pencil
-Follow the mirror arrow through the same two turns. Where does it end up, and what’s left when you add the original?
-
-:::: answer Check your answer
-The filter turns it forward, so it points up. Times j turns it another quarter turn, so it points left. The original points right, and the two cancel to **nothing**.
-::::
-:::
-
-That’s true at every sample, because all the arrows turn together. In numbers, turning back a quarter turn is times −j and turning forward is times +j:
-
-- top arrow: \(1 + j \cdot (-j) = 1 + 1 = 2\), doubled
-- mirror arrow: \(1 + j \cdot (+j) = 1 - 1 = 0\), gone
-
-[[diagram:hilbert]]
-
-The top arrow was half size, so doubled it’s the full dot, and the mirror arrow is gone. By adding two signals, you’ve built the analytic signal:
-
-\[ x_a[n] = x[n] + j\,\hat x[n] \]
 
 ## Shift it, and keep the shadow
 
@@ -196,7 +172,7 @@ Now sample 2. There x is 0, \(\hat x\) is 1, the cosine of the shift is 0.891 an
 ::::
 :::
 
-Here’s the rule you’ve been using, with \(\omega_0\) for the shift’s turn per sample, the 13.5° of a 300 Hz tone:
+Here’s the rule you’ve been using. Counted in radians, lesson 6’s way, the turn per sample is \(\omega = 2\pi \times \text{tone} / 8000\), and we’ll write \(\omega_0\) for the shift’s own turn, the 13.5° of a 300 Hz tone:
 
 ::: formula
 \[ \part{y}{y[n]} = \part{plain}{x[n] \part{cos}{\cos\omega_0 n}} - \part{hil}{\hat x[n] \part{sin}{\sin\omega_0 n}} \]
@@ -226,7 +202,7 @@ y = <<plain|x * c>> - <<hil|xh * s>>
   Here: about 0.17. It works out to half the ghost minus half the wanted copy.
 - y: Subtract, and the two halves of the ghost cancel while the wanted copy comes to full size.
   Here: 0.522, the 1,300 Hz tone’s sample.
-- all: Two multiplications and a subtraction for every sample.
+- all: Two multiplications and a subtraction for every sample, on top of the Hilbert transformer’s own work.
 :::
 
 ::: fold Why the shadow of the product is that, and eight samples of it
@@ -260,7 +236,7 @@ The copies that plain multiplication makes on either side of a call tone are cal
 
 [[diagram:sideband]]
 
-As a circuit, it’s two paths. The call goes down both of them: one multiplies it by the cosine, the other sends it through the Hilbert transformer and multiplies by the sine, and at the end you subtract. The top path also has a box marked “delay”, which we’ll get to once there’s something to wait for.
+As a circuit, it’s two paths. The call goes down both of them. On the cosine path it gets multiplied by the cosine. On the Hilbert path it goes through the Hilbert transformer and gets multiplied by the sine. At the end you subtract. The cosine path also has a box marked “delay”, which we’ll get to once there’s something to wait for.
 
 [[diagram:shifter]]
 
@@ -272,7 +248,7 @@ What we’re asking of the filter is short to say. In lesson 6’s notation, \(H
 
 \[ \begin{aligned} H(e^{j\omega}) &= -j \ \text{ for } 0 < \omega < \pi \\ H(e^{j\omega}) &= +j \ \text{ for } -\pi < \omega < 0 \end{aligned} \]
 
-The coefficients that do this are surprisingly tidy. **Every even one is zero, and every odd one is 2 ÷ (πn):**
+The coefficients that do this follow a short rule. **Every even one is zero, and every odd one is 2 ÷ (πn):**
 
 | n | 1 | 3 | 5 | 7 | 9 |
 |---|---|---|---|---|---|
@@ -286,20 +262,20 @@ For negative n you get the same numbers with a minus sign.
 *Proof.*
 
 ::: steps
-Coefficient n is the average, over all tones, of the response times the wheel: \(H(e^{j\omega})\, e^{j\omega n}\), for ω from −π to π.
-Why: it’s how lesson 10 got the ideal low-pass’s coefficients, by adding up every wheel it passes.
+Coefficient n is the average, over all tones from −4,000 to 4,000 Hz, of the response times the arrow \(e^{j\omega n}\).
+Why: the response is the sum of every coefficient h[k] turned by \(e^{-j\omega k}\). Times \(e^{j\omega n}\), each term goes round in whole circles and averages to nothing, except k = n, which stands still. (Lesson 10 averaged gain times cosine, which is enough when a tone and its mirror get the same gain. Here they get opposite turns.)
 
 A positive tone and its negative partner contribute \(-j\,e^{j\omega n} + j\,e^{-j\omega n} = 2\sin(\omega n)\).
 Why: after the two turns, the up-down parts are opposite and cancel, and the left-right parts are equal and add.
 
-So h[n] is the average of \(\sin(\omega n)\) for ω from 0 to π: \(h[n] = \frac{1}{\pi}\int_0^{\pi} \sin(\omega n)\, d\omega\).
-Why: each pair counts two tones, and the pairs cover half the range.
+So h[n] is the average of \(\sin(\omega n)\) for ω from 0 to π.
+Why: each pair counts two tones and brings twice the sine.
 
-For n above 0, \(\sin(\omega n)\) makes n half-waves in that stretch, alternately up and down, each of area 2 ÷ n.
-Why: one half-wave of the sine has area 2 (a [fact from calculus](https://en.wikipedia.org/wiki/Sine_and_cosine#Integral_and_antiderivative)), and these are n times narrower.
+For n above 0, \(\sin(\omega n)\) makes n half-waves in that stretch, alternately up and down, each averaging 2 ÷ π over its own width.
+Why: that’s the average height of one hump of a sine, a [fact from calculus](https://en.wikipedia.org/wiki/Sine_and_cosine#Integral_and_antiderivative).
 
-For even n they cancel in pairs, and h[n] = 0. For odd n one upward half-wave is left, and h[n] = (2 ÷ n) ÷ π.
-Why: an average is the area divided by the length, π.
+For even n they cancel in pairs, and h[n] = 0. For odd n one upward half-wave is left out of n, so h[n] = (2 ÷ π) ÷ n.
+Why: the one left over fills an n-th of the stretch.
 
 h[0] = 0, and h[−n] = −h[n].
 Why: \(\sin 0 = 0\), and \(\sin(-x) = -\sin x\).
@@ -312,7 +288,7 @@ Why: \(\sin 0 = 0\), and \(\sin(-x) = -\sin x\).
 
 There are two snags, and you’ve met both before. The list never ends, since 2 ÷ (πn) shrinks but never reaches zero. And it has values at negative n, which in a filter means using samples that haven’t arrived yet. Lesson 10’s cure works here too. Keep n from −15 to 15, which is 31 coefficients, fade them out with a window, and hand the whole list over 15 samples late so that nothing comes from the future.
 
-For the window we’ll use lesson 14’s Hann, stretched over the 31 coefficients with its middle at n = 0:
+For the window we’ll use lesson 14’s Hann with N = 32. Its first weight is zero, so dropping it leaves exactly 31, with the middle at n = 0. That’s why a 16 shows up below. (With N = 31 you’d get slightly different numbers.)
 
 ::: formula
 \[ \part{new}{\text{new}[n]} = \part{ideal}{\frac{2}{\pi n}} \times \part{weight}{\left(\tfrac12 + \tfrac12\cos\part{angle}{\frac{\pi n}{16}}\right)} \]
@@ -344,9 +320,9 @@ weight = <<weight|0.5 + 0.5 * math.cos(angle)>>
 
 [[diagram:taps]]
 
-## The box on the plain path
+## The box on the cosine path
 
-A list that runs from −15 to 15 gives its answer 15 samples late. So now the lower path of your circuit is late, and the upper one isn’t, unless you make it wait. That’s the delay box: hold x back by the same 15 samples before the two paths meet.
+A list that runs from −15 to 15 gives its answer 15 samples late. So now the Hilbert path of your circuit is late, and the cosine path isn’t, unless you make it wait. That’s the delay box: hold x back by the same 15 samples before the two paths meet. In general a list from −D to D is D samples late, D being the distance from its first coefficient to the middle one.
 
 ::: guess
 Say you forget the box. Which caller tone now gets the loudest ghost: 500, 1,000 or 2,000 Hz?
@@ -370,31 +346,33 @@ Take the ideal Hilbert transformer, and call the extra turn θ, which is 675° a
 so its length is \(2\left|\cos(\theta/2)\right|\), by lesson 6’s cosine as two mirror arrows. The mirror arrow is \(1 - e^{j\theta}\), the straight line between two points of the circle, so by lesson 14 its length is \(2\left|\sin(\theta/2)\right|\). After the shift, the first becomes the wanted copy and the second the ghost, so the ghost is \(\left|\tan(\theta/2)\right|\) of the wanted copy: 41% for θ = 675°.
 :::
 
-::: romanesco
-A list that runs from −D to D gives its answer D samples late, so the delay box holds D samples: the distance from the first coefficient to the middle one, not the length of the list.
-:::
-
 ## Disguise the callers
 
-That’s every part of the machine, so let’s build it on a real voice. You choose how long the Hilbert transformer is and how long the plain path waits, and you can listen to the result.
+That’s every part of the machine, so let’s build it on a real voice. You choose how long the Hilbert transformer is and how long the cosine path waits, and you can listen to the result.
 
 The newspaper’s target is this: for every tone from 300 to 3,400 Hz, the ghost must stay **below 5%** of the wanted copy. The lab’s **ghost meter** shows the ghost at the worst of those tones. Every coefficient adds to the wait, so use as few as will do.
 
 [[lab-act2]]
 
-::: broccoli
-Meter far over the target? Check the delay box first. Does it hold the distance to the middle coefficient, for the length you have *now*?
-:::
-
 ## What a short filter can’t do
 
-The newspaper is sure to ask why the ghost is so stubborn at the bottom of the voice and nearly absent in the middle.
+The newspaper is sure to ask why 31 coefficients missed the target, when the delay was right.
 
 Look again at what we asked of the filter. Just above 0 Hz it must turn a quarter turn one way, and just below 0 Hz a quarter turn the other way. That’s a jump, and lesson 10 showed what a filter of finite length does with a jump: it can’t make one, so it slopes across, in a transition band.
 
 [[diagram:hilbert-response]]
 
-So near 0 Hz the filter doesn’t pass tones at full strength. Say a tone comes out of the Hilbert transformer at gain G instead of 1, with the delay box set right. The analytic signal’s top arrow is then 1 + G and its mirror 1 − G, so what’s left of the ghost is their ratio:
+So near 0 Hz the filter doesn’t pass tones at full strength, and a weak answer can’t quite cancel the mirror arrow. Say it passes some tone at 0.9 instead of 1, with the delay box set right. The top arrow is the original 1 plus 0.9 from the filter’s side, so 1.9. The mirror is 1 minus 0.9, so 0.1 survives. The ghost is 0.1 ÷ 1.9 of the wanted copy, about 5%.
+
+::: pencil
+Now the filter passes a tone at only 0.8. What are the two arrows, and how big is the ghost?
+
+:::: answer Check your answer
+1.8 and 0.2, so the ghost is 0.2 ÷ 1.8, about 11% of the wanted copy.
+::::
+:::
+
+With G for the gain, whatever it is, that’s:
 
 ::: formula
 \[ \part{ghost}{\text{ghost}} = \frac{\part{left}{|1 - G|}}{\part{top}{1 + G}} \]
@@ -421,20 +399,22 @@ top = <<top|1 + G>>
 
 The same thing happens near 4,000 Hz, where the other end of the jump sits, but your voice stops at 3,400 Hz and the Hilbert transformer works on the voice before the shift. A longer filter makes the slope at the bottom steeper, which is why the lab needed more than 31.
 
-And the window? Without it, 31 coefficients leave 6.79% at 300 Hz, lesson 10’s Gibbs phenomenon now leaking ghost into the voice.
+And the window? Without it, the 31 coefficients leave 6.79% at 300 Hz, lesson 10’s Gibbs phenomenon now leaking ghost into the voice.
 
 ::: fold Gains and ghosts for 31 coefficients
-| tone | gain, Hann | ghost | gain, plain | ghost |
+| tone | gain, Hann | ghost | gain, none | ghost |
 |---|---|---|---|---|
 | 100 Hz | 0.3866 | 44.2% | 0.7333 | 15.4% |
 | 300 Hz | 0.9004 | 5.24% | 1.1458 | 6.79% |
 | 1,000 Hz | 1.0016 | 0.08% | 0.9443 | 2.86% |
 | 3,400 Hz | 1.0050 | 0.25% | 0.9644 | 1.81% |
 
-At 100 Hz the plain cut does better, but no voice on your line goes that low.
+At 100 Hz the list without a window does better, but no voice on your line goes that low.
 
 [[diagram:edges]]
 :::
+
+What do the reporters gain from 35 coefficients instead of 31? By ear, next to nothing. The tones that 35 rescues are close to 300 Hz, and their ghosts land close to 0 Hz, where nobody hears them. For every tone from 500 Hz up, both lengths leave under 1%. The 5% target is a promise about every tone in the band, which a meter can check and your ear can’t. What your ear does catch is the plain multiplication, or a forgotten delay box.
 
 ## Recap
 
@@ -443,21 +423,17 @@ At 100 Hz the plain cut does better, but no voice on your line goes that low.
 - Multiplying a call by a tone turns all arrows the same way, so every tone gets a wanted copy above it and a ghost below. The copies overlap, and no filter can separate them.
 - The **analytic signal**, \(x + j\hat x\), has no mirror arrows. The **Hilbert transformer** makes \(\hat x\) by turning every positive tone back a quarter turn and every negative tone forward.
 - **Single sideband**, \(x\cos\omega_0 n - \hat x\sin\omega_0 n\), shifts the voice with one copy and no ghost.
-- A real Hilbert transformer is cut and windowed. It fails near 0 Hz, and it comes out late, so the plain path must wait for it.
+- A real Hilbert transformer is cut and windowed, so it’s only nearly right, and it answers late: the cosine path must wait for it.
 :::
 
 ## Before you go on, take a guess
 
-::: fold A caller hums 200 Hz. What does the plain multiplication by 300 Hz make of it?
-500 Hz and 100 Hz, at half size each. The mirror arrow, at −200 Hz, is pushed through zero to +100 Hz. Single sideband gives the 500 Hz alone.
+::: fold The line adds a small constant to every sample. What do the reporters hear after your shifter?
+A faint 300 Hz tone. A constant is a 0 Hz tone, the Hilbert transformer gives nothing for it, and the cosine path multiplies it by the 300 Hz cosine at full size.
 :::
 
-::: fold Does the Hilbert transformer make anything louder or softer?
-The ideal one doesn’t: it’s an all-pass, apart from 0 and 4,000 Hz, where it gives nothing. A real one, cut to a finite length, does near those two ends.
-:::
-
-::: fold Would a much longer delay give a quarter turn for every tone?
-No. However long it is, a delay turns a tone in proportion to its frequency.
+::: fold Somebody runs your output through a second shifter, 300 Hz down. What comes out?
+The caller, nearly as they were, only late. The first shifter left no ghost, so every tone simply moves back. That’s worth telling the newspaper: this disguise can be undone by anybody who guesses the shift.
 :::
 
 ## Can you spot the bug?
@@ -517,21 +493,8 @@ c = shifted(math.cos(3 * w),
             math.sin(3 * w), 3, 200)
 assert round(c, 3) == -0.951
 ```
-:::
 
-::: fold One way to write it
-```python
-import math
-
-def shifted(x, xh, n, hz):
-    a = 2 * math.pi * hz * n / 8000
-    return (x * math.cos(a)
-            - xh * math.sin(a))
-
-w = 2 * math.pi * 1000 / 8000
-print(round(shifted(
-    math.cos(w), math.sin(w), 1, 300), 3))
-```
+One way to fill it in: with `a = 2 * math.pi * hz * n / 8000`, return `x * math.cos(a) - xh * math.sin(a)`.
 :::
 
 ## Next on the line
