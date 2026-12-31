@@ -322,7 +322,7 @@
       }
       if (rs[i] < BAR || cs[j] < BAR) {
         const [bin, f, v, what] = rs[i] < BAR ? [ss.rb[i], ROWS[i], rs[i], 'row'] : [ss.cb[j], COLS[j], cs[j], 'column'];
-        st.fb = `Bin ${bin} (${hz(f)} Hz) reaches only ${pct(v)}, under the 25% bar. Pick the ${what} bin that clears it.`;
+        st.fb = `Bin ${bin} (${hz(f)} Hz): ${pct(v)}. That doesn’t clear the 25% bar. Pick the ${what} bin that clears it.`;
         return;
       }
       const rowsOver = ROWS.map((f, q) => q).filter(q => rs[q] > BAR), colsOver = COLS.map((f, q) => q).filter(q => cs[q] > BAR);
@@ -417,7 +417,7 @@
           question: 'One more. Stay at N = 16 and slide the tone from 2,000 to 2,250 Hz, halfway between two bins. Before you do, what happens to the matches in the chart?',
           options: [['moves', 'The big one moves, the others stay 0'], ['same', 'The big one stays put, the others stay 0'], ['spread', 'The big one shrinks, the others grow'], ['vanish', 'The big one vanishes, the others stay 0']], right: 'spread',
           hints: { moves: 'With N = 16 the bins sit every 500 Hz. Is there one at 2,250?', same: '2,250 Hz makes four and a half turns in 16 samples. Does its walk against the 2,000 Hz wheel still go one way?', vanish: 'The tone is still there at full height. Can every walk close when no wheel makes its number of turns?' },
-          explain: 'No wheel makes four and a half turns in 16 samples, so no walk piles up fully and none closes. Now set the tone to 2,250 Hz and read the chart. The controls are all yours.',
+          explain: 'No wheel makes four and a half turns in 16 samples, so no walk piles up fully and none closes. Now set the tone to 2,250 Hz and read the chart. That was the last question.',
           reveal: 'Skip: show me',
           onSolved: () => { st.stage = 3; render(); }, focusAfter: () => $('n'),
         });
@@ -445,9 +445,14 @@
     }
     buildAsks();
 
+    const wheel = { hz: 0, at: '' };
     const setN = v => {
       const N = Math.max(Number($('n').min), Math.min(Number($('n').max), Math.round(v)));
-      if (explore) { const f = st.k * FS / st.N; st.N = N; st.k = Math.min(Math.floor(N / 2), Math.round(f * N / FS)); }
+      if (explore) {
+        if (wheel.at !== `${st.k}/${st.N}`) wheel.hz = st.k * FS / st.N;
+        st.N = N; st.k = Math.min(Math.floor(N / 2), Math.round(wheel.hz * N / FS));
+        wheel.at = `${st.k}/${N}`;
+      }
       else { st.N = N; st.row = null; st.col = null; st.fb = isPress() ? '' : st.fb; }
       render();
     };

@@ -18,6 +18,7 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 - A `Show the working` lock that doesn't say what it hides, and a figure whose first step is an empty panel.
 - Python lines over about 42 characters: they wrap on a phone.
 - More than two numbers on the first screen.
+- A lab that only works when you jump. Follow its instructions with small steps too, with the + button and by dragging: a value that’s rounded at every step can drift and stick.
 - Robotic fun: a cute stranger, staged quotes, rows of short sentences. Read “Talk, don’t perform” in `docs/style.md` before you write the opening, and again before you hand in.
 - A definition that sat in a locked part.
 - An answer directly under its question, in the next paragraph, figure or character bubble.

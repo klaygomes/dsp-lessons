@@ -138,7 +138,7 @@ Watch it as a walk. A 1,000 Hz test wheel turns back 45° a sample, against a fo
 
 [[diagram:polygon]]
 
-That works whenever the tone and the test wheel make **different whole numbers of turns** in the recording: the walk closes, and the match is zero. So the natural set of test wheels is the one where each makes a whole number of turns, and a tone that sits on one of them leaves the others silent.
+That works whenever the tone and the test wheel make **different whole numbers of turns** in the recording, each no more than N ÷ 2 (4 turns in eight samples, which is 4,000 Hz): the walk closes, and the match is zero. So the natural set of test wheels is the one where each makes a whole number of turns, and a tone that sits on one of them leaves the others silent. (Past 4,000 Hz there’s a twist, and it’s coming.)
 
 We’ll call the number of samples you test together a **block**, and its length N. The wheel that makes k turns in a block turns k × 360° ÷ N a sample, which is the tone k × 8,000 ÷ N Hz. For N = 8 that’s 0, 1,000, 2,000, 3,000 and 4,000 Hz.
 
@@ -270,7 +270,7 @@ Why: its test wheel is bin k’s wheel flipped top to bottom, so every step is f
 The book calls one N-th of a turn backward \(W_N = e^{-j 2\pi / N}\), and writes each step as \(x[n]\, W_N^{kn}\). It’s the same arrow.
 :::
 
-That’s enough theory to play with. The lab walks the samples for you, one little arrow each, and lets you change the tone, where it starts, the block length and the test wheel. It asks you three things before it hands over all the controls.
+That’s enough theory to play with. The lab walks the samples for you, one little arrow each, and lets you change the tone, where it starts, the block length and the test wheel. It asks you three things along the way, and the first one unlocks the controls.
 
 [[lab]]
 
@@ -307,13 +307,13 @@ Take one forward half arrow and a test wheel that’s d bins off. Over the block
 In a long block that gives about 64% at d = 0.5, 21% at 1.5 and 13% at 2.5, and 0 at whole numbers of bins other than 0. The mirror half adds or takes away a percent or so, which is why the text says “about”.
 :::
 
-So here’s what an empty bin buys. A tone is never more than half a bin from its nearest bin, so its own bin gets about 64% or more. If the next row’s bin is two or more further on, it’s at least one and a half bins from your tone, and gets about 21% of that tone. That’s three to one. With no empty bin, the rival can be much closer. At 100 samples, the key 5 gives its own row bin 77% and the 697 Hz bin next door 48%, which is too close for comfort.
+So here’s what an empty bin buys. A tone is never more than half a bin from its nearest bin, so its own bin gets about 64% or more. If the next row’s bin is two or more further on, it’s at least one and a half bins from your tone, and gets at most about 21% of that tone. That’s three to one. With no empty bin, the rival can be much closer. At 100 samples, the key 5 gives its own row bin 77% and the 697 Hz bin next door 48%, which is too close for comfort.
 
 ## Silence needs a bar
 
 Most of the time nobody is pressing anything, and “take the strongest row and the strongest column” would still name a key, because in a block of faint hiss some bin is always the strongest. So give the detector a **bar**: a tone counts only when its bin’s match clears it, and a key counts only when exactly one row and exactly one column clear it. Silence clears nothing.
 
-From here on, read every match as a share of a full one, the N ÷ 2 that a tone of height 1 gets when it sits dead on its bin. Where should the bar go? Below what a key’s own bins get, about 64% or more, and above what leaks past an empty bin, about 21%. The key’s other tone adds a few percent of its own on top of that, so **25%** doesn’t leave a lot of room underneath, but it leaves plenty above, for a quiet caller.
+From here on, read every match as a share of a full one, the N ÷ 2 that a tone of height 1 gets when it sits dead on its bin. Where should the bar go? Below what a key’s own bins get, about 64% or more, and above what leaks past an empty bin, about 21%. The key’s other tone adds a few percent of its own on top of that, so **25%** is just high enough to stay clear of the leaks. And since a key’s own bins get so much more, a quiet caller still clears it.
 
 ## Read the account number
 
@@ -329,7 +329,7 @@ A press won’t read? Look at what’s under each little triangle. Two tones wit
 
 ## Decoding the key 5
 
-So you found a length. Why, then, is **205** samples the classic pick for keypad detectors? Any length with an empty bin between the tones will tell them apart. But at 8,000 samples a second, 205 also puts all eight tones close to the middle of their bins, where little spills (the [MathWorks example](https://www.mathworks.com/help/signal/ug/dft-estimation-with-the-goertzel-algorithm.html) chooses it for that reason). They land on bins 18, 20, 22, 24 and 31, 34, 38, 42, and the block lasts 25.6 ms. A receiver has to accept presses as short as about 40 ms, so that fits.
+Several lengths work, as you’ve seen in the lab. So why is **205** samples the classic pick for keypad detectors? Nearly every length with an empty bin between the tones tells them apart. But at 8,000 samples a second, 205 also puts all eight tones close to the middle of their bins, where less of them spills (the [MathWorks example](https://www.mathworks.com/help/signal/ug/dft-estimation-with-the-goertzel-algorithm.html) chooses it for that reason). They land on bins 18, 20, 22, 24 and 31, 34, 38, 42, and the block lasts 25.6 ms. A receiver has to accept presses as short as about 40 ms, so that fits.
 
 So let a customer press 5. Your line takes 205 samples of 770 Hz plus 1,336 Hz, each of height 1, both starting at the right of the wheel, and walks them against just the eight bins it cares about. A full match is N ÷ 2 = 102.5.
 
