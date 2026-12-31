@@ -2,11 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ghost in the Sweep</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="lesson.css">
-<link rel="stylesheet" href="../../_kit/theme.css">
 <style>
 <!--KIT:fig.css-->
 <!--KIT:page.css-->
@@ -21,6 +18,10 @@
 .key .k-peak { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 .key .k-zone { width: 16px; height: 12px; background: var(--input-soft); }
 .lab canvas.stage { height: 470px; }
+.lab input[type="range"] { margin: 0; min-width: 0; }
+.lab button { max-width: 100%; line-height: 1.25; text-align: left; }
+.lab .control { min-width: 0; }
+.lab pre.code { font-size: 13px; }
 .k-meter .bar { position: relative; }
 .k-meter .bar::after { content: ""; position: absolute; left: var(--limit, 10%); top: -2px; bottom: -2px; border-left: 2px solid var(--ink); }
 .k-meter.k-ok .fill { background: var(--input); }
@@ -42,18 +43,13 @@
 
 <div class="wrap">
   <header>
-    <p class="topic">Discrete-Time Signal Processing · lesson 10 · chapter 7</p>
     <h1>The Ghost in the Sweep</h1>
-    <p class="question">A sweep from 4,000 to 8,000 Hz should come out of lesson 5’s filter as silence. Instead a ghost glides down into the range where voices live, swelling and fading. How does a filter that only multiplies and adds let it through, and even make some tones louder?</p>
+    <p class="question">A tone climbing from 4,000 to 8,000 Hz should come out of your filter as silence. Instead a ghost of it slides down through the voices. How does it get through?</p>
   </header>
 
 <!--BODY-->
 
-  <footer>
-    <span>Source: Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989, chapter 7.</span>
-    <span>Next lesson: IIR design by the bilinear transform, where a copied analog filter lands at the wrong cutoff.</span>
-    <span>Lab drawing adapted from the Sample Hold Ladder study in the <a href="https://github.com/kaganin/iwrzwr-visual-archive">iwrzwr visual archive</a> (MIT).</span>
-  </footer>
+  <footer></footer>
 </div>
 
 <template id="fir-lab">
@@ -67,6 +63,7 @@
     <label data-for="len">Length: <output data-k="len-out">31 coefficients</output></label>
     <input data-k="len" type="range" min="7" max="255" step="2" value="31" disabled>
   </div>
+  <pre data-k="code"></pre>
   <canvas data-k="stage" class="stage" role="img"></canvas>
   <div class="key">
     <span><i class="k-curve"></i>gain at each input tone</span>

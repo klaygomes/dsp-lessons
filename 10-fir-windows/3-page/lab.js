@@ -63,8 +63,8 @@
   }
 
   const CASES = [
-    { P: 3700, tol: 0.1, budget: 31, start: ['hamming', 15], band: 'Carried band', text: 'Before your own line, the loading-dock intercom joins. Its handsets carry tones up to 3,700 Hz, so its carried band, the tones it must deliver, runs from 0 to 3,700 Hz. Shouted announcements only need to be understood, so it forgives a lot: every tone up to 3,700 Hz may stray from whole by up to 10%, and every tone above 4,300 Hz, which would land below 3,700 Hz, may leak up to 10% (−20 dB). Its chip is tiny: 31 coefficients at most, as many as lesson 5’s. The engineer has loaded a Hamming filter of 15.' },
-    { P: 3400, tol: 0.01, budget: 47, start: ['rect', 31], band: 'Voice band', text: 'Your own line: pass the voice band, 0 to 3,400 Hz, within 1%, and remove every tone above 4,600 Hz to below 1%, with at most 47 coefficients. The sweep starts out through lesson 5’s plain cut of 31.' },
+    { P: 3700, tol: 0.1, budget: 31, start: ['hamming', 15], band: 'Carried band', text: 'First in line is the loading-dock intercom. Its handsets carry tones up to 3,700 Hz, so its carried band, the tones it must deliver, runs from 0 to 3,700 Hz. All they carry is shouted announcements, which only need to be understood, so it forgives a lot: every tone up to 3,700 Hz may stray from whole by up to 10%, and every tone above 4,300 Hz, which would land below 3,700 Hz, may leak up to 10% (−20 dB). Its chip is tiny, 31 coefficients at most, as many as lesson 5’s. Somebody has already loaded a Hamming filter of 15.' },
+    { P: 3400, tol: 0.01, budget: 47, start: ['rect', 31], band: 'Voice band', text: 'Now your own line. Pass the voice band, 0 to 3,400 Hz, within 1%, and remove every tone above 4,600 Hz to below 1%, with at most 47 coefficients. Right now the sweep goes through lesson 5’s plain cut of 31.' },
     { P: 3500, tol: 0.01, budget: 63, start: ['rect', 31], band: 'Carried band', text: 'A second wideband bridge joins. Its phones carry tones up to 3,500 Hz, so its job is: pass 0 to 3,500 Hz within 1%, and remove every tone above 4,500 Hz, which would land below 3,500 Hz, to below 1%. Its chip affords 63 coefficients.' },
     { P: 3600, tol: 0.1, budget: 33, start: ['hamming', 13], band: 'Carried band', text: 'The warehouse walkie-talkie gateway joins. Its radios carry up to 3,600 Hz, and it forgives strays and leaks up to 10%: the band may stray by 10%, and every tone above 4,400 Hz must stay below 10%. Its chip affords 33 coefficients.' },
     { P: 3000, tol: 0.01, budget: 27, start: ['rect', 21], band: 'Carried band', text: 'An old radio link joins. Its handsets carry only up to 3,000 Hz, so everything above 5,000 Hz must go, to below 1%, and the band must stay within 1%. Its chip is tiny: 27 coefficients at most.' },
@@ -82,6 +82,9 @@
     const job = () => (explore ? { P: 3400, tol: 0.01, budget: 255, band: 'Where voices live' } : CASES[st.caseIx]);
     const lim = () => `${Math.round(job().tol * 100)}%`;
     const now = () => analyse(st.kind, st.N, job().P);
+    const code = K.code($('code'), explore
+      ? ['M = {M}  # length is 2 * M + 1', 'h = [ideal(n) for n in range(-M, M + 1)]']
+      : ['M = {M}  # length is 2 * M + 1', 'h = [ideal(n){win}', '     for n in range(-M, M + 1)]']);
 
     const slider = $('len');
     slider.min = 7; slider.max = explore ? 255 : 99; slider.step = explore ? 4 : 2;
@@ -187,7 +190,7 @@
       const pk = `${f3(a.peak)} at ${hz(a.peakF)} Hz`, leak = `Past the cutoff the curve dips to ${f3(a.dip)} at ${hz(a.dipF)} Hz: a gain below zero means ${pct1(-a.dip)} of that tone still gets out, flipped upside down.`;
       if (st.N === 7) return `The shortest the slider goes, the middle and two nonzero pairs. The cliff is a long gentle slope, and the bump sits far from the cutoff: ${pk}. ${leak}`;
       if (st.N < 31) return `Shorter than lesson 5’s filter: a gentler cliff, and the bump further from the cutoff, ${pk}. ${leak}`;
-      if (st.N === 31) return `Lesson 5’s filter, the bug. The bump is ${pk}: the top of a wideband voice comes out 9% louder, as the engineer heard on real calls. ${leak}`;
+      if (st.N === 31) return `Lesson 5’s filter, the bug. The bump is ${pk}: the top of a wideband voice comes out 9% louder, which is what you hear on real calls. ${leak}`;
       const strip = `On the strip, the dip’s ghost is still ${pct1(-a.dip)} of the sweep; it only comes sooner and shorter, heard at ${hz(8000 - a.dipF)} Hz, above the 3,400 Hz where voices end. But inside the range where voices live, 0 to 3,400 Hz, the ripples still reach ${pct(a.gh)}${a.gh < 0.015 ? ' (too thin to stand out on the strip)' : ''}: the plain cut only gets under 1% there at 271 coefficients, more than five times the 47 your chip can afford.`;
       if (st.N === 255) return `The longest the slider goes, more than eight times lesson 5’s filter. The bump sits at ${hz(a.peakF)} Hz, only ${hz(4000 - a.peakF)} Hz below the cutoff, and it is still ${f3(a.peak)}. ${leak} ${strip}`;
       return `Longer than lesson 5’s filter: the bump has moved to ${hz(a.peakF)} Hz, ${hz(4000 - a.peakF)} Hz below the cutoff, and got narrower. Its height: ${f3(a.peak)}. ${leak}${st.N >= 127 ? ` ${strip}` : ''}`;
@@ -234,6 +237,7 @@
 
     function render() {
       const a = now(), J = job();
+      code({ M: (st.N - 1) / 2, win: st.kind === 'hamming' ? ' * hamming(n)' : '' });
       slider.value = st.N; $('len-out').textContent = explore ? `${st.N} coefficients` : `${st.N} coefficients${st.N > J.budget ? `, over the budget of ${J.budget}` : ` of ${J.budget} allowed`}`;
       const locked = !st.unlocked;
       slider.disabled = locked; $('play').disabled = locked; $('on').disabled = locked; $('reset').disabled = locked; $('pin').disabled = locked; $('db').disabled = locked;

@@ -3,7 +3,11 @@
     "title": "The wheel at 16,000 samples per second",
     "caption": "On the wideband side a tone turns 360° × tone ÷ 16,000 per sample, so 4,000 Hz is a quarter turn. The filter should pass the top-right quarter and remove the top-left.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Keep the top-right quarter, remove the top-left. The bottom half only holds the mirrors.",
+      "The inner ring follows a 4,000 Hz tone: a quarter turn per sample, and round again after four."
+    ]
   },
   "cutoff": {
     "title": "The filter we want: a step",
@@ -15,7 +19,12 @@
     "title": "An FIR filter answers a click with its coefficients",
     "caption": "With no feedback, a click comes out as the coefficient list, one number per sample, and then it stops. These five numbers are only an example.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "A click goes in, and each coefficient gets to multiply it.",
+      "Out they come, one per sample.",
+      "After the last one there’s nothing left to send."
+    ]
   },
   "ideal": {
     "title": "The ideal low-pass’s coefficients never end",
@@ -27,13 +36,27 @@
     "title": "Cutting the list: the 0 Hz gain overshoots and settles",
     "caption": "Each pair of coefficients adds a step. The total overshoots to 1.1366, dives, and swings around 1, ending at 0.9802 with 31 kept.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The middle coefficient alone gives 0.5000, and the first pair lifts it to 1.1366.",
+      "The next pair drops it to 0.9244.",
+      "Up again, to 1.0517.",
+      "Down to 0.9608.",
+      "Up to 1.0315.",
+      "Down to 0.9737.",
+      "Up to 1.0226.",
+      "With 31 coefficients it stands at 0.9802."
+    ]
   },
   "pair-cosine": {
     "title": "A pair of equal coefficients makes a flat number",
     "caption": "Coefficient h[m] sees the arrow turned back m steps, h[−m] the arrow turned forward. Their sum is flat: 2 h[m] cos(m × turn). At 90°, as for 4,000 Hz with odd m, it is zero.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "One arrow turns forward and its partner turns back, by the same angle.",
+      "Together they lie flat."
+    ]
   },
   "pair-bars": {
     "title": "A negative gain, built from its parts",
@@ -51,7 +74,12 @@
     "title": "Longer cuts: the bump narrows, its height stays",
     "caption": "More coefficients squeeze the ripple toward the cliff, but every bump still reaches 1.09.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "15 coefficients: the tallest bump touches 1.09.",
+      "63 coefficients: it sits closer to the cliff, just as tall.",
+      "255 coefficients: closer still, and still 1.09."
+    ]
   },
   "decibels": {
     "title": "Percent and decibels",
@@ -69,13 +97,23 @@
     "title": "Different wiggles average to zero",
     "caption": "Two different wiggles multiplied average to zero over all the tones; a wiggle times itself averages to one half.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Two different wiggles, multiplied: the running average ends at zero.",
+      "A wiggle times itself: the running average ends at one half."
+    ]
   },
   "gibbs-build": {
     "title": "Adding pairs builds the cliff, and the overshoot stays",
     "caption": "Each pair sharpens the cliff and moves the bump closer to it, but the bump never drops below about 1.09.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "3 coefficients: a gentle slope, with a bump of 1.137.",
+      "7 coefficients: steeper.",
+      "15 coefficients: steeper again.",
+      "31 coefficients: the bump is narrow, and it’s still about 1.09."
+    ]
   },
   "window": {
     "title": "Truncation is multiplying by a rectangle",
@@ -93,13 +131,21 @@
     "title": "Sliding the hump along the cliff",
     "caption": "The cut filter’s gain at each tone is the share of the hump’s area still on the pass side. The rectangle’s left-out side lobes are worth −9%, so 109% remains.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The rectangle’s hump draws a curve with a 9% bump.",
+      "The Hamming hump draws a gentle slope with no bump to see."
+    ]
   },
   "spec": {
     "title": "The honest job, and where each band lands",
     "caption": "Anything above 4,600 Hz lands in the voice band and must go. The slope may live between 3,400 and 4,600 Hz, because it lands in the empty margin.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "On the way in: pass, slope, remove.",
+      "After downsampling, the remove band lands on the voices and the slope lands in the margin."
+    ]
   },
   "taper": {
     "title": "The Hamming taper over the ideal list",

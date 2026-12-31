@@ -138,7 +138,7 @@ export default k => {
       text(B.x0, B.y0 - 22, 'out: the coefficient list', { anchor: 'start', cls: 'k-name' }),
       axes(B, { xTicks: nTicks }),
       step(1, 'the click meets each coefficient in turn, one per sample',
-        co.map((_, i) => g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 0.4 + i * 0.8, len: 0.8 } }, rect(cells[i][0], cells[i][1], cw - 4, 26, { cls: 'w-cell-on', rx: 3 }), text(cells[i][0] + (cw - 4) / 2, cells[i][1] + 17, fmt(co[i], 1), { cls: 'k-num' })))),
+        co.map((_, i) => g({}, rect(cells[i][0], cells[i][1], cw - 4, 26, { cls: 'w-cell-on', rx: 3 }), text(cells[i][0] + (cw - 4) / 2, cells[i][1] + 17, fmt(co[i], 1), { cls: 'k-num' })))),
       step(2, 'out come 0.1, 0.3, 0.5, 0.3, 0.1, one number per sample',
         co.map((v, i) => g({ anim: { k: 'in', d: 0.6 + i * 0.8, len: 0.5 } }, stems(B, [[i, v]], { dot: 4, labels: () => (ph ? '' : fmt(v, 1)) })))),
       step(3, 'and then it stops: zeros forever',
@@ -302,7 +302,7 @@ export default k => {
       path(d, { cls: 'w-ghost-band' }),
       [0, 1.25, 2.5, 7.5].map(t => circle(B.X(t), B.Y(8000 - fin(t)), 5, { cls: 'w-ring-dot' })),
       ['ghost loudness, dots:', '50% at the start,', 'gone by 0.75 s;', '9% at 3,500 Hz,', '5% at 3,000 Hz,', '2% at 1,000 Hz'].map((s, i) => text(B.x1 - 4, B.y0 + 16 + i * 16, s, { anchor: 'end', cls: i ? 'k-num-accent' : 'k-tick', style: ph ? 'font-size:10.5px' : undefined })),
-      text(B.x0, B.y1 + 44, ph ? 'gaps: the gain crosses 0, every 500 Hz or so' : 'gaps: the gain crosses 0 (inputs 4,306, 4,778, 5,267 Hz, and on every 500 Hz or so)', { anchor: 'start', cls: 'k-tick' }),
+      text(B.x0, B.y1 + 44, ph ? 'gaps: gain 0, every 500 Hz or so' : 'gaps: the gain crosses 0 (inputs 4,306, 4,778, 5,267 Hz, and on every 500 Hz or so)', { anchor: 'start', cls: 'k-tick' }),
       ph ? text(B.x0, B.y1 + 62, 'dotted: where the ghost would sit', { anchor: 'start', cls: 'k-tick' }) : text(B.x0, B.y1 + 62, 'dotted: where the ghost would sit if it were loud all the way', { anchor: 'start', cls: 'k-tick' }),
     ];
   };
@@ -386,7 +386,7 @@ export default k => {
     return [
       panel(ph ? 50 : 50, 54, f => Math.cos(tf(f)) * Math.cos(3 * tf(f)), 'cos(turn) × cos(3 × turn)', '0', 0, 0),
       panel(ph ? 50 : 410, ph ? 300 : 54, f => Math.cos(3 * tf(f)) ** 2, 'cos(3 × turn) × itself', 'one half', 0.5, 1),
-      text(ph ? 20 : 50, L.H - 12, ph ? 'thin: the product; dashed: the value it settles on' : 'thin: the product at each tone; dashed: the value the average settles on', { anchor: 'start', cls: 'k-tick' }),
+      text(ph ? 20 : 50, L.H - 12, ph ? 'thin: product; dashed: where it settles' : 'thin: the product at each tone; dashed: the value the average settles on', { anchor: 'start', cls: 'k-tick' }),
     ];
   };
 
@@ -403,7 +403,7 @@ export default k => {
         g({ anim: { k: 'in', d: 0.3 + i * 1.1, len: 0.8 } }, poly(P, resp('rect', N), 0, 6000, 400, { cls }), marker(shape, P.X(f) + (f === 0 ? 6 : 0), P.Y(pk), mc)))),
       ph ? key(20, 334, series.map(([N, f, pk, cls, shape, mc]) => [cls, shape, mc, `${N}: peak ${fmt(pk, 3)} at ${hz(f)} Hz`]), { cols: 1, dy: 22 })
         : key(524, 90, series.map(([N, f, pk, cls, shape, mc]) => [cls, shape, mc, `${N}: ${fmt(pk, 3)}, ${hz(f)} Hz`]), { cols: 1, dy: 28 }),
-      ph ? '' : text(524, 70, 'coefficients: peak, at tone', { anchor: 'start', cls: 'k-tick' }),
+      ph ? '' : text(524, 70, 'length: peak, at tone', { anchor: 'start', cls: 'k-tick' }),
       text(ph ? 20 : 524, ph ? 318 : 222, ph ? 'the bump narrows, never below 1.09' : 'narrower each time,', { anchor: 'start', cls: 'k-note' }),
       ph ? '' : text(524, 244, 'never below 1.09', { anchor: 'start', cls: 'k-note' }),
     ];
@@ -595,27 +595,27 @@ export default k => {
     ];
   };
 
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, css: CSS, eyebrow: 'Lesson 10 · FIR design by windows', body: (kk, L) => body(L) });
+  const fig = (name, size, title, desc, caption, body, notes) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, ...(notes && { notes }), steps: notes ? notes.length : 0, css: CSS, eyebrow: 'Lesson 10 · FIR design by windows', body: (kk, L) => body(L) });
 
   return [
     fig('wheel16k', [340, 450], 'The wheel at 16,000 samples per second',
       'A unit circle with tones marked at 0 degrees (0 Hz), 45 (2,000 Hz), 90 (4,000 Hz), 135 (6,000 Hz) and 180 (8,000 Hz); the top-right quarter is shaded pass, the top-left striped remove, the bottom half greyed for the mirror arrows; a 4,000 Hz dot steps a quarter turn per sample.',
-      'On the wideband side a tone turns 360° × tone ÷ 16,000 per sample, so 4,000 Hz is a quarter turn. The filter should pass the top-right quarter and remove the top-left.', wheel16k, 2),
+      'On the wideband side a tone turns 360° × tone ÷ 16,000 per sample, so 4,000 Hz is a quarter turn. The filter should pass the top-right quarter and remove the top-left.', wheel16k, ["Keep the top-right quarter, remove the top-left. The bottom half only holds the mirrors.", "The inner ring follows a 4,000 Hz tone: a quarter turn per sample, and round again after four."]),
     fig('cutoff', [300, 300], 'The filter we want: a step',
       'Gain against input tone from 0 to 8,000 Hz: 1 up to 4,000 Hz, a sheer cliff, then 0; the cutoff, 4,000 Hz, is marked halfway down the cliff at gain 0.5.',
       'The wanted response: keep everything below 4,000 Hz whole, remove everything above. The cutoff sits halfway down the cliff.', cutoff),
     fig('fir', [300, 460], 'An FIR filter answers a click with its coefficients',
       'A click, 1 then zeros, enters a filter with five coefficients and no feedback; out come 0.1, 0.3, 0.5, 0.3, 0.1, one per sample, and then zeros forever.',
-      'With no feedback, a click comes out as the coefficient list, one number per sample, and then it stops. These five numbers are only an example.', fir, 3),
+      'With no feedback, a click comes out as the coefficient list, one number per sample, and then it stops. These five numbers are only an example.', fir, ["A click goes in, and each coefficient gets to multiply it.", "Out they come, one per sample.", "After the last one there’s nothing left to send."]),
     fig('ideal', [300, 470], 'The ideal low-pass’s coefficients never end',
       'Stems h[n] for n from −15 to 15: 0.5000 in the middle, zero at every other even n, odd ones alternating in sign and shrinking like 1 ÷ n (0.3183, −0.1061, ...), with arrows at both ends saying the list continues forever; beside it, the step it produces.',
       'The ideal list runs both ways from the middle and never ends. It produces the perfect step.', idealFig),
     fig('truncation', [300, 530], 'Cutting the list: the 0 Hz gain overshoots and settles',
       'Left: the ideal coefficients from −23 to 23, kept solid from −15 to 15 and faded beyond; right: the running total of the kept coefficients, the gain at 0 Hz, as a staircase 0.5000, 1.1366, 0.9244, 1.0517, 0.9608, 1.0315, 0.9737, 1.0226, 0.9802 around a dashed line at 1.',
-      'Each pair of coefficients adds a step. The total overshoots to 1.1366, dives, and swings around 1, ending at 0.9802 with 31 kept.', truncation, 8),
+      'Each pair of coefficients adds a step. The total overshoots to 1.1366, dives, and swings around 1, ending at 0.9802 with 31 kept.', truncation, ["The middle coefficient alone gives 0.5000, and the first pair lifts it to 1.1366.", "The next pair drops it to 0.9244.", "Up again, to 1.0517.", "Down to 0.9608.", "Up to 1.0315.", "Down to 0.9737.", "Up to 1.0226.", "With 31 coefficients it stands at 0.9802."]),
     fig('pair-cosine', [320, 560], 'A pair of equal coefficients makes a flat number',
       'Two arrows of the same size turn opposite ways from 0 degrees, one forward and one back, to 30 degrees each; their up-and-down parts cancel and their sum lies flat on the horizontal line, 2 h[m] cos(m × turn) long. An inset at 90 degrees shows the arrows straight up and down, summing to 0.',
-      'Coefficient h[m] sees the arrow turned back m steps, h[−m] the arrow turned forward. Their sum is flat: 2 h[m] cos(m × turn). At 90°, as for 4,000 Hz with odd m, it is zero.', pairCosine, 2),
+      'Coefficient h[m] sees the arrow turned back m steps, h[−m] the arrow turned forward. Their sum is flat: 2 h[m] cos(m × turn). At 90°, as for 4,000 Hz with odd m, it is zero.', pairCosine, ["One arrow turns forward and its partner turns back, by the same angle.", "Together they lie flat."]),
     fig('pair-bars', [340, 560], 'A negative gain, built from its parts',
       'Bars for each pair’s contribution at 4,500 Hz: 0.500 for the middle, then −0.124, −0.118, −0.106, −0.089, −0.069, −0.048, −0.027, −0.008, and a final coral bar for the sum, −0.090; an inset shows a tone and its small flipped copy, labelled −0.09 is 9%, upside down.',
       'At 4,500 Hz every pair pulls the gain down, and together they land on −0.090: 9% of the tone gets out, upside down.', pairBars),
@@ -624,7 +624,7 @@ export default k => {
       'The rising sweep comes out as a falling ghost that swells and vanishes every 500 Hz or so, deep in the range where voices live.', sweepGhost),
     fig('gibbs', [320, 430], 'Longer cuts: the bump narrows, its height stays',
       'Plain-cut responses near the 4,000 Hz cutoff for 15, 63 and 255 coefficients, each with its own line style and marker; every peak touches the guide at 1.09, at 3,000, 3,750 and 3,938 Hz.',
-      'More coefficients squeeze the ripple toward the cliff, but every bump still reaches 1.09.', gibbs, 3),
+      'More coefficients squeeze the ripple toward the cliff, but every bump still reaches 1.09.', gibbs, ["15 coefficients: the tallest bump touches 1.09.", "63 coefficients: it sits closer to the cliff, just as tall.", "255 coefficients: closer still, and still 1.09."]),
     fig('decibels', [270, 300], 'Percent and decibels',
       'A scale from 100% (0 dB) through 10% (−20 dB) and 1% (−40 dB) to 0.1% (−60 dB); the plain cut’s 9% leak is marked at about −21 dB and the 1% target at −40 dB.',
       'Each factor of ten is 20 dB. The Gibbs leak, 9%, is about −21 dB; the target, 1%, is −40 dB.', decibels),
@@ -633,10 +633,10 @@ export default k => {
       'Each coefficient pair sets the size of one wiggle. Three wiggles and the middle coefficient already lean toward the step.', wiggles),
     fig('average', [310, 580], 'Different wiggles average to zero',
       'Left: cos(turn) × cos(3 × turn) over 0 to 8,000 Hz, with its running average settling on 0. Right: cos(3 × turn) times itself, with its running average settling on one half.',
-      'Two different wiggles multiplied average to zero over all the tones; a wiggle times itself averages to one half.', average, 2),
+      'Two different wiggles multiplied average to zero over all the tones; a wiggle times itself averages to one half.', average, ["Two different wiggles, multiplied: the running average ends at zero.", "A wiggle times itself: the running average ends at one half."]),
     fig('gibbs-build', [320, 440], 'Adding pairs builds the cliff, and the overshoot stays',
       'The plain cut’s response for 3, 7, 15 and 31 coefficients, each with its own line style and marker at its peak: 1.137 at 0 Hz, 1.100 at 2,000 Hz, 1.092 at 3,000 Hz and 1.090 at 3,500 Hz; the dashed step and a guide at 1.09.',
-      'Each pair sharpens the cliff and moves the bump closer to it, but the bump never drops below about 1.09.', gibbsBuild, 4),
+      'Each pair sharpens the cliff and moves the bump closer to it, but the bump never drops below about 1.09.', gibbsBuild, ["3 coefficients: a gentle slope, with a bump of 1.137.", "7 coefficients: steeper.", "15 coefficients: steeper again.", "31 coefficients: the bump is narrow, and it’s still about 1.09."]),
     fig('window', [370, 520], 'Truncation is multiplying by a rectangle',
       'Three stem rows: the ideal list from −22 to 22 that continues forever, times the rectangle, 1 from −15 to 15 and 0 outside, equals the 31 kept coefficients.',
       'Keeping 31 coefficients is the same as multiplying the ideal list by a rectangle of ones.', windowFig),
@@ -645,10 +645,10 @@ export default k => {
       'The rectangle’s sharp edges give its response side lobes; the first is −22% of the hump. At the same length, Hamming’s soft edges leave a hump about twice as wide and almost no side lobes.', rectResponse),
     fig('smear', [460, 580], 'Sliding the hump along the cliff',
       'Two panels. Top: the rectangle’s hump slides along the ideal step and the curve it draws overshoots to 1.09; parked with its main hump touching the cliff, the part past the cliff, left out, is shaded: −9% of its area. Bottom: the Hamming hump slides and draws a gentle slope, leaving out under 1%.',
-      'The cut filter’s gain at each tone is the share of the hump’s area still on the pass side. The rectangle’s left-out side lobes are worth −9%, so 109% remains.', smear, 2),
+      'The cut filter’s gain at each tone is the share of the hump’s area still on the pass side. The rectangle’s left-out side lobes are worth −9%, so 109% remains.', smear, ["The rectangle’s hump draws a curve with a 9% bump.", "The Hamming hump draws a gentle slope with no bump to see."]),
     fig('spec', [340, 400], 'The honest job, and where each band lands',
       'Input tones from 0 to 8,000 Hz: pass from 0 to 3,400 Hz, slope from 3,400 to 4,600 Hz, remove from 4,600 to 8,000 Hz. After downsampling, the remove band folds onto the voice band, 0 to 3,400 Hz, and the slope lands in the margin, 3,400 to 4,000 Hz.',
-      'Anything above 4,600 Hz lands in the voice band and must go. The slope may live between 3,400 and 4,600 Hz, because it lands in the empty margin.', spec, 2),
+      'Anything above 4,600 Hz lands in the voice band and must go. The slope may live between 3,400 and 4,600 Hz, because it lands in the empty margin.', spec, ["On the way in: pass, slope, remove.", "After downsampling, the remove band lands on the voices and the slope lands in the margin."]),
     fig('taper', [300, 420], 'The Hamming taper over the ideal list',
       'The Hamming weights, 1 in the middle and 0.08 at the ends, drawn as a bell over the 31 ideal coefficients from −15 to 15; the new coefficients, ideal times weight, form a second set that barely changes in the middle and shrinks at the ends.',
       'Hamming barely touches the big middle coefficients and squashes the small outer ones.', taper),
