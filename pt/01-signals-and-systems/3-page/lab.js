@@ -145,7 +145,7 @@
       else if (p.tone !== now.tone && (p.tone === 'voice' || now.tone === 'voice')) tail = 'A voz só encosta no limite de vez em quando, nos picos, então não compare os dois números direto. Os tons novos de uma voz caem em tudo quanto é lugar, e o ouvido acha isso mais áspero.';
       else if (p.tone !== now.tone) tail = 'Outra altura, outros tons novos: o corte põe esses tons em três, cinco, sete vezes a frequência original, e os que passam de 4.000 Hz voltam refletidos para baixo.';
       else if (Math.abs(p.buzz - v.buzz) < 0.005) tail = 'O mesmo zumbido: o que o chip guarda quase não muda de um para o outro.';
-      else tail = `${p.buzz > v.buzz ? 'No que você marcou' : 'Agora'}, o corte tira mais, e o zumbido é maior.`;
+      else tail = `${p.buzz > v.buzz ? 'No que você marcou' : 'Agora'}, o corte arranca um pedaço maior da onda, e o zumbido é maior.`;
       return `Marcado, ${name(p)}: zumbido ${pctText(p.buzz)}. Agora, ${name(now)}: zumbido ${pctText(v.buzz)}. ${tail}`;
     }
     function fixMessage(cols) {
@@ -325,7 +325,7 @@
 
   const SYSTEMS = {
     smoother: { rule: 'output[n] = (input[n] + input[n - 1]) / 2', run: x => n => (x(n) + x(n - 1)) / 2, moves: false,
-      hint: 'Tire a média de duas amostras vizinhas de um tom constante: volta a mesma onda constante, só que menor e deslocada?',
+      hint: 'Se você tirar a média das amostras vizinhas de um tom, volta a mesma onda, só que menor e deslocada, ou volta uma onda diferente?',
       why: 'O suavizador é linear e invariante no tempo. A saída é o mesmo tom de 1.000 Hz, de tamanho 0,92, meia amostra atrasado, e toda amostra passa na regra dos vizinhos, por isso o medidor de zumbido marca 0%. (Aqui o tom está tocando desde sempre, então em n = 0 existe um input[−1].)' },
     fader: { rule: 'output[n] = min(n / 8.0, 1.0) * input[n]', run: x => n => Math.min(n / 8, 1) * x(n), moves: true,
       hint: 'Veja por quanto ele multiplica a amostra 1 e a amostra 8. Ele trata todos os instantes do mesmo jeito?',

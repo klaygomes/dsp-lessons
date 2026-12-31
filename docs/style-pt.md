@@ -62,6 +62,8 @@ Abra com o problema de quem lê, em frases ligadas umas às outras. O modelo em 
 | "as amostras não contam" (*don't tell*) | "pelas amostras não dá para saber" |
 | "um único clique" (o som) | "um único estalo" |
 | "troca o sinal" (mais por menos) | "troca mais por menos": aqui "sinal" é outra coisa |
+| lista de decimais: "0, 0,09, 0, −0,27" | separe com ponto e vírgula: "0; 0,09; 0; −0,27" |
+| "espere assentar" (*settle*) | "espere estabilizar" |
 | "somam nada", "sobra exatamente nada" | "somam zero", "não sobra nada" |
 | "acontece que..." (*it turns out*) em toda virada | "no fim das contas", "a resposta é que", ou direto o fato |
 

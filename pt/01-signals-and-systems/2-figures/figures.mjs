@@ -519,7 +519,7 @@ export default k => {
       'Tamanho de cada tom, de 0 a 4.000 Hz. As barras cheias estavam na ligação; as listradas foram criadas pelo corte.', buzzBars),
     fig('tangled', [270, 270], 'Tom criado e tom falado são iguais',
       'Um tom de 1.500 Hz que a pessoa falou e um tom de 1.500 Hz criado pelo corte são a mesma barra; nada nas amostras distingue um do outro.',
-      'Depois que o zumbido entra nas amostras, ele é só mais um tom. No gráfico de cima, a gente listrou os novos para você. Amostra não vem com listra.', tangled),
+      'Depois que o zumbido entra nas amostras, ele é só mais um tom. No gráfico anterior, a gente listrou os tons novos para você. Nas amostras de verdade, essa marca não existe.', tangled),
     fig('fix', [520, 540], 'Ajustando o amplificador',
       'Em ×4, a voz de quem fala alto e a da dupla do viva-voz passam do limite; em ×2, a de quem fala alto fica exatamente nele, sem folga; em ×1,6, ela chega a 0,80, a da dupla a 0,64 e a de quem fala baixo a 0,32, e sobra folga de 0,8 a 1.',
       'Três ajustes do amplificador, três casos em cada um. Só ×1,6, a linha sombreada, mantém todo mundo dentro da faixa e ainda sobra espaço.', fix),

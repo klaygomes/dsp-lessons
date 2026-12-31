@@ -191,6 +191,19 @@ def motion_text(body, still):
     return body
 
 
+UNIT = re.compile(r"(?<=\d) (?=(?:Hz|kHz|s|ms|dB|bits?|MB|kB|cm|m)\b)")
+
+
+def keep_units(body):
+    """A number never leaves its unit alone on the next line."""
+    out = []
+    for _, token, is_text, stack in markup.walk(body):
+        if is_text and not any(tag in ("pre", "script", "style", "svg") for tag, _ in stack):
+            token = UNIT.sub("\u00a0", token)
+        out.append(token)
+    return "".join(out)
+
+
 def keep_punctuation(body):
     body = body.replace(r"\(\blacksquare\)", r'<span class="k-qed">\(\blacksquare\)</span>')
     return re.sub(r"(\\\((?:(?!\\\)).)+\\\))([,.:;!?)]+)", r'<span class="k-nowrap">\1\2</span>', body, flags=re.S)
@@ -294,7 +307,7 @@ def build(lesson, figures=True, drop_heading=None, append=None, working=None, st
     body = terms.mark(body, number)
     body = contents(lead(body, files(lesson)), entries)
     body = highlight.highlight(body)
-    body = keep_punctuation(body)
+    body = keep_punctuation(keep_units(body))
     page = fill((here / "shell.html").read_text(encoding="utf-8"), here, body + "\n" + terms.symbols(number))
     page = chrome.wrap(page, root, number, entries)
     (here / "3-page.src.html").write_text(page, encoding="utf-8")

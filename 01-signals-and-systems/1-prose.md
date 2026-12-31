@@ -134,7 +134,7 @@ Look at the boss’s last row again: 1, 1, 0, −1, −1, −1, 0, 1. It still r
 | which list | neighbors | 1.414 × middle | match? |
 |---|---|---|---|
 | clean, n = 1 | 1.00 + 0.00 = 1.00 | 1.00 | yes |
-| clean, n = 4 | −0.71 − 0.71 = −1.41 | −1.41 | yes |
+| clean, n = 4 | −0.707 − 0.707 = −1.414 | −1.414 | yes |
 | clipped, n = 1 | 1 + 0 = 1 | 1.414 | no |
 | clipped, n = 4 | −1 − 1 = −2 | −1.414 | no |
 

@@ -4,12 +4,12 @@ import re
 
 import markup
 
-SKIP_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "pre", "code", "a", "button", "svg", "summary", "nav", "script", "style", "label", "output", "select"}
+SKIP_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "pre", "code", "a", "button", "svg", "summary", "nav", "script", "style", "label", "output", "select", "th"}
 SKIP_CLASSES = {"lab", "moment-label", "mascot-label", "k-ask", "k-predict", "pending", "question", "files"}
 LETTERS = "nNzkmjhrθxTωqαywφKfpHbGMcgRLPQΩDuΔδε"
 EDGE = r"(?<![\w’'.,])(?!(?<=bin )\d)"
 SCRIPT = r"[₀-₉ₙₖ]*(?:⁻?[⁰¹²³⁴-⁹]|⁻?ⁿ)?"
-NAME = rf"[A-Za-zωφΩαθΔδεπ]{SCRIPT}(?![\w’'])"
+NAME = rf"(?!a [a-zà-ú]{{2}})[A-Za-zωφΩαθΔδεπ]{SCRIPT}(?![\w’'])"
 NUMBER = r"√?\d(?:[\d.,]*\d)?"
 UNIT = r"(?:°|%| Hz\b)?"
 INDEXED = rf"(?:[A-Za-zδωφ]{SCRIPT}|guess|echo|out|input|output)(?:\[[^\[\]\n]{{1,16}}\]|\{{[^{{}}\n]{{1,24}}\}})"
@@ -18,7 +18,7 @@ FACTOR = rf"(?:{INDEXED}|{CALLED}|\|{NAME}\||j[θωφ](?![\w’'])|{NUMBER} ?(?:
 PLAIN = rf"−?(?:(?:{NUMBER} )?(?:cos|sin|sen|tan|tg|ln|log10|log) (?:{NUMBER}{UNIT}|{NAME})|{FACTOR})"
 OPERATOR = r"(?: [+−×÷*/·] |[×÷*/·]| ?[=<>≤≥≈≠] ?)"
 GROUP = rf"−?\({PLAIN}(?:{OPERATOR}{PLAIN})*\)"
-TERM = rf"(?:(?:{FACTOR} ?)?{GROUP}(?:{GROUP})*|{PLAIN})"
+TERM = rf"(?:(?:{NUMBER} )?(?:cos|sin|sen|tan|tg|ln|log10|log){GROUP}|(?:{FACTOR} ?)?{GROUP}(?:{GROUP})*|{PLAIN})"
 LONG = re.compile(rf"{EDGE}{TERM}(?:{OPERATOR}{TERM})+(?![\w’'])")
 SHORT = re.compile(rf"{EDGE}(?:(?:{NUMBER} )?{INDEXED}|{CALLED}|\|{NAME}\||j[θωφ](?![\w’'])|(?:cos|sin|sen|tan) {NAME}|(?<![\-−/&])[{LETTERS}]{SCRIPT}(?![\w'\-/]|’(?!s\b)|\.\w))")
 WHOLE = re.compile(rf"{EDGE}{INDEXED}")
@@ -53,7 +53,7 @@ def mark(body, seen=None):
     for _, token, is_text, stack in markup.walk(stashed):
         if is_text and not any(tag in SKIP_TAGS or SKIP_CLASSES & set(markup.classes(opening)) for tag, opening in stack):
             text, at, parts = html.unescape(token), 0, []
-            in_cell = any(tag in ("td", "th") for tag, _ in stack)
+            in_cell = any(tag == "td" for tag, _ in stack)
             for start, end in expressions(text):
                 if in_cell and not re.search(r"[^\W\d_]", text[start:end]):
                     continue
