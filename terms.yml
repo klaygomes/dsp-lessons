@@ -366,3 +366,144 @@ image:
   lesson: 5
   only: ["5"]
   tip: "Downsampling: output number n is input number 2n."
+filter:
+  also: [filters]
+  kind: idea
+  lesson: 6
+  tip: "A rule that builds each output sample from input samples, and with feedback also from its own earlier outputs."
+passes / removes:
+  also: [passes, removes, removed]
+  kind: idea
+  lesson: 6
+  only: ["6"]
+  tip: "How much of a tone a filter passes is its gain, as a percentage. A tone that gets out at 0% is removed."
+unit circle:
+  kind: idea
+  lesson: 6
+  tip: "A wheel of radius 1 with every tone on it at once, each where its dot lands after one sample: 0 Hz at the right, 4,000 Hz at the left."
+radian:
+  also: [radians]
+  kind: idea
+  lesson: 6
+  tip: "A turn measured by the walk along the rim of a radius-1 wheel. A full turn is 2π."
+zero pair:
+  also: [zero pairs]
+  kind: idea
+  lesson: 6
+  tip: "A zero at a tone’s point and one at its mirror: what it takes to remove a real tone with ordinary weights."
+a zero:
+  kind: idea
+  lesson: 6
+  only: ["6"]
+  tip: "A point where the filter’s output is nothing. A tone on a zero is removed, once the start is over."
+mirror arrow:
+  also: [mirror arrows]
+  kind: idea
+  lesson: 6
+  tip: "A real tone is two half-size arrows turning opposite ways. The clockwise one is the mirror arrow."
+j:
+  kind: idea
+  lesson: 6
+  tip: "A quarter turn counter-clockwise, so j × j = −1."
+H(z):
+  kind: idea
+  lesson: 6
+  tip: "The system function: the number a tone z^n is multiplied by when it passes through the filter."
+feedback:
+  kind: idea
+  lesson: 6
+  tip: "A filter looking at its own past output, too."
+pole:
+  also: [poles]
+  kind: idea
+  lesson: 6
+  tip: "A point where the bottom of H(z) is zero, so the response shoots up nearby. It comes from feedback; its distance from the center is what an echo keeps per sample."
+notch:
+  also: [notches]
+  kind: idea
+  lesson: 6
+  tip: "A filter with one narrow gap in an otherwise flat response."
+stable:
+  kind: idea
+  lesson: 6
+  not: ["stable enough"]
+  tip: "Every pole strictly inside the unit circle: the leftovers of the start die away, and bounded inputs give bounded outputs."
+system function:
+  also: [system functions]
+  kind: idea
+  lesson: 6
+  tip: "H(z): the number a tone z^n is multiplied by when it passes through the filter."
+"formula 110":
+  tex: \omega = 2\pi \times \frac{\text{tone}}{8000}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "A tone’s turn per sample in radians: a full turn times the tone’s share of 8,000."
+"formula 111":
+  tex: e^{j\theta} = \cos\theta + j\sin\theta
+  kind: symbol
+  lesson: 6
+  tip: "The point at angle θ on the unit circle: cos θ to the right, plus j times sin θ up."
+"formula 112":
+  tex: z^n = e^{j\omega n}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "The turning dot: one turn of ω, done n times."
+"formula 113":
+  tex: z^{n-1} = z^{-1} \times z^n
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "One sample ago is the fresh dot turned ω clockwise."
+"formula 114":
+  tex: \tfrac{1}{2}\big(z^n + z^{-1}z^n\big) = \underbrace{\tfrac{1}{2}\big(1 + z^{-1}\big)}_{H(z)} \times z^n
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "The average, fed a turning dot: the same dot comes out, times one number, H(z)."
+"formula 115":
+  tex: H(z) = \tfrac{1}{2}\big(1 + z^{-2}\big) = 0 \quad\text{when}\quad z^2 = -1
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "The two-back filter gives nothing when z times z is −1."
+"formula 116":
+  tex: \Big|\tfrac{1}{2}\big(1 + z^{-1}\big)\Big| = \Big|\frac{z + 1}{2z}\Big| = \frac{|z - (-1)|}{2}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "The average’s gain is the distance from z to the zero at −1, divided by 2."
+"formula 117":
+  tex: \cos(\omega n) = \tfrac{1}{2}e^{j\omega n} + \tfrac{1}{2}e^{-j\omega n}
+  kind: symbol
+  lesson: 6
+  tip: "A real tone: half an arrow turning one way, plus half its mirror arrow."
+"formula 118":
+  tex: \begin{aligned} &(0.71 + 0.71j)(0.71 + 0.71j) \\ &= 0.5 + 0.5j + 0.5j + 0.5\,j^2 \\ &= 0.5 + j - 0.5 = j \end{aligned}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "Ordinary algebra, with j × j written as −1: 45° twice makes 90°."
+"formula 119":
+  tex: \begin{aligned} &\big(1 - e^{j\theta} z^{-1}\big)\big(1 - e^{-j\theta} z^{-1}\big) \\ &= 1 - 2\cos\theta\; z^{-1} + z^{-2} \end{aligned}
+  kind: symbol
+  lesson: 6
+  tip: "A zero at angle θ and one at its mirror, multiplied out into three ordinary weights."
+"formula 120":
+  tex: \begin{aligned} H(z)\,z^n = {} & 0.905\,\big(1 + z^{-2}\big)\,z^n \\ & - 0.81\,z^{-2}\,H(z)\,z^n \end{aligned}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "The feedback program with a turning dot put in and a turning dot expected out."
+"formula 121":
+  tex: H(z) = \frac{0.905\,(1 + z^{-2})}{1 + 0.81\,z^{-2}}
+  kind: symbol
+  lesson: 6
+  tip: "The notch’s system function: the input side on top, the feedback side underneath."
+"formula 122":
+  tex: H(z) = 0.905 \cdot \frac{(z - j)(z + j)}{(z - 0.9j)(z + 0.9j)}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "The same notch, one factor per point: zeros on top, poles underneath."

@@ -17,3 +17,8 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 5 | `4-video/`, narration and screen | "a 31-sample rule", "a longer rule" | the page says filter |
 | 5 | `4-video/`, narration | every image under eight percent | only images of voice tones, 300 to 3,400 Hz; it also gives away the answer of the second lab |
 | 5 | `4-video/`, narration | the best bridge adds almost nothing above 4,000 | a perfect bridge puts nothing there |
+| 6 | `4-video/vo.txt`, line 5 | the chip is swapped, and the whine comes back at 2,000 Hz | both whines are there from the start |
+| 6 | `4-video/vo.txt`, line 6, and on screen | 0.77 | about 0.76 |
+| 6 | `4-video/vo.txt`, line 7 | so they cancel | they nearly cancel |
+| 6 | `4-video/vo.txt`, line 2 | says nothing about the first sample | one sample of whine gets through |
+| 6 | whole film | coral and teal marks | amber and blue |

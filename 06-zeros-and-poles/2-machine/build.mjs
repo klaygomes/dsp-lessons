@@ -30,7 +30,7 @@ const LABEL =
   "A filter test bench. A heavy plate carries an engraved half circle, the top half of the unit circle, with tone marks from 0 Hz at the right to 4,000 Hz at the left. A tone arm pivots under an overhead spindle at the centre, and its stylus rides the rim at the tone being tested. A zero pin stands on the rim at 2,000 Hz and a pole pin rides a carriage on a radial rail on the same line, just inside the rim. Two taut cords run from the stylus to the two pins, and a dial gauge reads how much of the tone passes.";
 
 const CAPTION =
-  "The stylus rides the top half of the unit circle: 0 Hz at the right, 4,000 Hz at the left, a long mark every 1,000 Hz. One cord runs to the zero pin on the rim at 2,000 Hz, the other to the pole pin at radius r on the same line. The gauge reads the zero distances multiplied together, divided by the pole distances multiplied together, as a share of the same number at 0 Hz. Only the upper zero and pole are drawn; their mirror pair below the axis is implied, and the gauge counts it.";
+  "Drag the arm to change the tone, and the small knob to move the pole. One cord runs to the zero, on the rim at 2,000 Hz, the other to the pole, at radius r. The gauge multiplies the distances to the zeros, divides by the distances to the poles, and compares with 0 Hz. The mirror zero and pole below the axis are not drawn, but the gauge counts them.";
 
 const KEYS = [
   { mark: "lit", label: "Needle: how much of the tone passes, 0 to 100%" },
@@ -51,7 +51,7 @@ function card(svg) {
   const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${text}</span>`;
   const keys = KEYS.map((key) => `<span class="iso-key">${swatch(key.mark)}${key.label}</span>`).join("");
   const stage = `<div class="iso-stage" tabindex="0" role="slider" aria-label="Filter test bench. Drag the tone arm, or use Right and Left arrows to raise and lower the tone; Up and Down arrows move the pole carriage outward and inward." aria-valuemin="0" aria-valuemax="${NYQUIST}" aria-valuenow="${START.tone}" aria-valuetext="${valueTextOf(reading, START.radius)}">${svg}</div>`;
-  return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", "Interactive")}${corner("title", "The filter test bench")}${corner("hint", "Drag · ← → tone · ↑ ↓ r")}${corner("readout", readoutOf(reading, START.radius), " data-readout")}</div>${stage}</div><figcaption class="iso-legend"><button type="button" class="tb-sweep" data-sweep hidden>Restart the sweep</button><span class="iso-keys">${keys}</span><span class="iso-caption">${CAPTION}</span></figcaption></figure>`;
+  return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", "Interactive")}${corner("title", "The filter test bench")}${corner("hint", "Drag · ← → tone · ↑ ↓ r")}${corner("readout", readoutOf(reading, START.radius), " data-readout")}</div>${stage}</div><figcaption class="iso-legend"><button type="button" class="tb-sweep" data-sweep hidden>Sweep the tones</button><span class="iso-keys">${keys}</span><span class="iso-caption">${CAPTION}</span></figcaption></figure>`;
 }
 
 const figure = (pose, standalone) =>

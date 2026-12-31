@@ -270,5 +270,5 @@ function mountBench(root) {
 
   draw();
   describe();
-  if (!still.matches) setTimeout(() => { if (!touring && sweepButton.hidden) startTour(); }, 1400);
+  sweepButton.hidden = still.matches;
 }

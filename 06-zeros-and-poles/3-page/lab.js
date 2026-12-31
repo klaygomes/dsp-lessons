@@ -65,6 +65,10 @@
     const state = explore
       ? { revealed: false, tone: 2000, pinned: null, filter: true }
       : { unlocked: false, heard: false, poleAsked: false, poleReady: false, zero: START_ZERO, r: 0, whine: newWhine(START_ZERO), solved: false, everSolved: false, filter: true };
+    const code = K.code($('code'), explore
+      ? ['tone = {tone}  # Hz', 'w = 2 * pi * tone / 8000', 'out[n] = (x[n] + x[n - 1]) / 2']
+      : ['a = {a}  # zeros at {hz} Hz', 'r = {r}      # pole radius', 'g = {g}   # 0 Hz at 100%',
+        'out[n] = g*(x[n] + a*x[n-1] + x[n-2])', '         - r*a*out[n-1]', '         - r*r*out[n-2]']);
     const zeroAt = () => (!explore && Math.abs(state.zero - state.whine) <= LOCK_HZ ? state.whine : state.zero);
 
     const layout = (w, h) => {
@@ -164,42 +168,42 @@
 
     function exploreWhy() {
       const f = state.tone, d = 360 * f / FS, m = avgGain(f);
-      if (f === 0) return 'A 0 Hz tone is a constant: 1, 1, 1. The fresh dot and the one before sit on the same spot, every average is 1, and 100% passes.';
-      if (f === 4000) return 'The whine: the dots sit 180° apart, exactly opposite. Every average is 0, the midpoint is the center, and the tone is removed.';
-      const base = `The two dots sit ${degText(d)} apart. Their midpoint is ${fmt(m)} from the center and ${degText(d / 2)} behind the fresh dot: ${pctText(m)} passes.`;
-      if (f <= 1000) return `${base} A slow tone barely moves between samples, so the average barely touches it.`;
-      if (f >= 3500) return `${base} The dots are nearly opposite, so their midpoint falls toward the center.`;
+      if (f === 0) return 'A 0 Hz tone is a constant, 1, 1, 1. Both dots sit on the same spot, so every average is 1. All of it passes.';
+      if (f === 4000) return 'Your whine. The two dots sit 180° apart, on opposite sides. Halfway between them is the center, so the tone is removed.';
+      const base = `The two dots sit ${degText(d)} apart. The halfway point is ${fmt(m)} from the center and ${degText(d / 2)} behind the fresh dot: ${pctText(m)} passes.`;
+      if (f <= 1000) return `${base} A slow tone hardly moves between samples, so the average hardly touches it.`;
+      if (f >= 3500) return `${base} The dots are nearly opposite, and the halfway point is falling into the center.`;
       return base;
     }
 
     function fixMessage(F) {
-      if (!state.unlocked) return 'Answer the question above to unlock the zero pair.';
+      if (!state.unlocked) return 'Answer the question above, and the zero pair is yours.';
       if (!F.stable) return state.r > 1
-        ? `Poles at ${state.r.toFixed(2)}, outside the circle: every echo comes back ${state.r.toFixed(2)} × ${state.r.toFixed(2)} times bigger two samples later, so the filter blows up. Pull them back inside.`
-        : 'Poles exactly on the circle: one click and the loop rings forever. Pull them a little inside.';
-      if (!F.known) return 'Your zeros sit on 0 Hz itself, so 0 Hz is removed and there is nothing left to compare with. The whine is not at 0 Hz.';
+        ? `Poles at ${state.r.toFixed(2)}, outside the circle: every echo grows about ${state.r.toFixed(2)} times with each sample. The filter blows up. Pull them back inside.`
+        : 'Poles exactly on the circle. On paper they cancel the zeros and the filter does nothing, but its loop never forgets a thing. Pull them inside.';
+      if (!F.known) return 'Your zeros sit on 0 Hz, so 0 Hz is removed and there’s nothing left to compare with. The whine isn’t down there.';
       const whine = F.gain(state.whine);
-      const listen = state.heard ? '' : ' Play the call: once you have heard it, the frequency meter marks the whine.';
+      const listen = state.heard ? '' : ' Play the call: once you’ve heard it, the frequency meter marks the whine.';
       if (whine >= 0.005) {
-        if (whine > 1.005) return `The whine is still there, and it passes ${pctText(whine)}: more than 0 Hz, because 0 Hz now sits nearer your zeros than the whine does.${listen}`;
-        if (state.r > 0) return `The whine is still there: it passes ${pctText(whine)}. Poles cannot remove a tone; only a zero on its point can.${listen}`;
-        return `The whine is still there: it passes ${pctText(whine)}.${listen}`;
+        if (whine > 1.005) return `The whine is still there, and it passes ${pctText(whine)}: more than 0 Hz, which now sits nearer your zeros than the whine does.${listen}`;
+        if (state.r > 0) return `The whine is still there: ${pctText(whine)} passes. Poles can’t remove a tone. Only a zero on its address can.${listen}`;
+        return `The whine is still there: ${pctText(whine)} passes.${listen}`;
       }
-      const at = `your zero pair sits on it, at ${hz(state.whine)} Hz`;
+      const at = `your zero pair is on ${hz(zeroAt())} Hz`;
       if (F.voice < 0.9) {
         if (state.r === 0) return state.poleReady
-          ? `The whine is removed: ${at}. The voice keeps only ${voiceText(F.voice)}. Move the poles out from the center toward the rim, beside the zeros.`
-          : `The whine is removed: ${at}. But the voice keeps only ${voiceText(F.voice)}: the zeros dull every tone near them. Answer the new question before you move the poles.`;
-        if (state.r < 0.7) return `The whine is removed, and the voice is up to ${voiceText(F.voice)}. This far from the rim, each pole sits too far from its zero to cancel it for the tones near the whine.`;
-        return `The voice keeps ${voiceText(F.voice)}, not yet above 90%: the tones near the whine still feel the zeros more than the poles.`;
+          ? `The whine is gone: ${at}. The voice keeps only ${voiceText(F.voice)}. Now move the poles out from the center, beside the zeros.`
+          : `The whine is gone: ${at}. But the voice keeps only ${voiceText(F.voice)}, sock and all. One more question before you get the poles.`;
+        if (state.r < 0.7) return `No whine, and the voice is up to ${voiceText(F.voice)}. This far from the rim, a pole is too far from its zero to make up for it.`;
+        return `The voice keeps ${voiceText(F.voice)}, and you need 90%. Tones near the whine still feel the zeros more than the poles.`;
       }
-      return `Fixed. The whine sat at ${hz(state.whine)} Hz and now passes 0%; the voice keeps ${voiceText(F.voice)}, compared with 0 Hz. The poles sit at ${state.r.toFixed(2)}, inside the circle, so every echo dies out. Line two is quiet.`;
+      return `Fixed! The whine at ${hz(state.whine)} Hz passes 0%, and the voice keeps ${voiceText(F.voice)}. The poles are at ${state.r.toFixed(2)}, inside the circle, so every echo dies out.`;
     }
 
     function nowText() {
       const off = state.filter ? '' : explore ? ' Filter off changes only the sound: the wheel, the meter and the curve still show the average.' : ' Filter off changes only the sound: the meters and the curve still show your filter.';
       const route = state.filter ? (explore ? 'through the average' : 'through your filter') : 'with the filter off';
-      if (!audio.playing) return (explore ? `Not playing. Play runs the call, with a tone at the slider’s pitch, ${route}.` : `Not playing. Play runs the call, whine and all, ${route}.`) + off;
+      if (!audio.playing) return (explore ? `Not playing. Play runs the call, plus a tone at the slider’s pitch, ${route}.` : `Not playing. Play runs the call, whine and all, ${route}.`) + off;
       return (explore ? `Playing the call with a ${hz(state.tone)} Hz tone, ${route}.` : `Playing the call with the whine, ${route}.`) + off;
     }
 
@@ -215,6 +219,7 @@
     function render() {
       if (explore) {
         $('tone').value = state.tone; $('tone-out').textContent = `${hz(state.tone)} Hz`;
+        code({ tone: state.tone });
         $('tone').disabled = !state.revealed; $('pin').disabled = !state.revealed;
         const g = avgGain(state.tone);
         $('result').replaceChildren(`Tone ${hz(state.tone)} Hz · `);
@@ -225,7 +230,7 @@
           K.meter($('meter-a'), g, { max: 1 });
         } else {
           $('result').append('passes ?');
-          $('why').textContent = 'Make your guess above. Then the midpoint, the meter and the curve appear.';
+          $('why').textContent = 'Guess first. Then the halfway point, the meter and the curve show up.';
           K.meter($('meter-a'), 0, { max: 1, known: false });
         }
         $('key-mid').hidden = !state.revealed;
@@ -245,6 +250,8 @@
         if (document.activeElement !== $('zero-typed')) $('zero-typed').value = String(zeroAt());
         $('zero').setAttribute('aria-valuetext', $('zero-out').textContent);
         $('pole').value = state.r;
+        const a = -2 * Math.cos(omega(zeroAt())), r = state.r;
+        code({ a: fmt(a, 3).replace('−', '-'), hz: hz(zeroAt()), r: r.toFixed(2), g: 2 + a > 1e-9 ? ((1 + r * a + r * r) / (2 + a)).toFixed(3) : 'undefined' });
         $('pole-out').textContent = state.r === 0 ? (state.poleReady ? '0 (no poles)' : '0 (no poles yet)') : `${state.r.toFixed(2)}${state.r > 1 ? ' (outside the circle)' : state.r === 1 ? ' (on the circle)' : ''}`;
         ['zero', 'zero-typed', 'play'].forEach(k => { $(k).disabled = !state.unlocked; });
         $('pole').disabled = !state.unlocked || !state.poleReady;
@@ -259,7 +266,7 @@
           K.meter($('meter-a'), 0, { max: 1, known: false }); K.meter($('meter-b'), 0, { max: 1, known: false });
         } else if (!F.stable) {
           $('result').replaceChildren('Filter: ');
-          const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = state.r > 1 ? 'unstable, it blows up' : 'unstable, it rings forever';
+          const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = state.r > 1 ? 'unstable, it blows up' : 'poles on the rim, not stable';
           $('result').append(sp);
           K.meter($('meter-a'), 0, { max: 1, text: 'unstable' }); K.meter($('meter-b'), 0, { max: 1, text: 'unstable' });
         } else if (!F.known) {
@@ -296,35 +303,35 @@
       state.poleAsked = true;
       $('ask-poles').hidden = false;
       K.ask($('ask-poles'), {
-        question: 'Next you move the poles out from the center toward the rim, each beside its zero. As they move out, what will the voice meter do?',
-        options: [['rise', 'It rises'], ['fall', 'It falls further'], ['same', 'It stays where it is']], right: 'rise',
-        hints: { fall: 'A pole sits on the bottom of the fraction. Does dividing by a short distance make a tone quieter or louder?', same: 'Every tone has a distance to the poles, not only the whine. What happens to that fraction for a tone near the whine?' },
-        explain: 'Near the rim, each pole sits almost on its zero, so a tone away from the whine finds the two distances nearly equal, and they cancel. Only the tones right beside the whine still feel the zero. The pole radius is yours now.',
+        question: 'Next come the poles, moving from the center out toward the rim, each beside its zero. What does the voice meter do on the way?',
+        options: [['rise', 'It rises'], ['fall', 'It falls further'], ['same', 'It stays put']], right: 'rise',
+        hints: { fall: 'A pole is on the bottom of the fraction. Does dividing by a short distance make a tone quieter or louder?', same: 'Every tone has a distance to the poles, not only the whine. What happens to the fraction for a tone near the whine?' },
+        explain: 'Near the rim, a pole sits almost on top of its zero. A tone away from the whine finds the two distances nearly equal, and they cancel. The pole radius is yours.',
         onSolved: () => { state.poleReady = true; render(); }, focusAfter: () => $('pole'),
       });
     }
 
     if (explore) {
       K.ask($('ask'), {
-        question: 'A 2,000 Hz tone goes through the average. How much of it passes?',
-        options: [['50', 'About 50%: halfway up, halfway down'], ['71', 'About 71%'], ['95', 'About 95%: the average only bites near 4,000 Hz']], right: '71',
-        hints: { 50: '2,000 Hz turns 90° per sample: the fresh dot and the one before are a quarter turn apart. Is the midpoint of that chord halfway to the center?', 95: '2,000 Hz turns 90° per sample, so the two dots are far apart. Can the midpoint of a quarter-turn chord stay near the rim?' },
-        explain: 'The two dots are a quarter turn apart, so their midpoint is 0.71 from the center: 71% passes. The slider is yours now: sweep from 0 Hz to 4,000 Hz.',
+        question: 'Place your bet. A 2,000 Hz tone goes through the average. How much of it passes?',
+        options: [['50', 'About 50%'], ['71', 'About 71%'], ['95', 'About 95%']], right: '71',
+        hints: { 50: '2,000 is halfway to 4,000, so it’s a fair hunch. But the dots are a quarter turn apart. Is the point between them halfway to the center?', 95: 'The average is gentle with slow tones. At 90° per sample, though, the two dots are far apart. Can the point between them stay near the rim?' },
+        explain: 'The two dots are a quarter turn apart, so the point between them is 0.71 from the center: 71% passes. The slider is yours: sweep from 0 to 4,000 Hz.',
         reveal: 'Skip: show me',
         onSolved: () => { state.revealed = true; render(); }, focusAfter: () => $('tone'),
       });
     } else {
       $('task').hidden = false;
-      $('task-text').textContent = 'Line two again: a new chip, a new whine, at a pitch you do not know yet. Play the call and listen: once you have heard it, the frequency meter marks the whine. Move the zero pair onto it until the whine passes 0% (within 20 Hz, the pair locks on), then move the poles out from the center toward the rim until the voice keeps more than 90%, without letting them reach the circle. As in the rule, every share is compared with 0 Hz; the voice meter averages how much of each tone from 300 to 3,400 Hz passes.';
+      $('task-text').textContent = 'The test line. Within 20 Hz of the whine, the zero pair locks on. Every share is compared with 0 Hz.';
       ['tone-control', 'pin', 'jump', 'key-explore'].forEach(k => { $(k).hidden = true; });
       ['zero-control', 'pole-control', 'key-fix', 'meter-b'].forEach(k => { $(k).hidden = false; });
       $('meter-a-label').textContent = 'Whine: share that passes (done at 0%)';
       $('play').disabled = true;
       K.ask($('ask'), {
-        question: 'Before you touch anything: once your zero pair sits right on this whine, with no poles yet, what will the voice meter read?',
+        question: 'Before you touch anything: your zero pair sits right on this whine, and there are no poles yet. What does the voice meter read?',
         options: [['most', 'Above 90%'], ['less', 'Well under 90%'], ['none', 'About 0%']], right: 'less',
-        hints: { most: 'A zero weakens every tone near it, not only the one it sits on. How far around the circle does that reach?', none: 'Tones far from the zeros sit far from them on the circle. Do they lose everything?' },
-        explain: 'A zero pair pulls down every tone near it, so the voice turns dull, like the sock ticket. The zero pair is yours now: play the call, find the whine, and see how dull.',
+        hints: { most: 'One whine, one tone gone, the rest untouched? Remember the sock. A zero drags down its neighbors too.', none: 'Only tones near a zero are close to nothing. What about the ones far around the circle?' },
+        explain: 'A zero pair drags down every tone near it, so the voice goes dull, like the sock ticket. The zero pair is yours: play the call, find the whine, and hear how dull.',
         onSolved: () => { state.unlocked = true; render(); }, focusAfter: () => $('play'),
       });
     }
@@ -366,6 +373,56 @@
     render();
     return { stop: () => audio.stop() };
   }
+
+  (function spiral() {
+    const host = document.getElementById('spiral-lab'), $ = k => host.querySelector(`[data-k="${k}"]`);
+    const MAX = 24, state = { r: 0.9, n: 0 };
+    const code = K.code($('code'), ['p = {r} * 1j   # a quarter turn', 'x = 1', 'for step in range({n}):', '    x = x * p', 'print(x.real)  # {re}']);
+    const left = n => (n % 2 ? 0 : (n % 4 ? -1 : 1) * state.r ** n);
+    const stage = K.stage($('stage'), s => {
+      const { pen, c, w, h } = s, reach = 1.35, R = Math.min(w, h) / 2 / reach - 8, cx = w / 2, cy = h / 2;
+      pen.line([[cx - R * reach, cy], [cx + R * reach, cy]], c.soft, 1);
+      pen.ring(cx, cy, R, c.ink, 1.5);
+      pen.text('rim, radius 1', cx, cy - R - 8, { color: c.soft, size: 10 });
+      const pts = [];
+      let gone = false;
+      for (let n = 0; n <= state.n; n++) {
+        const d = state.r ** n, a = n * Math.PI / 2;
+        if (d > reach) { gone = true; break; }
+        pts.push([cx + R * d * Math.cos(a), cy - R * d * Math.sin(a)]);
+      }
+      pen.line(pts, c.soft, 1, [3, 3]);
+      pts.forEach(([x, y], n) => pen.dot(x, y, n === state.n ? 6.5 : 3.5, n === state.n ? c.accent : c.ink));
+      if (gone) pen.text('the dot has left the picture', cx, h - 6, { color: c.accentInk, size: 11 });
+    }, { height: () => 290 });
+
+    function render() {
+      const { r, n } = state, d = r ** n, re = left(n);
+      $('radius').value = r; $('radius-out').textContent = r.toFixed(2);
+      code({ r: r.toFixed(2), n, re: fmt(re, 2).replace('−', '-') });
+      $('again').disabled = n >= MAX;
+      $('result').textContent = `n = ${n} · distance from the center ${fmt(d, 2)} · left-right ${fmt(re, 2)}`;
+      const seen = Array.from({ length: n + 1 }, (_, i) => fmt(left(i), 2)).slice(-8).join(', ');
+      $('list').textContent = `Left-right readings${n > 7 ? ', the last eight' : ''}: ${seen}`;
+      const fate = r < 1 ? 'Each step is closer to the center, so the readings fade away.' : r === 1 ? 'On the rim, the dot never gets closer or farther: 1, 0, −1, 0, forever.' : 'Outside the rim, every step is farther out than the last. This one never calms down.';
+      $('why').textContent = n === 0 ? 'The dot starts at 1. Each press multiplies it by p once more.' : fate;
+      $('stage').setAttribute('aria-label', `The unit circle and the first ${n + 1} powers of ${r.toFixed(2)}j. The newest one is ${fmt(d, 2)} from the center.`);
+      stage.redraw();
+    }
+
+    const show = K.hold(host);
+    K.ask($('ask'), {
+      question: 'The dot starts at 1. You multiply it by 0.9j four times. Where is it?',
+      options: [['home', 'Back at 1'], ['short', 'On the right, short of 1'], ['left', 'On the left, short of −1']], right: 'short',
+      hints: { home: 'Four quarter turns do bring the angle home. What happened to the size, four times over?', left: 'Count the quarter turns: up, left, down, and then?' },
+      explain: 'Four quarter turns make a full turn, and the size is 0.9 × 0.9 × 0.9 × 0.9, about 0.66. Now press the button yourself.',
+      onSolved: () => { show('ask'); render(); }, focusAfter: () => $('again'),
+    });
+    $('again').addEventListener('click', () => { state.n = Math.min(MAX, state.n + 1); render(); });
+    $('start').addEventListener('click', () => { state.n = 0; render(); });
+    $('radius').addEventListener('input', () => { state.r = Math.round(Number($('radius').value) * 100) / 100; render(); });
+    render();
+  })();
 
   const act1 = mount(document.getElementById('lab'), 'explore');
   document.getElementById('start-act2').addEventListener('click', () => {
