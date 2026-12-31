@@ -6,7 +6,7 @@ You’ve beaten an echo before. A caller kept hearing their own voice come back,
 
 The tickets started when your line signed a deal with a partner network across the sea. You pull a recording of one of those calls, and there it is: each word, then a fainter copy of it, a little later. But this time the echo happens somewhere inside the partner’s network, and what reaches you is already mixed, the far person’s voice with its own echo baked in. You’ve got no clean copy to predict it from, and no way to send a click into their equipment.
 
-It gets worse, because calls take different routes through the partner, and every route has its own delay. Your canceller still has the old delay built in. When a call’s echo arrives sooner or later than that, it subtracts at the wrong moment and adds a second ghost of its own.
+It gets worse, because calls take different routes through the partner, and every route has its own delay. Your canceller still has the old delay built in. When a call’s echo arrives sooner or later than that, it subtracts at the wrong moment and adds a second echo of its own.
 
 So all you have is one recording, with voice and echo tangled together, and nobody to tell you how late the copy is. Can the recording tell you that itself? It can. You take the call’s spectrum (how much of each tone is in it, the size of every bin), you take the logarithm of that, and then you take a spectrum of the result. Yes, a spectrum of a spectrum. Let’s get there from something small enough to do with a pencil.
 
@@ -102,7 +102,7 @@ print(round(gain, 2))
   Here: 0.5, the 1,000 Hz tone at half height.
 :::
 
-Now climb through the tones. Every 1,000 Hz adds 45° to each turn, so it adds 180° to how far behind the echo sits. Every 2,000 Hz the echo completes one more lap, and the pattern starts over. A gain that rises and falls in a regular pattern like this, as you walk up through the tones, is called a **ripple**. This one has its peaks 2,000 Hz apart, and the 2,000 came from the delay.
+Now climb through the tones. Every 1,000 Hz adds 45° to each turn, so it adds 180° to how far behind the echo sits. Every 2,000 Hz the echo completes one more lap, and the pattern starts over. Lesson 10 called a wobbling gain ripple. Here it’s perfectly regular, rising and falling in even steps as you walk up through the tones, so we’ll call the whole pattern a **ripple**. This one has its peaks 2,000 Hz apart, and the 2,000 came from the delay.
 
 ::: guess
 Make the echo 8 samples late instead of 4. How far apart are the peaks now?
@@ -240,7 +240,7 @@ Look back at the log of the gain. It goes up to 0.41 and down to −0.69. The lo
 They aren’t extra echoes. They shrink, they flip sign as they go, and they all belong to the tall one. They’re even useful: if you think you’ve found an echo at 1,200, you should see a dip at 2,400.
 
 ::: fold Why the peak is about α ÷ 2 tall: the proof, in five steps
-This is the reasoning of chapter 12 in the book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989). **What we show.** For an echo of strength α, with 0 < α < 1, and a delay D of at least 1 sample, the cepstrum of the echo alone, taken over all the tones of the circle, is α/2 at D, −α²/4 at 2D, α³/6 at 3D and so on, with their mirrors, and 0 at every other position except 0.
+This is the reasoning of chapter 12 in the book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989). **What we show.** For an echo of strength α, with 0 < α < 1, and a delay D of at least 1 sample, the cepstrum of the echo alone, taken over all the tones of the circle, is α/2 at D, −α²/4 at 2D, α³/6 at 3D and so on, with their mirrors, and 0 at every other position except 0.
 
 Three reminders from lesson 6. The turn per sample in radians is \(\omega = 2\pi \times \text{tone} / 8000\). The letter \(j\) is a quarter turn counter-clockwise, so \(j \times j = -1\). And \(e^{j\theta}\) is the point at angle θ on the unit circle.
 

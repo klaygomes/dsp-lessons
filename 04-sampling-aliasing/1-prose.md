@@ -83,7 +83,7 @@ And that’s no coincidence, because 360° − 225° = 135°. The whistle’s do
 
 Now look at the whistle’s dot with the phone’s eyes. It shows up 135° clockwise from the start, then 135° clockwise again, and again. **A dot that turns more than half a turn per sample, but less than a full one, looks like a slower dot turning backwards.** And backwards gives the same samples as forwards, because the mirror spots read the same. Lesson 3 chose counter-clockwise because samples couldn’t tell the difference, and warned you that the choice would come back to bite. And here it is.
 
-So the trouble starts where a dot turns more than half a turn. **The limit** is half the sampling rate, here 4,000 Hz; tones safely below it are stored truthfully. The limit itself is a knife edge, and before the day’s over we’ll go and stand on it.
+So the trouble starts where a dot turns more than half a turn. **The limit** (lesson 1 called it the Nyquist frequency) is half the sampling rate, here 4,000 Hz; tones safely below it are stored truthfully. The limit itself is a knife edge, and before the day’s over we’ll go and stand on it.
 
 You’ve probably seen all this at the cinema. Film takes [24 pictures a second](https://en.wikipedia.org/wiki/Frame_rate). Say a car wheel turns 23 times a second. Between two pictures it gets through 23 ÷ 24 of a turn, 345°, which is 15° short of the full circle. On screen it [creeps backwards](https://en.wikipedia.org/wiki/Wagon-wheel_effect) by 15° a picture, one lazy turn per second, while the car roars forwards.
 
@@ -128,7 +128,7 @@ Time to fix something. What you’d like is a box that lets the voice through an
 
 No real filter can drop from 100% to 0% between one hertz and the next. It slopes. Yours keeps everything up to 600 Hz below the cutoff, lets half through at the cutoff itself, and lets nothing through from 600 Hz above it.
 
-And the clinic’s call has company. There’s a caller’s voice, which on a phone line goes up to about [3,400 Hz](https://en.wikipedia.org/wiki/Voice_frequency). Call everything up to there the voice band. There’s the 5,000 Hz whistle. And a worn fan in the room adds a thin squeal at 4,600 Hz. The squeal is in the whistle’s kind of trouble, and the trouble has a name: a tone between 4,000 and 8,000 Hz **folds**. It’s stored as far below the limit as it really was above it. So 4,600, which is 600 above, is stored at 3,400.
+And the clinic’s call has company. There’s a caller’s voice, which on a phone line goes up to about [3,400 Hz](https://en.wikipedia.org/wiki/Voice_frequency). We’ll call everything up to there the **voice band**. There’s the 5,000 Hz whistle. And a worn fan in the room adds a thin squeal at 4,600 Hz. The squeal is in the whistle’s kind of trouble, and the trouble has a name: a tone between 4,000 and 8,000 Hz **folds**. It’s stored as far below the limit as it really was above it. So 4,600, which is 600 above, is stored at 3,400.
 
 Does that still work when the numbers are ugly? 4,600 Hz turns 207° per sample, and 360° − 207° = 153°, the turn of 3,400 Hz. No tidy 0.71s this time:
 
@@ -405,6 +405,6 @@ It prints `3000 -5000`. The second answer should be 3,000. The helper folds once
 
 The filter goes in. The clinic plays 5,000 Hz, and this time nobody hears it, Mr. Duarte included. The audiologist crosses that whistle off her telephone check-up and asks him to come in and be tested face to face. No answer is much better than a wrong one.
 
-Then the company connects your line to a new wideband line, one that runs at 16,000 samples per second and carries voices with tones up to nearly 8,000 Hz. To join the two, you have to change the sampling rate. And on the first test call, every voice that crosses over brings a ghost: a second voice above 4,000 Hz, where nobody was speaking.
+Then the company connects your line to a new wideband line, one that runs at 16,000 samples per second and carries voices with tones up to nearly 8,000 Hz. To join the two, you have to change the sampling rate. You build a bridge between them. On its second day a customer calls: there’s a ghost behind every voice that crosses over, a second one, above 4,000 Hz, where nobody was speaking.
 
 Where does it come from?

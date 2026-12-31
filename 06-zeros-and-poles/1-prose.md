@@ -4,7 +4,7 @@
 
 There’s a thin, high whine on your line. It’s there while people talk, and it’s there while they don’t. One of your customers tunes pianos, so you even get to know which note it is: “Somewhere between the top B and the top C.”
 
-Your meter agrees. It says 4,000 Hz, which is indeed [between those two keys](https://en.wikipedia.org/wiki/Piano_key_frequencies). Remember the cheap chip at the end of lesson 5, ticking away at the limit? Here it is. It adds its own little tick to the samples, somewhere inside the line. No microphone ever heard it and no sampler ever picked it up, so the filter in front of the sampler can’t touch it.
+Your meter agrees. It says 4,000 Hz, which is indeed [between those two keys](https://en.wikipedia.org/wiki/Piano_key_frequencies). Remember the faulty chip at the end of lesson 5, ticking away at the limit? Here it is. It adds its own little tick to the samples, somewhere inside the line. No microphone ever heard it and no sampler ever picked it up, so the filter in front of the sampler can’t touch it.
 
 And line two has a whine of its own, exactly one octave lower. That’s 2,000 Hz, right in the middle of the voice.
 
@@ -36,7 +36,7 @@ Every average is zero. Each sample is cancelled exactly by its neighbor. One lin
 
 [[diagram:average]]
 
-And that empty box at n = 0? The program asks for a sample from before the call. We’ll say what lesson 2 said: before n = 0 there’s silence. So the first output is (1 + 0) / 2 = 0.5, one lonely sample of whine that sneaks through.
+And that empty box at n = 0? The program asks for a sample from before the call. We’ll do what lesson 2 did, and take it that before n = 0 there’s silence. So the first output is (1 + 0) / 2 = 0.5, one lonely sample of whine that sneaks through.
 
 :::
 
@@ -206,7 +206,7 @@ A tone is removed when H(z) = 0. For the average, \(1 + z^{-1} = 0\) means \(z =
 
 z = j does it, as you found a moment ago. There’s your zero at the top. But a quarter turn the *other* way does it too: z = −j, at the bottom of the circle. You didn’t order that one.
 
-Let the computer check your 500 Hz. There’s one catch: Python doesn’t take angles in degrees, and neither do most people who write filters. They use **radians**, which measure a turn by how far you walk along the rim of a wheel of radius 1. All the way round is a walk of 2π, about 6.28. So a full turn is 2π, half a turn is π, and a quarter is π/2. (More on [radians](https://en.wikipedia.org/wiki/Radian).)
+Let the computer check your 500 Hz. There’s one catch: Python doesn’t take angles in degrees, and neither do most people who write filters. They use **radians**, which you’ve seen in the folds. Radians measure a turn by how far you walk along the rim of a wheel of radius 1. All the way round is a walk of 2π, about 6.28. So a full turn is 2π, half a turn is π, and a quarter is π/2. (More on [radians](https://en.wikipedia.org/wiki/Radian).)
 
 [[diagram:radians]]
 
@@ -261,7 +261,7 @@ That’s the rule, for every filter of this kind, as long as neither a q nor a p
 
 The average, written with z’s as \((z + 1) / 2z\), also has a p at the very center. The center is 1 away from every tone, so it changes nothing.
 
-The books call this whole business the z-transform. The one this course follows is Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), and this is its chapter 4.
+The books call this whole business the z-transform. The one this course follows is Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), and this is its chapter 4.
 :::
 
 ## The arrow nobody ordered
@@ -550,7 +550,7 @@ Poles stay strictly inside the circle. “On” doesn’t count as “inside”.
 
 ## Get it off line two
 
-You could type in zeros at ±j and poles at 0.9 and be done with line two. But the repair crew has bad news: cheap chips are turning up all over, and each one whines at its own pitch. So before you ship anything, learn to aim. A test line is waiting, with a whine at a pitch you don’t know.
+You could type in zeros at ±j and poles at 0.9 and be done with line two. But the repair crew has bad news: faulty chips are turning up all over, and each one whines at its own pitch. So before you ship anything, learn to aim. A test line is waiting, with a whine at a pitch you don’t know.
 
 1. Play the call and listen. Then move the zero pair onto the whine until it’s removed.
 2. Move the poles out from the center toward the rim, until the voice is crisp again, and without letting them reach the circle.
@@ -655,4 +655,4 @@ The answer: at z = 1 the top is 2 + a and the bottom 1 + r·a + r², so g is the
 
 The whine is gone, and the voice is crisp again.
 
-But there’s something new at the start of every call: a faint *tink*, as if somebody had tapped a glass. You check it with the meter, and it’s at exactly 2,000 Hz, the one tone your notch is there to remove. Where does it come from, if not from the chip?
+But there’s something new at the start of every call: a faint *tink*, as if somebody had tapped a glass. Nothing else on the line has changed, only your new notch. Can a filter that takes a sound away make one of its own?

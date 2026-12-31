@@ -14,7 +14,7 @@ import wave
 RATE = 8000
 R = 0.72        # all-pass pole radius
 F_POLE = 1410   # all-pass pole angle, as a tone in Hz
-# Their fax: lowest tone, highest tone, window in samples.
+# Their fax: lowest tone, highest tone, tolerance in samples.
 SEALED = b"WzEzMDAsIDE4NTAsIDEuMl0="
 LOW, HIGH, WINDOW = json.loads(base64.b64decode(SEALED))
 
@@ -88,7 +88,7 @@ def report(r, f_pole):
     print(f"their fax: {LOW} to {HIGH} Hz")
     print(f"all-pass pole: radius {r} at {f_pole} Hz")
     print(f"delays from {min(delays):.2f} to {max(delays):.2f} samples")
-    print(f"spread {spread:.2f} samples (window {WINDOW})")
+    print(f"spread {spread:.2f} samples (tolerance {WINDOW})")
     print("done!" if spread <= WINDOW else "not yet")
     save("fax.wav", allpass(notch(bursts()), r, f_pole))
 

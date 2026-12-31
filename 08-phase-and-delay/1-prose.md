@@ -16,7 +16,7 @@ output[n] =
 
 (0.7225 is 0.85 × 0.85, and 0.861 is (1 + 0.7225) ÷ 2, which keeps 0 Hz at 100%.)
 
-What else does a fax need? The manual tells you. It sends its page as short **bursts** of tone, one after another, and it needs every tone in its band to arrive **within 1.5 samples of every other**. That’s about 0.19 milliseconds. The gap between the latest tone and the earliest one we’ll call the **spread**, and the 1.5 samples that the fax allows is its **window**.
+What else does a fax need? The manual tells you. It sends its page as short **bursts** of tone, one after another, and it needs every tone in its band to arrive **within 1.5 samples of every other**. That’s about 0.19 milliseconds. The gap between the latest tone and the earliest one we’ll call the **spread**, and the 1.5 samples that the fax allows is its **tolerance**.
 
 So you record what comes out at the far end. The bursts went in one right after the other, without touching. The ones near the bottom of the band come out almost on time. The ones near the top come out late, with their tails lying across the next burst. Where two overlap, the receiving machine can’t tell where one ends and the next begins. That’s **the smear**.
 
@@ -252,7 +252,7 @@ As the two tones move together, the ratio becomes the steepness of the curve at 
 
 \[ \tau_g(\omega) = \frac{d\varphi}{d\omega} \]
 
-Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), the book this course follows, defines group delay this way in chapter 5. It measures the angle counter-clockwise, so it writes a minus sign in front. For a plain wait of D samples, \(\varphi = D\omega\), and \(\tau_g = D\) at every tone.
+Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), the book this course follows, defines group delay this way in chapter 5. It measures the angle counter-clockwise, so it writes a minus sign in front. For a plain wait of D samples, \(\varphi = D\omega\), and \(\tau_g = D\) at every tone.
 :::
 
 Now here’s your notch across the fax’s band, with the sizes beside the delays.
@@ -262,11 +262,11 @@ Now here’s your notch across the fax’s band, with the sizes beside the delay
 | gain | 98.7% | 97.2% | 93.2% | 86.8% | 70.1% |
 | group delay, samples | 0.31 | 0.49 | 0.96 | 1.65 | 3.24 |
 
-Measured finely across the whole band, the earliest and latest tones are 2.92 samples apart, 0.37 milliseconds. The window is 1.5. That’s why the page never got through.
+Measured finely across the whole band, the earliest and latest tones are 2.92 samples apart, 0.37 milliseconds. The tolerance is 1.5. That’s why the page never got through.
 
 ## Same delay for everybody, at a price
 
-If linear phase delays every tone alike, can a filter that removes 2,000 Hz have it? You’ve built one already. Lesson 6’s two-back filter, the one that talked through a sock, was `(input[n] + input[n - 2]) / 2`. Its coefficients are 1/2, 0, 1/2: the same read forwards and backwards.
+If linear phase delays every tone alike, can a filter that removes 2,000 Hz have it? You’ve built one already. Lesson 6’s two-back filter, the one that talked through a sock, was `(input[n] + input[n - 2]) / 2`. Its weights are 1/2, 0, 1/2: the same read forwards and backwards.
 
 [[diagram:symmetry]]
 
@@ -376,7 +376,7 @@ So the group delay is positive at every tone, and largest where d is small, near
 Why 0.65? The angle said *where* the bump sits. The radius says what it looks like: nearer the circle, taller and narrower.
 
 ::: guess
-The notch’s spread is far too big for the window. Somebody suggests a taller bump: move the all-pass pole from 0.65 out to 0.8. What happens to the spread of the whole line?
+The notch’s spread is far too big for the tolerance. Somebody suggests a taller bump: move the all-pass pole from 0.65 out to 0.8. What happens to the spread of the whole line?
 - It gets even smaller: A taller bump does add more delay at its peak. But it gets narrower too, and only the tones right under it get the extra.
 - It stays about the same: The radius is the strongest knob the bump has. Something will move.
 + It gets much worse: Yes. The bump becomes a new smear of its own.
@@ -408,17 +408,17 @@ So here’s the whole line, notch then all-pass:
 
 [[diagram:delay-fix]]
 
-Every tone from 1,000 to 1,800 Hz now arrives between 4.72 samples late (near 1,600 Hz) and 5.67 (at 1,800 Hz). That’s a spread of 0.95, inside the window, and not one size has changed. You add the five new lines of code. The notary’s office tries once more. This time the slip says **OK**.
+Every tone from 1,000 to 1,800 Hz now arrives between 4.72 samples late (near 1,600 Hz) and 5.67 (at 1,800 Hz). That’s a spread of 0.95, inside the tolerance, and not one size has changed. You add the five new lines of code. The notary’s office tries once more. This time the slip says **OK**.
 
 The price is in the last column. Everything now arrives about five samples late, where the low tones used to be nearly on time. You didn’t take away the notch’s extra delay. You gave everybody else the same.
 
 ## Fix the print shop’s fax
 
-A print shop down the road has been watching. Their fax is older and talks from 800 to 1,800 Hz, with the same 1.5-sample window. The lab shows your line’s group delay across their band, a gain meter for the all-pass, and a test page that their far end tries to print.
+A print shop down the road has been watching. Their fax is older and talks from 800 to 1,800 Hz, with the same 1.5-sample tolerance. The lab shows your line’s group delay across their band, a gain meter for the all-pass, and a test page that their far end tries to print.
 
 1. Turn on the all-pass.
 2. Drag its pole. The angle sets which tones wait longest, and the radius how sharply.
-3. You’re done when the curve fits inside the window and the test page prints clean.
+3. You’re done when the curve fits inside the tolerance and the test page prints clean.
 
 [[lab-act2]]
 
@@ -524,7 +524,7 @@ The sizes stay: 100% of 100%. The phases add, so the group delays add too. Peopl
 :::
 
 ::: fold Another filter delays every tone by exactly 200 samples and changes no size. Does the fax care?
-Not at all. Everything is 25 ms late, and the spread is 0. The window compares tones with each other.
+Not at all. Everything is 25 ms late, and the spread is 0. The tolerance compares tones with each other.
 :::
 
 ## Can you spot the bug?
@@ -552,7 +552,7 @@ It prints about `0.36`, comfortably inside 1.5. But `late` computes phase ÷ tur
 ## Your turn
 
 1. A filter has a phase of 30° at 1,000 Hz and 48° at 1,100 Hz. How late is a long burst at 1,050 Hz?
-2. Take the file you start with, from the top of this page, and run it. A customer you haven’t met has a fax whose band and window are sealed in the file. The program sends it through your notch and an all-pass whose pole is at the center, which does nothing but wait. Move the pole until the spread fits their window.
+2. Take the file you start with, from the top of this page, and run it. A customer you haven’t met has a fax whose band and tolerance are sealed in the file. The program sends it through your notch and an all-pass whose pole is at the center, which does nothing but wait. Move the pole until the spread fits their tolerance.
 3. What does `output[n] = (input[n] + input[n - 4]) / 2` do to the fax’s timing, and to its tones?
 
 ::: fold Check your answers

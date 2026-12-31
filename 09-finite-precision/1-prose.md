@@ -371,7 +371,7 @@ That product of five differences also shows up in calculus. It’s how steeply P
 
 [[diagram:tangent]]
 
-The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), treats coefficient rounding in chapter 6.
+The book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), treats coefficient rounding in chapter 6.
 :::
 
 ::: fold The three pushes on the top pole, by hand

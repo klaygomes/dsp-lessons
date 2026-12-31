@@ -180,7 +180,7 @@ Here’s that “comes round again” for a four-sample wheel:
 
 [[diagram:wrap-wheel]]
 
-The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), does this in chapter 9. It writes G[k] and H[k] for our E[k] and O[k].
+The book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), does this in chapter 9. It writes G[k] and H[k] for our E[k] and O[k].
 :::
 
 ## Now you split one
@@ -250,7 +250,7 @@ Two splits still miss, at 33,792. Three splits fit, at 17,920. Go all the way do
 
 ## Make it keep up
 
-Here’s your chip with a caller on the line, typing a code. You have the block length and the number of splits. The meter shows what one block costs, on a scale where each labelled mark is ten times the one before, and the dashed line is what the chip can do before the next block arrives.
+Here’s your chip with a caller on the line, typing a code. You have the block length and the number of splits. The meter shows what one block costs, on a scale where each labeled mark is ten times the one before, and the dashed line is what the chip can do before the next block arrives.
 
 You’re done when the meter stays inside the line and the digits come out as the caller types them. Other exchanges, with faster and slower chips, are waiting after yours.
 

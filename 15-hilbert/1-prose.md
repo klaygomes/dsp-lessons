@@ -137,12 +137,12 @@ The top arrow was half size, so doubled it’s the full dot, and the mirror arro
 
 ::: /guess
 
-The filter we just supposed has a name, the **Hilbert transformer**. It turns every positive tone back a quarter turn and every negative one forward a quarter turn, and it leaves their sizes alone, so it’s one of lesson 8’s all-passes. The two tones at the very ends, 0 and 4,000 Hz, have no direction to tell apart, and the filter gives nothing for them. We’ll write \(\hat x\), “x hat”, for what comes out of it. The analytic signal is then the call plus j times that:
+The filter we just supposed has a name, the **Hilbert transformer**. It turns every positive tone back a quarter turn and every negative one forward a quarter turn, and it leaves their sizes alone. That makes it an all-pass, as in lesson 8, except at the two very ends. Those are 0 and 4,000 Hz. They have no direction to tell apart, and the filter gives nothing for them. We’ll write \(\hat x\), “x hat”, for what comes out of it. The analytic signal is then the call plus j times that:
 
 \[ x_a[n] = x[n] + j\,\hat x[n] \]
 
 ::: fold The same for one tone in symbols, and where the method is written down
-Lesson 6 writes an arrow with left-right part c and up-down part s as c + js. For the tone \(\cos\omega n\), the analytic signal is \(\cos\omega n + j\sin\omega n = e^{j\omega n}\), the dot after n samples. The method is in chapter 10 of Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989).
+Lesson 6 writes an arrow with left-right part c and up-down part s as c + js. For the tone \(\cos\omega n\), the analytic signal is \(\cos\omega n + j\sin\omega n = e^{j\omega n}\), the dot after n samples. The method is in chapter 10 of Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989).
 :::
 
 ::: guess

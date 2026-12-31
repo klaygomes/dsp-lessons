@@ -51,7 +51,7 @@ With eight samples there are five bins, 1,000 Hz apart, from 0 to 4,000. A 1,000
 
 [[diagram:leakage]]
 
-You met this in lesson 12, where we called it spill and said its real name would come back. **Leakage** is the part of a tone that shows up in bins beyond the one or two nearest it. It happens because the block ends partway through a turn.
+You met this in lesson 12, where we called any overflow into other bins spill, and said its usual name would come back. **Leakage** is the part that matters to us here: what a tone leaves in bins beyond the one or two nearest it. It happens because the block ends partway through a turn.
 
 You can see that last part if you watch the two dots. In eight samples, the 1,000 Hz dot makes exactly one turn and is back where it started. The 1,500 Hz dot makes one and a half, so the block stops while the dot is on the far side.
 
@@ -151,7 +151,7 @@ bottom = <<bottom|N * math.sin(x / N)>>
 :::
 
 ::: fold Where the formula comes from, in four steps
-The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), works this out in chapter 11. What we show: with no window, one arrow of a tone d bins from a bin makes a chain whose length, as a share of a full match, is the formula above.
+The book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), works this out in chapter 11. What we show: with no window, one arrow of a tone d bins from a bin makes a chain whose length, as a share of a full match, is the formula above.
 
 Three reminders from lesson 6. The angle per sample in radians is \(\omega = 2\pi \times \text{tone} / 8000\). The letter \(j\) is a quarter turn counter-clockwise, so \(j \times j = -1\). And \(e^{j\omega n}\) is the dot itself after \(n\) samples.
 
@@ -164,7 +164,7 @@ Why: the two turns add into one, which is the leftover arrow, turning \(\Delta\)
 
 If \(\Delta\) is not a whole number of full turns (if it is, even a whole circle a sample, every arrow points the same way), then
 \[ \sum_{n=0}^{N-1} e^{j\Delta n} = \frac{1 - e^{j\Delta N}}{1 - e^{j\Delta}}. \]
-Why: it’s the geometric series of lesson 12. The top is the gap between the chain’s start and its end.
+Why: it’s the sum from lesson 12’s proof. The top is the gap between the chain’s start and its end.
 
 For any angle x, \(\left|1 - e^{jx}\right| = 2\left|\sin(x/2)\right|\).
 Why: \(1 - e^{jx} = e^{jx/2}\left(e^{-jx/2} - e^{jx/2}\right) = -2j\, e^{jx/2} \sin(x/2)\), and \(-j\) and \(e^{jx/2}\) only turn an arrow.
@@ -228,7 +228,7 @@ To hear every rural key, the bar has to sit below 7.7%. To keep every loud 4 out
 
 So the trouble starts at the two ends of the block. The turn is cut off there, and the arrows at the cut are as long as the ones in the middle, so the unfinished part counts in full.
 
-You’ve cured a sharp cut before. In lesson 10, chopping the ideal filter made it ring, and you tapered the chop with a Hamming window. Do the same to the samples: before the FFT, multiply the block by weights that fade in from zero and back out. We’ll use Hamming’s close cousin, the **Hann window**, a single cosine that starts at 0, rises to 1 in the middle and falls back.
+You’ve cured a sharp cut before. In lesson 10, chopping the ideal filter made its gain ripple, and you tapered the chop with a Hamming window. Do the same to the samples: before the FFT, multiply the block by weights that fade in from zero and back out. We’ll use Hamming’s close cousin, the **Hann window**, a single cosine that starts at 0, rises to 1 in the middle and falls back.
 
 A match now needs a new full match to be measured against, because the window has shrunk the arrows. So we divide by half the sum of the weights, and a tone sitting on its bin still reads 100%.
 

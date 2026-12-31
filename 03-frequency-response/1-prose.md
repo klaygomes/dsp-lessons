@@ -4,9 +4,9 @@
 
 A baker on your line takes an order over the phone. “Sixty rolls for Saturday,” says the voice. She writes down fifty. On Saturday, ten people don’t get a roll.
 
-That ticket isn’t the only one. The echo is gone, but your company has just opened a new route to the east. It runs through old cable and a little smoothing circuit that somebody put in years ago to hide a crackle. Calls on the east route work, and there’s no buzz and no echo. Still, people complain: “My mother sounds like she’s calling from inside a cupboard.” “It’s like talking through a wall.”
+That ticket isn’t the only one. The echo is gone, but your company has just opened a new route to the east. It runs through old cable and a little smoothing circuit that somebody put in years ago to hide a crackle. Calls on the east route work, and there’s no buzz and no echo. Still, people complain: “My mother sounds like she’s calling from inside a closet.” “It’s like talking through a wall.”
 
-You play a recording, and you wince. Every word is there. But the edges are gone, as if somebody had wrapped each voice in a blanket. (Telephones are [already bad at telling an S from an F](https://en.wikipedia.org/wiki/Spelling_alphabet), because they drop the highest sounds. This route is taking more.)
+You play a recording. Every word is there. But the edges are gone, as if somebody had wrapped each voice in a blanket. (Telephones are [already bad at telling an S from an F](https://en.wikipedia.org/wiki/Spelling_alphabet), because they drop the highest sounds. This route is taking more.)
 
 Where do you even start? You can’t dig up the cable. But you know more about this route than you might think. We’ll take it to be **linear** and **time-invariant**, as you did with the echo box: a fair assumption for old cable and a few passive parts, and one that no list of tests could ever prove. Lesson 1 got a promise out of that: once such a system settles, a tone that goes in never comes out with a new pitch beside it. And lesson 2 told you how to question it. Send one click.
 
@@ -491,6 +491,6 @@ Compare sizes, never two samples at the same n. The output is usually late.
 
 You set the east route’s knobs from your table as well, and now both routes sound crisp. The baker gets sixty when somebody orders sixty.
 
-Then a hearing clinic, which runs check-ups over your line, files a ticket. They play a pure test whistle at 5,000 Hz, and their patients report a clear, steady tone at 3,000 Hz. It isn’t a blurry 5,000. It’s simply a different tone.
+Then a hearing clinic, which runs check-ups over your line, has good news. They play a pure test whistle at 5,000 Hz, a tone that many older people can’t hear at all, and every single patient says yes. That’s a bit too good.
 
-Your wheels stopped at 4,000 Hz, where the dot turns half a turn per sample. What happens to a dot that wants to turn further than that?
+Your wheels stopped at 4,000 Hz, where the dot turns half a turn per sample. At 5,000 Hz it would have to turn further than that. So what have the patients been hearing?

@@ -4,7 +4,7 @@
 
 Remember lesson 5’s wideband line? Before one of its calls can reach yours, you have to throw away every second sample, and before you do that, a filter is supposed to remove everything above 4,000 Hz. A test engineer has just checked it by playing a tone that climbs from there all the way up to 8,000 Hz. You should hear nothing at all on your side, and instead there’s a faint ghost of her tone, sliding *down* through the voices.
 
-A filter like that, which passes the low tones and removes the high ones, is called a **low-pass** filter, and a tone that glides steadily from one pitch to another is a **sweep**. Hers takes ten seconds. It starts with a short chirp at the very top of your line, which you could shrug off as something happening right at the edge. The ghost doesn’t stop there, though. On its way down it swells, fades to nothing and swells again, and after that first chirp it reaches up to 9% of the strength of her tone. Real calls show a second symptom: the top of a wideband voice arrives on your side 9% *louder* than it left.
+A filter like that is lesson 5’s **low-pass**: it passes the low tones and removes the high ones. A tone that glides steadily from one pitch to another is a **sweep**. Hers takes ten seconds. It starts with a short chirp at the very top of your line, which you could shrug off as something happening right at the edge. The ghost doesn’t stop there, though. On its way down it swells, fades to nothing and swells again, and after that first chirp it reaches up to 9% of the strength of her tone. Real calls show a second symptom: the top of a wideband voice arrives on your side 9% *louder* than it left.
 
 You can already explain why the ghost slides downward. Lesson 5 showed that dropping every second sample turns a tone between 4,000 and 8,000 Hz into an alias at 8,000 minus that pitch, so a rising sweep comes out falling. But why does anything get through the filter at all? Why does it come in waves? And how can a filter that only multiplies and adds make a tone louder than it was?
 
@@ -205,7 +205,7 @@ So what decides the height, if the length doesn’t? To answer that we need to k
 
 ## Where the coefficients come from
 
-Here’s what this part gives you: it turns any gain curve you wish for into the (endless) list of coefficients that makes it, so you aren’t stuck with shapes somebody else worked out. The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), covers this method in chapter 7. The rule is short: **each coefficient is the average, over all the tones, of the gain you want times that coefficient’s own wiggle.**
+Here’s what this part gives you: it turns any gain curve you wish for into the (endless) list of coefficients that makes it, so you aren’t stuck with shapes somebody else worked out. The book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), covers this method in chapter 7. The rule is short: **each coefficient is the average, over all the tones, of the gain you want times that coefficient’s own wiggle.**
 
 \[ h[m] = \text{average of } \big(\text{gain} \times \cos(m \times \text{turn})\big) \]
 
@@ -358,7 +358,7 @@ So the cure isn’t a longer window. It’s a window without sharp edges.
 
 ## Where the slope is allowed to live
 
-A taper isn’t free. Its hump is wider, so the cliff turns into a slope, and some tones a little above 4,000 Hz will get through. Whether you can live with that depends on who hears them. A phone line promises to carry voices up to 3,400 Hz, and we’ll call 0 to 3,400 Hz the **voice band**. (Lesson 3 started the phone range at 300 Hz. Here we hold everything below 3,400 to the same standard, right down to 0.)
+A taper isn’t free. Its hump is wider, so the cliff turns into a slope, and some tones a little above 4,000 Hz will get through. Whether you can live with that depends on who hears them. A phone line promises to carry voices up to 3,400 Hz, and lesson 4 called everything up to there the voice band. (A real voice on the line starts around 300 Hz. Here we hold everything below 3,400 to the same standard, right down to 0.)
 
 ::: guess
 Say a bit of a 4,300 Hz tone gets through, and after you drop every second sample it sits at 3,700 Hz. Is that a problem for the voices?

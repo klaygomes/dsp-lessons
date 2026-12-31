@@ -199,7 +199,7 @@ One thing looks wrong. There are eight bins for N = 8, but bin 6 would sit at 6,
 [[diagram:dft-bars]]
 
 ::: fold How the book writes it
-The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), writes the same walk in one line, in chapter 8. Each sample gets the arrow \(e^{-j 2\pi k n / N}\), and X[k] is where the walk ends. That’s the arrow of the DFT, and the match is its length.
+The book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), writes the same walk in one line, in chapter 8. Each sample gets the arrow \(e^{-j 2\pi k n / N}\), and X[k] is where the walk ends. That’s the arrow of the DFT, and the match is its length.
 
 ::: formula
 \[ \part{end}{X[k]} = \part{sum}{\sum_{n=0}^{N-1}} \part{step}{x[n]\, \part{wheel}{e^{-j 2\pi k n / N}}} \]
@@ -365,7 +365,7 @@ A detector on a live line takes one block after another, and it can’t know whe
 :::
 
 ::: fold The DFT sits on lesson 6’s unit circle
-Lesson 6 gave you H(z), the number a tone \(z^n\) is multiplied by. A recording has something similar, called its z-transform: add up \(x[n]\, z^{-n}\) over its samples. Put \(z = e^{j 2\pi k / N}\), one of N evenly spaced points on the unit circle, and the sum is exactly X[k]. So the bins are N readings around the circle where you placed your zeros and poles.
+Lesson 6 gave you H(z), the number a tone \(z^n\) is multiplied by. A recording has something similar, the z-transform that lesson 6 mentioned: add up \(x[n]\, z^{-n}\) over its samples. Put \(z = e^{j 2\pi k / N}\), one of N evenly spaced points on the unit circle, and the sum is exactly X[k]. So the bins are N readings around the circle where you placed your zeros and poles.
 
 [[diagram:circle-bins]]
 :::

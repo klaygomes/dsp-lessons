@@ -123,7 +123,7 @@ Two samples fix all the rest, so every list that obeys the rule is one of these.
 Why: lesson 1’s dominoes. \(\blacksquare\)
 :::
 
-So a pole pair off the horizontal line, inside the circle and without zeros sitting on top of it, always rings at its own angle and fades by its own radius. What depends on the rest of the filter is how big the ring is and where in its turn it starts. The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), covers this in chapter 5.
+So a pole pair off the horizontal line, inside the circle and without zeros sitting on top of it, always rings at its own angle and fades by its own radius. What depends on the rest of the filter is how big the ring is and where in its turn it starts. The book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), covers this in chapter 5.
 :::
 
 ## How long does it ring?

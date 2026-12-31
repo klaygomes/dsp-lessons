@@ -102,7 +102,7 @@ At z = 1 the top is 1 − 1 = 0, so s = 0: 0 Hz copies 0 Hz, and everything pass
 
 ## And to every other tone
 
-You have three points now, and the pattern is starting to show: each digital tone copies one analog frequency, and apart from 0 Hz, a higher one than itself. 3,000 Hz is a better test, because its point isn’t one of the easy ones. Its angle per sample, from lesson 6, is 360° × 3,000 ÷ 8,000 = 135°. So z is at 135°, and z⁻¹, one sample back, is at −135°.
+You have three points now, and the pattern is starting to show: each digital tone copies one analog frequency, and apart from 0 Hz, a higher one than itself. 3,000 Hz is a better test, because its point isn’t one of the easy ones. Its angle per sample, from lesson 3, is 360° × 3,000 ÷ 8,000 = 135°. So z is at 135°, and z⁻¹, one sample back, is at −135°.
 
 The top of the fraction, 1 − z⁻¹, and the bottom, 1 + z⁻¹, both point at awkward angles. So first give them both the same extra turn of half a step, 67.5° forward. Top ÷ bottom doesn’t change, because both turned alike. Now the 1 sits at 67.5°, and z⁻¹ has moved from −135° to −67.5°, which is its mirror.
 

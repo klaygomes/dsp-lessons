@@ -62,7 +62,7 @@ Now send the impulse into the box, and record what comes back. What a system giv
 
 [[diagram:impulse-response]]
 
-Nothing, for 2,000 samples. Then 0.4. Then 0.2. Then nothing, for good. So a quarter of a second after the click, the box sends back 40% of it, and a further 20% spills into the very next sample. As a list, h is 2,002 numbers long, from h[0] to h[2001]: two thousand zeros, then 0.4 and 0.2. But all the news is in three numbers, a delay of 2,000 and two sizes.
+Nothing, for 2,000 samples. Then 0.4. Then 0.2. Then nothing, for good. So a quarter of a second after the click, the box sends back 40% of it, and a further 20% carries over into the very next sample. As a list, h is 2,002 numbers long, from h[0] to h[2001]: two thousand zeros, then 0.4 and 0.2. But all the news is in three numbers, a delay of 2,000 and two sizes.
 
 ::: questions
 **Do I really have to blast a full-size click into somebody’s ear?** No. Send one of size 0.1, and the box returns 0.04 and 0.02. It’s linear, so a full click would bring back ten times as much. Divide what you got by the size you sent, 0.1, and there’s h again: 0.4 and 0.2.
@@ -79,7 +79,7 @@ Let’s take a very short word. A real one lasts thousands of samples, but ours 
 ::: guess
 The word is four samples long, and h has two numbers that aren’t zero. How many samples of its echo will make a sound?
 
-- 4: That’s what a quieter copy of the word would do. But this box also spills into the next sample.
+- 4: That’s what a quieter copy of the word would do. But this box also carries over into the next sample.
 + 5: One more than the word, thanks to the spill.
 - 8: Four samples times two sizes does make eight little products. But some of them land on the same sample.
 ---
@@ -110,7 +110,7 @@ Look at n = 2,001. Two copies land there, 0.4 × 0.4 from the second click and 0
 
 So the echo starts at exactly 2,000, because h is silent before that. It peaks at 0.32, twice, well under the word’s own 0.8. And it sounds for five samples. As lists, the word has 4 numbers and h has 2,002, so the echo has 4 + 2,002 − 1 = 2,005: the last copy starts at the word’s last sample and runs for the whole length of h. The first 2,000 are silence, which leaves your five.
 
-Did you notice that it isn’t only the word made quieter? A quieter copy would read 0.32, 0.16, −0.24, −0.08. The box’s spill has smeared each sample into the next. That’s the blur you heard.
+Did you notice that it isn’t only the word made quieter? A quieter copy would read 0.32, 0.16, −0.24, −0.08. The box has smeared each sample into the next. That’s the blur you heard.
 
 One delay and two sizes, measured with one click, just predicted the echo of a word you never sent.
 
@@ -444,6 +444,6 @@ It prints four zeros, and every one of them is correct! The output list is only 
 
 The echo is gone. Your caller finishes a whole sentence without arguing with anybody, and thanks you for it.
 
-Then your company connects a new town, and the tickets start: “Everyone sounds muffled, like they’re talking through a wall.” You listen. All the words are there. No buzz, no echo. But the crisp edges have gone soft.
+Then your company opens a new route to the east, and the tickets start: “Everyone sounds muffled, like they’re talking through a wall.” You listen. All the words are there. No buzz, no echo. But the crisp edges have gone soft.
 
 Your line is linear and time-invariant, so it can’t have made anything up. Something has been taken away. What, exactly? And how do you put it back?

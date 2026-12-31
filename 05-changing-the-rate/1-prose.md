@@ -4,7 +4,7 @@
 
 On Monday you opened a bridge to another phone line. On your side there are 8,000 samples a second. The other side is a [wideband](https://en.wikipedia.org/wiki/Wideband_audio) line, whose phones take 16,000 samples a second, so they have room for every tone below 8,000 Hz. Your bridge sits in the middle and passes the calls across.
 
-On Tuesday, a customer on the wideband side calls to complain. They were on the phone with their mother, who uses your line, and there was a second voice behind hers. You don’t quite believe it, so all three of you get on a call and you ask Mum to sing a scale. She starts low and goes up. And there it is, thin and far away: a ghost that sings along with her, but going *down*.
+On Tuesday, a customer on the wideband side calls to complain. They were on the phone with their mother, who uses your line, and there was a second voice behind hers. You don’t quite believe it, so all three of you get on a call and you ask Mom to sing a scale. She starts low and goes up. And there it is, thin and far away: a ghost that sings along with her, but going *down*.
 
 You ask her to hold one note, and the ghost holds one, too. So it isn’t somebody else on the line. Whatever she does, it does something back.
 
@@ -23,7 +23,7 @@ Your samples arrive untouched, each at the right moment. In between there’s no
 
 ::: guess
 A colleague hums a steady 1,000 Hz into your line. Which tones reach the wideband phone?
-- Only 1,000 Hz, a bit quieter: You’re half right about the quieter. But then Mum would be singing alone.
+- Only 1,000 Hz, a bit quieter: You’re half right about the quieter. But then Mom would be singing alone.
 - 1,000 Hz and 2,000 Hz: A ghost, yes. But this one would climb when the hum climbs, and the ghost goes the other way.
 + 1,000 Hz and 7,000 Hz: Right, and that’s the strange part, because your line can’t even store 7,000 Hz.
 ---
@@ -32,7 +32,7 @@ You put the wideband side on a frequency meter, which shows how big each tone is
 
 [[diagram:meter]]
 
-So the ghost is real. It sounds thin and far off, yet the meter says it’s as big as what’s left of Mum. Every voice that crosses your bridge brings one.
+So the ghost is real. It sounds thin and far off, yet the meter says it’s as big as what’s left of Mom. Every voice that crosses your bridge brings one.
 
 ::: /guess
 
@@ -134,9 +134,9 @@ Two predictions stand between you and the slider. Everything you need is in the 
 
 So where will the ghost be, for any tone on your line? The wheel argument never cared which one you picked, anywhere from 0 to 4,000 Hz. Call your tone’s turn per sample on the wideband line φ. (Lesson 3 used that letter for the phase. Today it’s the turn.) Then the ghost turns 180° − φ, a flip minus your turn. On that line 180° means 8,000 Hz. So the ghost is always at **8,000 minus your tone**.
 
-Now the ghost gets its proper name. An **image** is a copy of a tone that upsampling creates at the mirror pitch, 8,000 Hz minus the tone. The ghost is Mum’s image, and from here on we’ll use both words for it. Your tone and its image each come out at half your tone’s size.
+Now the ghost gets its proper name. An **image** is a copy of a tone that upsampling creates at the mirror pitch, 8,000 Hz minus the tone. The ghost is Mom’s image, and from here on we’ll use both words for it. Your tone and its image each come out at half your tone’s size.
 
-Which mirror? Picture all the tones laid out on a strip, 0 to 8,000 Hz, and stand a mirror upright at 4,000. A tone and its image are reflections: equally far from the glass, on opposite sides. Walk toward it and your reflection walks toward you. That’s Mum’s duet.
+Which mirror? Picture all the tones laid out on a strip, 0 to 8,000 Hz, and stand a mirror upright at 4,000. A tone and its image are reflections: equally far from the glass, on opposite sides. Walk toward it and your reflection walks toward you. That’s Mom’s duet.
 
 [[diagram:mirror]]
 
@@ -178,7 +178,7 @@ Here’s the third step on the wheel.
 
 [[diagram:flip]]
 
-Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), treat changing the sampling rate in chapter 3. In their letters, your samples are \(x[n]\), with the square brackets of lesson 1, and the stretched list is \(x_e[m]\), “e” for expanded: \(x[m/2]\) on even m and 0 on odd m. Going the other way, they write the thinned list as \(x_d[n] = x[2n]\), “d” for downsampled.
+Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), treat changing the sampling rate in chapter 3. In their letters, your samples are \(x[n]\), with the square brackets of lesson 1, and the stretched list is \(x_e[m]\), “e” for expanded: \(x[m/2]\) on even m and 0 on odd m. Going the other way, they write the thinned list as \(x_d[n] = x[2n]\), “d” for downsampled.
 :::
 
 ::: fold Why zeros? Couldn’t I send each sample twice?
@@ -262,13 +262,13 @@ Look closely at the long ones, though. Their curves overshoot just below 4,000 H
 
 ## Coming back down
 
-The bridge runs both ways. When a wideband caller talks to Mum, 16,000 samples a second must become 8,000, and the obvious program is even shorter: throw every second number away. To **downsample** by 2 is to keep every other sample and drop the rest, so 16,000 samples per second become 8,000.
+The bridge runs both ways. When a wideband caller talks to Mom, 16,000 samples a second must become 8,000, and the obvious program is even shorter: throw every second number away. To **downsample** by 2 is to keep every other sample and drop the rest, so 16,000 samples per second become 8,000.
 
 ::: guess
 A wideband caller says “sssso”. Part of that hiss sits at 6,000 Hz, which your line can’t carry. You drop every other sample. What arrives?
 - Nothing: That would be polite. But the samples you keep still wiggle, and your line hears every wiggle as some tone.
 - A quieter 6,000 Hz: Your line holds nothing above 4,000 Hz, at any size.
-+ A 2,000 Hz tone: Yes, and Mum is going to hear it.
++ A 2,000 Hz tone: Yes, and Mom is going to hear it.
 ---
 On the wideband line, 6,000 Hz turns 135° per sample. From one kept sample to the next, it turns twice that, 270°. And 270° forwards lands exactly where 90° backwards would, which on your line is 2,000 Hz.
 
@@ -337,9 +337,9 @@ So at 3,400 Hz the 31-weight filter gives 107.3%, and at its image, 4,600 Hz, it
 
 ## “So it’s wideband now?”
 
-The sales team has noticed that Mum’s voice now arrives as 16,000 samples a second. Twice the data! Tones up to 8,000 Hz! Surely the call sounds richer?
+The sales team has noticed that Mom’s voice now arrives as 16,000 samples a second. Twice the data! Tones up to 8,000 Hz! Surely the call sounds richer?
 
-It can’t. Nothing above 4,000 Hz was ever in your samples: lesson 4’s filter took it out before the first one was taken, on purpose. Zeros and filters can’t bring it back. All they can put up there is images, and a perfect bridge puts nothing at all. Mum sounds exactly as much like Mum as she did before.
+It can’t. Nothing above 4,000 Hz was ever in your samples: lesson 4’s filter took it out before the first one was taken, on purpose. Zeros and filters can’t bring it back. All they can put up there is images, and a perfect bridge puts nothing at all. Mom sounds exactly as much like Mom as she did before.
 
 Then sales asks: “And if we went to 24,000?” You already know the answer.
 
@@ -419,7 +419,7 @@ It prints `0.5`. Those weights add up to 1, and the zeros had already halved the
 
 1. A 2,500 Hz tone starts 30° counter-clockwise from the right. It’s upsampled by 2 with no filter. Which two tones come out, how big, and started where?
 2. Take the file you start with, from the top of this page, and run it. It builds the bare bridge and measures it. Make both directions meet the spec with filters of at most 31 weights.
-3. A wideband tone at 7,000 Hz starts at the top. It goes down to your line with no filter. What does Mum hear, how big, and started where?
+3. A wideband tone at 7,000 Hz starts at the top. It goes down to your line with no filter. What does Mom hear, how big, and started where?
 
 ::: fold Check your answers
 **The first one.** 2,500 Hz at half size, starting 30° counter-clockwise, and its image at 5,500 Hz, also half size, starting 30° *clockwise* from the right.
@@ -452,8 +452,8 @@ The challenge: write both, and check that they match the lazy way sample for sam
 
 ## Next on the line
 
-The bridge goes quiet above the voice, or nearly: a little ripple is still there, and nobody has complained. The ghost is gone, and Mum sings alone again.
+The bridge goes quiet above the voice, or nearly: a little ripple is still there, and nobody has complained. The ghost is gone, and Mom sings alone again.
 
-Then a complaint comes from your own side: there’s a thin, high whine on every call. You put a recording on the meter: a steady tone at exactly 4,000 Hz, right on the mirror. A cheap chip somewhere down the line is adding its own tick to the samples. It never went through a microphone or a sampler, so the filter in front of the sampler can’t catch it.
+Then a complaint comes from your own side: there’s a thin, high whine on every call. You put a recording on the meter: a steady tone at exactly 4,000 Hz, right on the mirror. A faulty chip somewhere down the line is adding its own tick to the samples. It never went through a microphone or a sampler, so the filter in front of the sampler can’t catch it.
 
 There’s a second whine, too, on line two, at 2,000 Hz. That’s right in the middle of the voice. How do you pull one tone out of a list of numbers and leave everything around it alone?

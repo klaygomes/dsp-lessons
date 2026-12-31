@@ -139,8 +139,8 @@
       if (f <= 1000) return `You’re at the bottom of the fax band, well away from the notch. The phase climbs gently here, so the burst is only ${fmt(B.late)} samples late, hardly more than its wave (${fmt(B.wave)}).`;
       if (f < 1150) return `Near the bottom of the fax band: the burst is ${fmt(B.late)} samples late, its wave ${fmt(B.wave)}. A 1,000 Hz burst arrives ${gap < 0.005 ? 'at the same moment' : `only ${fmt(gap)} samples earlier`}.`;
       if (f < 1500) return `Still far from the notch: the burst is ${fmt(B.late)} samples late, ${fmt(gap)} after a 1,000 Hz burst. Its wave is ${fmt(B.wave)} late, so the shape has begun to fall behind the wave.`;
-      if (f < 1800) return `Now you’re getting close to the notch, and the burst leaves its wave behind: ${fmt(B.late)} against ${fmt(B.wave)}. A 1,000 Hz burst would be ${fmt(gap)} samples ahead of it${gap > 1.5 ? ', already past the fax’s 1.5-sample window' : ', still inside the fax’s 1.5-sample window'}.`;
-      if (f === 1800) return `The top of the fax band, and the notary’s trouble: ${fmt(B.late)} samples late, ${fmt(gap)} after a 1,000 Hz burst, about twice the 1.5-sample window. The wave inside is only ${fmt(B.wave)} late, and the gain is ${pct1(B.gain)}: plenty loud.`;
+      if (f < 1800) return `Now you’re getting close to the notch, and the burst leaves its wave behind: ${fmt(B.late)} against ${fmt(B.wave)}. A 1,000 Hz burst would be ${fmt(gap)} samples ahead of it${gap > 1.5 ? ', already past the fax’s 1.5-sample tolerance' : ', still inside the fax’s 1.5-sample tolerance'}.`;
+      if (f === 1800) return `The top of the fax band, and the notary’s trouble: ${fmt(B.late)} samples late, ${fmt(gap)} after a 1,000 Hz burst, about twice the 1.5-sample tolerance. The wave inside is only ${fmt(B.wave)} late, and the gain is ${pct1(B.gain)}: plenty loud.`;
       return `Above the fax band, right below the notch: the gain falls to ${pct1(B.gain)} and the burst is ${fmt(B.late)} samples late, while its wave is still under a sample (${fmt(B.wave)}).`;
     }
 
@@ -231,9 +231,9 @@
   }
 
   const CASES = [
-    { lo: 800, hi: 1800, win: 1.5, ask: true, text: 'The print shop’s fax talks from 800 to 1,800 Hz and needs a 1.5-sample window. Turn on the all-pass and move its pole until their test page prints clean.' },
-    { lo: 1200, hi: 1850, win: 1.5, text: 'Word gets around. A dentist has a newer fax, 1,200 to 1,850 Hz, right up near the notch, with a 1.5-sample window. Make it print.' },
-    { lo: 800, hi: 1850, win: 2.0, text: 'The town library’s fax is slow and patient: 800 to 1,850 Hz, and a window of 2.0 samples. Make it print.' },
+    { lo: 800, hi: 1800, win: 1.5, ask: true, text: 'The print shop’s fax talks from 800 to 1,800 Hz and needs a 1.5-sample tolerance. Turn on the all-pass and move its pole until their test page prints clean.' },
+    { lo: 1200, hi: 1850, win: 1.5, text: 'Word gets around. A dentist has a newer fax, 1,200 to 1,850 Hz, right up near the notch, with a 1.5-sample tolerance. Make it print.' },
+    { lo: 800, hi: 1850, win: 2.0, text: 'The town library’s fax is slow and patient: 800 to 1,850 Hz, and a tolerance of 2.0 samples. Make it print.' },
   ];
   const START = { r: 0.4, a: 400 };
 
@@ -338,7 +338,7 @@
         curve(f => notchGd(f) + apGd(state.r, state.a, f), c.accent, 2.5, [], 'diamond');
       }
       const ok = A.spread <= C.win + 1e-9;
-      const tag = `spread ${fmt(A.spread)} · window ${fmt(C.win, 1)}`;
+      const tag = `spread ${fmt(A.spread)} · tolerance ${fmt(C.win, 1)}`;
       pen.text(tag, gd.x + gd.w, gd.y - (stacked ? 32 : 14), { align: 'right', color: ok ? c.input : c.accentInk, size: 12, weight: 500 });
       if (!ok) { const mx = X(A.fmax), my = Y(A.max); pen.ring(mx, my, 7, c.accent, 2); }
     }
@@ -350,14 +350,14 @@
     }
     function feedback() {
       const C = caseNow(), A = analyze(C, state.on, state.r, state.a);
-      const nums = `The latest tone is ${hz(A.fmax)} Hz at ${fmt(A.max)} samples, the earliest ${hz(A.fmin)} Hz at ${fmt(A.min)}: a spread of ${fmt(A.spread)}, past the ${fmt(C.win, 1)}-sample window.`;
+      const nums = `The latest tone is ${hz(A.fmax)} Hz at ${fmt(A.max)} samples, the earliest ${hz(A.fmin)} Hz at ${fmt(A.min)}: a spread of ${fmt(A.spread)}, past the ${fmt(C.win, 1)}-sample tolerance.`;
       state.solved = false;
       if (!state.unlocked) return 'Answer the question above first, then you can set the all-pass.';
       if (!state.on) return `Just the notch so far. ${nums} Turn on the all-pass.`;
       if (A.spread <= C.win) {
         state.solved = true;
         const before = C.notch[0], after = C.notch[0] + apGd(state.r, state.a, C.lo);
-        return `Fixed, and the page prints. Every tone from ${hz(C.lo)} to ${hz(C.hi)} Hz arrives between ${fmt(A.min)} and ${fmt(A.max)} samples late: a spread of ${fmt(A.spread)}, inside the ${fmt(C.win, 1)}-sample window. The lowest gain in the band is still ${pct1(C.minGain)}, and the test page prints clean. The price: ${hz(C.lo)} Hz now arrives ${fmt(after)} samples late instead of ${fmt(before)}.`;
+        return `Fixed, and the page prints. Every tone from ${hz(C.lo)} to ${hz(C.hi)} Hz arrives between ${fmt(A.min)} and ${fmt(A.max)} samples late: a spread of ${fmt(A.spread)}, inside the ${fmt(C.win, 1)}-sample tolerance. The lowest gain in the band is still ${pct1(C.minGain)}, and the test page prints clean. The price: ${hz(C.lo)} Hz now arrives ${fmt(after)} samples late instead of ${fmt(before)}.`;
       }
       const radii = C.solutions.map(([r]) => r), angles = C.solutions.map(([, x]) => x);
       const rmin = Math.min(...radii), rmax = Math.max(...radii), amin = Math.min(...angles), amax = Math.max(...angles);
@@ -382,7 +382,7 @@
       const A = analyze(C, state.on, state.r, state.a);
       const msg = feedback();
       $('a2-result').textContent = `${hz(C.lo)} to ${hz(C.hi)} Hz · lowest gain ${pct1(C.minGain)} · group delay ${fmt(A.min)} to ${fmt(A.max)} samples · spread `;
-      const sp = document.createElement('span'); sp.className = state.solved ? '' : 'changed'; sp.textContent = `${fmt(A.spread)} samples (window ${fmt(C.win, 1)})`; $('a2-result').append(sp);
+      const sp = document.createElement('span'); sp.className = state.solved ? '' : 'changed'; sp.textContent = `${fmt(A.spread)} samples (tolerance ${fmt(C.win, 1)})`; $('a2-result').append(sp);
       $('a2-why').textContent = msg;
       if (state.on) { let lo = Infinity, hi = 0; for (let f = 0; f <= 4000; f += 20) { const g = apGain(state.r, state.a, f); lo = Math.min(lo, g); hi = Math.max(hi, g); } K.meter($('a2-meter'), lo, { max: 1, text: hi - lo < 5e-4 ? '100.0%, every tone' : `${pct1(lo)} to ${pct1(hi)}` }); }
       else K.meter($('a2-meter'), 0, { max: 1, text: 'all-pass off' });
@@ -395,7 +395,7 @@
       $('a2-page-cap').textContent = garble ? 'The far-end fax’s test page: garbled, because late bursts overlap their neighbors.' : 'The far-end fax’s test page: clean.';
       $('a2-page').setAttribute('aria-label', garble ? 'The test page, garbled.' : 'The test page, printed clean.');
       $('a2-another').hidden = !state.solved;
-      $('a2-stage').setAttribute('aria-label', `All-pass ${state.on ? `pole at radius ${fmt(state.r)} and ${hz(state.a)} Hz` : 'off'}. The line's group delay across ${hz(C.lo)} to ${hz(C.hi)} Hz spreads ${fmt(A.spread)} samples against a ${fmt(C.win, 1)}-sample window.`);
+      $('a2-stage').setAttribute('aria-label', `All-pass ${state.on ? `pole at radius ${fmt(state.r)} and ${hz(state.a)} Hz` : 'off'}. The line's group delay across ${hz(C.lo)} to ${hz(C.hi)} Hz spreads ${fmt(A.spread)} samples against a ${fmt(C.win, 1)}-sample tolerance.`);
       stage.redraw();
       if (audio.playing) audio.refresh();
       $('a2-now').textContent = nowText();
@@ -426,7 +426,7 @@
           yes: 'That all-pass was tuned for a band starting at 1,000 Hz. How much waiting does it give 800 Hz, 400 Hz below its pole?',
           worse: 'Not that bad. Its bump still sits inside the band, well below the late top, so it evens out part of the notch’s spread.',
         },
-        explain: 'With that pole, 800 Hz arrives 3.75 samples late and 1,800 Hz 5.67: a spread of 1.92, past the 1.5-sample window. This fax’s band reaches lower, so the bump has to move. Find where: the all-pass is yours.',
+        explain: 'With that pole, 800 Hz arrives 3.75 samples late and 1,800 Hz 5.67: a spread of 1.92, past the 1.5-sample tolerance. This fax’s band reaches lower, so the bump has to move. Find where: the all-pass is yours.',
         onSolved: () => { state.unlocked = true; render(); }, focusAfter: () => $('a2-on'),
       });
     }

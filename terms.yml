@@ -220,6 +220,7 @@ band:
   kind: idea
   lesson: 3
   not: ["phone band", "voice band", "transition band"]
+  only: ["3"]
   tip: "A stretch of neighboring tones looked after by one boost knob, named by the tone at its middle. Between two middles, the boost slides from one knob’s value to the next."
 boost:
   also: [boosts, boosted, boosting]
@@ -985,7 +986,7 @@ window:
   also: [windows]
   kind: idea
   lesson: 10
-  tip: "The list of weights you multiply the ideal coefficients by to keep a finite piece of them."
+  tip: "A list of weights that you multiply another list by to keep a piece of it: a filter’s coefficients in lesson 10, a block of samples in lesson 14."
 taper:
   also: [tapers, tapered]
   kind: idea
@@ -997,7 +998,7 @@ transition band:
   tip: "The slope of a filter. It starts where the gain first strays more than 1% from whole, and ends where it drops below 1% and stays there."
 voice band:
   kind: line
-  lesson: 10
+  lesson: 4
   tip: "0 to 3,400 Hz, what a phone line promises to carry."
 "formula 240":
   tex: h[m] = \text{average of } \big(\text{gain} \times \cos(m \times \text{turn})\big)

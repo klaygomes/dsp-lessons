@@ -440,6 +440,8 @@ It could, and many phones do that. It’s called [automatic gain control](https:
 Inside the line, you can. Many audio programs calculate with floating-point numbers for exactly this reason. But at the end there’s always a chip or a loudspeaker that can’t go any further. You only move the edge, and somebody still has to look after it.
 :::
 
+## Recap
+
 ::: recap
 - A **signal** is a list of numbers, one per moment. Each of them is a **sample**, and your line takes 8,000 per second.
 - A **system** is a rule: a signal goes in, and a signal comes out.
