@@ -948,7 +948,7 @@ BANDS = [<span class="c-number">500</span>, <span class="c-number">1000</span>, 
 <p>So how long is the sum? No ruler needed. Split every arrow into two moves: how far it goes right, and how far it goes down. It’s the dot’s left-right and up-down again. An arrow of length 0.70 pointing 45° clockwise goes <code class="math"><span>0.70 × cos 45°</span> = <span>0.495</span></code> to the right, and <code class="math"><span>0.70 × sin 45°</span> = <span>0.495</span></code> down.</p>
 <div class="table"><table class="alt worked"><thead><tr><th scope="col">arrow</th><th scope="col">right</th><th scope="col">down</th></tr></thead><tbody><tr><td>0.15 at 0°</td><td>0.150</td><td>0.000</td></tr><tr><td>0.70 at 45°</td><td>0.495</td><td>0.495</td></tr><tr><td>0.15 at 90°</td><td>0.000</td><td>0.150</td></tr><tr><td>the sum</td><td>0.645</td><td>0.645</td></tr></tbody></table></div>
 <p>Add up each column, and Pythagoras does the rest: the length is <code class="math"><span>√(0.645² + 0.645²)</span> = <span>0.912</span></code>. That’s the gain at 1,000 Hz. The end point is as far down as it is right, so it sits 45° clockwise: that’s the phase. (When the two differ, in Python, <code>degrees(atan2(down, right))</code> gives you the angle, clockwise. Both live in <code>math</code>, and <code>atan2</code> alone answers in another unit.)</p>
-<p>Past a quarter turn, the cosine or the sine turns negative all by itself, and that means left or up. And a weight below zero flips its arrow right around, so both of its moves change sign. Had the last weight been −0.15, that arrow would point up, and the sum would go only <code class="math"><span>0.495 − 0.150</span> = <span>0.345</span></code> down.</p>
+<p>Past a quarter turn, the cosine turns negative all by itself, and past half a turn it’s the sine’s turn. That means left, or up. And a weight below zero flips its arrow right around, so both of its moves change sign. Had the last weight been −0.15, that arrow would point up, and the sum would go only <code class="math"><span>0.495 − 0.150</span> = <span>0.345</span></code> down.</p>
 <p>And every number you needed came from the click. So <strong>one click gives you the gain and phase of every tone</strong>, with no test tones at all (as long as the click’s answer comes to an end, as this one does).</p>
 <p>For the <span class="term term-line" tabindex="0" data-term="east route" data-label="On your phone line" data-tip="The new route with the old smoothing circuit: a click comes back as 0.15, 0.70, 0.15.">east route</span> you hardly even need to draw them. The two small arrows sit at the same angle on either side of the big one: one a turn ahead of it, one a turn behind. Their sideways parts cancel. What’s left points along the big arrow, and each gives 0.15 × cos of the turn. So for every tone,</p>
 <div class="k-reader" data-reader>
@@ -1202,7 +1202,7 @@ gain = <span class="c-call">route</span>(tone, <span class="c-number">4</span>) 
 <p>Follows <cite>Discrete-Time Signal Processing</cite> by Oppenheim and Schafer (1989), in our own words.</p>
 <ul><li><a href="https://github.com/klaygomes/dsp-lessons">Source on GitHub</a></li><li><a href="../../credits.html">Credits and license</a></li></ul>
 </footer>
-<script src="../../site/site.js?v=41d7cc6ce8" defer></script>
+<script src="../../site/site.js?v=a4a64bc4a1" defer></script>
 <script src="../../site/python.js?v=8180141d50" defer></script>
 
 

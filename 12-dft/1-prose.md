@@ -391,7 +391,7 @@ Every one halves, own bins and spill alike, because the walk’s steps are all h
 :::
 
 ::: fold Bin 20 reads 90%. Is the tone at 780.5 Hz?
-Not necessarily. The DFT never says where a tone is, only how well the recording matches wheels fixed in advance. A 770 Hz tone matches bin 20’s, at 780.5 Hz, at 90%, and bin 19’s at 32%.
+Not necessarily. The DFT never says where a tone is, only how well the recording matches wheels fixed in advance. A 770 Hz tone matches bin 20’s, at 780.5 Hz, at 89%, and bin 19’s at 32%.
 :::
 
 ## Can you spot the bug?
@@ -428,11 +428,12 @@ The whole method:
 
 ```
 function decode(block):
-    full = length(block) / 2
+    N = length(block)
+    full = N / 2
     for each of the 8 keypad tones:
         k = round(tone * N / 8000)
         share = match(block, k) / full
-    if one row and one column share > 0.25:
+    if exactly one row and exactly one column share > 0.25:
         return the key where they cross
     return no key
 ```

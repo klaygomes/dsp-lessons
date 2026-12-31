@@ -263,7 +263,7 @@ So how long is the sum? No ruler needed. Split every arrow into two moves: how f
 
 Add up each column, and Pythagoras does the rest: the length is √(0.645² + 0.645²) = 0.912. That’s the gain at 1,000 Hz. The end point is as far down as it is right, so it sits 45° clockwise: that’s the phase. (When the two differ, in Python, `degrees(atan2(down, right))` gives you the angle, clockwise. Both live in `math`, and `atan2` alone answers in another unit.)
 
-Past a quarter turn, the cosine or the sine turns negative all by itself, and that means left or up. And a weight below zero flips its arrow right around, so both of its moves change sign. Had the last weight been −0.15, that arrow would point up, and the sum would go only 0.495 − 0.150 = 0.345 down.
+Past a quarter turn, the cosine turns negative all by itself, and past half a turn it’s the sine’s turn. That means left, or up. And a weight below zero flips its arrow right around, so both of its moves change sign. Had the last weight been −0.15, that arrow would point up, and the sum would go only 0.495 − 0.150 = 0.345 down.
 
 And every number you needed came from the click. So **one click gives you the gain and phase of every tone**, with no test tones at all (as long as the click’s answer comes to an end, as this one does).
 

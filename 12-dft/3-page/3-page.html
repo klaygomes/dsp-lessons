@@ -1026,7 +1026,7 @@ X = <span class="c-number">0</span>
 </div></details>
 <details class="k-fold" id="fold-bin-20-reads-90-is-the-tone-at-780-5-hz"><summary>Bin 20 reads 90%. Is the tone at 780.5 Hz?</summary>
 <div class="k-fold-body">
-<p>Not necessarily. The <span class="term term-idea" tabindex="0" data-term="DFT" data-label="Good to know" data-tip="The list of where the N walks end, one arrow X[k] for each bin. Each arrow’s length is that bin’s match.">DFT</span> never says where a <span class="term term-idea" tabindex="0" data-term="tone" data-label="Good to know" data-tip="A steady wave that repeats at a fixed rate, like a tuning fork. The simplest sound there is.">tone</span> is, only how well the recording matches wheels fixed in advance. A 770 Hz tone matches bin 20’s, at 780.5 Hz, at 90%, and bin 19’s at 32%.</p>
+<p>Not necessarily. The <span class="term term-idea" tabindex="0" data-term="DFT" data-label="Good to know" data-tip="The list of where the N walks end, one arrow X[k] for each bin. Each arrow’s length is that bin’s match.">DFT</span> never says where a <span class="term term-idea" tabindex="0" data-term="tone" data-label="Good to know" data-tip="A steady wave that repeats at a fixed rate, like a tuning fork. The simplest sound there is.">tone</span> is, only how well the recording matches wheels fixed in advance. A 770 Hz tone matches bin 20’s, at 780.5 Hz, at 89%, and bin 19’s at 32%.</p>
 </div></details>
 </section>
 <section id="can-you-spot-the-bug">
@@ -1054,11 +1054,12 @@ X = <span class="c-number">0</span>
 <div class="k-fold-body">
 <p>The whole method:</p>
 <pre class="code"><code>function decode(block):
-    full = length(block) / <span class="c-number">2</span>
+    N = length(block)
+    full = N / <span class="c-number">2</span>
     <span class="c-keyword">for</span> <span class="c-keyword">each</span> of the <span class="c-number">8</span> keypad tones:
         k = round(tone * N / <span class="c-number">8000</span>)
         share = match(block, k) / full
-    <span class="c-keyword">if</span> one row <span class="c-keyword">and</span> one column share &gt; <span class="c-number">0.25</span>:
+    <span class="c-keyword">if</span> exactly one row <span class="c-keyword">and</span> exactly one column share &gt; <span class="c-number">0.25</span>:
         <span class="c-keyword">return</span> the key where they cross
     <span class="c-keyword">return</span> no key</code></pre>
 <p>One bin costs two multiplications per sample. How many is a block of 205 samples, with eight bins? When you’ve counted, extend your decoder to say how sure it is, and feed it two keys pressed at once.</p>
@@ -1085,7 +1086,7 @@ X = <span class="c-number">0</span>
 <p>Follows <cite>Discrete-Time Signal Processing</cite> by Oppenheim and Schafer (1989), in our own words.</p>
 <ul><li><a href="https://github.com/klaygomes/dsp-lessons">Source on GitHub</a></li><li><a href="../../credits.html">Credits and license</a></li></ul>
 </footer>
-<script src="../../site/site.js?v=41d7cc6ce8" defer></script>
+<script src="../../site/site.js?v=a4a64bc4a1" defer></script>
 <script src="../../site/python.js?v=8180141d50" defer></script>
 
 

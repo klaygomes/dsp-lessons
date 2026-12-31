@@ -560,7 +560,7 @@ It prints reasonable-looking values like 2.859375, but the chip can’t store th
 
 **The file.** Compare yours with the finished one. It hands the chip three short rules and a volume factor where the start file hands it one long rule.
 
-**The third one.** This chip stores every number of a rule, the 1s too, and at 1/128 a 1 would be 128 steps, one more than it has. So it takes 1/64. Folding the volume factor in would bring every number below 1, but then the rounded zeros miss the outer whines, which come out at 7.4%.
+**The third one.** This chip stores every number of a rule, the 1s too, and at 1/128 a 1 would be 128 steps, one more than it has. So it takes 1/64. Folding the volume factor in would bring every number on the input side below 1, but then the rounded zeros miss the outer whines, which come out at 7.4%.
 :::
 
 ::: fold Build it: a chip of your own

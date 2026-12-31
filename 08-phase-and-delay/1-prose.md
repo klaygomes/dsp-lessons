@@ -313,7 +313,7 @@ A real tone is two arrows, the top one and its mirror below, so the pole gets a 
 
 A filter that passes every tone at 100% and changes only its phase is called an **all-pass**. Each of its poles sits inside the unit circle, with a zero on the same line from the center, at one over the pole’s radius, outside.
 
-Lesson 6 multiplied out a pair of zeros on the circle. Pull the pair to radius r, and the same multiplying gives \(1 - 2r\cos\theta\, z^{-1} + r^2 z^{-2}\), which turns into a program. With 0.65 × 0.65 = 0.4225 and 2 × 0.65 × cos 54° = 0.764:
+Lesson 6 multiplied out a pair of zeros on the circle. Pull the pair to radius r, and the same multiplying gives \(1 - 2r\cos\theta\, z^{-1} + r^2 z^{-2}\). The poles, at radius 0.65, give the bottom of the all-pass’s H(z): \(1 - 0.764\, z^{-1} + 0.4225\, z^{-2}\), because 2 × 0.65 × cos 54° = 0.764 and 0.65 × 0.65 = 0.4225. The zeros, at radius 1.54, give the top in the same way: \(1 - 1.81\, z^{-1} + 2.37\, z^{-2}\). Multiply that top by 0.4225, so that 0 Hz stays at 100%, and it becomes \(0.4225 - 0.764\, z^{-1} + z^{-2}\). Together they turn into a program:
 
 ```
 output[n] = 0.4225 × input[n]
