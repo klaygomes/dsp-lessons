@@ -954,3 +954,70 @@ cascade:
   lesson: 9
   only: ["9"]
   tip: "The pole radius read off the stored 61."
+low-pass:
+  kind: idea
+  lesson: 10
+  tip: "A filter that passes low tones and removes high ones."
+ideal low-pass:
+  kind: idea
+  lesson: 10
+  tip: "A low-pass with a gain of exactly 1 below the cutoff and exactly 0 above it."
+FIR filter:
+  also: [FIR filters, FIR]
+  kind: idea
+  lesson: 10
+  tip: "A filter with no feedback: its coefficient list is its impulse response, and then it stops."
+truncation:
+  kind: idea
+  lesson: 10
+  tip: "Keeping only part of a filter’s coefficient list and setting the rest to zero."
+Gibbs phenomenon:
+  kind: idea
+  lesson: 10
+  tip: "A cut-short sum of wiggles overshoots a cliff by about 9% of its height, however many you keep."
+decibels:
+  also: [decibel, dB]
+  kind: idea
+  lesson: 10
+  tip: "20 × log10 of a gain: 10% is −20 dB, 1% is −40 dB."
+window:
+  also: [windows]
+  kind: idea
+  lesson: 10
+  tip: "The list of weights you multiply the ideal coefficients by to keep a finite piece of them."
+taper:
+  also: [tapers, tapered]
+  kind: idea
+  lesson: 10
+  tip: "A window whose weights fade smoothly toward the ends instead of stopping dead."
+side lobe:
+  also: [side lobes]
+  kind: idea
+  lesson: 10
+  tip: "One of the smaller humps on each side of a window response’s tall central hump."
+transition band:
+  kind: idea
+  lesson: 10
+  tip: "The stretch between the last tone a filter passes within 1% and the first it removes to below 1%."
+voice band:
+  kind: line
+  lesson: 10
+  tip: "0 to 3,400 Hz, what a phone line promises to carry."
+"formula 240":
+  tex: h[m] = \text{average of } \big(\text{gain} \times \cos(m \times \text{turn})\big)
+  kind: symbol
+  lesson: 10
+  only: ["10"]
+  tip: "Coefficient m is the wanted gain times wiggle m, averaged over all the tones."
+"formula 241":
+  tex: 2\,h[m]\cos(m \times \text{turn})
+  kind: symbol
+  lesson: 10
+  only: ["10"]
+  tip: "What one pair of equal coefficients adds to the gain at a tone."
+"formula 242":
+  tex: \text{dB} = 20 \log_{10}(\text{gain})
+  kind: symbol
+  lesson: 10
+  only: ["10"]
+  tip: "A gain in decibels: every factor of ten is 20 dB."

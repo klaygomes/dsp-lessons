@@ -143,3 +143,16 @@
       where: "Give every pair its own room"
     - goal: "Make a cascade on the chip remove a hopping whine and keep the voice"
       where: "Put the cascade on the chip"
+10-fir-windows:
+  subject: "How to design an FIR low-pass by cutting the ideal list with a window, and why a plain cut rings"
+  goals:
+    - goal: "Say why the ideal low-pass can't be built, and work out what cutting its list short does to a tone"
+      where: "Cutting it short"
+    - goal: "Get the ideal coefficients by averaging the wanted gain against each wiggle"
+      where: "Where the coefficients come from"
+    - goal: "Explain the 9% overshoot as the side lobes left out past the cliff"
+      where: "The cut has sharp edges"
+    - goal: "Write a filter's job from where tones land after downsampling"
+      where: "Where the slope is allowed to live"
+    - goal: "Choose a window for the ripple and a length for the slope"
+      where: "Build a filter with no ghost"
