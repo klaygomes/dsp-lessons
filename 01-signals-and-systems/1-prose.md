@@ -175,7 +175,7 @@ Does the booster keep this promise? Give it 0.2, and it writes 0.8. Double that 
 
 **The second promise is about waiting.** Send the same thing later, and the same thing comes out, just as much later. A system like that is called **time-invariant**: its rule works the same at every moment. If x[n] gives y[n], then for any whole number \(n_0\):
 
-\[ x[n - n_0] \;\to\; y[n - n_0] \]
+\[ x[n - n_0] \to y[n - n_0] \]
 
 Say \(n_0\) is 3. Then everything goes in three samples later, and comes out three samples later. (It may be negative, too. Then everything happens earlier.) The booster does this well. It treats sample 5 exactly like sample 5,000.
 

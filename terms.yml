@@ -79,3 +79,39 @@ LTI:
   kind: symbol
   lesson: 1
   tip: "“n zero”: how many samples later something happens. Negative means earlier."
+"formula 1":
+  tex: T\{a\,x_1[n] + b\,x_2[n]\} = a\,T\{x_1[n]\} + b\,T\{x_2[n]\}
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "The promise about adding. Scale and add first and then use the system, or use the system first and then scale and add: it’s the same."
+"formula 2":
+  tex: x[n - n_0] \to y[n - n_0]
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "The promise about waiting. The input comes n₀ samples later, and so does the output. Nothing else changes."
+"formula 3":
+  tex: x[n] = \cos(\omega_0 n)
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "A tone of size 1. Its angle grows by ω₀ with every sample."
+"formula 4":
+  tex: y[n] = A\cos(\omega_0 n + \varphi)
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "A tone of the same pitch, with size A, that starts at the angle φ."
+"formula 5":
+  tex: x[n+1] + x[n-1] = c\,x[n].
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "The neighbor rule: the sample after plus the sample before is c times the one in the middle."
+"formula 6":
+  tex: y[n+1] + y[n-1] = c\,y[n].
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "The same neighbor rule, now for the output."
