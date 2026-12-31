@@ -201,7 +201,7 @@
       if (Math.abs(r - 0.9) < 1e-9) return 'This is what’s running on your line: 43.7 samples, 5.5 ms, about 11 swings of 2,000 Hz. That’s your tink, measured.';
       if (r < 0.98 - 1e-9) return `Closer to the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms, about ${swings} swings. It’s getting comfortable.`;
       if (Math.abs(r - 0.98) < 1e-9) return 'Lesson 6’s free upgrade: 228 samples, 28.5 ms, about 57 swings. Far longer than your tink, after every click.';
-      if (r < 0.995 - 1e-9) return `Nearly on the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms. The clock man would bill you by the hour.`;
+      if (r < 0.995 - 1e-9) return `Nearly on the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms. That’s a bell, not a tink.`;
       return `The end of the slider: ${samplesText(decayN(r))} samples, ${msText(d)} ms. That’s a long time to hum one note. On the circle itself, at 1, it would never stop.`;
     }
     function pinText() {

@@ -4,15 +4,11 @@
 
 The east route sounds crisp again, and for a couple of weeks nobody complains about anything. Then comes news from a hearing clinic, which runs check-ups over your line. The patient sits at home with headphones on, the clinic plays pure test whistles, one pitch at a time, and the patient says “yes, I hear it” or “no”. This week the audiologist calls you herself, and she sounds delighted.
 
-“Wonderful results,” she says. “Every patient hears the 5,000 Hz whistle.”
+“Every patient hears the 5,000 Hz whistle,” she says. “Even Mr. Duarte, and he hasn’t heard his own doorbell in years!”
 
-“Every one?”
+That sounds a bit too good. Many people lose the high tones first as they get older, so you ask her to check. This time she gives each patient a tone generator: turn the knob until it matches what you heard. They all stop at the same place, and it isn’t 5,000. It’s **3,000 Hz.**
 
-“All of them! Even Mr. Duarte, who hasn’t heard his own doorbell in years.”
-
-That’s the trouble with good news. You ask her to check it, and this time she hands each patient a tone generator: turn the knob until it matches what you heard. Every one of them stops at the same place. Not 5,000. **3,000 Hz.**
-
-It isn’t a fuzzy 5,000, or a faint 5,000 with some crackle on it. It’s a clear, steady, completely confident 3,000. So Mr. Duarte, who may not be able to hear 5,000 Hz at all, has just passed a test on it. Your line isn’t failing quietly. It’s lying, fluently.
+It isn’t a fuzzy 5,000, or a faint 5,000 with some crackle on it. It’s a clear, steady 3,000. So Mr. Duarte, who may not be able to hear 5,000 Hz at all, has just passed a test on it. A line that drops a tone is bad enough. Yours swaps it for another one, and nobody notices.
 
 Who did it? The clinic’s whistle really is 5,000 Hz, and a meter on the generator says so. Your boost box from lesson 3 is linear and time-invariant, so once it settles it can’t turn one pitch into another. Neither can anything else on the line that keeps those two promises.
 
@@ -394,8 +390,8 @@ It prints `3000 -5000`. The second answer should be 3,000. The helper folds once
 
 ## Next on the line
 
-The filter goes in. The clinic plays 5,000 Hz, and this time nobody hears it, Mr. Duarte included. The audiologist crosses that whistle off her telephone check-up and asks him to come in and be tested face to face. No answer beats a wrong one, and this time your line had the decency to say nothing.
+The filter goes in. The clinic plays 5,000 Hz, and this time nobody hears it, Mr. Duarte included. The audiologist crosses that whistle off her telephone check-up and asks him to come in and be tested face to face. No answer is much better than a wrong one.
 
 Then the company connects your line to a new wideband line, one that runs at 16,000 samples per second and carries voices with tones up to nearly 8,000 Hz. To join the two, you have to change the sampling rate. And on the first test call, every voice that crosses over brings a ghost: a second voice above 4,000 Hz, where nobody was speaking.
 
-Nobody said that. So who did?
+Where does it come from?

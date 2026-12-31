@@ -2,9 +2,9 @@
 
 ## Did you say sixty, or fifty?
 
-A baker on your line takes an order over the phone. “Sixty rolls for Saturday,” says the voice. She writes down fifty. Saturday is not a good day for either of them.
+A baker on your line takes an order over the phone. “Sixty rolls for Saturday,” says the voice. She writes down fifty. On Saturday, ten people don’t get a roll.
 
-That ticket is only the first. The echo is gone, and you’ve barely had time to enjoy it: your company has just opened a new route to the east, through old cable and a little smoothing circuit, fitted years ago to hide the crackle of an exchange that has since retired. Calls on the east route work. Nothing drops, nothing buzzes, nothing echoes. And the complaints keep coming: “My mother sounds like she’s calling from inside a cupboard.” “It’s like talking through a wall.”
+That ticket isn’t the only one. The echo is gone, but your company has just opened a new route to the east. It runs through old cable and a little smoothing circuit that somebody put in years ago to hide a crackle. Calls on the east route work, and there’s no buzz and no echo. Still, people complain: “My mother sounds like she’s calling from inside a cupboard.” “It’s like talking through a wall.”
 
 You play a recording, and you wince. Every word is there. But the edges are gone, as if somebody had wrapped each voice in a blanket. (Telephones are [already bad at telling an S from an F](https://en.wikipedia.org/wiki/Spelling_alphabet), because they drop the highest sounds. This route is taking more.)
 
@@ -444,6 +444,6 @@ Compare sizes, never two samples at the same n. The output is usually late.
 
 You set the east route’s knobs from your table as well, and now both routes sound crisp. The baker gets sixty when somebody orders sixty.
 
-Then a hearing clinic, which runs check-ups over your line, files a ticket. They play a pure test whistle at 5,000 Hz, and their patients report a clear, steady tone at 3,000 Hz. Not a fuzzy 5,000, not a faint 5,000. A clean, wrong 3,000.
+Then a hearing clinic, which runs check-ups over your line, files a ticket. They play a pure test whistle at 5,000 Hz, and their patients report a clear, steady tone at 3,000 Hz. It isn’t a blurry 5,000. It’s simply a different tone.
 
 Your wheels stopped at 4,000 Hz, where the dot turns half a turn per sample. What happens to a dot that wants to turn further than that?

@@ -5,7 +5,7 @@ Every point of the first version, and where it went.
 | Old section | Point | Status | Where, or why |
 |---|---|---|---|
 | Opening | Tink gone (ring under 1% inside four milliseconds), notch at 0.85, the rule, 0.7225 and 0.861 | kept | Seventeen slips and one word |
-| Opening | Business customer’s fax fails; band 1,000 to 1,800 Hz; gains 98.7%, 93%, 70% | kept | Same, now a notary with seventeen numbered slips |
+| Opening | Business customer’s fax fails; band 1,000 to 1,800 Hz; gains 98.7%, 93%, 70% | kept | Same, now a notary’s office with seventeen failed tries |
 | Opening | Manual’s 1.5-sample window (0.19 ms), bursts, recording, the smear; smear figure | kept | Same; “burst” and “window” are defined here |
 | Opening | Lesson 3’s two things; only the sizes were checked | kept | Same |
 | Phase on the wheel | Turn per sample, gain, phase, wheel figure, phase ÷ turn, 90° examples | kept | Ask the wheel what time it is |

@@ -1,10 +1,10 @@
 # The Fax That Smears
 
-## Seventeen slips and one word
+## A fax that never gets through
 
-The woman at the notary’s office has pressed Send seventeen times. Seventeen times her fax machine has whistled, warbled and printed a little slip that says ERROR. She has kept all seventeen. She has numbered them. “Page one of one,” she reads to you, from slip number twelve. “Result: failed.”
+The *tink* is fixed, and the next ticket is about a fax machine. A notary’s office has been trying to send one page all morning. They’ve tried seventeen times, and every time the machine prints a slip that says ERROR.
 
-This is the customer who turned up just as your ring got short. Your tink is gone: the notch’s poles sit at radius 0.85 now, and the ring after every click is under 1% inside four milliseconds. And you’ve already done the obvious thing, which is to check that her fax’s tones get through. Its modem talks between 1,000 and 1,800 Hz, safely below your notch at 2,000. You sent them one by one, and they all arrive: 1,000 Hz at 98.7% of its size, 1,500 Hz at 93%, and even 1,800 Hz, the one nearest the notch, at 70%. A fax machine doesn’t mind 70%. Nothing is too quiet.
+Your first thought is probably the notch again. You moved its poles in to 0.85, so it’s wider than it was. Maybe it removes some of the tones the fax needs? They lie between 1,000 and 1,800 Hz, so you send them through one by one. They all arrive: 1,000 Hz at 98.7% of its size, 1,500 Hz at 93%, and even 1,800 Hz, the one closest to the notch, at 70%. That’s plenty for a fax machine, so the sizes aren’t the problem.
 
 Here’s the rule that’s running on your line, the one with the pole radius at 0.85:
 
@@ -16,13 +16,13 @@ output[n] =
 
 (0.7225 is 0.85 × 0.85, and 0.861 is (1 + 0.7225) ÷ 2, which keeps 0 Hz at 100%.)
 
-So you open the fax’s manual, and one line jumps out. The fax sends its page as short **bursts** of tone, one after another, and it needs every tone in its band to arrive **within 1.5 samples of every other**. That’s about 0.19 milliseconds. The gap between the latest tone and the earliest one we’ll call the **spread**, and the 1.5 samples that the fax allows is its **window**.
+What else does a fax need? The manual tells you. It sends its page as short **bursts** of tone, one after another, and it needs every tone in its band to arrive **within 1.5 samples of every other**. That’s about 0.19 milliseconds. The gap between the latest tone and the earliest one we’ll call the **spread**, and the 1.5 samples that the fax allows is its **window**.
 
-Then you record what comes out at the far end. The bursts went in crisp and back to back. The ones near the bottom of the band come out almost on time. The ones near the top come out late, with their tails lying across the next burst. Where two overlap, the receiving machine can’t tell where one ends and the next begins. That’s **the smear**.
+So you record what comes out at the far end. The bursts went in one right after the other, without touching. The ones near the bottom of the band come out almost on time. The ones near the top come out late, with their tails lying across the next burst. Where two overlap, the receiving machine can’t tell where one ends and the next begins. That’s **the smear**.
 
 [[diagram:smear]]
 
-Lesson 3 told you that a linear, time-invariant line does two things to each tone: it scales it, and it delays it. It even muttered that a route delaying some tones more than others would be another story. Welcome to the other story. You checked the sizes. Nobody has checked the clocks.
+Lesson 3 told you that a linear, time-invariant line does two things to each tone: it scales it, and it delays it. You’ve checked the sizes. Now it’s time to check the delays.
 
 ## Ask the wheel what time it is
 
@@ -228,7 +228,7 @@ Now here’s your notch across the fax’s band, with the sizes beside the delay
 | gain | 98.7% | 97.2% | 93.2% | 86.8% | 70.1% |
 | group delay, samples | 0.31 | 0.49 | 0.96 | 1.65 | 3.24 |
 
-Measured finely across the whole band, the earliest and latest tones are 2.92 samples apart, 0.37 milliseconds. The window is 1.5. That’s what all seventeen slips were trying to say.
+Measured finely across the whole band, the earliest and latest tones are 2.92 samples apart, 0.37 milliseconds. The window is 1.5. That’s why the page never got through.
 
 ## Same delay for everybody, at a price
 
@@ -386,7 +386,7 @@ So here’s the whole line, notch then all-pass:
 
 [[diagram:delay-fix]]
 
-Every tone from 1,000 to 1,800 Hz now arrives between 4.72 samples late (near 1,600 Hz) and 5.67 (at 1,800 Hz). That’s a spread of 0.95, inside the window, and not one size has changed. You add the five new lines of code. The notary presses Send. Slip number eighteen says **OK**, and she frames it.
+Every tone from 1,000 to 1,800 Hz now arrives between 4.72 samples late (near 1,600 Hz) and 5.67 (at 1,800 Hz). That’s a spread of 0.95, inside the window, and not one size has changed. You add the five new lines of code. The notary’s office tries once more. This time the slip says **OK**.
 
 The price is in the last column. Everything now arrives about five samples late, where the low tones used to be nearly on time. You didn’t take away the notch’s extra delay. You gave everybody else the same.
 
@@ -560,6 +560,6 @@ That’s 66 radii × 201 angles × 81 tones, about a million delays. For `allpas
 
 The notary’s fax goes through, and so does the print shop’s. The company is so pleased that it orders ten thousand cheap 8-bit chips to run your filters in every exchange.
 
-Meanwhile the whine is back, and it has learned a trick: it hops between 1,900, 2,000 and 2,100 Hz. Your team builds three narrow notches, one for each, and multiplies them into a single tidy rule. On the laptop it’s flawless.
+The filters have a new job, too. The whine is back, and now it moves between 1,900, 2,000 and 2,100 Hz, depending on how warm the clock chip gets. Your team builds three narrow notches, one for each pitch, and multiplies them into a single rule. On your laptop it works perfectly.
 
-On the 8-bit chip, the same rule hums. The hum gets louder, and louder, until there’s nothing on the line but noise. Same rule, same numbers. Or are they?
+On the 8-bit chip, that same rule starts to hum, and the hum grows until you can’t hear anything else. How can the same rule behave so differently on another machine?

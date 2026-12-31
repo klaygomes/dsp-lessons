@@ -19,7 +19,7 @@ It should feel like the sibling of the STM32 course (https://www.estacouveflor.c
 | "Two of the classes on offer are new." | "There are two newcomers on the menu, and one of them is a trap." |
 
 - Say "you", "we", and "let's". Use contractions. Mix long and short sentences.
-- Open with something that happens: a complaint, a graph that looks too good, a manager in the door. Never describe the lesson.
+- Open with the problem, told to the reader: what they hear on their line, and why it’s odd. Never describe the lesson, and never open with a character sketch (see “Talk, don’t perform”).
 - Surprise first, explanation second. Let the reader guess wrong for a moment, without making fun of them.
 - Admit what's strange or ugly. Before a long proof, say why it's worth it and what the trick is.
 - Jokes come from the subject (the boss who sounds like a kazoo, the chip that never tells anybody). One is enough, and never the same one twice in a lesson.
@@ -49,6 +49,27 @@ The owner's own words: "don't forget the playfulness, the adaptation must be fun
 - The middle and the end are as lively as the beginning. That's where lessons usually turn into lectures, folds included.
 - After a correction, read the passage again. A fix that's right but dry gets told once more, with the joke back in and the condition still there.
 - Fun never means forced: no puns for their own sake, no exclamation mark as a joke, no wink at the reader every second line, nothing that makes the math less exact.
+
+## Talk, don’t perform
+
+The owner called this opening robotic and terrible:
+
+> “Your telephone strikes one,” says the man, before you’ve even said hello. He repairs chiming clocks for a living, and he knows a strike when he hears one. “Every call. It’s a quarter past three over here, and it struck one.” He isn’t the only one.
+
+A stranger with a cute job says something quotable, short sentences line up for applause, and the problem has to wait. This is what it became:
+
+> The whine on line two is gone, and you could call it a day. But now there’s a small *tink* at the start of every call, as if somebody had tapped a glass. It’s so faint that most people would never mention it. Then one customer does, and once you’ve heard it, you can’t stop hearing it.
+
+| Performing | Talking |
+|---|---|
+| A quirky customer who exists for one joke (the clock repairer, the piano tuner with a punchline) | You, your line, and what’s wrong with it. A customer appears when they know something you need |
+| Quotes nobody would say on the phone | What people really say, or no quote |
+| “Not 5,000. **3,000.**” “She has kept all seventeen. She has numbered them.” | One sentence with a “but” or a “because” in it |
+| “It’s lying, fluently.” “caught in the act” | What happened, and why it matters |
+| “Read that again.” “Welcome to the other story.” | The reader’s own reaction: “Wait, 2,000 Hz?” |
+| Every paragraph ends on a punchline | Most paragraphs end by leading into the next |
+
+Read it aloud to an imagined friend. If you’d feel silly saying it, rewrite it.
 
 ## Make the hard parts easy to enter
 
@@ -129,7 +150,7 @@ An idea that no lesson explains gets its real name and a link that somebody open
 
 As in the STM32 course, and added by the build:
 
-- The first paragraph is the lead, in larger type. It has to work on its own: a scene, not an introduction.
+- The first paragraph is the lead, in larger type. It has to work on its own: the problem, in plain words.
 - After the lead come the files.
 - After the last section come the cards for the previous and the next lesson, with the lessons' own titles.
 - The purple footer says what the course follows, and links to the source and to `credits.html`. A lesson adds nothing there: `shell.html` ends with an empty `<footer></footer>`. Who made what goes into `_kit/credits.py` and `NOTICE`.

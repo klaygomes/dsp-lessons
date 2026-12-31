@@ -1,10 +1,10 @@
 # The Bell After the Click
 
-## Your telephone strikes one
+## A tink on every call
 
-“Your telephone strikes one,” says the man, before you’ve even said hello. He repairs chiming clocks for a living, and he knows a strike when he hears one. “Every call. It’s a quarter past three over here, and it struck one.” He isn’t the only one. The new tickets say a little *tink*, like somebody tapping a tiny bell, very faint, right at the start of every call.
+The whine on line two is gone, and you could call it a day. But now there’s a small *tink* at the start of every call, as if somebody had tapped a glass. It’s so faint that most people would never mention it. Then one customer does, and once you’ve heard it, you can’t stop hearing it.
 
-You were hoping for a quiet week. The notch went live, the whine at 2,000 Hz is gone, and the voice is crisp. Here’s the rule that’s running, the one you shipped:
+Let’s think about what could have changed. Only one thing: the notch filter you put in to remove that whine. Here’s the rule, exactly as it’s running now:
 
 ```
 out[n] = 0.905 * (x[n] + x[n - 2])
@@ -13,19 +13,19 @@ out[n] = 0.905 * (x[n] + x[n - 2])
 
 A zero pair sits on the whine, at the top of the unit circle, and a pole pair sits right beside it at radius 0.9.
 
-So you record a call as it connects. Every call on your line starts with a click: a relay closes, and for one sample the line jumps and drops back. A click has a little of every tone in it, all in equal amounts. Once it’s over, there should be nothing left to hear.
+To find out where the *tink* comes from, you record a call as it connects. Every call on your line starts with a click: a relay closes, and for one sample the line jumps and drops back. A click has a little of every tone in it, all in equal amounts. Once it’s over, there should be nothing left to hear.
 
-You have the frequency meter from lesson 5. There it measured steady tones. Today you let it listen to one short moment, what comes out just *after* the click.
+The frequency meter from lesson 5 can check that. Back then it measured steady tones. This time you let it listen only to what comes out just *after* the click.
 
 [[diagram:meter]]
 
-Not nothing. A sharp spike at exactly 2,000 Hz, on a low floor. Something is left sounding after the click, the little bell in the tickets, and from here on we’ll call that leftover sound the **ring**.
+But there is something: a sharp spike at exactly 2,000 Hz, on a low floor. A sound goes on after the click is over, and that’s your *tink*. From here on we’ll call this leftover sound the **ring**.
 
-Read that again. The filter whose entire job is to remove 2,000 Hz is **making** a 2,000 Hz sound. It looks like the most embarrassing kind of bug, the one where the code does the opposite of its name. It isn’t one. By the end of today you’ll know why a notch this narrow can’t live without that leftover, and you’ll get to choose how long it lasts.
+Wait, 2,000 Hz? That’s the one tone your filter is there to remove, and now the filter is **making** it. You’d expect to find a mistake in the code, but there isn’t one. By the end of this lesson you’ll know why a notch this narrow always leaves a ring behind, and you’ll get to choose how long it lasts.
 
 ## One click, sample by sample
 
-The clock man can’t help you with the code, but lesson 2 can. Send one click through the notch, a single sample of 1 and then zeros, and write down everything that comes back: the impulse response.
+Lesson 2 showed you how to question a filter: send one click through the notch, a single sample of 1 and then zeros, and write down everything that comes back: the impulse response.
 
 Each output is 0.905 times the input now plus the input two samples ago, minus 0.81 times the output two samples ago. Before the click there’s silence, and the filter starts at rest.
 
@@ -48,7 +48,7 @@ Here are the first samples. The odd ones never get anything, so they’re all 0,
 | 10 | 0 | 0.074 | 0.074 |
 :::
 
-The click is long gone, and the notch is still talking. It never quite reaches zero.
+The click is long over, and there’s still something coming out. It gets smaller and smaller, but it never quite reaches zero.
 
 [[diagram:click-ring]]
 
@@ -128,7 +128,7 @@ So a pole pair off the horizontal line, inside the circle and without zeros sitt
 
 ## How long does it ring?
 
-“Faint and short” won’t survive a meeting. How short? A ring never reaches zero on paper, so we need a finish line that everybody agrees on. The **decay time** is how long the ring takes to shrink to 1% of where it started.
+So how long does the ring last? On paper it never reaches zero, so we have to agree on when to call it over. The **decay time** is how long the ring takes to shrink to 1% of where it started.
 
 (Room acoustics people do the same with halls, only their [finish line](https://en.wikipedia.org/wiki/Reverberation) is a thousandth instead of a hundredth.)
 
@@ -158,7 +158,7 @@ Now, remember where lesson 6 left you? Poles at 0.98 looked like a free upgrade:
 | 0.98 | 228 | 28.5 |
 | 0.99 | 458 | 57.3 |
 
-So 0.98 would have turned your tink into a small dinner bell. And look at the pattern in the gap between pole and circle, 1 − r. From 0.90 to 0.95 the gap halves, from 0.10 to 0.05, and the decay time grows 2.05 times. From 0.98 to 0.99 it halves again, and the time grows 2.01 times. **Halve the gap, and the ring lasts about twice as long**, and the closer to the circle, the closer to exactly twice.
+So with 0.98, your *tink* would have become five times longer. And look at the pattern in the gap between pole and circle, 1 − r. From 0.90 to 0.95 the gap halves, from 0.10 to 0.05, and the decay time grows 2.05 times. From 0.98 to 0.99 it halves again, and the time grows 2.01 times. **Halve the gap, and the ring lasts about twice as long**, and the closer to the circle, the closer to exactly twice.
 
 [[diagram:pole-gaps]]
 
@@ -384,9 +384,9 @@ With your kind of notch, keeping 2,050 Hz at 90% takes poles at about 0.981, and
 
 ## Two requests from the support lead
 
-The support lead has been collecting tickets, and now she’s collecting demands. “Get rid of the tink. Our listening panel says that if the ring is under 1% within 4 ms, it disappears into the relay click and nobody hears a pitch. And while you’re in there, make the voice crisper: keep 1,800 Hz at 90% or more.”
+Back to the tickets. The support lead has read all of them, and she has two requests. “Get rid of the tink. Our listening panel says that if the ring is under 1% within 4 ms, it disappears into the relay click and nobody hears a pitch. And while you’re in there, make the voice crisper: keep 1,800 Hz at 90% or more.”
 
-One ring limit, one voice limit, one knob. The curve talks about bandwidth, which is measured at 71%, and her request talks about 90%. So you need one more number: how far from the whine does a tone climb back to 90%?
+So there’s one limit for the ring and one for the voice, and a single knob for both. The curve talks about bandwidth, which is measured at 71%, and her request talks about 90%. So you need one more number: how far from the whine does a tone climb back to 90%?
 
 [[diagram:ninety]]
 
@@ -499,6 +499,6 @@ The challenge: write it, run it at r = 0.9, and get 266.3 Hz. Then check it agai
 
 ## Next on the line
 
-The clock man calls back: your telephone has stopped striking one.
+With the poles at 0.85, nobody mentions the *tink* anymore.
 
-Then a business customer plugs a fax machine into your line. The fax fails. You test every tone its modem sends: all of them arrive, all of them loud enough, not one removed. And yet the crisp little bursts come out at the far end smeared into each other. Nothing is too quiet. Some of it is too **late**, and not every tone by the same amount.
+Then a customer connects a fax machine to your line, and it can’t get a single page through. You test every tone it sends, and they all arrive, loud enough. But the fax sends short bursts of tone, one right after the other, and at the far end they run into each other. It looks as if some tones take longer to get there than others. Can a filter do that?

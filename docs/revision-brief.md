@@ -12,6 +12,7 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 
 ## What readers of lesson 1 stumbled over
 
+- Robotic fun: a cute stranger, staged quotes, rows of short sentences. Read “Talk, don’t perform” in `docs/style.md` before you write the opening, and again before you hand in.
 - A definition that sat in a locked part.
 - An answer directly under its question, in the next paragraph, figure or character bubble.
 - A general claim without its condition ("the same pitch comes out" needs a system that settles). Ask of every "always" and "never": for which systems, for which inputs?

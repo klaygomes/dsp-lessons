@@ -1,14 +1,14 @@
 # Ghosts on the Wideband Line
 
-## Sing something for them, Mum
+## The second voice on the line
 
-“Don’t take my word for it,” says the voice on the phone. “Mum’s on your line. Mum, sing something for them.” Mum, delighted to be asked, sings a scale, low to high. And underneath her, thin and far off, a ghost sings it too, from high to *low*.
+On Monday you opened a bridge to another phone line. On your side there are 8,000 samples a second. The other side is a [wideband](https://en.wikipedia.org/wiki/Wideband_audio) line, whose phones take 16,000 samples a second, so they have room for every tone below 8,000 Hz. Your bridge sits in the middle and passes the calls across.
 
-The voice belongs to a customer, and the day is Tuesday. On Monday your new bridge went live. On one side of it is your line, 8,000 samples a second. On the other is a [wideband](https://en.wikipedia.org/wiki/Wideband_audio) line, whose phones take 16,000 samples a second, so they have room for every tone below 8,000 Hz. The customer is on that side, and your box sits in the middle, passing calls across.
+On Tuesday, a customer on the wideband side calls to complain. They were on the phone with their mother, who uses your line, and there was a second voice behind hers. You don’t quite believe it, so all three of you get on a call and you ask Mum to sing a scale. She starts low and goes up. And there it is, thin and far away: a ghost that sings along with her, but going *down*.
 
-You make Mum do it again. Mum goes up, the ghost goes down. Mum holds a note, and it holds a note. She has one telephone and no backing singers.
+You ask her to hold one note, and the ghost holds one, too. So it isn’t somebody else on the line. Whatever she does, it does something back.
 
-What does your bridge do to a voice on its way over? Very little, which is why nobody worried. The wideband side wants two numbers for every one you have, so the engineer before you passed each sample through and put a zero after it:
+What does your bridge do to a voice on its way over? Not much, really. The wideband side wants two numbers for every one you have, so the engineer before you passed each sample through and put a zero after it:
 
 ```
 in:   a     b     c     d
@@ -420,8 +420,8 @@ The challenge: write both, and check that they match the lazy way sample for sam
 
 ## Next on the line
 
-The bridge goes quiet above the voice, or nearly: a little ripple is still there, and nobody has complained. The ghost has left, and Mum is back to being a soloist.
+The bridge goes quiet above the voice, or nearly: a little ripple is still there, and nobody has complained. The ghost is gone, and Mum sings alone again.
 
-Then your own customers start. “There’s a thin, high whine on every call.” You put a recording on the meter: a steady tone at exactly 4,000 Hz, right on the mirror. A cheap chip somewhere down the line is adding its own tick to the samples. It never went through a microphone or a sampler, so no filter in front of the sampler will ever see it. The whine is born inside your numbers.
+Then a complaint comes from your own side: there’s a thin, high whine on every call. You put a recording on the meter: a steady tone at exactly 4,000 Hz, right on the mirror. A cheap chip somewhere down the line is adding its own tick to the samples. It never went through a microphone or a sampler, so the filter in front of the sampler can’t catch it.
 
-And before you’ve finished reading that ticket, another arrives with a second whine, at 2,000 Hz, smack in the middle of the voice. How do you pull one tone out of a list of numbers and leave everything around it alone?
+There’s a second whine, too, on line two, at 2,000 Hz. That’s right in the middle of the voice. How do you pull one tone out of a list of numbers and leave everything around it alone?

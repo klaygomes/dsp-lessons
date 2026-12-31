@@ -1,14 +1,14 @@
 # The Whine on Line Two
 
-## Somewhere between B and C
+## A note that never stops
 
-“It’s somewhere between B and C,” says the man on the phone. “Right at the top of the piano, and it never, ever stops.” He tunes pianos for a living, he’s calling over your line, and the note he can’t get out of his ear is coming from your line.
+There’s a thin, high whine on your line. It’s there while people talk, and it’s there while they don’t. One of your customers tunes pianos, so you even get to know which note it is: “Somewhere between the top B and the top C.”
 
-Your meter is less poetic. It says exactly 4,000 Hz, which is indeed [between the top B and the top C of a piano](https://en.wikipedia.org/wiki/Piano_key_frequencies). Remember the cheap chip at the end of lesson 5, ticking away at the limit? Here it is. It adds its own little tick to the samples, somewhere inside the line. No microphone ever heard it and no sampler ever picked it up, so the filter in front of the sampler can’t touch it.
+Your meter agrees. It says 4,000 Hz, which is indeed [between those two keys](https://en.wikipedia.org/wiki/Piano_key_frequencies). Remember the cheap chip at the end of lesson 5, ticking away at the limit? Here it is. It adds its own little tick to the samples, somewhere inside the line. No microphone ever heard it and no sampler ever picked it up, so the filter in front of the sampler can’t touch it.
 
-Then the tuner rings again, on the other line. “This one’s also between B and C,” he says, “only an octave lower.” That’s the second ticket: 2,000 Hz on line two, smack in the middle of the voice.
+And line two has a whine of its own, exactly one octave lower. That’s 2,000 Hz, right in the middle of the voice.
 
-Two whines, mixed into your numbers along with everything the callers say. You can’t unsolder a chip from your desk. So can a few lines of code take one tone out of a list of numbers, and leave the rest alone?
+Both whines are already mixed into your numbers, together with everything the callers say, and you can’t get at the chip itself. So can a few lines of code take one tone out of a list of numbers, and leave the rest alone?
 
 ## The laziest filter in the world
 
@@ -21,7 +21,7 @@ out[n] = (x[n] + x[n - 1]) / 2
 ```
 
 ::: guess
-The whine goes through those two lines. What’s left of it?
+The whine goes through that line. What’s left of it?
 - About half: There’s a divide by 2 in there, all right. But look at which two numbers you’re adding first.
 + Nothing at all: Yes. Every pair is one up and one down.
 - All of it, half a sample late: A slow tone does nearly that. This one is as fast as tones get.
@@ -99,7 +99,7 @@ Try it. 4,000 Hz lives *on* the zero: distance 0, nothing passes. 2,000 Hz is on
 
 Why on earth would *distance* know anything about sound? It’s a fair thing to be suspicious of, and you’ll see it proved in a few screens.
 
-First you ship the average, because the tuner is waiting. The 4,000 Hz tickets stop. A couple of callers say line one sounds “a bit muffled, but much better”, and the rule tells you why: it keeps only 56% at 2,500 Hz and 38% at 3,000 Hz. The top of the voice got a haircut. They can live with it for now, and you write it on a sticky note.
+First you ship the average, because people are waiting. The 4,000 Hz tickets stop. A couple of callers say line one sounds “a bit muffled, but much better”, and the rule tells you why: it keeps only 56% at 2,500 Hz and 38% at 3,000 Hz. The top of the voice got a haircut. They can live with it for now, and you write it on a sticky note.
 
 Now line two, and its 2,000 Hz whine. The average passes 71% of it, which is to say hardly any help. You need a zero somewhere else: at the top of the circle, where 2,000 Hz lives. On the wheel, that dot turns a quarter turn per sample, so *two* samples make a half turn. Every sample sits opposite the one **two** steps back:
 
@@ -625,6 +625,6 @@ The answer: at z = 1 the top is 2 + a and the bottom 1 + r·a + r², so g is the
 
 ## Next on the line
 
-The whine is gone, the voice is crisp, and the tuner has moved on to complaining about your hold music.
+The whine is gone, and the voice is crisp again.
 
-Then a new ticket comes in. “Every time a call starts, I hear a tiny ring, like somebody tapped a bell.” You check. It’s faint, it’s short, and it sits at exactly 2,000 Hz, the one tone your notch is there to remove. How can a filter that removes 2,000 Hz be ringing at 2,000 Hz?
+But there’s something new at the start of every call: a faint *tink*, as if somebody had tapped a glass. You check it with the meter, and it’s at exactly 2,000 Hz, the one tone your notch is there to remove. Where does it come from, if not from the chip?

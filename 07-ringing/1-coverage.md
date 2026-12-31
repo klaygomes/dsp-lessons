@@ -4,8 +4,8 @@ Every point of the first version, and where it went.
 
 | Old section | Point | Status | Where, or why |
 |---|---|---|---|
-| A tiny bell | Notch live, whine gone, the rule, zero pair and pole pair at 0.9 | kept | Your telephone strikes one |
-| A tiny bell | Tickets about a faint tink on every call | changed | Same section, opened by a man who repairs chiming clocks |
+| A tiny bell | Notch live, whine gone, the rule, zero pair and pole pair at 0.9 | kept | A tink on every call |
+| A tiny bell | Tickets about a faint tink on every call | changed | Same section, opened with the tink itself |
 | A tiny bell | Relay click, frequency meter, one thin spike at 2,000 Hz; meter figure | kept | Same section; the word “ring” is defined here, before the first guess |
 | A tiny bell | “Not a bug; you can’t have the notch without it” | changed | Now “a notch this narrow”: zeros alone remove 2,000 Hz with no lasting ring |
 | One click | Impulse, the rule, table n = 0 to 12 | kept | One click, sample by sample (rows to n = 10; 12 is in the figure) |
