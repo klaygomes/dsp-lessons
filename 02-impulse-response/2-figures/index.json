@@ -15,19 +15,37 @@
     "title": "One click in, h out",
     "caption": "The click goes into the box you cannot open. What comes back is the impulse response: 2,000 zeros, then 0.4 and 0.2.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "You send one click into the box.",
+      "For a quarter of a second, nothing comes back.",
+      "Then 0.4 of your click turns up.",
+      "0.2 follows, one sample later. That’s all there is."
+    ]
   },
   "word-as-clicks": {
     "title": "A word is four clicks",
     "caption": "Each sample of the word is a click of its own size at its own place. Add the four rows and you get the word back.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Here’s the word, four samples long.",
+      "Pull it apart: each sample is a click of its own.",
+      "Each click has a name: an impulse, scaled and moved.",
+      "Add the four rows, and the word is back."
+    ]
   },
   "copies": {
     "title": "Each click launches a copy of h",
     "caption": "Each click launches a two-bar copy of h, scaled by the click and shifted to start 2,000 samples after it. Add the copies column by column and you get the echo.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Start with the word’s four clicks.",
+      "The first two launch their copies of h.",
+      "So do the other two.",
+      "Add each column. That’s the echo."
+    ]
   },
   "convolution-rule": {
     "title": "The convolution sum, piece by piece",
@@ -39,7 +57,13 @@
     "title": "Flip h, slide it, multiply, add",
     "caption": "One output sample at a time: flip h, slide it under the word, multiply each pair, add. Each row is one more step to the right.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Write h backwards, ready to slide.",
+      "At n = 2,000 only one product is nonzero: 0.32.",
+      "Slide one step right. Two products add to 0.32.",
+      "Once more: 0.08 and −0.24 give −0.16."
+    ]
   },
   "smoother-response": {
     "title": "The smoother, unmasked",
@@ -69,7 +93,14 @@
     "title": "The echo canceller",
     "caption": "Follow a word along both paths. The echo and the canceller’s guess reach the minus sign together and cancel, and the far voice passes on.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The caller talks, and the word heads for the box.",
+      "The box sends some of it back, mixed with the far voice.",
+      "Your equipment kept a copy, and hands it to the canceller.",
+      "The canceller makes its guess of the echo.",
+      "Echo minus guess is nothing. The far voice gets through."
+    ]
   },
   "off-by-one": {
     "title": "A one-sample slip on “hi”",

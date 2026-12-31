@@ -77,7 +77,7 @@ export default k => {
       text(588, 136, 'copper', { cls: 'k-tick' }), text(588, 150, 'wire', { cls: 'k-tick' }),
       box(16, 64, 84, 152, { name: 'caller', sub: 'talks here' }),
       box(120, 64, 120, 152, { name: 'equipment', sub: 'every sample' }),
-      box(444, 64, 120, 152, { name: 'the box', sub: 'leaks voice back', cls: 'k-box-accent' }),
+      box(444, 64, 120, 152, { name: 'the box', sub: 'leaks back', cls: 'k-box-accent' }),
       box(612, 64, 96, 152, { name: 'far person', sub: 'another city' }),
     ];
   };
@@ -94,7 +94,7 @@ export default k => {
         zeros(P, ns.filter(n => n !== at)),
         stems(P, [[at, v]], { cls, labels: () => (v === 1 ? '1' : f1(v)), labelCls: 'k-num-input', dot: 5 }),
         text(ph ? 84 : 130, P.Y(0.45) + 6, name, { anchor: 'end', cls: 'k-math' }),
-        r === 1 ? text(P.X(at) + 12, P.Y(1) + 4, ph ? '3 later' : 'the same click, 3 samples later', { anchor: 'start', cls: 'k-note' }) : '',
+        r === 1 ? text(P.X(at) + 12, P.Y(1) + 4, ph ? '3 later' : '3 samples later', { anchor: 'start', cls: 'k-note' }) : '',
         r === 2 ? text(P.X(at) + 12, P.Y(0.8) + 4, ph ? 'scaled' : 'the same click, scaled to 0.8', { anchor: 'start', cls: 'k-note' }) : '');
     });
   };
@@ -109,8 +109,6 @@ export default k => {
     const tail = ph ? [2002] : [2002, 2003];
     const brY = P.y1 + 48;
     const cy = bx.y + bx.h / 2;
-    const fly = ph ? { k: 'move', dy: C.Y(0) - bx.y, d: 0.8, len: 1.2 } : { k: 'move', dx: C.X(0) - bx.x, d: 0.8, len: 1.2 };
-    const end = ph ? [180, bx.y + 4] : [bx.x + 6, cy];
     return [
       text(ph ? 180 : C.X(0), ph ? 28 : C.y0 - 30, 'the click in, δ[n]', { cls: 'k-name' }),
       text(ph ? 184 : 530, ph ? P.y0 - 34 : P.y0 - 30, 'what comes back, h[n]', { cls: 'k-name' }),
@@ -119,17 +117,15 @@ export default k => {
       ph ? arrow(L.slug, [[180, 248], [180, 270]]) : arrow(L.slug, [[328, cy], [348, cy]]),
       baxis(P, ph ? [[0, '0'], [1999, '1,999'], [2001, '2,001']] : [[0, '0'], [2, '2'], [1998, '1,998'], [2000, '2,000'], [2002, '2,002']], { small: ph }),
       ph ? text(P.X(2000), P.y1 + 28, '2,000', { cls: 'k-tick', style: 'font-size:10px' }) : text(P.X(2001), P.y1 + 30, '2,001', { cls: 'k-tick' }),
+      box(bx.x, bx.y, bx.w, bx.h, { name: 'the box', sub: 'sealed' }),
       step(1, 'a click of size 1 at n = 0', g({}, zeros(C, ph ? [-1, 1] : [-2, -1, 1, 2]), stems(C, [[0, 1]], { cls: 'k-stem-input', dot: 5, labels: () => '1', labelCls: 'k-num-input' }))),
-      box(bx.x, bx.y, bx.w, bx.h, { name: 'the box', sub: 'echo path, sealed' }),
-      step(2, 'the click goes into the sealed box',
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 0.8, len: 1.3 } }, g({ anim: fly }, circle(end[0], end[1], 6, { cls: 'k-stem-input-dot' })))),
-      step(3, 'silence for 2,000 samples, n = 0 to 1,999, a quarter of a second',
-        g({ anim: { k: 'in', d: 2.2, len: 1 } }, zeros(P, flat),
+      step(2, 'silence for 2,000 samples, n = 0 to 1,999, a quarter of a second',
+        g({}, zeros(P, flat),
           line(P.X(0), brY - 6, P.X(0), brY + 6, { cls: 'k-axis' }), line(P.X(1999), brY - 6, P.X(1999), brY + 6, { cls: 'k-axis' }),
           line(P.X(0), brY, P.X(1999), brY, { cls: 'k-axis' }),
           text((P.X(0) + P.X(1999)) / 2, brY + 18, ph ? '2,000 silent samples, 0.25 s' : 'n = 0 to 1,999: 2,000 silent samples = 0.25 s', { cls: 'k-num' }))),
-      step(4, 'then 0.4 and 0.2, then silence for good',
-        g({ anim: { k: 'in', d: 3.6, len: 0.8 } }, stems(P, [[2000, 0.4], [2001, 0.2]], { dot: 5, labels: v => f1(v) }), zeros(P, tail))),
+      step(3, 'then 0.4, at n = 2,000', stems(P, [[2000, 0.4]], { dot: 5, labels: v => f1(v) })),
+      step(4, 'then 0.2, then silence for good', g({}, stems(P, [[2001, 0.2]], { dot: 5, labels: v => f1(v) }), zeros(P, tail))),
     ];
   };
 
@@ -149,16 +145,12 @@ export default k => {
       line(ph ? 16 : 40, (W0.y1 + R(0).y0) / 2 + 2, ph ? 344 : 680, (W0.y1 + R(0).y0) / 2 + 2, { cls: 'k-grid' }),
       step(1, `the word: 0.8, 0.4, ${M}0.6, ${M}0.2`, stems(W0, HI.map((v, n) => [n, v]), { cls: 'k-stem-input', dot: 5, labels: f1, labelCls: 'k-num-input' })),
       range(0, 3).map(i => axes(R(i), { xTicks: [] })),
-      step(2, 'the word comes apart into four clicks, one per row, each the same size it had in the word',
-        range(0, 3).map(i => g({ anim: { k: 'move', dy: W0.Y(0) - R(i).Y(0), d: 1, len: 1.2 } },
-          zeros(R(i), range(0, 3).filter(n => n !== i)), stems(R(i), [[i, HI[i]]], { cls: 'k-stem-input', dot: 5, labels: f1, labelCls: 'k-num-input' })))),
-      step(3, 'each row is one click, written as a scaled, shifted impulse; plus signs between them',
-        g({ anim: { k: 'in', d: 2.4, len: 0.8 } },
-          range(0, 3).map(i => text(lx, R(i).Y(0) + 5, names[i], { anchor: 'end', cls: 'k-math', style: ph ? 'font-size:14px' : 'font-size:17px' })))),
-      step(4, 'the four clicks slide back together into the word',
-        range(0, 3).map(i => g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 3.6, len: 1.4 } },
-          g({ anim: { k: 'move', dy: R(i).Y(0) - W0.Y(0), d: 3.6, len: 1.2 } }, stems(W0, [[i, HI[i]]], { cls: 'k-stem-input', dot: 5 })))),
-        g({ anim: { k: 'in', d: 5, len: 0.6 } }, text(ph ? 180 : 360, last + 36, ph ? 'the four rows added = “hi”' : 'the four rows added = “hi”, the top row', { cls: 'k-note', style: ph ? 'font-size:15px' : undefined }))),
+      step(2, 'four clicks, one per row, each at its own place and size',
+        range(0, 3).map(i => g({}, zeros(R(i), range(0, 3).filter(n => n !== i)), stems(R(i), [[i, HI[i]]], { cls: 'k-stem-input', dot: 5, labels: f1, labelCls: 'k-num-input' })))),
+      step(3, 'each row is a scaled, shifted impulse',
+        range(0, 3).map(i => text(lx, R(i).Y(0) + 5, names[i], { anchor: 'end', cls: 'k-math', style: ph ? 'font-size:14px' : 'font-size:17px' }))),
+      step(4, 'the four rows added give the word back',
+        text(ph ? 180 : 360, last + 36, ph ? 'the four rows added = “hi”' : 'the four rows added = “hi”, the top row', { cls: 'k-note', style: ph ? 'font-size:15px' : undefined })),
     ];
   };
 
@@ -191,13 +183,9 @@ export default k => {
       step(1, `the four clicks of the word: 0.8, 0.4, ${M}0.6, ${M}0.2`,
         rows.map((P, i) => g({}, zeros(P, range(0, 3).filter(n => n !== i)), stems(P, [[i, HI[i]]], { cls: 'k-stem-input', dot: 4.5, labels: f1, labelCls: ph ? 'k-tick' : 'k-num-input' })))),
       [[0, 1], [2, 3]].map((pair, j) => step(2 + j, pair.map(i => `copy of h from the click at n = ${i}: ${copy(i).map(([, v]) => f2(v)).join(', ')}`).join('; '),
-        pair.map(i => g({ anim: { k: 'in', d: 1 + j * 1.2, len: 0.9 } }, g({ anim: { k: 'move', dx: -24, d: 1 + j * 1.2, len: 0.9 } },
-          stems(right(rows[i]), copy(i), { dot: 4 }), zeros(rows[i], rn.filter(n => n !== 2000 + i && n !== 2001 + i)), vals(right(rows[i]), copy(i), f2, ph ? 'k-tick' : 'k-num', small)))))),
-      step(4, 'the four copies slide down into one row',
-        range(0, 3).map(i => g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 3.6, len: 1.3 } },
-          g({ anim: { k: 'move', dy: rows[i].Y(0) - S.Y(0), d: 3.6, len: 1.1 } }, stems(right(S), copy(i), { dot: 3 }))))),
-      step(5, `the sum: 0.32, 0.32, ${M}0.16, ${M}0.20, ${M}0.04; two copies land on each of n = 2,001, 2,002 and 2,003`,
-        g({ anim: { k: 'in', d: 5, len: 0.8 } }, stems(right(S), ECHO.slice(0, 5).map((v, i) => [2000 + i, v]), { cls: 'k-stem-accent', dot: 5 }),
+        pair.map(i => g({}, stems(right(rows[i]), copy(i), { dot: 4 }), zeros(rows[i], rn.filter(n => n !== 2000 + i && n !== 2001 + i)), vals(right(rows[i]), copy(i), f2, ph ? 'k-tick' : 'k-num', small))))),
+      step(4, `the sum: 0.32, 0.32, ${M}0.16, ${M}0.20, ${M}0.04; two copies land on each of n = 2,001, 2,002 and 2,003`,
+        g({}, stems(right(S), ECHO.slice(0, 5).map((v, i) => [2000 + i, v]), { cls: 'k-stem-accent', dot: 5 }),
           ECHO.slice(0, 5).map((v, i) => text(S.X(2000 + i), v >= 0 ? right(S).Y(v) - 9 - (ph && i % 2 ? 9 : 0) : right(S).Y(v) + 18 + (ph && i % 2 ? 9 : 0), f2(v), { cls: 'k-num-accent', style: small ? `font-size:${small}px` : undefined })),
           zeros(S, [2005]), zeros(S, [0, 1, 2, 3]), note, note2)),
     ];
@@ -262,10 +250,9 @@ export default k => {
       const prods = ks.filter(k => hAt(n, k)).map(k => [k, xk(k) * hAt(n, k)]);
       const sum = prods.reduce((q, [, p]) => q + p, 0);
       const sumText = `${prods.map(([, p]) => (Math.abs(p) < 1e-9 ? '0' : p < 0 ? `(${f2(p)})` : f2(p))).join(' + ')} = ${f2(sum)}`;
-      const slide = i ? { k: 'move', dx: -cw, d: 0.8 + i * 1.3, len: 0.8 } : undefined;
-      return g({ anim: { k: 'in', d: 0.8 + i * 1.3, len: 0.4 } },
+      return g({},
         label(y, `n = ${big(String(n))}`),
-        g({ anim: slide }, ks.filter(k => hAt(n, k)).map(k => g({}, chip(cx(k), y, hAt(n, k)),
+        g({}, ks.filter(k => hAt(n, k)).map(k => g({}, chip(cx(k), y, hAt(n, k)),
           ph ? '' : text(cx(k), y - 19, `h[${big(String(n - k))}]`, { cls: 'k-tick', style: 'font-size:9.5px' })))),
         ks.filter(k => hAt(n, k)).map(k => text(cx(k), y + 22, xk(k) * hAt(n, k) ? f2(xk(k) * hAt(n, k)) : '0', { cls: xk(k) ? 'k-num-accent' : 'k-tick', style: ph ? 'font-size:9.5px' : 'font-size:11px' })),
         ph ? text(x0 + 3 * cw, y + 42, `y[${big(String(n))}] = ${sumText}`, { cls: 'k-num-accent', style: 'font-size:10.5px' })
@@ -313,9 +300,7 @@ export default k => {
       path(`M${P.X(0) + 9} ${P.Y(0.5)}H${lead}V${P.y0 - 12}`, { cls: 'k-guide' }),
       text(lead + 4, P.y0 - 14, '(1.000 + 0) / 2 = 0.500', { anchor: 'start', cls: 'k-num-accent', style: ph ? 'font-size:10.5px' : 'font-size:12px' }),
       ph ? key(40, 528, items, { cols: 1 }) : key(300, 352, items, { cols: 1 }),
-      text(ph ? 40 : 300, ph ? 584 : 404, 'out: the same tone, half a sample late and a little quieter,', { anchor: 'start', cls: 'k-note', style: ph ? 'font-size:14px' : 'font-size:15px' }),
-      text(ph ? 40 : 300, ph ? 602 : 422, ph ? 'since two samples 45° apart average to' : 'since two samples 45° apart average to cos 22.5° = 0.92 of the size', { anchor: 'start', cls: 'k-note', style: ph ? 'font-size:14px' : 'font-size:15px' }),
-      ph ? text(40, 620, 'cos 22.5° = 0.92 of the size', { anchor: 'start', cls: 'k-note', style: 'font-size:14px' }) : '',
+      ['out: the same tone, a bit quieter', 'and half a sample late: two samples', '45° apart average to cos 22.5°,', 'which is 0.92 of the size'].map((line, i) => text(ph ? 40 : 300, (ph ? 582 : 404) + i * 16, line, { anchor: 'start', cls: 'k-note', style: ph ? 'font-size:13px' : 'font-size:14px' })),
     ];
   };
 
@@ -417,63 +402,56 @@ export default k => {
 
   const canceller = L => {
     const ph = L.phone;
-    const dot = (x, y, cls = 'k-stem-input-dot') => circle(x, y, 6, { cls });
-    const travel = (from, to, d, len, cls) => g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d, len: len + 0.2 } },
-      g({ anim: { k: 'move', dx: from[0] - to[0], dy: from[1] - to[1], d, len } }, dot(to[0], to[1], cls)));
     if (ph) {
       return [
-        arrow(L.slug, [[78, 64], [78, 192]]),
-        arrow(L.slug, [[78, 100], [257, 100], [257, 120]]),
-        arrow(L.slug, [[180, 270], [148, 270]]),
-        arrow(L.slug, [[148, 238], [180, 238]]),
-        arrow(L.slug, [[78, 300], [78, 386]], { tone: 'accent' }),
-        arrow(L.slug, [[336, 184], [336, 400], [94, 400]]),
-        arrow(L.slug, [[78, 414], [78, 456]]),
-        text(88, 160, 'x', { anchor: 'start', cls: 'k-label', style: 'font-size:11px' }),
-        text(88, 336, 'far voice', { anchor: 'start', cls: 'k-label', style: 'font-size:11px' }), text(88, 350, '+ echo x * h', { anchor: 'start', cls: 'k-num-accent', style: 'font-size:11px' }),
-        text(326, 336, 'guess x * h', { anchor: 'end', cls: 'k-label', style: 'font-size:11px' }),
-        text(164, 228, 'copper', { cls: 'k-tick', style: 'font-size:9.5px' }),
-        box(16, 16, 124, 48, { name: 'caller', sub: 'x' }),
-        box(170, 120, 174, 64, { name: 'canceller', sub: ' ' }), text(257, 164, '0.4·x[n−2000]', { cls: 'k-tick' }), text(257, 178, '+ 0.2·x[n−2001]', { cls: 'k-tick' }),
-        box(16, 196, 128, 104, { name: 'the box', sub: 'echo path h', cls: 'k-box-accent' }),
-        box(184, 230, 132, 48, { name: 'far person' }),
-        circle(78, 400, 13, { cls: 'k-box' }), text(78, 407, '−', { cls: 'k-name', style: 'font-size:22px' }),
-        text(98, 428, 'far voice + echo − guess', { anchor: 'start', cls: 'k-num-accent', style: 'font-size:11px' }), text(98, 442, '= far voice', { anchor: 'start', cls: 'k-num-accent', style: 'font-size:11px' }),
-        box(16, 460, 140, 52, { name: 'earpiece', sub: 'far voice only' }),
-        step(1, 'the word leaves the caller for the box', travel([78, 68], [78, 188], 0.4, 1.4)),
-        step(2, 'a copy runs along the wire to the canceller', travel([90, 100], [250, 100], 0.6, 1.2)),
-        step(3, 'the echo comes back down the line while the guess comes down to the minus sign',
-          travel([78, 304], [78, 382], 3.0, 1.4, 'k-stem-accent-dot'), travel([336, 188], [336, 392], 2.0, 1.4)),
-        step(4, 'the guess turns along the wire into the minus sign', travel([328, 400], [96, 400], 3.4, 1.0)),
-        step(5, 'echo and guess cancel; only the far voice reaches the earpiece', travel([78, 418], [78, 452], 4.6, 1.0, 'k-stem-dot')),
+        step(1, 'the word leaves the caller for the box',
+          box(16, 16, 124, 48, { name: 'caller', sub: 'x' }),
+          arrow(L.slug, [[78, 64], [78, 192]]),
+          text(88, 160, 'x', { anchor: 'start', cls: 'k-label', style: 'font-size:11px' }),
+          box(16, 196, 128, 104, { name: 'the box', sub: 'echo path h', cls: 'k-box-accent' })),
+        step(2, 'the echo comes back, on top of the far voice',
+          box(184, 230, 132, 48, { name: 'far person' }),
+          arrow(L.slug, [[180, 270], [148, 270]]), arrow(L.slug, [[148, 238], [180, 238]]),
+          text(164, 228, 'copper', { cls: 'k-tick', style: 'font-size:9.5px' }),
+          arrow(L.slug, [[78, 300], [78, 386]], { tone: 'accent' }),
+          text(88, 336, 'far voice', { anchor: 'start', cls: 'k-label', style: 'font-size:11px' }), text(88, 350, '+ echo x * h', { anchor: 'start', cls: 'k-num-accent', style: 'font-size:11px' })),
+        step(3, 'a copy of the word goes to the canceller',
+          arrow(L.slug, [[78, 100], [257, 100], [257, 120]]),
+          box(170, 120, 174, 64, { name: 'canceller', sub: ' ' }), text(257, 164, '0.4·x[n−2000]', { cls: 'k-tick' }), text(257, 178, '+ 0.2·x[n−2001]', { cls: 'k-tick' })),
+        step(4, 'the canceller sends its guess to a minus sign',
+          arrow(L.slug, [[336, 184], [336, 400], [94, 400]]),
+          text(326, 336, 'guess x * h', { anchor: 'end', cls: 'k-label', style: 'font-size:11px' }),
+          circle(78, 400, 13, { cls: 'k-box' }), text(78, 407, '−', { cls: 'k-name', style: 'font-size:22px' })),
+        step(5, 'echo and guess cancel: only the far voice reaches the earpiece',
+          arrow(L.slug, [[78, 414], [78, 456]]),
+          text(98, 428, 'far voice + echo − guess', { anchor: 'start', cls: 'k-num-accent', style: 'font-size:11px' }), text(98, 442, '= far voice', { anchor: 'start', cls: 'k-num-accent', style: 'font-size:11px' }),
+          box(16, 460, 140, 52, { name: 'earpiece', sub: 'far voice only' })),
       ];
     }
     const top = 80, ret = 280;
     return [
-      arrow(L.slug, [[124, top], [452, top]]),
-      arrow(L.slug, [[164, top], [164, 182], [196, 182]]),
-      arrow(L.slug, [[612, 70], [576, 70]]),
-      arrow(L.slug, [[576, 94], [612, 94]]),
-      arrow(L.slug, [[284, 210], [284, ret - 16]]),
-      arrow(L.slug, [[514, 108], [514, ret], [300, ret]], { tone: 'accent' }),
-      arrow(L.slug, [[268, ret], [148, ret]]),
-      text(300, top - 10, 'your voice x goes out', { cls: 'k-label' }),
-      text(526, 200, 'far voice', { anchor: 'start', cls: 'k-label' }), text(526, 216, '+ echo x * h', { anchor: 'start', cls: 'k-num-accent' }),
-      text(296, 244, 'guess x * h', { anchor: 'start', cls: 'k-label' }),
-      text(594, 86, 'copper', { cls: 'k-tick', style: 'font-size:9px' }),
-      text(214, ret + 40, 'far voice + echo − guess', { cls: 'k-num-accent' }), text(214, ret + 56, '= far voice', { cls: 'k-num-accent' }),
-      box(20, 56, 104, 48, { name: 'caller', sub: 'x' }),
-      box(196, 158, 232, 52, { name: 'canceller', sub: '0.4·x[n−2000] + 0.2·x[n−2001]' }),
-      box(456, 52, 120, 56, { name: 'the box', sub: 'echo path h', cls: 'k-box-accent' }),
-      box(612, 56, 96, 48, { name: 'far person' }),
-      box(20, 254, 128, 52, { name: 'earpiece', sub: 'far voice only' }),
-      circle(284, ret, 14, { cls: 'k-box' }), text(284, ret + 7, '−', { cls: 'k-name', style: 'font-size:22px' }),
-      step(1, 'the word leaves the caller and goes out to the box', travel([130, top], [448, top], 0.4, 1.4)),
-      step(2, 'a copy of the word runs down the wire to the canceller', travel([164, 86], [164, 178], 0.6, 1.0)),
-      step(3, 'the echo returns from the box while the guess heads for the minus sign',
-        travel([514, 112], [514, ret - 6], 2.0, 1.2, 'k-stem-accent-dot'), travel([284, 214], [284, ret - 20], 3.0, 1.2)),
-      step(4, 'the echo turns along the wire into the minus sign', travel([508, ret], [304, ret], 3.2, 1.0, 'k-stem-accent-dot')),
-      step(5, 'echo and guess cancel; only the far voice passes on to the earpiece', travel([264, ret], [152, ret], 4.4, 1.0, 'k-stem-dot')),
+      step(1, 'the word leaves the caller for the box',
+        box(20, 56, 104, 48, { name: 'caller', sub: 'x' }),
+        arrow(L.slug, [[124, top], [452, top]]),
+        text(300, top - 10, 'your voice x goes out', { cls: 'k-label' }),
+        box(456, 52, 120, 56, { name: 'the box', sub: 'echo path h', cls: 'k-box-accent' })),
+      step(2, 'the echo comes back, on top of the far voice',
+        box(612, 56, 96, 48, { name: 'far person' }),
+        arrow(L.slug, [[612, 70], [576, 70]]), arrow(L.slug, [[576, 94], [612, 94]]),
+        text(594, 86, 'copper', { cls: 'k-tick', style: 'font-size:9px' }),
+        arrow(L.slug, [[514, 108], [514, ret], [300, ret]], { tone: 'accent' }),
+        text(526, 200, 'far voice', { anchor: 'start', cls: 'k-label' }), text(526, 216, '+ echo x * h', { anchor: 'start', cls: 'k-num-accent' })),
+      step(3, 'a copy of the word goes to the canceller',
+        arrow(L.slug, [[164, top], [164, 182], [196, 182]]),
+        box(196, 158, 232, 52, { name: 'canceller', sub: '0.4·x[n−2000] + 0.2·x[n−2001]' })),
+      step(4, 'the canceller sends its guess to a minus sign',
+        arrow(L.slug, [[284, 210], [284, ret - 16]]),
+        text(296, 244, 'guess x * h', { anchor: 'start', cls: 'k-label' }),
+        circle(284, ret, 14, { cls: 'k-box' }), text(284, ret + 7, '−', { cls: 'k-name', style: 'font-size:22px' })),
+      step(5, 'echo and guess cancel: only the far voice reaches the earpiece',
+        arrow(L.slug, [[268, ret], [148, ret]]),
+        text(214, ret + 40, 'far voice + echo − guess', { cls: 'k-num-accent' }), text(214, ret + 56, '= far voice', { cls: 'k-num-accent' }),
+        box(20, 254, 128, 52, { name: 'earpiece', sub: 'far voice only' })),
     ];
   };
 
@@ -545,7 +523,7 @@ export default k => {
   };
 
   const css = '.k-fig .l2-col { fill: var(--accent-soft); opacity: 0.55; } .k-fig .l2-tone { opacity: 0.4; } .k-fig .k-mark-ok { stroke: var(--ink); } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .k-fig .l2-col { fill: var(--accent); opacity: 0.22; } :root:not([data-theme="light"]) .k-fig .l2-tone { opacity: 0.7; } } :root[data-theme="dark"] .k-fig .l2-col { fill: var(--accent); opacity: 0.22; } :root[data-theme="dark"] .k-fig .l2-tone { opacity: 0.7; } .k-fig .l2-guess { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 3; } .k-fig .l2-guess-dot { fill: var(--ink-soft); } .k-fig .l2-chip { fill: var(--paper-2); } .k-fig .l2-badge { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.2; }';
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, eyebrow: 'Lesson 2 · impulse response and convolution', css, body: (kk, L) => body(L) });
+  const fig = (name, size, title, desc, caption, body, notes = null) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, ...(notes && { steps: notes.length, notes }), eyebrow: 'Lesson 2 · impulse response and convolution', css, body: (kk, L) => body(L) });
 
   return [
     fig('the-line', [250, 552], 'Where the echo is made',
@@ -556,20 +534,40 @@ export default k => {
       `Top: the impulse δ[n]. Middle: δ[n ${M} 3], the same click 3 samples later. Bottom: 0.8 δ[n], the same click scaled. Small hollow circles are samples that are 0.`, impulse),
     fig('impulse-response', [290, 470], 'One click in, h out',
       'A click of size 1 enters the sealed box, the echo path; what comes out is 2,000 silent samples, n = 0 to 1,999, a quarter of a second, then 0.4 and 0.2, then silence.',
-      'The click goes into the box you cannot open. What comes back is the impulse response: 2,000 zeros, then 0.4 and 0.2.', impulseResponse, 4),
+      'The click goes into the box you cannot open. What comes back is the impulse response: 2,000 zeros, then 0.4 and 0.2.', impulseResponse, [
+      'You send one click into the box.',
+      'For a quarter of a second, nothing comes back.',
+      'Then 0.4 of your click turns up.',
+      '0.2 follows, one sample later. That’s all there is.',
+    ]),
     fig('word-as-clicks', [450, 500], 'A word is four clicks',
       `The word “hi”, 0.8, 0.4, ${M}0.6, ${M}0.2, comes apart into four clicks, each on its own row at its own size and place, drawn to the same scale as the word, and the four added together give the word back.`,
-      'Each sample of the word is a click of its own size at its own place. Add the four rows and you get the word back.', wordAsClicks, 4),
+      'Each sample of the word is a click of its own size at its own place. Add the four rows and you get the word back.', wordAsClicks, [
+      'Here’s the word, four samples long.',
+      'Pull it apart: each sample is a click of its own.',
+      'Each click has a name: an impulse, scaled and moved.',
+      'Add the four rows, and the word is back.',
+    ]),
     fig('copies', [470, 660], 'Each click launches a copy of h',
       `Under each click of the word, a copy of h scaled by the click and starting 2,000 samples after it; the four copies add into the echo 0.32, 0.32, ${M}0.16, ${M}0.20, ${M}0.04, with two copies landing on each of n = 2,001, 2,002 and 2,003.`,
-      'Each click launches a two-bar copy of h, scaled by the click and shifted to start 2,000 samples after it. Add the copies column by column and you get the echo.', copies, 5),
+      'Each click launches a two-bar copy of h, scaled by the click and shifted to start 2,000 samples after it. Add the copies column by column and you get the echo.', copies, [
+      'Start with the word’s four clicks.',
+      'The first two launch their copies of h.',
+      'So do the other two.',
+      'Add each column. That’s the echo.',
+    ]),
     fig('convolution-rule', [340, 470], 'The convolution sum, piece by piece',
       `y[n] = Σ over k of x[k] h[n ${M} k], with numbered badges tying each piece to the loop code: Σ is the two loops, x[k] is x[k], h[n ${M} k] is h[m] because m = n ${M} k, and y[n] is y[k + m] because n = k + m.`,
       'The same badge number marks the same piece in the formula and in the code. In the formula, x * h names the whole loop, not a product.', rule),
     fig('flip-slide', [400, 490], 'Flip h, slide it, multiply, add',
       `h, 0.4 then 0.2, is written backwards as 0.2, 0.4 and slid along the word one step at a time: at n = 2,000 the products add to 0.32, at 2,001 to 0.32, and at 2,002 to 0.08 + (${M}0.24) = ${M}0.16.`,
-      'One output sample at a time: flip h, slide it under the word, multiply each pair, add. Each row is one more step to the right.', flipSlide, 4),
-    fig('smoother-response', [440, 640], 'The smoother, unmasked',
+      'One output sample at a time: flip h, slide it under the word, multiply each pair, add. Each row is one more step to the right.', flipSlide, [
+      'Write h backwards, ready to slide.',
+      'At n = 2,000 only one product is nonzero: 0.32.',
+      'Slide one step right. Two products add to 0.32.',
+      'Once more: 0.08 and −0.24 give −0.16.',
+    ]),
+    fig('smoother-response', [466, 650], 'The smoother, unmasked',
       `A click into the smoother returns 0.5, 0.5. Convolved with the 1,000 Hz tone, it gives 0.500, 0.854, 0.354, ${M}0.354 and so on, with the first output at n = 0 equal to (1.000 + 0) / 2.`,
       'First, the smoother’s impulse response: 0.5 and 0.5. Then the tone (dots on a faint curve) and its convolution with 0.5, 0.5 (solid stems). The circled first output is the one lesson 1 left blank.', smootherResponse),
     fig('booster-fails', [430, 520], 'The clipping booster breaks the rule',
@@ -583,7 +581,13 @@ export default k => {
       'Four copies of h, or two copies of the word: the same echo either way, because x * h = h * x.', twoReadings),
     fig('canceller', [350, 530], 'The echo canceller',
       'The caller’s voice x splits at your equipment: one branch goes to the box and comes back as the echo, on top of the far voice; the other runs through the canceller, 0.4 times the voice 2,000 samples back plus 0.2 times it 2,001 back, and meets the incoming line at a minus sign, where echo minus guess is 0, so the earpiece gets the far voice only.',
-      'Follow a word along both paths. The echo and the canceller’s guess reach the minus sign together and cancel, and the far voice passes on.', canceller, 5),
+      'Follow a word along both paths. The echo and the canceller’s guess reach the minus sign together and cancel, and the far voice passes on.', canceller, [
+      'The caller talks, and the word heads for the box.',
+      'The box sends some of it back, mixed with the far voice.',
+      'Your equipment kept a copy, and hands it to the canceller.',
+      'The canceller makes its guess of the echo.',
+      'Echo minus guess is nothing. The far voice gets through.',
+    ]),
     fig('off-by-one', [580, 620], 'A one-sample slip on “hi”',
       `With the guess one sample late, “hi” leaves 0.32, 0, ${M}0.48, ${M}0.04, 0.16, 0.04: the echo meter, the sum of squares of what is left divided by that of the echo, reads 133%.`,
       'The echo, the guess one sample late (dashed), and what is left. On “hi” the leftover is bigger than the echo itself.', offByOne),

@@ -115,3 +115,78 @@ LTI:
   lesson: 1
   only: ["1"]
   tip: "The same neighbor rule, now for the output."
+impulse:
+  also: [impulses]
+  kind: idea
+  lesson: 2
+  tip: "A single click: 1 at n = 0 and 0 everywhere else."
+impulse response:
+  also: [impulse responses]
+  kind: idea
+  lesson: 2
+  tip: "What a system gives back when the input is the impulse, written h[n]."
+convolution:
+  also: [convolve, convolves, convolved]
+  kind: idea
+  lesson: 2
+  tip: "A sum of shifted copies of the impulse response, each scaled by one input sample. Written x * h."
+"formula 7":
+  tex: \delta[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "“Delta of n”: the impulse, a single click of size 1 at n = 0."
+"formula 8":
+  tex: \delta[n - 3]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "The same click, 3 samples later."
+"formula 9":
+  tex: 0.8\,\delta[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "The same click, at size 0.8."
+"formula 10":
+  tex: y[n] = \sum_{k} x[k]\, h[n - k]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "Take each input sample, launch a copy of h from its place, scaled by it, and add up all the copies."
+"formula 11":
+  tex: h[n - k]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "A copy of h that starts k samples later."
+"formula 12":
+  tex: y[n] = x[n] * h[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "The short way to write convolution. The star isn’t multiplication here."
+"formula 13":
+  tex: x * h = h * x
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "Swap the signal and the impulse response, and the output is the same."
+"formula 14":
+  tex: \text{earpiece}[n] = \text{far}[n] + (x * h)[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "What the caller hears: the far person’s voice, plus their own echo."
+"formula 15":
+  tex: \text{earpiece}[n] - (x * h)[n] = \text{far}[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "Subtract the echo that you worked out, and only the far person’s voice is left."
+"formula 16":
+  tex: T\{x[n]\} = \sum_{k} x[k]\, h[n - k].
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "The output of the system is the convolution of the input with its impulse response."

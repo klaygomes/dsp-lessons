@@ -26,10 +26,10 @@
   const HI = [0.8, 0.4, -0.6, -0.2];
 
   const CASES = [
-    { D: 2012, a: 0.34, b: 0.17, text: 'Today’s live call from the ticket. It runs on a rerouted line, and the box has drifted with the temperature, so the numbers measured earlier no longer fit. Wait for a quiet moment, send a click, work out this line’s h, then type its delay and two sizes into the canceller.' },
-    { D: 2400, a: 0.3, b: 0.15, text: 'A line to a city farther away: its street-corner box sits at the end of a longer run. Measure it the same way.' },
-    { D: 1760, a: 0.5, b: -0.1, text: 'A crackly old exchange with a louder leak. Its spill is not like the others: look at the sign.' },
-    { D: 2960, a: 0.25, b: 0.25, text: 'A long-distance line whose box spills as much as it returns. Click, read, cancel.' },
+    { D: 2012, a: 0.34, b: 0.17, text: 'Here’s the live call from the ticket. It’s been rerouted, and the box has drifted with the temperature, so forget the old numbers. Wait for a quiet moment, send a click, work out this line’s h, and give the canceller its delay and two sizes.' },
+    { D: 2400, a: 0.3, b: 0.15, text: 'Next ticket: a city farther away, so the box sits at the end of a longer run. Same move, click and read.' },
+    { D: 1760, a: 0.5, b: -0.1, text: 'A crackly old exchange with a louder leak. Look closely at its spill: there’s something different about that sign.' },
+    { D: 2960, a: 0.25, b: 0.25, text: 'A long-distance box that spills as much as it returns. You know the drill: click, read, cancel.' },
   ];
 
   const taps = (D, a, b) => [[D, a], [D + 1, b]];
@@ -150,14 +150,14 @@
       if (!explore) {
         if (!st.measured) return 'The click button sends a click of 0.1 from your equipment and plots what comes back. h is what comes back divided by the click size.';
         if (st.noisy) return `The ${st.measured.who === 'far' ? 'far person was talking' : 'caller’s own echo was on the line'}, at the moment you clicked, so that sound landed on top of the click’s echo: every number above is wrong. Wait for a quiet moment and click again.`;
-        return 'A clean measurement: silence, then two small numbers, then silence for good. They are what a click of 0.1 brought back, not yet divided by 0.1. The canceller is unlocked.';
+        return 'Got it, clean: silence, two small numbers, silence for good. That’s what a click of 0.1 brought back, not divided by 0.1 yet. The canceller is yours.';
       }
-      if (!st.clicked) return 'Optional: the questions already give h. Send a click to see it measured, and try other click sizes.';
+      if (!st.clicked) return 'The questions below already tell you h. Still, go on, send a click and watch it get measured. Then try other click sizes.';
       const cs = st.clickSize, [a, b] = st.h;
       const moved = !near(a, 0.4) || !near(b, 0.2) ? ` You changed the line with the h sliders below, so this is the new line’s h.` : '';
-      if (near(cs, 0)) return 'A click of size 0 is silence: nothing comes back, and you learn nothing about the line.';
+      if (near(cs, 0)) return 'A click of size 0 is silence. Silence comes back, and the box keeps its secrets.';
       const back = `A click of ${sf(cs)} brings back ${s3(a * cs)} and ${s3(b * cs)} at n = 2,000 and 2,001.`;
-      if (near(cs, 1)) return `${back} A full-size click: what comes back is h itself, but it is a loud pop in someone’s ear.${moved}`;
+      if (near(cs, 1)) return `${back} A full-size click: what comes back is h itself. Somebody’s ear did not enjoy that pop.${moved}`;
       return `${back} The line is linear, so divide by ${sf(cs)}: the plot shows h = ${sf(a)}, ${sf(b)}, whatever the click size.${moved}`;
     }
 
@@ -240,7 +240,7 @@
         pen.text(Math.abs(p) > 1e-9 ? fmt(p) : '0', cx(k), rows[3] + 4, { color: Math.abs(p) > 1e-9 ? c.accentInk : c.soft, size });
       });
       pen.text(`y[${hz(n)}] = ${fmt(sum)}`, lx + 3 * cw, rows[3] + 52, { color: c.accentInk, size: phone ? 15 : 17, font: 'body', weight: 600 });
-      pen.text('h is written backwards: each step right in x is a step left in h', lx + 3 * cw, rows[3] + (phone ? 84 : 80), { color: c.soft, size: phone ? 9.5 : 11 });
+      pen.text(phone ? 'h runs backwards as k goes right' : 'h is written backwards: each step right in x is a step left in h', lx + 3 * cw, rows[3] + (phone ? 84 : 80), { color: c.soft, size: phone ? 9.5 : 11 });
     }
 
     function earRows() {
@@ -282,11 +282,13 @@
         return `At n = ${hz(n)}, ${joinList(terms.map(([x, v]) => `${fmt(x, 1)} × ${fmt(v)}`))}${terms.length > 1 ? ` add to ${fmt(sum)}` : ` = ${fmt(sum)}`}: the same number as the column in the rows view.`;
       }
       let spill;
+      if (st.word.every(v => near(v, 0))) return 'A silent word has a silent echo, whatever h says.';
+      if (near(a, 0) && near(b, 0)) return 'Both sizes are 0, so this box leaks nothing: no echo at all. Lucky caller.';
       if (near(b, 0)) spill = `No spill: the echo is the word times ${sf(a)}, a quieter copy with the same shape.`;
-      else if (near(a, 0)) spill = `h[2,000] is 0, so only the spill is left: the echo is the word times ${sf(b)}, one sample later, at 2,001.`;
-      else if (near(a, b)) spill = `Equal sizes: each echo sample is ${sf(a)} × (x[n] + x[n ${MINUS} 1]), the smoother’s average of neighbors, scaled.`;
-      else if (b < 0) spill = `A negative spill subtracts part of the sample before: where the word zigzags, the copies add up and the echo gets sharper.`;
-      else spill = `The spill blends each sample into the next one, so the echo is the word smoothed, not just made quieter.`;
+      else if (near(a, 0)) spill = `h[2,000] is 0, so only the spill is left: the echo is the word times ${sf(b)}, delayed by 2,001 samples.`;
+      else if (near(a, b)) spill = `Equal sizes: each echo sample is ${sf(a)} × (x[n ${MINUS} 2,000] + x[n ${MINUS} 2,001]). That’s the smoother, wearing a long delay.`;
+      else if (b < 0) spill = `A negative spill takes away part of the sample before. Where the word zigzags, the copies pile up and the echo gets sharper.`;
+      else spill = `The spill smears each sample into the next one, so the echo isn’t only quieter, it’s blurrier.`;
       let both = null;
       for (let n = 2001; n <= 2004; n++) { const k1 = n - 2000, k2 = n - 2001; if (st.word[k1] && st.word[k2] && a && b && Math.abs(d.sum[n - 2000]) > 1e-9) { both = n; break; } }
       const land = both ? ` At n = ${hz(both)} two copies land: ${fmt(st.word[both - 2000], 1)} × ${sf(a)} + ${fmt(st.word[both - 2001], 1)} × ${sf(b)} = ${fmt(d.sum[both - 2000])}.` : '';
@@ -305,7 +307,7 @@
       if ([g.d, g.s1, g.s2].some(v => !Number.isFinite(v))) return 'Type a number into each of the three boxes.';
       if (!Number.isInteger(g.d)) return `The delay counts whole samples, so it is a whole number: “${$('delay').value.trim()}” is not one. Use the n of the first nonzero sample.`;
       if (g.d < 0 || g.d > 4000) return `The delay must be between 0 and 4,000 samples; ${g.d < 0 ? MINUS : ''}${hz(Math.abs(g.d))} is outside that.`;
-      if (Math.abs(g.s1) > 1 || Math.abs(g.s2) > 1) return 'Each size is between −1 and 1: a box cannot send back more than it got.';
+      if (Math.abs(g.s1) > 1 || Math.abs(g.s2) > 1) return 'Keep each size between −1 and 1. This box only leaks a part of what it gets.';
       return null;
     }
 
@@ -316,16 +318,17 @@
       const bad = invalid();
       if (bad) return bad;
       const m = meterOf(st.sig, c, g), meter = `Echo meter ${pctText(m)} on ${sigName}.`;
-      if (!st.on) return `Canceller off: the whole echo reaches the earpiece. ${meter}`;
+      if (!st.on) return `Canceller off: the caller gets the whole canyon. ${meter}`;
       const eq = (u, v) => Math.abs(u - v) < 1e-9;
       if (g.d === c.D && eq(g.s1, c.a) && eq(g.s2, c.b)) {
         st.solved = true;
-        const end = st.caseIx === 0 ? 'The caller hears only the far person now. No canyon, no stammering: the echo is gone.' : 'This line is clean too.';
+        const end = st.caseIx === 0 ? 'Your caller hears the far person and nobody else. The canyon is closed!' : 'Another line clean. You’re getting good at this.';
         return `Fixed. The guess lands on the echo sample for sample, the echo meter reads 0% on every signal, and the far voice comes through clean, at 100%. ${end}`;
       }
-      if (st.caseIx === 0 && g.d === 2000 && eq(g.s1, 0.4) && eq(g.s2, 0.2)) return `Those are the numbers measured earlier in the lesson, but this line was rerouted and the box has drifted. ${meter} Read this line’s own click.`;
+      if (st.caseIx === 0 && g.d === 2000 && eq(g.s1, 0.4) && eq(g.s2, 0.2)) return `Those are last week’s numbers, from the text above. This line was rerouted and its box has drifted. ${meter} Ask its own click.`;
       if (eq(g.d, 0) && eq(g.s1, 0) && eq(g.s2, 0)) return `The canceller is set to all zeros, so it subtracts nothing. ${meter} Read the delay and the sizes off your click.`;
       const off = g.d - c.D, way = off > 0 ? 'late' : 'early';
+      if (st.sig === 'tone' && off !== 0 && m < 1e-9) return `${meter} But don’t celebrate: your delay is ${hz(Math.abs(off))} samples ${way}. This tone repeats every 8 samples, so it can’t tell. Put the meter back on the call.`;
       const delayPart = off === 0 ? 'Delay right' : `The delay is ${hz(Math.abs(off))} sample${Math.abs(off) === 1 ? '' : 's'} ${way}`;
       if (g.d > 0 && g.d < 10) return `A delay of ${g.d} sample${g.d === 1 ? '' : 's'} is far too short. The delay counts samples, not seconds: use the n where the first nonzero sample sits. ${meter}`;
       if (eq(g.s1, 0.1 * c.a) && eq(g.s2, 0.1 * c.b)) return `${delayPart}, but those sizes are the raw numbers the click of 0.1 brought back. h is what comes back divided by the click size: divide both by 0.1. ${meter}`;
@@ -352,7 +355,7 @@
     }
 
     function nowText() {
-      if (!audio.playing) return explore ? 'Not playing. Play runs the recorded voice through your h, on a loop: the voice, then 0.25 s later its echo.' : 'Not playing. Play runs the live call through the earpiece, on a 14-second loop.';
+      if (!audio.playing) return explore ? 'Not playing. Press Play to hear the recorded voice and, 0.25 s later, what your h sends back.' : 'Not playing. Play runs the live call through the earpiece, on a 14-second loop.';
       if (explore) return `Playing on a loop: the recorded voice, then its echo through h = ${sf(st.h[0])}, ${sf(st.h[1])}. Press Stop to end it.`;
       return `Playing the earpiece on a 14-second loop${st.own ? ', with your own voice as you hear it in the room' : ''}, canceller ${st.on ? 'on' : 'off'}. Press Stop to end it.`;
     }
@@ -391,7 +394,7 @@
           $('why').textContent = exploreWhy();
         } else {
           $('result').textContent = `“so”: ${list(st.word)} · h: ${sf(st.h[0])} at 2,000, ${sf(st.h[1])} at 2,001 · echo: ?`;
-          $('why').textContent = 'Answer the questions above and the lab draws each copy, then their sum.';
+          $('why').textContent = 'Call your shots above, and the lab draws each copy, then their sum.';
         }
         $('compare').hidden = !st.pinned || st.view === 'column';
         if (st.pinned) {
@@ -498,7 +501,7 @@
         question: 'One prediction before you start. “hi” zigzags from sample to sample, and a one-sample slip leaves 133% of its echo. On the recorded call, a real voice, where will a one-sample slip land?',
         options: [['above', 'Above 133%'], ['between', 'Between 100% and 133%'], ['below', 'Below 100%']], right: 'below',
         hints: { above: 'Only the sharpest zigzags do worse than “hi”, and a voice is mostly slow waves. Does a slow wave one sample late line up with itself well or badly?', between: 'That would still be worse than no canceller. A slow wave barely moves in one sample, so a guess one sample late still largely lines up with it.' },
-        explain: 'It lands far below 100%, at about a quarter of the echo. Phone engineers know that most of a voice’s sound sits in low, slow tones, and a slow wave one sample late still largely lines up, so most of the echo still cancels. Check it later: once the line is fixed, set the delay one sample late with the meter on the call.',
+        explain: 'It lands far below 100%, at about a quarter of the echo. On this recorded call, more than 90% of the sound sits below 1,333 Hz, and a slow wave one sample late still largely lines up, so most of the echo still cancels. Check it later: once the line is fixed, set the delay one sample late with the meter on the call.',
         onSolved: () => { st.predicted = true; render(); }, focusAfter: () => $('click'),
       });
       $('key-sum-text').textContent = 'what is left after subtracting'; $('key-copy').lastChild.textContent = 'the echo';
@@ -541,12 +544,90 @@
     host.querySelector('.k-ask button').focus();
   });
 
-  const slip = document.getElementById('slip-ask');
-  if (slip) K.ask(slip, {
-    question: 'The same one-sample slip on the steady 1,000 Hz tone: more or less than the 133% of “hi”?',
-    options: [['more', 'More than 133%'], ['same', 'The same, 133%'], ['less', 'Less than 133%']], right: 'less',
-    hints: { more: 'The tone is a slow wave: from one sample to the next it barely moves. Does a slow wave one sample late line up with itself well or badly?', same: 'The 133% came from “hi” zigzagging between samples. A steady 1,000 Hz tone does not zigzag. Would its leftover be the same?' },
-    explain: 'A slow wave one sample late still partly lines up with itself, so the tone leaves 59%: less than “hi”, though more than half the echo is still there. The table and figure below are open now.',
-    onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'tone' })),
+  const bet = (id, key, spec) => {
+    const root = document.getElementById(id);
+    if (root) K.ask(root, { ...spec, onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: key })) });
+  };
+  bet('hi-bet', 'hi', {
+    question: 'The word is four samples long, and h has two numbers that aren’t zero. How many samples of its echo will make a sound?',
+    options: [['4', '4'], ['5', '5'], ['8', '8']], right: '5',
+    hints: {
+      4: 'That’s what a quieter copy of the word would do. But this box also spills into the next sample.',
+      8: 'Four samples times two sizes does make eight little products. But some of them land on the same sample.',
+    },
+    explain: 'One more than the word, thanks to the spill. Now see where the five come from. It’s the best part of the day.',
   });
+  bet('booster-bet', 'booster', {
+    question: 'Take that 1.0 as the booster’s “impulse response”. You now send a click of size 0.1. What comes out of the booster?',
+    options: [['0.1', '0.1'], ['0.4', '0.4'], ['1', '1.0']], right: '0.4',
+    hints: {
+      '0.1': 'That’s what convolution predicts, 0.1 × 1.0. The booster hasn’t read the prediction.',
+      1: 'Only when 4 times the click reaches the edge. This one is far too small for that.',
+    },
+    explain: '4 × 0.1 = 0.4, well inside the range.',
+  });
+
+  (() => {
+    const root = document.getElementById('slip-lab');
+    if (!root) return;
+    const $ = k => root.querySelector(`[data-k="${k}"]`);
+    const show = K.hold(root);
+    const st = { f: 1000, k: 8 };
+    const code = K.code($('code'), 'guess[n] = 0.4 * voice[n - {d}]\n         + 0.2 * voice[n - {e}]');
+    const data = () => {
+      const x = n => cosd(360 * st.f / FS * n), echo = n => 0.4 * x(n - 2000) + 0.2 * x(n - 2001);
+      return Array.from({ length: 80 }, (_, i) => { const n = 2100 + i, e = echo(n), q = echo(n - st.k); return { e, q, r: e - q }; });
+    };
+    const ratio = d => d.reduce((s, p) => s + p.r * p.r, 0) / d.reduce((s, p) => s + p.e * p.e, 0);
+    const stage = K.stage($('stage'), s => {
+      const { pen, c, w } = s, d = data().slice(0, w < 560 ? 17 : 25), step = (w - 20) / d.length;
+      const X = i => 10 + (i + 0.5) * step, top = 78, low = 208, sc = 46;
+      pen.text('the echo and your guess', 10, 14, { align: 'left', color: c.ink, size: 12, font: 'body', weight: 600 });
+      pen.text('what is left', 10, 146, { align: 'left', color: c.accentInk, size: 12, font: 'body', weight: 600 });
+      [top, low].forEach(y => pen.line([[10, y], [w - 10, y]], c.soft, 1));
+      d.forEach((p, i) => {
+        stem(s, X(i) - 2.5, top, p.e, sc, { color: c.ink, r: 2.8 });
+        stem(s, X(i) + 2.5, top, p.q, sc, { color: c.soft, dash: [3, 3], square: true, r: 2.5 });
+        stem(s, X(i), low, p.r, sc * 0.7, { color: c.accent, r: 3 });
+      });
+    }, { height: () => 262 });
+
+    function message(m) {
+      const period = { 400: 20, 1000: 8, 2000: 4 }[st.f], tone = `${hz(st.f)} Hz`;
+      if (st.k === 0) return 'Right on time, and the echo is gone.';
+      if (st.k % period === 0) return `0%, and yet your delay is wrong by ${st.k} samples! This tone repeats every ${period} samples, so late by ${st.k} looks exactly like on time.`;
+      if (Math.abs(m - 4) < 1e-9) return 'Upside down! Subtracting your guess now adds a second echo on top of the first. It can’t get worse than this.';
+      if (m > 1 + 1e-9) return `Worse than no canceller. At ${tone}, a guess this late is closer to upside down than to right.`;
+      if (Math.abs(m - 1) < 1e-9) return 'Exactly 100%: you might as well switch the canceller off.';
+      return `Some of the echo still cancels, but not all of it. This tone repeats every ${period} samples: try being late by ${period}.`;
+    }
+
+    function render() {
+      const m = ratio(data()), text = pctText(m);
+      $('late').value = st.k;
+      $('late-out').textContent = String(st.k);
+      code({ d: hz(2000 + st.k).replace(',', ''), e: hz(2001 + st.k).replace(',', '') });
+      $('result').textContent = `${hz(st.f)} Hz · echo meter ${text}`;
+      $('why').textContent = message(m);
+      root.querySelectorAll('[data-hz]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.hz) === st.f)));
+      $('stage').setAttribute('aria-label', `The echo of a ${hz(st.f)} Hz tone, a guess ${st.k} samples late, and what is left: echo meter ${text}.`);
+      stage.redraw();
+    }
+
+    $('late').addEventListener('input', () => { st.k = Number($('late').value); render(); });
+    root.querySelectorAll('[data-hz]').forEach(b => b.addEventListener('click', () => { st.f = Number(b.dataset.hz); render(); }));
+    K.ask($('ask'), {
+      question: 'A steady 1,000 Hz tone. Your guess has exactly the right sizes, but it’s 8 samples late. What does the echo meter say?',
+      options: [['0', '0%'], ['59', '59%'], ['100', '100%'], ['400', '400%']], right: '0',
+      hints: {
+        59: 'That’s the number for one sample late. Think about the tone itself: how soon does it come round again?',
+        100: '100% is the meter with no canceller at all. Your guess isn’t silent. Is it even different from the echo?',
+        400: 'That would be a guess exactly upside down, 4 samples late here. Eight is twice that.',
+      },
+      explain: 'The tone comes round every 8 samples, so a guess 8 samples late is, sample for sample, the echo itself. Now move the slider.',
+      onSolved: () => { show('guess'); render(); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'slip' })); },
+      focusAfter: () => $('late'),
+    });
+    render();
+  })();
 })();

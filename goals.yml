@@ -11,3 +11,18 @@
       where: "Where the buzz lives"
     - goal: "Size a booster for the loudest input, sums included, with headroom"
       where: "Turn it down!"
+02-impulse-response:
+  subject: "What an impulse response is, and how convolution predicts an echo so you can subtract it"
+  goals:
+    - goal: "Measure a system's impulse response with one click"
+      where: "Poke it with an impulse"
+    - goal: "Compute an output by adding shifted, scaled copies of h"
+      where: "A word is only a row of clicks"
+    - goal: "Compute one output sample by flipping h and sliding it"
+      where: "One output sample at a time: flip and slide"
+    - goal: "Explain why an LTI system's impulse response gives its output for every input that ends"
+      where: "Why one click is enough"
+    - goal: "Build an echo canceller that subtracts x * h"
+      where: "Catch the echo"
+    - goal: "Say what a wrong size or a wrong delay costs"
+      where: "How exact must your guess be?"
