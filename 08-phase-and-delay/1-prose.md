@@ -126,7 +126,7 @@ Send one burst at a time through it and see. Before the lab sends a burst, it wa
 
 ## What the table left out
 
-The table didn’t see that coming. A burst at 1,000 Hz comes out 0.31 samples late, a bit more than its wave’s 0.20. A burst at 1,800 Hz comes out **3.24 samples late**. Not 0.56. Six times that.
+The table didn’t see that coming. A burst at 1,000 Hz comes out 0.31 samples late, a bit more than its wave’s 0.20. A burst at 1,800 Hz comes out **3.24 samples late**. Not 0.56. Almost six times that.
 
 So which is it? Is 1,800 Hz half a sample late, or three?
 

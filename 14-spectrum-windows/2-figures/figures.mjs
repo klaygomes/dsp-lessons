@@ -550,7 +550,7 @@ export default k => {
       lab(T.X(0.45), T.Y(0.5) + 4, '½ at the tone', 'k-num', 'start'),
       lab(T.X(-1) - 10, T.Y(0.25) - 6, L.phone ? '−¼, left' : '−¼ of the chain one bin left', 'k-tick', 'end'),
       lab(T.X(1) + 12, T.Y(0.25) - 6, L.phone ? '−¼, right' : '−¼ of the chain one bin right', 'k-tick', 'start'),
-      lab(T.x1, T.y1 + 36, L.phone ? 'one bin over, a chain points backward, so −¼ adds' : 'bins from the tone; one bin over, a chain points backward, so −¼ of it adds', 'k-tick', 'end'),
+      lab(T.x1, T.y1 + 36, L.phone ? 'one bin over it points back: −¼ adds' : 'bins from the tone; one bin over, a chain points backward, so −¼ of it adds', 'k-tick', 'end'),
       lab(B.x0 - 30, B.y0 - 24, 'their sum, rescaled: the Hann curve', 'k-name', 'start'),
       axes(B, { yTicks: [[0, '0%'], [1, '100%']], xTicks: xt }),
       poly(fnPts(B, hannAt, -4, 4), { cls: 'l-hann' }),

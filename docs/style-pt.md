@@ -246,7 +246,7 @@ Estes nomes aparecem em mais de uma lição. Use exatamente estes.
 | 12 | the walk (samples laid tip to tail) | a caminhada (também nas lições 13 e 14) |
 | 12 | keypad row, column | fileira, coluna ("linha" é a do telefone) |
 | 9 | exchange; multiplied-out rule | central; regra expandida |
-| 10 | wiggle, hump, cliff | ondinha, corcova, paredão |
+| 10 | wiggle, hump, cliff | ondinha, corcova, degrau |
 | 14, 15 | tip line | disque-denúncia |
 | 13 | even part, odd part; layer | parte par, parte ímpar; camada |
 | 14 | chain, mirror chain, leftover arrow | corrente, corrente espelhada, seta que sobra |

@@ -206,7 +206,7 @@ A tone is removed when H(z) = 0. For the average, \(1 + z^{-1} = 0\) means \(z =
 
 z = j does it, as you found a moment ago. There’s your zero at the top. But a quarter turn the *other* way does it too: z = −j, at the bottom of the circle. You didn’t order that one.
 
-Let the computer check your 500 Hz. There’s one catch: Python doesn’t take angles in degrees, and neither do most people who write filters. They use **radians**, which you’ve seen in the folds. Radians measure a turn by how far you walk along the rim of a wheel of radius 1. All the way round is a walk of 2π, about 6.28. So a full turn is 2π, half a turn is π, and a quarter is π/2. (More on [radians](https://en.wikipedia.org/wiki/Radian).)
+Let the computer check your 500 Hz. There’s one catch: Python doesn’t take angles in degrees, and neither do most people who write filters. They use **radians**, like the `math.radians` in lesson 3’s program. Radians measure a turn by how far you walk along the rim of a wheel of radius 1. All the way round is a walk of 2π, about 6.28. So a full turn is 2π, half a turn is π, and a quarter is π/2. (More on [radians](https://en.wikipedia.org/wiki/Radian).)
 
 [[diagram:radians]]
 

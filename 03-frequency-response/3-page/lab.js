@@ -321,7 +321,7 @@
       render();
       const worst = state.checked.reduce((b, t, i) => (Math.abs(t - 1) > Math.abs(state.checked[b] - 1) ? i : b), 0);
       const wr = Math.round(state.checked[worst] * 100);
-      $('why').textContent = `Fixed. Every band comes out between 95% and 105% (${wr === 100 ? 'all at 100%' : `furthest off: ${hz(BANDS[worst])} Hz at ${wr}%`}). Press Play the caller: they sound like they have stepped out from behind the wall, about as loud as they spoke. They arrive about four thousandths of a second late: one sample for the route, and 32 more while the boost box does its sums.${state.caseIx === 0 ? '' : ' Same method, different route.'}`;
+      $('why').textContent = `Fixed. Every band comes out between 95% and 105% (${wr === 100 ? 'all at 100%' : `furthest off: ${hz(BANDS[worst])} Hz at ${wr}%`}). Press Play the caller: they sound like they have stepped out from behind the wall, about as loud as they spoke. They arrive about four thousandths of a second late: one sample for the route, and 32 more because the boost box looks at 65 samples before it answers.${state.caseIx === 0 ? '' : ' Same method, different route.'}`;
       if (first) document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }));
       $('another').focus();
     }

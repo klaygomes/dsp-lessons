@@ -1204,7 +1204,7 @@ c = <span class="c-call">shifted</span>(math.<span class="c-call">cos</span>(<sp
 <p>Follows <cite>Discrete-Time Signal Processing</cite> by Oppenheim and Schafer (1989), in our own words.</p>
 <ul><li><a href="https://github.com/klaygomes/dsp-lessons">Source on GitHub</a></li><li><a href="../../credits.html">Credits and license</a></li></ul>
 </footer>
-<script src="../../site/site.js?v=408386abca" defer></script>
+<script src="../../site/site.js?v=41d7cc6ce8" defer></script>
 <script src="../../site/python.js?v=8180141d50" defer></script>
 
 
@@ -1989,7 +1989,7 @@ window.Kit = (() => {
     [0, 1000, 2000, 3000, 4000].forEach(f => pen.text(hz(f), X(f), P.y + P.h + 16, { color: c.soft, size: 10 }));
     pen.text('Hz', P.x + P.w, P.y + P.h + 30, { align: 'right', color: c.soft, size: 10 });
     pen.line([[P.x, Y(cs.target)], [P.x + P.w, Y(cs.target)]], c.soft, 1.5, [6, 4]);
-    if (!a2.unlocked) { pen.text('the ghost curve appears after your prediction', P.x + P.w / 2, P.y + P.h / 2, { color: c.soft, size: 12 }); return; }
+    if (!a2.unlocked) { pen.text('the curve comes after your guess', P.x + P.w / 2, P.y + P.h / 2, { color: c.soft, size: 12 }); return; }
     const pts = [], over = [];
     for (let f = 0; f <= 4000; f += 10) { const v = ghostAt(a2.N, a2.win, a2.d, f); pts.push([X(f), Y(isFinite(v) ? v : top)]); if (!(v <= top)) over.push(f); }
     pen.line(pts, c.ink, 2);

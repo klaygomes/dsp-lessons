@@ -175,7 +175,7 @@ It also answers a question that lesson 3 left open: why does a phone line stop s
 
 [[diagram:filter-first]]
 
-The cutoff that does the job sits at 4,000 Hz, or a touch under: 3,900 to 4,000 on your slider. Why so narrow a choice? Much below 3,900, the slope starts taking more than a tenth of the voice’s highest tone. Above 4,000, a little of what leaks through folds back *below* 3,400, into the voice.
+The cutoff that does the job sits at 4,000 Hz, or a touch under: 3,900 to 4,000 on your slider. Why so narrow a choice? Below 3,900, the slope starts taking more than a tenth of the voice’s highest tone. Above 4,000, a little of what leaks through folds back *below* 3,400, into the voice.
 
 At 4,000, the slope runs from 3,400 to 4,600. So a true tone between 4,000 and 4,600 does leak through, weakened, and folds to somewhere between 3,400 and 4,000, above the voice, where it can’t cover a word. So the stretch between the voice and the limit does double duty: the filter falls through it on the way up, and the leaks land in it on the way back. (It isn’t perfect. A loud 4,200 Hz tone would still come through as a weak, false 3,800. A steeper filter leaks less.)
 

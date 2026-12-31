@@ -339,7 +339,7 @@
     [0, 1000, 2000, 3000, 4000].forEach(f => pen.text(hz(f), X(f), P.y + P.h + 16, { color: c.soft, size: 10 }));
     pen.text('Hz', P.x + P.w, P.y + P.h + 30, { align: 'right', color: c.soft, size: 10 });
     pen.line([[P.x, Y(cs.target)], [P.x + P.w, Y(cs.target)]], c.soft, 1.5, [6, 4]);
-    if (!a2.unlocked) { pen.text('the ghost curve appears after your prediction', P.x + P.w / 2, P.y + P.h / 2, { color: c.soft, size: 12 }); return; }
+    if (!a2.unlocked) { pen.text('the curve comes after your guess', P.x + P.w / 2, P.y + P.h / 2, { color: c.soft, size: 12 }); return; }
     const pts = [], over = [];
     for (let f = 0; f <= 4000; f += 10) { const v = ghostAt(a2.N, a2.win, a2.d, f); pts.push([X(f), Y(isFinite(v) ? v : top)]); if (!(v <= top)) over.push(f); }
     pen.line(pts, c.ink, 2);

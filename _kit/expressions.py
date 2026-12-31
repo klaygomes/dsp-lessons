@@ -4,8 +4,8 @@ import re
 
 import markup
 
-SKIP_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "pre", "code", "a", "button", "svg", "summary", "nav", "script", "style", "label", "output", "select", "th"}
-SKIP_CLASSES = {"lab", "moment-label", "mascot-label", "k-ask", "k-predict", "pending", "question", "files"}
+SKIP_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "pre", "code", "a", "button", "svg", "summary", "nav", "script", "style", "label", "output", "select", "th", "template"}
+SKIP_CLASSES = {"lab", "key", "readout", "control", "moment-label", "mascot-label", "k-ask", "k-predict", "pending", "question", "files"}
 ALONE = set("nNzkmjhrθxTωqαywφKfpHbGMcgRLPQΩDuΔδε")
 IN_LESSON = {"5": "dv", "6": "d", "8": "d", "11": "s", "12": "d", "14": "d"}
 GREEK = "ωφΩαθΔδεπ"
@@ -44,7 +44,7 @@ class Reader:
             return call.end()
         if re.match(r"[\w’']", self.text[end:end + 1]) and not self.text.startswith("’s", end):
             return None
-        if self.text[at:end] in "aeoAEOI" and re.match(r"[ \u00a0][A-Za-zÀ-ú]{2}", self.text[end:end + 3]):
+        if self.text[at:end] in "aeoAEOI" and re.match(r"[ \u00a0][A-Za-zÀ-ú]", self.text[end:end + 2]):
             return None
         return end
 
@@ -153,7 +153,7 @@ def mark(body, number=None, seen=None):
     stashed, maths = markup.stash(body)
     out = []
     for _, token, is_text, stack in markup.walk(stashed):
-        if is_text and not any(tag in SKIP_TAGS or SKIP_CLASSES & set(markup.classes(opening)) for tag, opening in stack):
+        if is_text and not any(tag in SKIP_TAGS or SKIP_CLASSES & set(markup.classes(opening)) or " data-k=" in opening for tag, opening in stack):
             text, at, parts = html.unescape(token), 0, []
             in_cell = any(tag == "td" for tag, _ in stack)
             for start, end in expressions(text, IN_LESSON.get(str(number), "")):

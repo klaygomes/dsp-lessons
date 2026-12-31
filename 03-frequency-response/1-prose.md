@@ -234,7 +234,7 @@ Here’s the rule your knobs follow, in one line: **boost each band by 1 ÷ its 
 | 3,000 Hz | 0.488 | × 2.05 | 100% |
 | 3,400 Hz | 0.433 | × 2.31 | 100% |
 
-Hang on. The east route’s top band needs × 2.31, more than the × 2 that your manager wanted. Why doesn’t *that* clip? Because it doesn’t make anything bigger than the caller made it. It only puts back what the route took. With a perfect undo, the call would come out as the caller said it, only late.
+Hang on. The east route’s top band needs × 2.31, more than the × 2 on the volume knob that already clipped. Why doesn’t *that* clip? Because it doesn’t make anything bigger than the caller made it. It only puts back what the route took. With a perfect undo, the call would come out as the caller said it, only late.
 
 Yours isn’t perfect. There are seven knobs and a tolerance, so here and there a tone may come out a few percent bigger than it went in. A real boost box also needs a little time of its own: the one in the lab looks at 65 samples and answers 32 samples late, about four thousandths of a second. Building one well is a craft for later on. A few percent is what headroom is for. Doubling everything doesn’t fit in it.
 
