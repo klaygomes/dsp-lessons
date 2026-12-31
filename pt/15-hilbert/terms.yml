@@ -1,0 +1,39 @@
+# Formato: ../../docs/terms.instructions.md. Símbolos e fórmulas têm o mesmo nome de ../../terms.yml.
+tom negativo:
+  also: [tons negativos]
+  kind: idea
+  lesson: 15
+  tip: "Um ponto que gira no sentido horário. −1.000 Hz gira −45° por amostra, e a sombra dele soa igualzinho a +1.000 Hz."
+sinal analítico:
+  also: [sinais analíticos]
+  kind: idea
+  lesson: 15
+  tip: "Uma versão do sinal feita só de tons positivos, sem nenhuma seta espelhada."
+transformador de Hilbert:
+  also: [transformadores de Hilbert]
+  kind: idea
+  lesson: 15
+  tip: "Um filtro passa-tudo que gira todo tom positivo um quarto de volta para trás e todo tom negativo um quarto de volta para a frente."
+banda lateral única:
+  also: [SSB]
+  kind: idea
+  lesson: 15
+  tip: "Um deslocamento que fica com só uma das duas bandas laterais, as duas cópias que a multiplicação simples cria dos dois lados de cada tom da ligação."
+"formula 340":
+  tex: x_a[n] = x[n] + j\,\hat x[n]
+  kind: symbol
+  lesson: 15
+  only: ["15"]
+  tip: "O sinal analítico: a ligação, mais j vezes o que o transformador de Hilbert entrega para ela."
+"formula 341":
+  tex: \hat x
+  kind: symbol
+  lesson: 15
+  only: ["15"]
+  tip: "“x chapéu”: o que sai do transformador de Hilbert quando x entra."
+"formula 342":
+  tex: \omega = 2\pi \times \text{tom} / 8{.}000
+  kind: symbol
+  lesson: 15
+  only: ["15"]
+  tip: "O giro por amostra em radianos, de modo que π quer dizer 4.000 Hz."

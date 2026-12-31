@@ -348,7 +348,7 @@ Toda onda \(A\cos(\omega_0 n + \varphi)\) obedece a essa mesma regra.
 Why: a identidade do primeiro passo vale para qualquer ângulo inicial, e multiplicar por A não muda nada.
 
 Existe um ajuste de A e \(\varphi\) que acerta \(y[0]\) e \(y[1]\).
-Why: faça \(P = y[0]\) e \(Q = (y[1] - P\cos\omega_0) \div \sin\omega_0\). Então \(P\cos(\omega_0 n) + Q\sin(\omega_0 n)\) acerta os dois. E isso é uma onda só: seja A a distância do ponto \((P, -Q)\) até a origem e \(\varphi\) o ângulo dele, de modo que \(A\cos\varphi = P\) e \(A\sin\varphi = -Q\).
+Why: faça \(P = y[0]\) e \(Q = (y[1] - P\cos\omega_0) \div \operatorname{sen}\omega_0\). Então \(P\cos(\omega_0 n) + Q\operatorname{sen}(\omega_0 n)\) acerta os dois. E isso é uma onda só: seja A a distância do ponto \((P, -Q)\) até a origem e \(\varphi\) o ângulo dele, de modo que \(A\cos\varphi = P\) e \(A\operatorname{sen}\varphi = -Q\).
 
 Essa onda e y têm as mesmas duas amostras e a mesma regra, então são iguais em todo lugar: \(y[n] = A\cos(\omega_0 n + \varphi)\).
 Why: os dominós. Duas amostras determinam todas as outras. \(\blacksquare\)
@@ -362,7 +362,7 @@ Why: os dominós. Duas amostras determinam todas as outras. \(\blacksquare\)
 | 1,414 × −0,353 − 0,354 | −0,853 | −0,85 |
 | 1,414 × −0,853 − (−0,353) | −0,853 | −0,85 |
 
-**Duas alturas pedem uma conversa à parte.** Em 0 Hz e em 4.000 Hz, \(\sin\omega_0\) é 0, e não dá para dividir por ele. (Nesses casos, mudar o ângulo inicial só muda o tamanho, então os dois botões fazem o papel de um só.) Mas essas duas são ainda mais fáceis. Uma constante continua igual depois de um deslocamento de uma amostra, então a saída dela também tem que continuar igual, e isso é uma constante. E 4.000 Hz é 1, −1, 1, −1, então deslocar uma amostra só troca mais por menos. A saída tem que fazer o mesmo, e isso é um tom de 4.000 Hz outra vez.
+**Duas alturas pedem uma conversa à parte.** Em 0 Hz e em 4.000 Hz, \(\operatorname{sen}\omega_0\) é 0, e não dá para dividir por ele. (Nesses casos, mudar o ângulo inicial só muda o tamanho, então os dois botões fazem o papel de um só.) Mas essas duas são ainda mais fáceis. Uma constante continua igual depois de um deslocamento de uma amostra, então a saída dela também tem que continuar igual, e isso é uma constante. E 4.000 Hz é 1, −1, 1, −1, então deslocar uma amostra só troca o sinal de cada uma. A saída tem que fazer o mesmo, e isso é um tom de 4.000 Hz outra vez.
 
 **Por que “sem começo”?** Pegue a caixa que vai somando tudo e comece um tom de 1.000 Hz de tamanho 1 em n = 0. Sai um tom de 1.000 Hz, mais uma constante de 0,5 que nunca vai embora. Ela é a lembrança do começo. Para um tom sem começo, essa caixa não tem resposta nenhuma, porque a soma dela nunca chega a um valor fixo. Um sistema estável sempre tem uma resposta, e a lembrança que ele guarda do começo vai se apagando.
 

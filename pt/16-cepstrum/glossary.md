@@ -1,0 +1,5 @@
+- força: o tamanho da cópia comparado com o do original (lição 16)
+- ondulação: o ganho sobe e desce num desenho regular conforme você sobe pelos tons (lição 16)
+- espectro em log: o logaritmo do tamanho de cada bin do espectro (lição 16)
+- cepstro: a DFT do espectro em log, dividida por N; um eco com D amostras de atraso põe um pico em D, mas nem todo pico é um eco (lição 16)
+- quefrência: uma posição no cepstro, contada em amostras ou em segundos (lição 16)

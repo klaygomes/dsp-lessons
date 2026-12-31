@@ -1,0 +1,66 @@
+<template id="filter-lab">
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="key" data-k="key-explore">
+    <span><i class="k-fresh"></i>o ponto de agora do tom (você mexe)</span>
+    <span><i class="k-old"></i>o ponto de uma amostra antes</span>
+    <span data-k="key-mid"><i class="k-mid"></i>no meio do caminho: a média</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>tom marcado</span>
+  </div>
+  <div class="key" data-k="key-fix" hidden>
+    <span><i class="k-zero"></i>par de zeros (você mexe)</span>
+    <span data-k="key-pole"><i class="k-pole"></i>par de polos</span>
+    <span><i class="k-curve"></i>quanto passa de cada tom, comparado com 0 Hz</span>
+    <span data-k="key-spike" hidden><i class="k-spike"></i>o apito, no medidor de frequência</span>
+    <span><i class="k-band"></i>faixa da voz, de 300 a 3.400 Hz</span>
+  </div>
+  <div class="meters">
+    <div class="k-meter" data-k="meter-a">
+      <span data-k="meter-a-label">Passa</span>
+      <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+      <output aria-live="polite">?</output>
+      <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+    </div>
+    <div class="k-meter" data-k="meter-b" hidden>
+      <span>Voz: quanto passa, em média (meta: 90%)</span>
+      <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+      <output aria-live="polite">?</output>
+      <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div class="control" data-k="tone-control">
+    <label data-for="tone">Tom: <output data-k="tone-out">2.000 Hz</output></label>
+    <input data-k="tone" type="range" min="0" max="4000" step="50" value="2000" disabled>
+  </div>
+  <div class="control" data-k="zero-control" hidden>
+    <label data-for="zero">Par de zeros em: <output data-k="zero-out">1.000 Hz</output></label>
+    <input data-k="zero" type="range" min="0" max="4000" step="10" value="1000" disabled>
+    <div class="typed">
+      <label data-for="zero-typed">ou digite, em Hz:</label>
+      <input data-k="zero-typed" type="text" inputmode="numeric" autocomplete="off" value="1000" disabled>
+      <span data-k="zero-msg" aria-live="polite"></span>
+    </div>
+  </div>
+  <div data-k="ask-poles" hidden></div>
+  <div class="control" data-k="pole-control" hidden>
+    <label data-for="pole">Raio dos polos: <output data-k="pole-out">0 (sem polos)</output></label>
+    <input data-k="pole" type="range" min="0" max="1.1" step="0.01" value="0" disabled>
+  </div>
+  <pre data-k="code"></pre>
+  <div class="row">
+    <button type="button" data-k="play">Tocar a ligação</button>
+    <button type="button" data-k="filter" class="k-toggle" aria-pressed="true">Filtro ligado</button>
+    <button type="button" data-k="pin" disabled>Marcar este tom</button>
+    <button type="button" data-k="another" hidden>Tentar outro apito</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite"></p>
+  <p class="jump" data-k="jump"><a href="#get-it-off-line-two">Hora de mirar? Pule para o desafio.</a></p>
+</template>
+<div class="lab" id="lab"></div>

@@ -1,0 +1,66 @@
+<template id="ruler-lab">
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <div data-k="ask2"></div>
+  <pre data-k="code"></pre>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="key">
+    <span><i class="k-mark"></i><span data-k="key-mark">a sua marca na régua analógica</span></span>
+    <span><i class="k-land"></i>onde ela cai no meio círculo</span>
+    <span data-k="key-target" hidden><i class="k-target"></i>o ponto de 71% da central</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>marca fixada</span>
+    <span><i class="k-beyond"></i>acima de 4.000 Hz: fora da sua linha</span>
+    <span><i class="k-ex"></i><span data-k="key-ex">a central</span></span>
+    <span><i class="k-cp"></i><span data-k="key-cp">a sua cópia, do script</span></span>
+  </div>
+  <div class="k-meter" data-k="meter" hidden>
+    <span data-k="meter-label">O medidor: a sua cópia na frequência de corte da central</span>
+    <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+    <output aria-live="polite">?</output>
+    <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div class="control" data-k="F-control">
+    <label data-for="F">Marca na régua analógica: <output data-k="F-out">3.400 Hz</output></label>
+    <input data-k="F" type="range" min="0" max="1000" step="1" disabled aria-valuetext="3.400 Hz">
+  </div>
+  <div class="row" data-k="presets" role="group" aria-label="Levar a marca para">
+    <button type="button" data-hz="500" disabled>500 Hz</button>
+    <button type="button" data-hz="3400" disabled>3.400 Hz</button>
+    <button type="button" data-hz="10000" disabled>10.000 Hz</button>
+    <button type="button" data-hz="100000" disabled>100.000 Hz</button>
+  </div>
+  <div class="control" data-k="C-control" hidden>
+    <label data-for="C">Frequência de corte do protótipo analógico: <output data-k="C-out">3.400 Hz</output></label>
+    <input data-k="C" type="range" min="0" max="1000" step="1" disabled>
+    <div class="typed">
+      <label data-for="C-typed">Ou digite, em Hz</label>
+      <input data-k="C-typed" type="text" inputmode="numeric" autocomplete="off" disabled>
+      <button type="button" data-k="C-set" disabled>Ajustar o botão</button>
+    </div>
+    <p class="note" data-k="C-msg" aria-live="polite"></p>
+  </div>
+  <div class="row" data-k="source" role="group" aria-label="O que tocar">
+    <button type="button" data-source="tone" aria-pressed="true">Um tom onde a marca cai</button>
+    <button type="button" data-source="voice" aria-pressed="false">A voz gravada</button>
+  </div>
+  <div class="row" data-k="through" role="group" aria-label="Por onde tocar">
+    <button type="button" data-through="ex" aria-pressed="false">Pela central</button>
+    <button type="button" data-through="cp" aria-pressed="true">Pela sua cópia</button>
+    <button type="button" data-through="off" aria-pressed="false">Sem filtro</button>
+  </div>
+  <div class="row">
+    <button type="button" data-k="play" disabled>Tocar</button>
+    <button type="button" data-k="pin" disabled>Fixar aqui</button>
+    <button type="button" data-k="another" hidden>Tentar outra central</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite">Nada tocando.</p>
+  <p class="myth-check" data-k="myth" hidden></p>
+  <p class="jump" data-k="jump"><a href="#the-exchange-across-town">Tudo pronto para a central do outro lado da cidade? Pule para lá.</a></p>
+</template>
+<div class="lab" id="lab"></div>

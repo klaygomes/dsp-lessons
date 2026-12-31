@@ -1,0 +1,95 @@
+{
+  "sampler": {
+    "title": "O que o telefone guarda",
+    "caption": "Tracejado: o tom verdadeiro. Pontos: as amostras. A fileira de números embaixo é tudo o que sobrevive.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Este é o tom verdadeiro, uma onda lisa de 1.000 Hz.",
+      "O telefone olha uma vez a cada 125 µs. Nos intervalos sombreados ele não vê nada.",
+      "Cada olhada dá um ponto: uma amostra.",
+      "Só os números ficam guardados. A onda em si foi embora."
+    ]
+  },
+  "same-dots": {
+    "title": "Duas ondas, os mesmos nove pontos",
+    "caption": "Duas ondas, as duas começando em 1. Aperte “Próximo” para ver a segunda.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O assobio, e as nove amostras que o telefone tira dele.",
+      "Agora uma onda de 3.000 Hz. Ela passa por todos os mesmos pontos, então as duas deixam a mesma lista."
+    ]
+  },
+  "mirror": {
+    "title": "Lugares espelhados, amostra após amostra",
+    "caption": "Um ponto cheio e um anel na mesma roda. Um traço pontilhado liga os dois lugares de cada amostra: ele é vertical, então a leitura da esquerda para a direita é a mesma.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "n = 0: os dois pontos na direita. Os dois marcam 1.",
+      "n = 1: o assobio gira 225°, para baixo à esquerda. O de 3.000 Hz gira 135°, para cima à esquerda.",
+      "n = 2: um no alto e o outro embaixo. Os dois marcam 0.",
+      "n = 3: embaixo à direita e em cima à direita. Os dois marcam 0,71.",
+      "n = 4: os dois na extrema esquerda. Os dois marcam −1."
+    ]
+  },
+  "cinema": {
+    "title": "A roda do cinema",
+    "caption": "Fotos de filme de uma roda de um raio só. Ela dispara para a frente, mas na tela se arrasta para trás.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Foto 1. A roda está girando depressa, no sentido anti-horário.",
+      "Foto 2: a roda andou 345°, então o raio está 15° no sentido horário de onde estava.",
+      "O mesmo se repete a cada foto. O seu olho pega o caminho curto, que é para trás."
+    ]
+  },
+  "turn-round": {
+    "title": "O tom guardado faz a curva",
+    "caption": "O tom guardado sobe junto com o verdadeiro até 4.000 Hz, e depois desce.",
+    "animated": false,
+    "phone": true
+  },
+  "fold": {
+    "title": "Dobre a tira no limite de Nyquist",
+    "caption": "A parte acima do limite de Nyquist é dobrada para baixo. Cada tom dela fica bem debaixo do alias dele.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Uma tira de papel com os tons verdadeiros, por enquanto de 0 a 4.000 Hz.",
+      "O resto da tira, até 8.000 Hz, volta dobrado por baixo, correndo da direita para a esquerda.",
+      "Agora cada tom acima do limite de Nyquist fica debaixo do tom que o telefone guarda."
+    ]
+  },
+  "zigzag": {
+    "title": "Depois da dobra, um zigue-zague",
+    "caption": "Sobe, desce, sobe, desce. O tom guardado nunca deixa o intervalo entre 0 e 4.000 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "full-lap": {
+    "title": "Uma volta inteira é invisível",
+    "caption": "Entre duas amostras o ponto mais rápido dá uma volta a mais, desenhada em tracejado, e ninguém vê.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Dois pontos, os dois na direita.",
+      "O ponto de 1.000 Hz gira 45° entre duas amostras.",
+      "O ponto de 9.000 Hz gira 405°: uma volta inteira, e mais 45°.",
+      "É o mesmo lugar. As amostras não têm como saber da volta."
+    ]
+  },
+  "voice-aliases": {
+    "title": "Os aliases caem dentro da voz",
+    "caption": "O que está na lista: a voz e dois aliases (hachurados) no meio dos tons dela, um deles bem no topo.",
+    "animated": false,
+    "phone": true
+  },
+  "filter-first": {
+    "title": "Filtrar primeiro",
+    "caption": "Em cima: o ganho do filtro. O guincho e o assobio, riscados, nunca chegam ao amostrador. Embaixo: o mesmo filtro no lugar errado.",
+    "animated": false,
+    "phone": true
+  }
+}

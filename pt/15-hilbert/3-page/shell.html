@@ -1,0 +1,62 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A voz por baixo da voz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="lesson.css">
+<style>
+<!--KIT:fig.css-->
+<!--KIT:page.css-->
+.key i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.key .h-k-top { width: 22px; border-top: 2.5px solid var(--ink); }
+.key .h-k-mirror { width: 22px; border-top: 3px dotted var(--ink); }
+.key .h-k-ghostarrow { width: 24px; height: 4px; background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 11px); }
+.key .h-k-faint { width: 22px; border-top: 1.5px solid var(--ink-soft); opacity: 0.45; }
+.key .h-k-tick { width: 3px; height: 14px; background: var(--input); }
+#a2-meter .bar { position: relative; }
+#a2-meter .bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--target, 50%); border-left: 2px dashed var(--ink); }
+#a2-meter .scale { position: relative; }
+#a2-target-label { white-space: nowrap; position: absolute; left: max(var(--target, 50%), 32px); transform: translateX(-50%); }
+.key .h-k-call { width: 16px; height: 12px; border: 1.5px dashed var(--ink-soft); }
+.key .h-k-wanted { width: 16px; height: 12px; background: var(--ink); }
+.key .h-k-ghost { width: 16px; height: 12px; border: 1.5px solid var(--accent); background: repeating-linear-gradient(45deg, var(--accent) 0 2px, var(--accent-soft) 2px 6px); }
+.key .h-k-pin { width: 16px; height: 12px; border: 1.5px dashed var(--input); }
+.key .h-k-curve { width: 22px; border-top: 2.5px solid var(--ink); }
+.key .h-k-target { width: 22px; border-top: 2px dashed var(--ink-soft); }
+.key .h-k-band { width: 16px; height: 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+.key .h-k-worst { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.lab .controls { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.lab canvas.stage { height: 300px; }
+.circuit { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; }
+.circuit text { font-family: var(--font-mono); font-size: 14px; fill: var(--ink-soft); }
+.circuit .side { font-size: 13px; }
+.circuit .name { font-family: var(--font-body); font-weight: 600; font-size: 15px; fill: var(--ink); }
+.circuit .live { fill: var(--input); font-weight: 500; }
+.circuit .bad { fill: var(--accent-ink); }
+.circuit rect, .circuit circle { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.5; }
+.circuit path { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; }
+.circuit .head { fill: var(--ink-soft); stroke: none; }
+.act2 { display: grid; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>A voz por baixo da voz</h1>
+    <p class="question">Você subiu em 300 Hz a voz de quem liga, para disfarçar. Então por que agora cada voz vem com uma segunda por baixo?</p>
+  </header>
+
+<!--BODY-->
+
+  <footer></footer>
+</div>
+
+<script>window.LESSON_CALL = "<!--BASE64:call-8k.wav-->";</script>
+<script>
+<!--KIT:lab.js-->
+</script>
+<script>
+<!--KIT:page.js-->
+</script>
+<script>
+<!--FILE:lab.js-->
+</script>

@@ -1,0 +1,60 @@
+<template id="chip-lab">
+  <div class="task" data-k="task" hidden><p data-k="task-text" tabindex="-1"></p></div>
+  <div class="spec" data-k="spec" hidden>
+    <p class="spec-title">A ligação que chega: o tamanho de cada tom. Aproxime para ler as alturas do apito.</p>
+    <canvas data-k="spec-stage" class="stage spec-stage" role="img"></canvas>
+    <div class="row" role="group" aria-label="A largura do trecho de tons que o gráfico mostra">
+      <button type="button" data-span="2000" aria-pressed="true">1.000 a 3.000 Hz</button>
+      <button type="button" data-span="400" aria-pressed="false">400 Hz de largura</button>
+      <button type="button" data-span="100" aria-pressed="false">100 Hz de largura</button>
+    </div>
+    <div class="control" data-k="centre-control" hidden>
+      <label data-for="centre">Centro em <output data-k="centre-out">2.000</output> Hz</label>
+      <input data-k="centre" type="range" min="1050" max="2950" step="5" value="2000">
+    </div>
+  </div>
+  <div data-k="ask"></div>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="key" data-k="key">
+    <span><i class="k-lpole"></i>polo no notebook</span>
+    <span><i class="k-cpole"></i>polo no chip, dentro</span>
+    <span><i class="k-cpole-out"></i>polo no chip, no círculo ou fora</span>
+    <span><i class="k-zero"></i>zero</span>
+    <span data-k="key-ldash"><i class="k-ldash"></i>ganho no notebook</span>
+    <span><i class="k-csolid"></i>ganho no chip</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>marcado</span>
+  </div>
+  <div class="k-meter" data-k="meter" hidden>
+    <span>Amostras da ligação presas nos limites do chip</span>
+    <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+    <output aria-live="polite">?</output>
+    <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div class="control" data-k="step-control">
+    <label data-for="step">O passo do chip: <output data-k="step-out">1/128</output></label>
+    <input data-k="step" type="range" min="0" max="6" step="1" value="0" disabled aria-valuetext="1/128">
+  </div>
+  <pre data-k="code" hidden></pre>
+  <div class="row" data-k="form" role="group" aria-label="Como a regra é guardada" hidden>
+    <button type="button" data-form="multi" aria-pressed="true">Regra expandida</button>
+    <button type="button" data-form="cascade" aria-pressed="false">Cascata de seções</button>
+  </div>
+  <div data-k="ask2"></div>
+  <div class="sections" data-k="sections" hidden></div>
+  <div class="row">
+    <button type="button" data-k="play">Tocar</button>
+    <button type="button" data-k="filter" class="k-toggle" aria-pressed="true">Filtro ligado</button>
+    <button type="button" data-k="source">Som: ligação com apito</button>
+    <button type="button" data-k="pin" disabled>Marcar este</button>
+    <button type="button" data-k="another" hidden>Testar outra central</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite">Parado.</p>
+  <p class="jump" data-k="jump"><a href="#put-the-cascade-on-the-chip">Tudo pronto para o defeito de verdade? Pule para o desafio.</a></p>
+</template>
+<div class="lab" id="lab"></div>

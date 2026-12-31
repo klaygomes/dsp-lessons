@@ -1,0 +1,110 @@
+{
+  "click": {
+    "title": "Um estalo pela rota leste",
+    "caption": "A resposta ao impulso da rota.",
+    "animated": false,
+    "phone": true
+  },
+  "convolution": {
+    "title": "Cada saída é uma soma ponderada de três entradas",
+    "caption": "Tracejado: a entrada. Cheio: a saída. Antes de n = 0 a linha está em silêncio.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "As primeiras saídas. O silêncio antes da ligação conta como amostras de valor 0.",
+      "Continuando: cada saída olha para três entradas.",
+      "Em n = 7: 0,15 de 0,40, mais 0,70 de −0,40, mais 0,15 de −1,00."
+    ]
+  },
+  "tone-in-out": {
+    "title": "O tom de 2.000 Hz, na entrada e na saída",
+    "caption": "Tracejado: o que entra. Cheio: o que sai. Os pontinhos são amostras de valor 0.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Entra o tom: 1, 0, −1, 0.",
+      "Na saída, o mesmo desenho, com 0,70 do tamanho e uma amostra depois."
+    ]
+  },
+  "wheel": {
+    "title": "Cinco tons, cinco rodas",
+    "caption": "Os números em cada roda dizem onde o ponto está naquela amostra. A tira embaixo é a posição esquerda-direita dele, com o tempo descendo.",
+    "animated": false,
+    "phone": true
+  },
+  "phase": {
+    "title": "O ponto da saída vem atrás do ponto da entrada",
+    "caption": "A rota em 2.000 Hz: o mesmo ponto numa roda menor, uma amostra atrás.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Em n = 0 o ponto da entrada está à direita, e o da saída está 90° atrás.",
+      "Uma amostra depois, os dois giraram 90°. A distância entre eles não mudou, e essa distância é a fase."
+    ]
+  },
+  "same-delay": {
+    "title": "Uma amostra de atraso, em graus",
+    "caption": "Uma amostra de atraso vale 45° num ponto de 1.000 Hz e 90° num de 2.000 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "arrows-turning": {
+    "title": "Cópias de uma roda que gira giram juntas",
+    "caption": "À esquerda: as três cópias que a rota mistura. À direita: as mesmas cópias como setas, cada uma do tamanho do seu peso.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Três pontos, os mais velhos no sentido horário, e uma seta para cada um, encolhida para o peso dele.",
+      "As mesmas três setas, uma na ponta da outra. A seta âmbar é a soma delas, ou seja, a saída.",
+      "Uma amostra depois, tudo girou 45°, inclusive a soma. Mesma velocidade, mesmo tom."
+    ]
+  },
+  "response": {
+    "title": "A resposta em frequência da rota leste",
+    "caption": "Em cima: o ganho em cada tom. Embaixo: a fase.",
+    "animated": false,
+    "phone": true
+  },
+  "two-tones": {
+    "title": "A vogal sobrevive, a consoante cai pela metade",
+    "caption": "Cada saída está desenhada uma amostra antes, em cima da entrada dela, para que só o tamanho seja diferente.",
+    "animated": false,
+    "phone": true
+  },
+  "parts-sum": {
+    "title": "As duas partes somadas dão a saída da regra do estalo",
+    "caption": "Círculos e quadrados: as duas partes previstas. Curva cheia: as partes somadas. Anéis: a regra do estalo. A curva passa por todos os anéis.",
+    "animated": false,
+    "phone": true
+  },
+  "volume": {
+    "title": "O botão de volume não tira a parede",
+    "caption": "Duas vezes mais alto, a mesma receita e uma amostra além do limite.",
+    "animated": false,
+    "phone": true
+  },
+  "cascade": {
+    "title": "O reforço desfaz a parede, o botão de volume não",
+    "caption": "Os ganhos se multiplicam. Só um reforço que sobe onde a rota cai dá um resultado reto.",
+    "animated": false,
+    "phone": true
+  },
+  "arrows": {
+    "title": "As setas se enrolam conforme o tom sobe",
+    "caption": "As mesmas três setas em cinco tons. O comprimento da soma é o ganho, e o ângulo dela no sentido horário é a fase.",
+    "animated": false,
+    "phone": true
+  },
+  "point": {
+    "title": "Leia o ângulo no ponto final",
+    "caption": "A distância até o ponto final é G. O quanto ele está virado no sentido horário é φ.",
+    "animated": false,
+    "phone": true
+  },
+  "tone-bars": {
+    "title": "Todo tom que sai tinha entrado",
+    "caption": "Uma voz de exemplo. Nada novo aparece e nada muda de lugar: só o tamanho de cada tom muda.",
+    "animated": false,
+    "phone": true
+  }
+}

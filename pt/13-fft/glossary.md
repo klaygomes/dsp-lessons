@@ -1,0 +1,6 @@
+- multiplicação: um número vezes outro, a única unidade de custo que importa para o chip; uma amostra virar seta custa duas, uma seta girar outra custa quatro (lição 13)
+- parte par / parte ímpar: as amostras pares, já transformadas em setas, somadas uma vez só, e o mesmo para as ímpares (lição 13)
+- borboleta: gira a parte ímpar com uma seta da roda de teste, depois soma à parte par para o bin k e subtrai para o bin k + N ÷ 2; quatro multiplicações (lição 13)
+- camada: todas as borboletas que juntam DFTs pequenas de um tamanho em DFTs com o dobro desse tamanho (lição 13)
+- FFT (transformada rápida de Fourier): a DFT dividida em amostras pares e ímpares, de novo e de novo, até só restarem borboletas; (N ÷ 2) × log₂ N borboletas (lição 13)
+- Goertzel: um filtro com um par de polos no círculo unitário, no ponto de um bin, rodado por N amostras, cujas duas últimas saídas dão aquele bin (lição 13)

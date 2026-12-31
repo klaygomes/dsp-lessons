@@ -1,0 +1,66 @@
+filtro analógico:
+  also: [filtros analógicos]
+  kind: idea
+  lesson: 11
+  tip: "Um filtro que trabalha direto na tensão lisa, sem amostras. Tem resposta em todas as frequências, de 0 ao infinito."
+protótipo analógico:
+  also: [protótipo, protótipos, "protótipos analógicos"]
+  kind: idea
+  lesson: 11
+  tip: "O filtro analógico de onde você parte, aquele cuja resposta você quer copiar para um filtro digital."
+transformação bilinear:
+  also: ["transformações bilineares"]
+  kind: idea
+  lesson: 11
+  tip: "Troque s por 16.000 (1 − z⁻¹) / (1 + z⁻¹). Isso transforma um filtro analógico num digital e espreme todas as frequências analógicas, de 0 ao infinito, nos tons de 0 a 4.000 Hz."
+distorção da frequência:
+  also: [warping]
+  kind: idea
+  lesson: 11
+  tip: "O aperto desigual das frequências analógicas nos tons digitais, suave lá embaixo e cada vez mais forte perto de 4.000 Hz."
+prewarping:
+  kind: idea
+  lesson: 11
+  tip: "Escolher a frequência de corte do protótipo rodando a fórmula da distorção de trás para a frente, a partir do tom digital que você quer."
+"formula 260":
+  tex: \text{ganho}(F) = \frac{1}{\sqrt{1 + (F / 3400)^4}}
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "Quanto de um tom analógico de F hertz a central deixa passar."
+"formula 261":
+  tex: F = \frac{8000}{\pi}\tan\!\left(\frac{\pi f}{8000}\right)
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "A frequência analógica que o tom digital f copia."
+"formula 262":
+  tex: H(s) = \frac{\Omega_c^2}{s^2 + \sqrt{2}\,\Omega_c\, s + \Omega_c^2}
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "O tipo de filtro da central, escrito com s. Para um tom de F hertz, ponha s = j × 2πF."
+"formula 263":
+  tex: \Omega_c
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "“Ômega c”: a frequência de corte analógica em radianos por segundo, 2π vezes a frequência de corte em hertz."
+"formula 264":
+  tex: e^{j\omega}
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "O ponto do círculo unitário para o tom que gira ω radianos por amostra."
+"formula 265":
+  tex: \omega = 2\pi f / 8000
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "“Ômega”: quantos radianos o tom f gira de uma amostra para a outra."
+"formula 266":
+  tex: e^{st}
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "A forma do som que fica num filtro analógico: uma seta que gira e vai encolhendo ou crescendo."

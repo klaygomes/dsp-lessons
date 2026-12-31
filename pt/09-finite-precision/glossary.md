@@ -1,0 +1,5 @@
+- coeficiente: um número fixo na regra de um filtro, pelo qual uma amostra é multiplicada (lição 9)
+- quantização: arredondar um número para o valor mais próximo que o chip consegue guardar (lição 9)
+- fator de volume: o número na frente do lado da entrada de um filtro, escolhido para que o tom de 0 Hz saia com exatamente 100% (lição 9)
+- seção de segunda ordem: um filtro que olha no máximo duas amostras para trás, na entrada e na saída, então tem um par de polos e um par de zeros (lição 9)
+- cascata: filtros que rodam um depois do outro, cada um passando a saída para a entrada do próximo (lição 9)

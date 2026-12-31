@@ -1,0 +1,66 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O apito na linha dois</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="lesson.css">
+<style>
+<!--KIT:fig.css-->
+<!--KIT:page.css-->
+.key i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.key .k-fresh { width: 10px; height: 10px; border-radius: 50%; background: var(--input); }
+.key .k-old { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
+.key .k-mid { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.key .k-zero { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--input); }
+.key .k-pole { width: 12px; height: 12px; background: linear-gradient(45deg, transparent 42%, var(--input) 42%, var(--input) 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--input) 42%, var(--input) 58%, transparent 58%); }
+.key .k-curve { width: 22px; border-top: 2px solid var(--ink); }
+.key .k-spike { width: 3px; height: 14px; background: var(--ink-soft); }
+.key .k-pin { width: 22px; border-top: 2px dashed var(--input); }
+.key .k-band { width: 16px; height: 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+.act2 { display: grid; }
+#spiral-lab [data-after] { display: grid; gap: var(--space-4); }
+#spiral-lab [data-after][hidden] { display: none; }
+.lab .typed { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; }
+.lab .typed input { font: 500 16px var(--font-mono); width: 7em; padding: 8px 10px; border: 1.5px solid var(--input); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.lab .typed .bad { color: var(--accent-ink); }
+.lab .readout { min-height: 6.5em; }
+.lab .meters { display: grid; gap: 10px; }
+.rule-quote { border-left: 3px solid var(--rule); padding-left: 16px; }
+.tb-machine { overflow-x: auto; }
+@media (max-width: 600px) {
+  .lab[data-mode="fix"] > .readout { order: 1; }
+  .lab[data-mode="fix"] > .meters { order: 2; }
+  .lab[data-mode="fix"] > .row, .lab[data-mode="fix"] > .k-now { order: 3; }
+}
+table.worked { table-layout: fixed; }
+table.worked th:first-child, table.worked td:first-child { width: 11em; }
+@media (max-width: 600px) {
+  .table:has(table.worked) { overflow-x: visible; }
+  table.worked, table.worked thead, table.worked tbody { display: block; }
+  table.worked tr { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding: 4px 0; }
+  table.worked th, table.worked td { flex: 1 1 1px; min-width: 0; padding: 2px 1px; border: 0; font-size: 11px; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
+  table.worked th:first-child, table.worked td:first-child { flex-basis: 100%; width: auto; min-width: 0; text-align: left; font-size: 14px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>O apito na linha dois</h1>
+    <p class="question">Tem um apito na sua linha que não para nunca. Será que algumas linhas de código conseguem arrancar um tom e deixar a voz em paz?</p>
+  </header>
+
+<!--BODY-->
+
+  <footer></footer>
+</div>
+
+<script>window.LESSON_CALL = "<!--BASE64:call-8k.wav-->";</script>
+<script>
+<!--KIT:lab.js-->
+</script>
+<script>
+<!--KIT:page.js-->
+</script>
+<script>
+<!--FILE:lab.js-->
+</script>

@@ -1,0 +1,93 @@
+tom como roda:
+  also: [roda, rodas]
+  not: ["roda de teste", "roda de carro"]
+  only: ["3", "4", "5", "6", "7", "8", "9", "10", "11", "14", "15", "16"]
+  kind: idea
+  lesson: 3
+  tip: "Um ponto que gira no sentido anti-horário, 360° × frequência ÷ taxa de amostragem por amostra (÷ 8.000 na sua linha). A posição esquerda-direita dele é a amostra."
+ganho:
+  also: [ganhos]
+  kind: idea
+  lesson: 3
+  not: ["controle automático de ganho"]
+  tip: "O quanto um sistema aumenta ou diminui um tom: o tamanho da saída dividido pelo tamanho da entrada."
+fase:
+  also: [fases]
+  kind: idea
+  lesson: 3
+  tip: "Quantos graus o ponto da saída fica atrás do ponto da entrada."
+resposta em frequência:
+  also: [respostas em frequência]
+  kind: idea
+  lesson: 3
+  tip: "Para cada tom, o quanto o sistema aumenta ou diminui o tom e o quanto ele atrasa."
+faixa:
+  also: [faixas]
+  kind: idea
+  lesson: 3
+  not: ["faixa da voz", "faixa do telefone", "faixa de passagem", "faixa de rejeição", "faixa de transição"]
+  only: ["3"]
+  tip: "Um trecho de tons vizinhos que fica por conta de um botão de reforço, com o nome do tom do meio. Entre um meio e outro, o reforço passa aos poucos do valor de um botão para o do seguinte."
+reforço:
+  also: [reforços, reforça, reforçar, reforce]
+  kind: line
+  lesson: 3
+  only: ["3"]
+  tip: "O número pelo qual você multiplica uma faixa para devolver o que a rota tirou."
+rota leste:
+  kind: line
+  lesson: 3
+  tip: "A rota nova com o circuito suavizador velho: um estalo volta como 0,15; 0,70; 0,15."
+rota oeste:
+  kind: line
+  lesson: 3
+  only: ["3"]
+  tip: "Outra rota abafada, com o estalo escondido de você. Você mede a rota com tons de teste."
+"symbol phase phi":
+  symbol: "φ"
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "“Fi”: a fase, o quanto a saída fica atrás da entrada, no sentido horário."
+"symbol turn omega":
+  symbol: "ω"
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "“Ômega”: quanto o ponto do tom gira de uma amostra para a outra."
+"formula 30":
+  tex: \text{ganho} = 0{,}70 + 0{,}30 \cos(\text{giro}), \qquad \text{fase} = \text{giro}.
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "Para a rota leste: a seta grande, mais o que as duas pequenas acrescentam na direção dela. O atraso é o giro de uma amostra."
+"formula 31":
+  tex: y[n] = \sum_k h[k]\,x[n-k]
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "A regra do estalo: cada saída são as últimas entradas, multiplicadas pelos pesos de h e somadas."
+"formula 32":
+  tex: x[n] = \cos(\omega n)
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "Um tom de tamanho 1, com um ponto que gira ω a cada amostra."
+"formula 33":
+  tex: y[n] = G\cos(\omega n - \varphi),
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "O mesmo tom, com o tamanho multiplicado por G e atrasado em φ."
+"formula 34":
+  tex: A = \sum_k h[k]\cos(\omega k), \quad B = \sum_k h[k]\operatorname{sen}(\omega k).
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "Some as partes esquerda-direita das setas (A) e as partes cima-baixo (B, contadas para baixo)."
+"formula 35":
+  tex: H(e^{j\omega}) = \sum_k h[k]\,e^{-j\omega k} = A - jB.
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "O jeito dos livros de escrever, num número só, o ganho e a fase em ω."

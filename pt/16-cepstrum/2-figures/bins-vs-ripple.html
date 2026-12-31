@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O bloco precisa ter mais que 2D amostras</title>
+<style>@font-face { font-family: "Rubik"; src: url("../../../site/fonts/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../../../site/fonts/literata-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../../../site/fonts/literata-latin-opsz-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../site/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #FBFAF7;
+  --panel: #FFFFFF;
+  --paper-2: #F1EEF4;
+  --ink: #1F1A24;
+  --ink-soft: #635B6C;
+  --ink-caption: #6B6373;
+  --ink-side: #555554;
+  --math-inline: rgb(126 35 179 / 0.11);
+  --math-inline-ink: #480F7B;
+  --code-inline: #E3F0CF;
+  --code-inline-ink: #315509;
+  --rule: #DDD3E4;
+  --accent: #B96F00;
+  --accent-ink: #8A4F00;
+  --accent-soft: #FBF0D3;
+  --input: #2456B3;
+  --input-soft: #DFE7F8;
+  --ok: #2C743C;
+  --ok-soft: #E4F1D3;
+  --brand: #480F7B;
+  --brand-2: #7E23B3;
+  --lilac: #EEE6F5;
+  --lilac-strong: #DED0EA;
+  --magenta: #B61A54;
+  --magenta-2: #C63F75;
+  --yellow: #FAD30B;
+  --brand-fill: #480F7B;
+  --brand-fill-ink: #FAD30B;
+  --link: var(--magenta);
+  --selection: var(--yellow);
+  --selection-ink: #25063C;
+  --tone-romanesco: var(--lilac);
+  --tone-romanesco-ink: var(--brand);
+  --tone-broccoli: #E4F1D3;
+  --tone-broccoli-ink: #2F5208;
+  --tone-cauliflower: #FBF0D3;
+  --tone-cauliflower-ink: #6B4A00;
+  --code-bg: #002B36;
+  --code-text: #D5DEDC;
+  --code-keyword: #B5C334;
+  --code-string: #8FD6B0;
+  --code-number: #4FC4BA;
+  --code-function: #6FBDF5;
+  --code-call: #A9CFF0;
+  --code-builtin: #E0AD1C;
+  --code-comment: #A3B1B1;
+  --code-faded: #6F878E;
+  --code-lit: #1D4A52;
+  --ink-faded: #A59DAD;
+  --lit: #FBE88F;
+  --lit-edge: #B96F00;
+
+  --font-body: "Literata", Georgia, serif;
+  --font-title: "Rubik", system-ui, sans-serif;
+  --font-ui: "Rubik", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-math: "Literata", "STIX Two Math", serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --weight-title: 700;
+  --weight-display: 800;
+
+  --text-fig: 12px;
+  --text-fig-tick: 12.5px;
+  --text-fig-name: 15px;
+  --text-fig-note: 17px;
+  --text-fig-math: 18px;
+  --text-micro: 14px;
+  --text-side: 15.725px;
+  --text-small: 15.3px;
+  --text-caption: 15.3px;
+  --text-ui: 17px;
+  --text-body: 19.125px;
+  --text-h3: 21.25px;
+  --text-result: 19px;
+  --text-lead: clamp(21.25px, 2.4vw, 23.375px);
+  --text-banner-lead: 25.5px;
+  --text-h2: 31.875px;
+  --text-h1: clamp(38.25px, 5vw, 63.75px);
+  --text-table: 16.15px;
+  --text-code: 14.875px;
+  --text-math: 1.02em;
+  --text-math-display: 1.12em;
+
+  --leading-body: 1.75;
+  --leading-ui: 1.55;
+  --leading-caption: 1.5;
+  --leading-code: 1.65;
+  --leading-heading: 1.2;
+  --leading-title: 1;
+  --tracking-title: -0.03em;
+  --tracking-heading: -0.02em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-18: 72px;
+  --space-20: 80px;
+
+  --space-gutter: 25px;
+  --space-block: var(--space-6);
+  --space-section: var(--space-14);
+  --space-heading-after: var(--space-4);
+  --space-header-gap: var(--space-3);
+  --space-header-top: 42px;
+  --space-header-after: var(--space-20);
+  --space-page-bottom: var(--space-20);
+  --space-list: var(--space-2);
+  --space-lab: var(--space-5);
+  --space-panel-x: var(--space-6);
+  --space-control: var(--space-3);
+  --space-cell-x: var(--space-5);
+  --space-cell-y: var(--space-2);
+
+  --layout-measure: 778px;
+  --layout-breakout: 778px;
+  --layout-side: 226px;
+  --layout-onpage: 226px;
+  --layout-bar: 74px;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --line-hair: 1px;
+  --line-strong: 2px;
+  --line-mark: 4px;
+  --focus-ring: 3px;
+  --shadow-card: 0 1px 2px rgb(72 15 123 / 0.08), 0 8px 24px -12px rgb(72 15 123 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(72 15 123 / 0.1), 0 18px 40px -16px rgb(72 15 123 / 0.35);
+  --motion-step: 650ms;
+
+  --measure: var(--layout-measure);
+  --column: var(--layout-breakout);
+  --block-gap: var(--space-block);
+  --section-gap: var(--space-section);
+}
+
+@media (max-width: 520px) {
+  :root {
+    --text-table: 12.5px;
+    --text-math-display: 0.77em;
+    --space-cell-x: var(--space-3);
+    --space-header-top: var(--space-6);
+    --space-header-after: var(--space-6);
+    --space-lab: var(--space-4);
+    --space-panel-x: var(--space-4);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-6); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: var(--leading-body); font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "kern", "liga"; }
+::selection { background: var(--selection); color: var(--selection-ink); }
+:focus-visible { outline: var(--focus-ring) solid var(--brand-2); outline-offset: var(--space-1); border-radius: 2px; }
+input, textarea { caret-color: var(--input); }
+a { color: var(--link); text-decoration-thickness: var(--line-hair); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: var(--line-strong); }
+strong, b { font-weight: var(--weight-bold); }
+code, .num { font-family: var(--font-mono); font-size: 0.85em; font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+:not(pre) > code { padding: 0.1em 0.4em; border-radius: 6.4px; background: var(--code-inline); color: var(--code-inline-ink); font-weight: var(--weight-medium); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+code.math { background: var(--math-inline); color: var(--math-inline-ink); }
+code[data-short], code.math > span { white-space: nowrap; }
+p { margin: 0; max-width: var(--measure); }
+p, li { text-wrap: pretty; hanging-punctuation: first; overflow-wrap: break-word; }
+li::marker { color: var(--magenta-2); font-weight: var(--weight-bold); }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-family: var(--font-title); font-weight: var(--weight-title); }
+
+.wrap { max-width: calc(var(--measure) + 2 * var(--space-gutter)); margin: 0 auto; padding: 0 max(var(--space-gutter), env(safe-area-inset-right, 0px)) var(--space-page-bottom) max(var(--space-gutter), env(safe-area-inset-left, 0px)); }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-ui); color: var(--brand); }
+.crumbs a { color: var(--brand); }
+header { display: grid; gap: var(--space-header-gap); }
+h1 { font-size: var(--text-h1); line-height: var(--leading-title); letter-spacing: var(--tracking-title); font-weight: var(--weight-bold); color: var(--brand); }
+.question { font-size: var(--text-banner-lead); line-height: 1.35; color: var(--magenta); }
+
+section { margin-top: var(--space-section); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-block); }
+section > *, figure > * { min-width: 0; }
+section > h2 { font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); color: var(--magenta); margin-bottom: calc(var(--space-heading-after) - var(--space-block)); }
+section h3 { font-size: var(--text-h3); line-height: var(--leading-ui); color: var(--brand-2); }
+section h4 { font-size: var(--text-body); line-height: var(--leading-ui); color: var(--brand-2); }
+section ul, section ol { margin: 0; padding-left: 1.3em; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-list); max-width: var(--measure); }
+
+figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+figcaption { font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--ink-caption); max-width: var(--measure); text-wrap: pretty; }
+.diagram { overflow-x: auto; }
+
+.lab { --paper: var(--panel); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); border-radius: var(--radius-lg); padding: var(--space-lab); background: var(--panel); box-shadow: var(--shadow-card); font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.lab p { max-width: none; }
+.ask { display: grid; gap: var(--space-2); }
+.ask p { font-weight: var(--weight-bold); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+button { font: var(--weight-bold) var(--text-ui)/1.25 var(--font-ui); color: var(--brand); background: var(--lilac); border: var(--line-strong) solid transparent; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); min-height: var(--space-10); cursor: pointer; }
+button:hover { background: var(--lilac-strong); }
+button[aria-pressed="true"] { background: var(--input-soft); border-color: var(--input); color: var(--ink); }
+button.quiet { background: transparent; border-color: var(--rule); color: var(--ink-soft); font-weight: var(--weight-medium); }
+button.quiet:hover { background: var(--paper-2); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+select, input[type="text"], input[type="number"] { font: inherit; color: var(--ink); background: var(--paper); border: var(--line-hair) solid var(--rule); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); max-width: 100%; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--input); }
+canvas.stage { width: 100%; display: block; background: var(--panel); border-block: var(--line-hair) solid var(--rule); }
+.key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); font-size: var(--text-caption); color: var(--ink-soft); }
+.control { display: grid; gap: var(--space-1); }
+.control label { font-weight: var(--weight-bold); }
+.control output { font-family: var(--font-mono); color: var(--input); }
+input[type="range"] { width: 100%; min-height: var(--space-8); accent-color: var(--input); }
+.readout { display: grid; gap: var(--space-1); }
+.readout .result { font-family: var(--font-mono); font-size: var(--text-result); font-variant-numeric: tabular-nums; }
+.readout .result .changed { color: var(--accent-ink); }
+.readout .compare { color: var(--ink-soft); }
+
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: var(--space-3); }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: var(--space-8) 1fr; gap: var(--space-3); }
+ol.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: var(--text-caption); width: var(--space-8); height: var(--space-8); border-radius: 50%; background: var(--brand-fill); color: var(--brand-fill-ink); display: grid; place-items: center; }
+
+.table { overflow-x: auto; max-width: 100%; }
+table.alt { border-collapse: collapse; width: 100%; font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+table.alt th { text-align: left; font-size: var(--text-small); font-weight: var(--weight-bold); color: var(--magenta); }
+table.alt th, table.alt td { padding: var(--space-cell-y) var(--space-cell-x) var(--space-cell-y) 0; border-bottom: var(--line-hair) solid var(--rule); vertical-align: top; }
+table.alt td:last-child, table.alt th:last-child { padding-right: 0; }
+table.alt .changed { color: var(--accent-ink); font-weight: var(--weight-bold); }
+
+.myth { border-left: var(--line-mark) solid var(--accent); padding-left: var(--space-4); display: grid; gap: var(--space-2); }
+.myth b { color: var(--accent-ink); }
+
+footer { margin-top: var(--space-section); border-top: var(--line-hair) solid var(--rule); padding-top: var(--space-4); max-width: var(--measure); font-family: var(--font-ui); font-size: var(--text-small); line-height: var(--leading-caption); color: var(--ink-soft); display: grid; gap: var(--space-1); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } html { scroll-behavior: auto; } }
+
+.k-fig { display: block; width: 100%; height: auto; --k-step: var(--motion-step); }
+.k-fig.k-narrow { display: none; max-width: 440px; margin: 0 auto; }
+@container k-fig (max-width: 600px) {
+  .k-fig.k-wide { display: none; }
+  .k-fig.k-narrow { display: block; }
+}
+.k-fig .k-bg { fill: var(--paper); }
+.k-fig .k-axis { stroke: var(--ink-soft); stroke-width: 1; }
+.k-fig .k-grid { stroke: var(--rule); stroke-width: 1; }
+.k-fig .k-frame { stroke: var(--rule); stroke-width: 1; }
+.k-fig .k-line { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.k-fig .k-guide { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+.k-fig .k-band { fill: var(--input-soft); }
+.k-fig .k-edge { stroke: var(--input); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.k-fig .k-curve { stroke: var(--ink); stroke-width: 2; fill: none; }
+.k-fig .k-curve-soft { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; }
+.k-fig .k-curve-faint { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; opacity: 0.35; }
+.k-fig .k-curve-accent { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; fill: none; }
+.k-fig .k-curve-input { stroke: var(--input); stroke-width: 2; fill: none; }
+.k-fig .k-fill { fill: var(--paper-2); }
+.k-fig .k-stem { stroke: var(--ink); stroke-width: 2; }
+.k-fig .k-stem-dot { fill: var(--ink); }
+.k-fig .k-stem-soft { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.k-fig .k-stem-soft-dot { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.5; }
+.k-fig .k-stem-accent { stroke: var(--accent); stroke-width: 2.5; }
+.k-fig .k-stem-accent-dot { fill: var(--accent); }
+.k-fig .k-stem-input { stroke: var(--input); stroke-width: 2; }
+.k-fig .k-stem-input-dot { fill: var(--input); }
+.k-fig .k-hollow { fill: var(--paper); stroke-width: 1.5; }
+.k-fig .k-stem-dot.k-hollow { stroke: var(--ink); }
+.k-fig .k-bar { fill: var(--ink); }
+.k-fig .k-bar-soft { fill: var(--ink-soft); }
+.k-fig .k-ring-missing { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.k-fig .k-row-tint { fill: var(--paper-2); }
+.k-fig .k-muted { opacity: 0.55; }
+.k-fig .k-bar-accent { fill: var(--accent); }
+.k-fig .k-bar-hatch { stroke: var(--accent); stroke-width: 1.5; }
+.k-fig .k-hatch-bg { fill: var(--accent-soft); }
+.k-fig .k-hatch { stroke: var(--accent); stroke-width: 2; }
+.k-fig .k-arrow { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.k-fig .k-arrow.k-accent { stroke: var(--accent); }
+.k-fig .k-arrow.k-input { stroke: var(--input); }
+.k-fig .k-head { fill: var(--ink-soft); }
+.k-fig .k-head-accent { fill: var(--accent); }
+.k-fig .k-head-input { fill: var(--input); }
+.k-fig .k-vec { stroke: var(--ink); stroke-width: 2; }
+.k-fig .k-wheel { stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .k-stop { fill: var(--ink-soft); }
+.k-fig .k-dot { fill: var(--accent); }
+.k-fig .k-spoke-line { stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.k-fig .k-mask { fill: var(--paper); }
+.k-fig .k-mask-box { fill: var(--paper); }
+.k-fig .k-box { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .k-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.k-fig .k-box-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; }
+.k-fig .k-name-ok { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--ok); }
+.k-fig .k-num-ok { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ok); font-weight: var(--weight-medium); }
+.k-fig .k-mark-ok { stroke: var(--input); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.k-fig .k-mark-bad { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.k-fig text { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink-soft); }
+.k-fig .k-label { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink-soft); }
+.k-fig .k-tick { font-family: var(--font-mono); font-size: var(--text-fig-tick); fill: var(--ink-soft); }
+.k-fig .k-num { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.k-fig .k-num-accent { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--accent-ink); font-weight: var(--weight-medium); }
+.k-fig .k-num-input { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--input); font-weight: var(--weight-medium); }
+.k-fig .k-name { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--ink); }
+.k-fig .k-name-accent { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--accent-ink); }
+.k-fig .k-note { font-family: var(--font-body); font-style: italic; font-size: var(--text-fig-note); fill: var(--ink-soft); }
+.k-fig .k-note-accent { font-family: var(--font-body); font-style: italic; font-size: var(--text-fig-note); fill: var(--accent-ink); }
+.k-fig .k-math { font-family: var(--font-math); font-style: italic; font-size: var(--text-fig-math); fill: var(--ink); }
+
+.k-fig [class*="k-a-"] {
+  animation-duration: calc(var(--len, 1) * var(--k-step));
+  animation-delay: calc(var(--d, 0) * var(--k-step));
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+.k-fig .k-a-in { animation-name: k-in; }
+.k-fig .k-a-fade { animation-name: k-fade; }
+.k-fig .k-a-flash { animation-name: k-flash; animation-timing-function: linear; }
+.k-fig .k-a-move { animation-name: k-move; }
+.k-fig .k-a-scale { animation-name: k-scale; transform-box: view-box; }
+.k-fig .k-a-turn { animation-name: k-turn; transform-box: view-box; animation-timing-function: steps(var(--steps), jump-none); }
+.k-fig .k-a-draw { animation-name: k-draw; stroke-dasharray: 1; animation-timing-function: ease-in-out; }
+@keyframes k-in { from { opacity: 0; } }
+@keyframes k-fade { from { opacity: var(--o0, 1); } }
+@keyframes k-flash { 0% { opacity: 0; } 12%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes k-move { from { transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+@keyframes k-scale { from { transform: scale(var(--sx, 1), var(--sy, 1)); } }
+@keyframes k-turn { from { transform: rotate(var(--r0, 0deg)); } }
+@keyframes k-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.k-fig.k-wait [class*="k-a-"] { animation-play-state: paused; }
+.k-fig.k-reset [class*="k-a-"], .k-fig.k-done [class*="k-a-"] { animation-name: none; }
+@media (prefers-reduced-motion: reduce) {
+  .k-fig [class*="k-a-"] { animation: none !important; }
+}
+@media print {
+  .k-fig [class*="k-a-"] { animation: none !important; }
+}
+.diagram { container: k-fig / inline-size; }
+.k-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.k-figure .diagram { --paper: var(--panel); background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-4); }
+.k-replay { justify-self: start; font-size: var(--text-small); padding: var(--space-2) var(--space-3); }
+@media (prefers-reduced-motion: reduce) { .k-replay { display: none; } }
+.k-fig .k-ghost { opacity: 0; }
+.k-fig .k-faint { opacity: 0.4; }
+.k-fig .k-legend-line { stroke-width: 2; }
+.k-fig .k-unseen { opacity: 0 !important; }
+.k-fig [data-motion-item] { transition: opacity 0.25s; }
+.k-notes { margin: 0; padding-left: 1.4em; font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.k-stepper { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-3); font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.k-stepper button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.k-stepper .k-count { font-family: var(--font-mono); font-size: var(--text-small); color: var(--ink-soft); }
+.k-stepper .k-note-line { grid-column: 1 / -1; max-width: none; min-height: 3em; }
+@media (prefers-reduced-motion: reduce) { .k-fig [data-motion-item] { transition: none; } }
+.k-fig .k-current .k-hold { opacity: 1; }
+
+body { padding: 40px 16px; }
+.frame { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+.frame .k-fig { display: block; max-width: none; }
+.frame h1 { font-size: 30px; }</style>
+<style id="fig-bins-vs-ripple-style">
+.k-fig .c-copy { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 4 3; fill: none; }
+.k-fig .c-copy-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .c-dash { stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+.k-fig .c-dot-line { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 0.5 4; stroke-linecap: round; fill: none; }
+.k-fig .c-dashdot { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 8 3 1.5 3; fill: none; }
+.k-fig .c-ref { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.k-fig .c-orig { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.k-fig .c-echo { stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 5 3; }
+.k-fig .c-sum { stroke: var(--accent); stroke-width: 2.8; stroke-linecap: round; }
+.k-fig .c-head { fill: var(--ink); }
+.k-fig .c-head-open { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.k-fig .c-head-accent { fill: var(--accent); }
+.k-fig .c-shade { fill: var(--paper-2); }
+.k-fig .c-ring { fill: none; stroke: var(--ink-soft); stroke-width: 1; }
+.k-fig .c-tone-dot { fill: var(--ink); }
+.k-fig .c-echo-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.k-fig .c-block { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.k-fig .c-bar-ref { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 2; }
+.k-fig .c-env { fill: var(--ink); stroke: var(--ink); stroke-width: 0.6; }
+.k-fig .c-env-line { stroke: var(--ink); stroke-width: 1; fill: none; }
+.k-fig .c-bracket { stroke: var(--ink-soft); stroke-width: 1.3; fill: none; }
+.k-fig .c-bracket-accent { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+.k-fig .c-tick { stroke: var(--ink); stroke-width: 1.3; }
+.k-fig .c-arc { stroke: var(--ink-soft); stroke-width: 1.2; fill: none; }
+.k-fig .c-small { font-family: var(--font-mono); font-size: 10px; fill: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="topic">Lição 16 · o cepstro</p>
+<h1>O bloco precisa ter mais que 2D amostras</h1>
+<div class="diagram"><svg class="k-fig k-wide" id="fig-bins-vs-ripple" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bins-vs-ripple-title bins-vs-ripple-desc"><title id="bins-vs-ripple-title">O bloco precisa ter mais que 2D amostras</title><desc id="bins-vs-ripple-desc">A ondulação de 6,67 Hz de um eco de 1.200 amostras, de 1.000 a 1.020 Hz, e a mesma ondulação amostrada pelos bins de três tamanhos de bloco. N = 1.024: bins a cada 7,81 Hz, 0,85 por ondulação, pico errado em 176. N = 2.048: bins a cada 3,91 Hz, 1,7 por ondulação, pico errado em 848. N = 8.192: bins a cada 0,98 Hz, 6,8 por ondulação, pico em 1.200.</desc><defs><marker id="bins-vs-ripple-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head" points="0 0, 8 3, 0 6"/></marker><marker id="bins-vs-ripple-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head-accent" points="0 0, 8 3, 0 6"/></marker><marker id="bins-vs-ripple-arrow-input" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head-input" points="0 0, 8 3, 0 6"/></marker><pattern id="bins-vs-ripple-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="k-hatch-bg"/><line x1="0" y1="0" x2="0" y2="6" class="k-hatch"/></pattern></defs><rect class="k-bg" width="720" height="460"/><text class="k-name" x="170" y="34" text-anchor="start">a ondulação de um eco de 1.200 amostras, de 1.000 a 1.020 Hz</text><line class="k-axis" x1="170" y1="146" x2="470" y2="146"/><path class="k-curve" d="M170 61.63L170.75 61.65L171.5 61.71L172.25 61.81L173 61.96L173.75 62.14L174.5 62.37L175.25 62.64L176 62.95L176.75 63.3L177.5 63.69L178.25 64.13L179 64.6L179.75 65.11L180.5 65.66L181.25 66.24L182 66.87L182.75 67.53L183.5 68.23L184.25 68.97L185 69.74L185.75 70.55L186.5 71.4L187.25 72.27L188 73.18L188.75 74.13L189.5 75.1L190.25 76.1L191 77.14L191.75 78.2L192.5 79.29L193.25 80.41L194 81.55L194.75 82.72L195.5 83.91L196.25 85.12L197 86.35L197.75 87.6L198.5 88.86L199.25 90.14L200 91.44L200.75 92.74L201.5 94.05L202.25 95.37L203 96.7L203.75 98.02L204.5 99.35L205.25 100.66L206 101.97L206.75 103.27L207.5 104.55L208.25 105.81L209 107.05L209.75 108.25L210.5 109.42L211.25 110.54L212 111.61L212.75 112.63L213.5 113.58L214.25 114.45L215 115.24L215.75 115.95L216.5 116.55L217.25 117.05L218 117.43L218.75 117.7L219.5 117.85L220.25 117.87L221 117.76L221.75 117.54L222.5 117.19L223.25 116.73L224 116.16L224.75 115.49L225.5 114.73L226.25 113.88L227 112.95L227.75 111.96L228.5 110.91L229.25 109.8L230 108.65L230.75 107.45L231.5 106.23L232.25 104.98L233 103.7L233.75 102.41L234.5 101.1L235.25 99.79L236 98.46L236.75 97.14L237.5 95.81L238.25 94.49L239 93.18L239.75 91.87L240.5 90.57L241.25 89.29L242 88.02L242.75 86.76L243.5 85.52L244.25 84.31L245 83.11L245.75 81.94L246.5 80.79L247.25 79.66L248 78.56L248.75 77.49L249.5 76.45L250.25 75.43L251 74.45L251.75 73.49L252.5 72.57L253.25 71.68L254 70.83L254.75 70.01L255.5 69.23L256.25 68.48L257 67.76L257.75 67.09L258.5 66.45L259.25 65.85L260 65.29L260.75 64.76L261.5 64.28L262.25 63.83L263 63.43L263.75 63.06L264.5 62.74L265.25 62.46L266 62.22L266.75 62.02L267.5 61.86L268.25 61.74L269 61.66L269.75 61.63L270.5 61.63L271.25 61.68L272 61.77L272.75 61.9L273.5 62.08L274.25 62.29L275 62.55L275.75 62.84L276.5 63.18L277.25 63.56L278 63.98L278.75 64.43L279.5 64.93L280.25 65.47L281 66.04L281.75 66.66L282.5 67.31L283.25 68L284 68.72L284.75 69.48L285.5 70.28L286.25 71.11L287 71.98L287.75 72.88L288.5 73.81L289.25 74.77L290 75.77L290.75 76.79L291.5 77.84L292.25 78.92L293 80.03L293.75 81.17L294.5 82.33L295.25 83.51L296 84.71L296.75 85.93L297.5 87.18L298.25 88.44L299 89.71L299.75 91L300.5 92.3L301.25 93.61L302 94.93L302.75 96.26L303.5 97.58L304.25 98.91L305 100.23L305.75 101.54L306.5 102.84L307.25 104.13L308 105.4L308.75 106.64L309.5 107.86L310.25 109.04L311 110.17L311.75 111.26L312.5 112.3L313.25 113.27L314 114.17L314.75 114.99L315.5 115.72L316.25 116.36L317 116.9L317.75 117.32L318.5 117.63L319.25 117.81L320 117.88L320.75 117.81L321.5 117.63L322.25 117.32L323 116.9L323.75 116.36L324.5 115.72L325.25 114.99L326 114.17L326.75 113.27L327.5 112.3L328.25 111.26L329 110.17L329.75 109.04L330.5 107.86L331.25 106.64L332 105.4L332.75 104.13L333.5 102.84L334.25 101.54L335 100.23L335.75 98.91L336.5 97.58L337.25 96.26L338 94.93L338.75 93.61L339.5 92.3L340.25 91L341 89.71L341.75 88.44L342.5 87.18L343.25 85.93L344 84.71L344.75 83.51L345.5 82.33L346.25 81.17L347 80.03L347.75 78.92L348.5 77.84L349.25 76.79L350 75.77L350.75 74.77L351.5 73.81L352.25 72.88L353 71.98L353.75 71.11L354.5 70.28L355.25 69.48L356 68.72L356.75 68L357.5 67.31L358.25 66.66L359 66.04L359.75 65.47L360.5 64.93L361.25 64.43L362 63.98L362.75 63.56L363.5 63.18L364.25 62.84L365 62.55L365.75 62.29L366.5 62.08L367.25 61.9L368 61.77L368.75 61.68L369.5 61.63L370.25 61.63L371 61.66L371.75 61.74L372.5 61.86L373.25 62.02L374 62.22L374.75 62.46L375.5 62.74L376.25 63.06L377 63.43L377.75 63.83L378.5 64.28L379.25 64.76L380 65.29L380.75 65.85L381.5 66.45L382.25 67.09L383 67.76L383.75 68.48L384.5 69.23L385.25 70.01L386 70.83L386.75 71.68L387.5 72.57L388.25 73.49L389 74.45L389.75 75.43L390.5 76.45L391.25 77.49L392 78.56L392.75 79.66L393.5 80.79L394.25 81.94L395 83.11L395.75 84.31L396.5 85.52L397.25 86.76L398 88.02L398.75 89.29L399.5 90.57L400.25 91.87L401 93.18L401.75 94.49L402.5 95.81L403.25 97.14L404 98.46L404.75 99.79L405.5 101.1L406.25 102.41L407 103.7L407.75 104.98L408.5 106.23L409.25 107.45L410 108.65L410.75 109.8L411.5 110.91L412.25 111.96L413 112.95L413.75 113.88L414.5 114.73L415.25 115.49L416 116.16L416.75 116.73L417.5 117.19L418.25 117.54L419 117.76L419.75 117.87L420.5 117.85L421.25 117.7L422 117.43L422.75 117.05L423.5 116.55L424.25 115.95L425 115.24L425.75 114.45L426.5 113.58L427.25 112.63L428 111.61L428.75 110.54L429.5 109.42L430.25 108.25L431 107.05L431.75 105.81L432.5 104.55L433.25 103.27L434 101.97L434.75 100.66L435.5 99.35L436.25 98.02L437 96.7L437.75 95.37L438.5 94.05L439.25 92.74L440 91.44L440.75 90.14L441.5 88.86L442.25 87.6L443 86.35L443.75 85.12L444.5 83.91L445.25 82.72L446 81.55L446.75 80.41L447.5 79.29L448.25 78.2L449 77.14L449.75 76.1L450.5 75.1L451.25 74.13L452 73.18L452.75 72.27L453.5 71.4L454.25 70.55L455 69.74L455.75 68.97L456.5 68.23L457.25 67.53L458 66.87L458.75 66.24L459.5 65.66L460.25 65.11L461 64.6L461.75 64.13L462.5 63.69L463.25 63.3L464 62.95L464.75 62.64L465.5 62.37L466.25 62.14L467 61.96L467.75 61.81L468.5 61.71L469.25 61.65L470 61.63" fill="none"/><line class="k-axis" x1="170" y1="146" x2="170" y2="151"/>,<line class="k-axis" x1="270.05" y1="146" x2="270.05" y2="151"/>,<line class="k-axis" x1="369.95" y1="146" x2="369.95" y2="151"/>,<line class="k-axis" x1="470" y1="146" x2="470" y2="151"/><text class="k-tick" x="219.95" y="166" text-anchor="middle">uma ondulação: 6,67 Hz</text><g ><line class="k-axis" x1="170" y1="246" x2="470" y2="246"/><text class="k-name" x="158" y="228" text-anchor="end">N = 1.024</text><text class="k-tick" x="158" y="246" text-anchor="end">bins a cada 7,81 Hz</text><g ><g ><line class="k-stem" x1="170" y1="246" x2="170" y2="199.13"/><circle class="k-stem-dot" cx="170" cy="199.13" r="2.6"/></g><g ><line class="k-stem" x1="287.19" y1="246" x2="287.19" y2="205"/><circle class="k-stem-dot" cx="287.19" cy="205" r="2.6"/></g><g ><line class="k-stem" x1="404.38" y1="246" x2="404.38" y2="219.96"/><circle class="k-stem-dot" cx="404.38" cy="219.96" r="2.6"/></g></g><text class="k-num" x="500" y="210" text-anchor="start">0,85 bins por ondulação</text><g class="k-cross"><path class="k-mark-bad" d="M502 222L514 234M514 222L502 234" fill="none"/></g><text class="k-num" x="524" y="232" text-anchor="start">pico em 176: errado</text></g>,<g ><line class="k-axis" x1="170" y1="324" x2="470" y2="324"/><text class="k-name" x="158" y="306" text-anchor="end">N = 2.048</text><text class="k-tick" x="158" y="324" text-anchor="end">bins a cada 3,91 Hz</text><g ><g ><line class="k-stem" x1="170" y1="324" x2="170" y2="277.13"/><circle class="k-stem-dot" cx="170" cy="277.13" r="2.6"/></g><g ><line class="k-stem" x1="228.59" y1="324" x2="228.59" y2="304.43"/><circle class="k-stem-dot" cx="228.59" cy="304.43" r="2.6"/></g><g ><line class="k-stem" x1="287.19" y1="324" x2="287.19" y2="283"/><circle class="k-stem-dot" cx="287.19" cy="283" r="2.6"/></g><g ><line class="k-stem" x1="345.78" y1="324" x2="345.78" y2="288.38"/><circle class="k-stem-dot" cx="345.78" cy="288.38" r="2.6"/></g><g ><line class="k-stem" x1="404.38" y1="324" x2="404.38" y2="297.96"/><circle class="k-stem-dot" cx="404.38" cy="297.96" r="2.6"/></g><g ><line class="k-stem" x1="462.97" y1="324" x2="462.97" y2="278.14"/><circle class="k-stem-dot" cx="462.97" cy="278.14" r="2.6"/></g></g><text class="k-num" x="500" y="288" text-anchor="start">1,7 bins por ondulação</text><g class="k-cross"><path class="k-mark-bad" d="M502 300L514 312M514 300L502 312" fill="none"/></g><text class="k-num" x="524" y="310" text-anchor="start">pico em 848: errado</text></g>,<g ><line class="k-axis" x1="170" y1="402" x2="470" y2="402"/><text class="k-name" x="158" y="384" text-anchor="end">N = 8.192</text><text class="k-tick" x="158" y="402" text-anchor="end">bins a cada 0,98 Hz</text><g ><g ><line class="k-stem" x1="170" y1="402" x2="170" y2="355.13"/><circle class="k-stem-dot" cx="170" cy="355.13" r="2.6"/></g><g ><line class="k-stem" x1="184.65" y1="402" x2="184.65" y2="359.43"/><circle class="k-stem-dot" cx="184.65" cy="359.43" r="2.6"/></g><g ><line class="k-stem" x1="199.3" y1="402" x2="199.3" y2="371.01"/><circle class="k-stem-dot" cx="199.3" cy="371.01" r="2.6"/></g><g ><line class="k-stem" x1="213.95" y1="402" x2="213.95" y2="384.28"/><circle class="k-stem-dot" cx="213.95" cy="384.28" r="2.6"/></g><g ><line class="k-stem" x1="228.59" y1="402" x2="228.59" y2="382.43"/><circle class="k-stem-dot" cx="228.59" cy="382.43" r="2.6"/></g><g ><line class="k-stem" x1="243.24" y1="402" x2="243.24" y2="368.64"/><circle class="k-stem-dot" cx="243.24" cy="368.64" r="2.6"/></g><g ><line class="k-stem" x1="257.89" y1="402" x2="257.89" y2="358.09"/><circle class="k-stem-dot" cx="257.89" cy="358.09" r="2.6"/></g><g ><line class="k-stem" x1="272.54" y1="402" x2="272.54" y2="355.26"/><circle class="k-stem-dot" cx="272.54" cy="355.26" r="2.6"/></g><g ><line class="k-stem" x1="287.19" y1="402" x2="287.19" y2="361"/><circle class="k-stem-dot" cx="287.19" cy="361" r="2.6"/></g><g ><line class="k-stem" x1="301.84" y1="402" x2="301.84" y2="373.47"/><circle class="k-stem-dot" cx="301.84" cy="373.47" r="2.6"/></g><g ><line class="k-stem" x1="316.48" y1="402" x2="316.48" y2="385.63"/><circle class="k-stem-dot" cx="316.48" cy="385.63" r="2.6"/></g><g ><line class="k-stem" x1="331.13" y1="402" x2="331.13" y2="380.24"/><circle class="k-stem-dot" cx="331.13" cy="380.24" r="2.6"/></g><g ><line class="k-stem" x1="345.78" y1="402" x2="345.78" y2="366.38"/><circle class="k-stem-dot" cx="345.78" cy="366.38" r="2.6"/></g><g ><line class="k-stem" x1="360.43" y1="402" x2="360.43" y2="356.99"/><circle class="k-stem-dot" cx="360.43" cy="356.99" r="2.6"/></g><g ><line class="k-stem" x1="375.08" y1="402" x2="375.08" y2="355.65"/><circle class="k-stem-dot" cx="375.08" cy="355.65" r="2.6"/></g><g ><line class="k-stem" x1="389.73" y1="402" x2="389.73" y2="362.78"/><circle class="k-stem-dot" cx="389.73" cy="362.78" r="2.6"/></g><g ><line class="k-stem" x1="404.38" y1="402" x2="404.38" y2="375.96"/><circle class="k-stem-dot" cx="404.38" cy="375.96" r="2.6"/></g><g ><line class="k-stem" x1="419.02" y1="402" x2="419.02" y2="386.32"/><circle class="k-stem-dot" cx="419.02" cy="386.32" r="2.6"/></g><g ><line class="k-stem" x1="433.67" y1="402" x2="433.67" y2="377.86"/><circle class="k-stem-dot" cx="433.67" cy="377.86" r="2.6"/></g><g ><line class="k-stem" x1="448.32" y1="402" x2="448.32" y2="364.28"/><circle class="k-stem-dot" cx="448.32" cy="364.28" r="2.6"/></g><g ><line class="k-stem" x1="462.97" y1="402" x2="462.97" y2="356.14"/><circle class="k-stem-dot" cx="462.97" cy="356.14" r="2.6"/></g></g><text class="k-num" x="500" y="366" text-anchor="start">6,8 bins por ondulação</text><g class="k-check"><path class="k-mark-ok" d="M501 384L506 389L516 378" fill="none"/></g><text class="k-num-accent" x="524" y="388" text-anchor="start">pico em 1.200: certo</text></g><text class="k-tick" x="170" y="446" text-anchor="start">hastes: a ondulação nos bins de cada bloco, de 1.000 a 1.020 Hz</text></svg></div>
+</div>
+</body>
+</html>

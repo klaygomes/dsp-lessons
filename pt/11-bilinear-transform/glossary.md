@@ -1,0 +1,3 @@
+- transformação bilinear: uma substituição, s = 2 × 8.000 × (1 − z^−1)/(1 + z^−1), que transforma a fórmula de um filtro analógico na de um filtro digital e espreme todas as frequências analógicas, de 0 ao infinito, nos tons digitais de 0 a 4.000 Hz (lição 11)
+- distorção da frequência (warping): o aperto desigual das frequências analógicas nos tons digitais, suave lá embaixo e cada vez mais forte perto de 4.000 Hz (lição 11)
+- prewarping: escolher a frequência de corte do protótipo rodando a fórmula da distorção de trás para a frente, a partir do tom digital que você quer (lição 11)

@@ -1,0 +1,141 @@
+{
+  "multiply-cost": {
+    "title": "Quanto custa cada operação",
+    "caption": "Cada bloquinho é uma multiplicação. Uma amostra virar seta custa duas, e uma seta girar outra custa quatro.",
+    "animated": false,
+    "phone": true
+  },
+  "work-grid": {
+    "title": "A conta de um bloco",
+    "caption": "Uma fileira por bin, uma coluna por amostra: 42.230 multiplicações num bloco.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Cada casinha da grade é uma amostra transformada em seta: 103 fileiras de 205.",
+      "Quando o próximo bloco chega, o chip só fez o que está dentro do tracejado: 25.625.",
+      "Precisa de 42.230 e só há 25.625."
+    ]
+  },
+  "back-wheel": {
+    "title": "Girar para trás, em graus e radianos",
+    "caption": "Para trás quer dizer no sentido horário. Cada giro está escrito em graus e em radianos, em que uma volta inteira é 2π.",
+    "animated": false,
+    "phone": true
+  },
+  "shared-arrows": {
+    "title": "Os bins 1 e 5 dividem as setas",
+    "caption": "O bin 1 contra o bin 5, amostra por amostra. Nas pares, a mesma seta. Nas ímpares, a seta se inverte, com meia volta de diferença.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Amostra 0: as duas rodas apontam para a direita.",
+      "Amostra 1: lados opostos.",
+      "Amostra 2: as duas apontam para baixo.",
+      "Amostra 3: opostas de novo.",
+      "Amostra 4: iguais.",
+      "Amostra 5: opostas.",
+      "Amostra 6: iguais.",
+      "Amostra 7: opostas. As pares concordam, e as ímpares se invertem."
+    ]
+  },
+  "odd-walk": {
+    "title": "A parte ímpar, na mão",
+    "caption": "A parte ímpar em fila, ponta com cauda, e depois girada os 45° que faltam.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "As quatro amostras ímpares em fila: direita, cima, direita, cima.",
+      "Juntas elas fazem uma seta de comprimento 2,83, a 45°.",
+      "Gire a seta 45° para trás, uma vez, e ela aponta para a direita."
+    ]
+  },
+  "butterfly": {
+    "title": "Uma borboleta",
+    "caption": "A parte ímpar é girada uma vez. Os traços cruzados somam o resultado no bin k e subtraem no bin meio bloco adiante.",
+    "animated": false,
+    "phone": true
+  },
+  "split-tree": {
+    "title": "Dividindo até o fim",
+    "caption": "Cada nível divide cada bloco em amostras pares e ímpares. Os números contam as multiplicações se você parar de dividir naquele nível.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Oito amostras, a DFT simples: 128 multiplicações.",
+      "Uma divisão em pares e ímpares: 80.",
+      "Mais uma divisão: 64.",
+      "Até as amostras soltas: 48, só borboletas.",
+      "Agora monte de volta, com três camadas de borboletas."
+    ]
+  },
+  "butterfly-network": {
+    "title": "A FFT de 8 amostras",
+    "caption": "Leia das entradas para os bins: três camadas de quatro borboletas. Um ângulo quer dizer que aquela entrada é girada para trás antes de ser somada e subtraída; sem ângulo, não há giro. A borboleta grossa faz os bins 1 e 5.",
+    "animated": false,
+    "phone": true
+  },
+  "growth": {
+    "title": "A vantagem da FFT cresce com N",
+    "caption": "Os dois eixos estão em escala log: para cima, cada marca da grade vale dez vezes a de baixo; para a direita, N dobra a cada marca. A distância entre as curvas mostra quantas vezes menos multiplicações a FFT precisa.",
+    "animated": false,
+    "phone": true
+  },
+  "bit-reverse": {
+    "title": "Ordem de bits invertidos",
+    "caption": "Escreva o número de cada amostra em binário e leia de trás para a frente: esse é o lugar em que ela entra na rede.",
+    "animated": false,
+    "phone": true
+  },
+  "bins-256": {
+    "title": "Os tons do teclado com N = 256",
+    "caption": "Cada tom cai no seu próprio bin, com pelo menos um bin vazio entre vizinhos. As marcas tracejadas são os bins antigos, de 205 amostras.",
+    "animated": false,
+    "phone": true
+  },
+  "budget": {
+    "title": "Quanto custa cada divisão",
+    "caption": "Cada barra é uma escolha de divisões, num eixo comum que começa em 0. As barras cheias cabem no orçamento do chip, as vazadas não; a parte pontilhada são as borboletas, que continuam pequenas.",
+    "animated": false,
+    "phone": true
+  },
+  "wrap-wheel": {
+    "title": "Uma DFT de 4 amostras se repete a cada 4 bins",
+    "caption": "O bin k gira para trás k × 90° por amostra. Os bins de 4 a 7 somam uma volta inteira, que não conta, então cada um cai em cima do bin quatro números abaixo.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Bin 0: as quatro setas apontam para a direita.",
+      "Bin 1: um quarto de volta para trás por amostra.",
+      "Bin 2: meia volta por amostra.",
+      "Bin 3: três quartos de volta.",
+      "Bin 4: uma volta a mais, então são as setas do bin 0.",
+      "Bin 5: as setas do bin 1.",
+      "Bin 6: as setas do bin 2.",
+      "Bin 7: as setas do bin 3. A roda não tem mais nada de novo."
+    ]
+  },
+  "goertzel-swing": {
+    "title": "O filtro de Goertzel, empurrado na hora certa",
+    "caption": "O par de polos no círculo, e a saída do filtro, que cresce como um balanço empurrado na hora certa.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Os dois polos ficam no círculo unitário, no ponto do bin 20 e no espelho dele.",
+      "O polo mais o espelho: as partes para cima e para baixo se cancelam, e sobra 1,636.",
+      "A tecla 5 empurra na hora certa, e o som cresce até 158.",
+      "Um tom no ritmo errado continua pequeno."
+    ]
+  },
+  "goertzel-final": {
+    "title": "O último passo de Goertzel",
+    "caption": "Pegue a última saída, subtraia a anterior girada um passo da roda de teste para trás, e o comprimento do resultado é a semelhança do bin.",
+    "animated": false,
+    "phone": true
+  },
+  "crossover": {
+    "title": "Goertzel contra a FFT",
+    "caption": "Goertzel paga por bin, e a FFT paga uma vez por todos. Abaixo de cerca de 16 bins, Goertzel é mais barato.",
+    "animated": false,
+    "phone": true
+  }
+}

@@ -1,0 +1,54 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Um quarto de segundo depois</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="lesson.css">
+<style>
+<!--KIT:fig.css-->
+<!--KIT:page.css-->
+.key i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.key .k-in { width: 3px; height: 14px; background: var(--input); }
+.key .k-out { width: 3px; height: 14px; background: var(--ink); }
+.key .k-sum { width: 3px; height: 14px; background: var(--accent); }
+.key .k-soft { width: 0; height: 14px; border-left: 2px dashed var(--ink-soft); }
+.key .k-pin { width: 0; height: 14px; border-left: 2px dashed var(--input); }
+.lab canvas.small { height: 170px; }
+.lab .grid { display: grid; gap: 10px 18px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.lab .grid .control { gap: 2px; }
+.lab .grid .control label { font-weight: 500; font-size: 15px; }
+.lab .fields { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+.lab .fields label { display: grid; gap: 4px; font-size: 15px; font-weight: 500; }
+.lab .fields input { font: 500 17px var(--font-mono); width: 8.5em; padding: 8px 10px; border: 1.5px solid var(--input); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.lab .state { font-family: var(--font-mono); font-size: 15px; }
+.lab .state.k-busy { color: var(--accent-ink); }
+.lab .story { font-weight: 500; }
+.act2 { display: grid; }
+.act2 [data-k="task-text"] { scroll-margin-top: calc(var(--layout-bar) + var(--space-8)); }
+.lab .fields { margin-bottom: 6px; }
+.lab .k-meter output { padding-right: 4px; }
+@media (max-width: 520px) { .lab .k-meter { grid-template-columns: 1fr auto; } .lab .k-meter > span { grid-column: 1; grid-row: 1; } .lab .k-meter output { grid-column: 2; grid-row: 1; } .lab .k-meter .bar { grid-column: 1 / -1; grid-row: 2; } .lab .k-meter .scale { grid-column: 1 / -1; grid-row: 3; } }
+.k-predict { display: grid; gap: 10px; border-left: 3px solid var(--input); padding-left: 16px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>A sua própria voz, um quarto de segundo depois</h1>
+    <p class="question">Cada palavra de quem liga volta para a própria pessoa, fraquinha, um quarto de segundo depois. Você não pode abrir a caixa que faz o eco. Será que dá para prever o eco exatamente e tirar da linha?</p>
+  </header>
+
+<!--BODY-->
+
+  <footer></footer>
+</div>
+
+<script>window.LESSON_CALL = "<!--BASE64:call-8k.wav-->";</script>
+<script>
+<!--KIT:lab.js-->
+</script>
+<script>
+<!--KIT:page.js-->
+</script>
+<script>
+<!--FILE:lab.js-->
+</script>

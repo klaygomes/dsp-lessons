@@ -61,7 +61,7 @@ Abra com o problema de quem lê, em frases ligadas umas às outras. O modelo em 
 | "algumas vezes a altura" (*a few times*) | "um múltiplo da frequência" |
 | "as amostras não contam" (*don't tell*) | "pelas amostras não dá para saber" |
 | "um único clique" (o som) | "um único estalo" |
-| "troca o sinal" (mais por menos) | "troca mais por menos": aqui "sinal" é outra coisa |
+| "troca mais por menos", "com mais trocado por menos" | "troca de sinal", "com o sinal trocado": é o que se diz, e o contexto separa os dois sentidos |
 | lista de decimais: "0, 0,09, 0, −0,27" | separe com ponto e vírgula: "0; 0,09; 0; −0,27" |
 | "espere assentar" (*settle*) | "espere estabilizar" |
 | a pessoa, "o corte", "a linha" com dois sentidos na mesma lição | "linha" é a do telefone e a do código; o resto é eixo, fileira, curva. "Corte" sozinho é o *clipping* |

@@ -1,0 +1,78 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O detector que não dava conta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="lesson.css">
+<style>
+<!--KIT:fig.css-->
+<!--KIT:page.css-->
+<!--FILE:lab.css-->
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>O detector que não dava conta</h1>
+    <p class="question">O seu detector acerta todas as teclas, mas os dígitos aparecem cada vez mais atrasados. Será que essa conta toda é mesmo necessária?</p>
+  </header>
+
+<!--BODY-->
+
+  <footer></footer>
+</div>
+
+<template id="act2-lab">
+  <div class="task" data-k="task"><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <div class="row" role="group" aria-label="Comprimento do bloco" data-k="lengths">
+    <span class="label">Bloco:</span>
+    <button type="button" data-n="205" aria-pressed="true">205 amostras</button>
+    <button type="button" data-n="256" aria-pressed="false">256 amostras</button>
+  </div>
+  <div class="row" data-k="split-row">
+    <span class="label">Divisões: <output data-k="splits-out">0</output></span>
+    <button type="button" data-k="split">Dividir de novo</button>
+    <button type="button" data-k="join">Juntar de volta</button>
+    <span class="note" data-k="split-note"></span>
+  </div>
+  <div class="row" role="group" aria-label="Detector" data-k="methods" hidden>
+    <span class="label">Detector:</span>
+    <button type="button" data-method="dft" aria-pressed="true">todos os bins (DFT ou FFT)</button>
+    <button type="button" data-method="goertzel" aria-pressed="false">oito filtros de Goertzel</button>
+  </div>
+  <div class="k-meter l13-meter" data-k="meter">
+    <span data-k="meter-label">Multiplicações por bloco</span>
+    <div class="bar" aria-hidden="true"><div class="fill"></div><div class="budget" data-k="budget-mark"></div></div>
+    <output aria-live="polite">?</output>
+    <div class="scale" aria-hidden="true"><span style="left:0">1.000</span><span style="left:46.6%;transform:translateX(-50%)">10.000</span><span style="left:93.2%;transform:translateX(-70%)">100.000</span></div>
+  </div>
+  <pre class="code" data-k="code"></pre>
+  <p class="note" data-k="budget-cue" aria-live="polite"></p>
+  <p class="bins" data-k="landings"></p>
+  <div class="readout" aria-live="polite">
+    <p data-k="why"></p>
+  </div>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="key">
+    <span><i class="k-box"></i>uma tecla apertada, ou um dígito avisado na hora</span>
+    <span><i class="k-late"></i>um dígito avisado com atraso (tracejado)</span>
+    <span><i class="k-ink"></i>do toque até o aviso</span>
+  </div>
+  <p class="bins" data-k="matches"></p>
+  <div class="row">
+    <button type="button" data-k="play">Tocar a ligação</button>
+    <button type="button" data-k="another" hidden>Testar outra central</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite"></p>
+</template>
+
+<script>
+<!--KIT:lab.js-->
+</script>
+<script>
+<!--KIT:page.js-->
+</script>
+<script>
+<!--FILE:lab.js-->
+</script>

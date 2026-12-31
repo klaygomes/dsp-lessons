@@ -1,0 +1,104 @@
+{
+  "keypad": {
+    "title": "Uma tecla é um tom de fileira mais um tom de coluna",
+    "caption": "Cada fileira tem um tom grave, e cada coluna, um tom agudo. A tecla 5 toca ao mesmo tempo o tom da sua fileira, 770 Hz, e o da sua coluna, 1.336 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "test-tone": {
+    "title": "Multiplique por um tom de teste e some",
+    "caption": "Em cima: a gravação. No meio: o tom de teste. Embaixo: o produto dos dois em cada amostra. Contra 2.000 Hz, todo produto é positivo ou zero, e a soma é 4. Contra 1.000 Hz, o +1 da amostra 0 encontra o −1 da amostra 4, e a soma é 0.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "A gravação, e um tom de teste de 2.000 Hz para comparar.",
+      "Multiplique os dois, amostra por amostra.",
+      "Nenhum produto fica abaixo de zero, então a soma chega a 4.",
+      "Agora a mesma gravação contra um tom de teste de 1.000 Hz.",
+      "Só os produtos das amostras 0 e 4 não são zero.",
+      "Um cancela o outro, então a soma é 0."
+    ]
+  },
+  "hidden-tone": {
+    "title": "O tom que se escondeu",
+    "caption": "O mesmo tom de 2.000 Hz, um quarto de volta atrasado, contra o tom de teste de 2.000 Hz. Em toda amostra, um dos dois pontos está no alto ou embaixo da roda, onde a sombra esquerda-direita é zero, então todo produto é zero.",
+    "animated": false,
+    "phone": true
+  },
+  "shadows": {
+    "title": "Três começos, um comprimento só",
+    "caption": "Cada caminhada, desenhada como uma seta só do começo ao fim, aponta para onde o ponto do tom começou, e as três medem 4.",
+    "animated": false,
+    "phone": true
+  },
+  "sample-arrow": {
+    "title": "A seta de uma amostra",
+    "caption": "A roda de teste dá a direção, a amostra dá o comprimento, e uma amostra negativa vira a seta para o lado oposto.",
+    "animated": false,
+    "phone": true
+  },
+  "unspin": {
+    "title": "Acumula ou dá a volta",
+    "caption": "Primeiro: na velocidade do tom, os passos da seta direta se alinham numa caminhada de N ÷ 2 = 4, enquanto a seta espelhada vai e volta e termina no começo. Depois: em outra velocidade, as setas fazem a volta até o começo. A semelhança é a distância entre o começo e o fim da caminhada.",
+    "animated": false,
+    "phone": true
+  },
+  "mirror-arrows": {
+    "title": "Um tom real são duas meias setas",
+    "caption": "Um tom de 1.000 Hz, 45° por amostra. Cada instante mostra a seta direta (cheia) e a espelhada (pontilhada), uma na ponta da outra. Elas sempre param no eixo horizontal, e esse ponto é a amostra: 1,00; 0,71; 0,00, desenhando o cosseno embaixo.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Na amostra 0, as duas meias setas apontam para a direita e param no 1.",
+      "Uma amostra depois, cada uma girou 45°, para lados opostos.",
+      "Na amostra 2, uma aponta para cima e a outra para baixo, e elas param no 0.",
+      "Amostra após amostra, os pontos de parada desenham o cosseno."
+    ]
+  },
+  "polygon": {
+    "title": "Voltas inteiras se cancelam exatamente",
+    "caption": "Primeiro: a diferença é de uma volta inteira, então as oito setas fecham um octógono e a caminhada termina no começo. Depois: entre 2.500 Hz e a roda de 2.000 Hz, a diferença não é um número inteiro de voltas, e a caminhada para a 2,80 de onde começou.",
+    "animated": false,
+    "phone": true
+  },
+  "bin-wheels": {
+    "title": "Rodas de teste que dão voltas inteiras",
+    "caption": "Para N = 8, as rodas que dão de 0 a 4 voltas inteiras no bloco, todas girando para trás, no sentido horário, como qualquer roda de teste. Os números dizem quais amostras caem em cada parada. Na amostra 8, todos os pontos voltam para onde começaram.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Cinco rodas, com os números das amostras nos lugares onde cada uma para.",
+      "Na amostra 8, todos os pontos voltam para onde começaram."
+    ]
+  },
+  "dft-bars": {
+    "title": "A DFT da gravação de 2.000 Hz",
+    "caption": "As oito semelhanças. O bin 2 guarda o tom; o bin 6 (hachurado) guarda o espelho dele, porque girar 270° para trás por amostra cai no mesmo lugar que girar 90° para a frente.",
+    "animated": false,
+    "phone": true
+  },
+  "bins": {
+    "title": "Blocos mais compridos aproximam os bins",
+    "caption": "Cada eixo é um tamanho de bloco: os bins são os riscos, e os quatro tons de fileira se ligam ao bin mais próximo. Com 100 amostras, cada tom de fileira tem um bin só dele, mas sem bin vazio entre eles.",
+    "animated": false,
+    "phone": true
+  },
+  "spill": {
+    "title": "Quanto um bin recebe",
+    "caption": "O bin do próprio tom está a no máximo meio bin, então recebe cerca de 64% ou mais. Um rival depois de um bin vazio está a pelo menos 1,5 bin e recebe cerca de 21% desse tom.",
+    "animated": false,
+    "phone": true
+  },
+  "key5-bars": {
+    "title": "Como ler a tecla 5",
+    "caption": "A tecla 5 em amostras e em bins. Dos oito bins do teclado (cheios), só o 20 e o 34 passam da nota de corte de 25%. As barras claras, como o respingo nos bins 19 e 35, são bins que o detector nunca confere, então rival quer dizer outro bin do teclado.",
+    "animated": false,
+    "phone": true
+  },
+  "circle-bins": {
+    "title": "Os bins ficam no círculo unitário",
+    "caption": "A DFT lê a transformada z em N pontos igualmente espaçados no círculo unitário, com o bin k em 360° × k ÷ N.",
+    "animated": false,
+    "phone": true
+  }
+}

@@ -1,0 +1,25 @@
+<div class="lab" id="slip-lab">
+  <div class="k-predict" data-k="ask"></div>
+  <div data-after="guess">
+    <div class="row" role="group" aria-label="O tom constante">
+      <button type="button" data-hz="400" aria-pressed="false">400 Hz</button>
+      <button type="button" data-hz="1000" aria-pressed="true">1.000 Hz</button>
+      <button type="button" data-hz="2000" aria-pressed="false">2.000 Hz</button>
+    </div>
+    <div class="control">
+      <label for="slip-late">Atraso do seu palpite, em amostras: <output data-k="late-out">8</output></label>
+      <input id="slip-late" data-k="late" type="range" min="0" max="24" step="1" value="8">
+    </div>
+    <pre data-k="code"></pre>
+    <canvas class="stage" data-k="stage" role="img"></canvas>
+    <div class="key">
+      <span><i class="k-out"></i>o eco</span>
+      <span><i class="k-soft"></i>o seu palpite</span>
+      <span><i class="k-sum"></i>a sobra</span>
+    </div>
+    <div class="readout" aria-live="polite">
+      <div class="result" data-k="result"></div>
+      <p data-k="why"></p>
+    </div>
+  </div>
+</div>

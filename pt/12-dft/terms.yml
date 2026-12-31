@@ -1,0 +1,85 @@
+DTMF:
+  also: [dual-tone multi-frequency]
+  kind: idea
+  lesson: 12
+  tip: "O esquema de dois tons do teclado: cada tecla toca junto o tom da sua fileira e o tom da sua coluna."
+tom de teste:
+  also: [tons de teste]
+  kind: idea
+  lesson: 12
+  only: ["12"]
+  tip: "A sua própria cópia do tom que está procurando, multiplicada pela gravação amostra por amostra e somada."
+roda de teste:
+  also: [rodas de teste]
+  kind: idea
+  lesson: 12
+  tip: "Uma roda que gira para trás, no sentido horário, na velocidade do tom sobre o qual você está perguntando."
+semelhança:
+  also: [semelhanças]
+  kind: idea
+  lesson: 12
+  only: ["12", "13", "14"]
+  tip: "Coloque cada amostra ao longo da roda de teste, uma na ponta da outra. A semelhança é a distância a que você termina do começo."
+bloco:
+  also: [blocos]
+  kind: idea
+  lesson: 12
+  only: ["12", "13", "14"]
+  not: ["bloco de código"]
+  tip: "As amostras que você testa juntas. O comprimento dele é N."
+bin:
+  also: [bins]
+  kind: idea
+  lesson: 12
+  tip: "Uma casinha numerada: o bin k usa a roda que dá k voltas no bloco, em k × 8.000 ÷ N Hz."
+DFT:
+  also: [transformada discreta de Fourier]
+  kind: idea
+  lesson: 12
+  tip: "A lista dos pontos onde as N caminhadas terminam, uma seta X[k] para cada bin. O comprimento de cada seta é a semelhança daquele bin."
+resolução em frequência:
+  kind: idea
+  lesson: 12
+  tip: "A distância entre um bin e o vizinho, 8.000 ÷ N Hz."
+respingo:
+  also: [respingos]
+  kind: idea
+  lesson: 12
+  only: ["12"]
+  tip: "A parte de um tom que aparece em bins onde ele não está."
+nota de corte:
+  also: [notas de corte]
+  kind: idea
+  lesson: 12
+  only: ["12", "13", "14"]
+  tip: "A fração que um bin precisa ultrapassar para o tom dele contar."
+"formula 280":
+  tex: e^{-j 2\pi k n / N}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "A roda de teste do bin k na amostra n: uma seta de comprimento 1, girada para trás k × n N-ésimos de volta."
+"formula 281":
+  tex: W_N = e^{-j 2\pi / N}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "“W índice N”: a seta que gira um N-ésimo de volta para trás."
+"formula 282":
+  tex: x[n]\, W_N^{kn}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "A amostra n colocada ao longo da roda de teste do bin k."
+"formula 283":
+  tex: x[n]\, z^{-n}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "A amostra n vezes z elevado a menos n. Some isso ao longo da gravação para ter a transformada z dela."
+"formula 284":
+  tex: z = e^{j 2\pi k / N}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "O ponto do círculo unitário que está k N-ésimos de volta a partir de 0 Hz."

@@ -1,0 +1,82 @@
+<template id="spectrum-lab">
+  <h3 data-k="title">Laboratório: um tom, todos os bins</h3>
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <div data-k="ask2"></div>
+  <div data-k="explore-controls">
+    <div class="row" role="group" aria-label="Comprimento do bloco" data-k="lengths">
+      <span class="lab-label">Bloco:</span>
+      <button type="button" data-n="8" aria-pressed="false">8 amostras</button>
+      <button type="button" data-n="16" aria-pressed="true">16</button>
+      <button type="button" data-n="32" aria-pressed="false">32</button>
+      <button type="button" data-n="256" aria-pressed="false">256</button>
+    </div>
+    <div class="control">
+      <label data-for="tone">Tom: <output data-k="tone-out"></output></label>
+      <input data-k="tone" type="range" min="0" max="4000" step="62.5" value="1250" disabled>
+      <div class="row"><button type="button" data-k="t770" class="quiet" disabled>770 Hz com 256 amostras, correntes do bin do 7 (27)</button></div>
+    </div>
+    <div class="control">
+      <label data-for="start">Partida, de onde o ponto sai: <output data-k="start-out">0°</output></label>
+      <input data-k="start" type="range" min="0" max="355" step="5" value="0" disabled>
+    </div>
+    <div class="control">
+      <label data-for="bin">Correntes do bin: <output data-k="bin-out"></output></label>
+      <input data-k="bin" type="range" min="0" max="8" step="1" value="3" disabled>
+    </div>
+  </div>
+  <div data-k="fix-controls" hidden>
+    <div class="row" role="group" aria-label="Janela">
+      <span class="lab-label">Janela:</span>
+      <button type="button" data-win="none" aria-pressed="true">Sem janela</button>
+      <button type="button" data-win="hann" aria-pressed="false">Janela de Hann</button>
+    </div>
+    <div class="control">
+      <label data-for="len">Comprimento do bloco: <output data-k="len-out"></output></label>
+      <input data-k="len" type="range" min="64" max="512" step="8" value="256" disabled>
+      <p class="note">O toque mais curto dura 40 ms, 320 amostras.</p>
+    </div>
+    <div class="control">
+      <label data-for="bar">Nota de corte: <output data-k="bar-out"></output></label>
+      <input data-k="bar" type="range" min="0" max="20" step="0.1" value="12" disabled>
+    </div>
+  </div>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <pre class="code" data-k="code"></pre>
+  <div class="key" data-k="key1">
+    <span><i class="k-own"></i>bins mais próximos</span>
+    <span><i class="k-leak"></i>vazamento</span>
+    <span><i class="k-tone"></i>o tom</span>
+    <span><i class="k-long"></i>corrente</span>
+    <span><i class="k-mirror"></i>corrente espelhada</span>
+    <span><i class="k-total"></i>juntas: a semelhança</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>fixado</span>
+  </div>
+  <div class="key" data-k="key2" hidden>
+    <span><i class="k-own"></i>bins da própria tecla</span>
+    <span><i class="k-leak"></i>vazamento nos outros bins</span>
+    <span><i class="k-bar"></i>a nota de corte</span>
+    <span><i class="k-leakmark">&#9660;</i>pior vazamento forte</span>
+    <span><i class="k-faintmark">&#9632;</i>tecla rural mais fraca</span>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div data-k="pads-box" hidden>
+    <div class="pads" data-k="pads"></div>
+    <p class="note">✓ reconhecida em toda partida · ✗ descartada · – nunca ouvida · ? lida como outra tecla. Escolha uma tecla para ver as barras na pior partida dela.</p>
+  </div>
+  <div class="row" data-k="play-row">
+    <button type="button" data-k="play">Tocar o bloco em repetição</button>
+    <button type="button" data-k="steady" class="k-toggle" aria-pressed="false">Tom contínuo</button>
+    <button type="button" data-k="pin" disabled>Fixar isto</button>
+    <button type="button" data-k="another" hidden>Testar outra linha</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="note" data-k="pin-note">“Fixar isto” guarda as semelhanças de agora como tracinhos sobre as barras, para você mexer num controle e comparar.</p>
+  <p class="k-now" data-k="now" aria-live="polite"></p>
+  <p class="jump" data-k="jump"><a href="#fix-your-detector">Com pressa de corrigir o defeito? Pule para o seu detector.</a></p>
+</template>
+<div class="lab" id="lab"></div>

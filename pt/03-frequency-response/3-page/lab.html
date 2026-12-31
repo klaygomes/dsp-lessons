@@ -1,0 +1,49 @@
+<template id="route-lab">
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <canvas data-k="stage" class="stage route-stage" role="img"></canvas>
+  <div class="key" data-k="key-explore">
+    <span><i class="k-in"></i>o tom que entra</span>
+    <span><i class="k-outdot"></i>a saída da rota</span>
+    <span><i class="k-ghost"></i>onde o ponto da entrada está agora</span>
+    <span><i class="k-gap"></i>a fase, sombreada</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>tamanho fixado</span>
+  </div>
+  <div class="key" data-k="key-fix" hidden>
+    <span><i class="k-bar"></i>o que a rota deixa passar, medido</span>
+    <span><i class="k-target"></i>de 95% a 105%, o alvo</span>
+    <span>Depois de conferir, um visto quer dizer que rota e reforço juntos estão no alvo, e um xis, que estão fora</span>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div class="control" data-k="tone-control">
+    <label data-for="tone">Tom: <output data-k="tone-out">2.000 Hz</output></label>
+    <input data-k="tone" type="range" min="0" max="4000" step="50" value="2000" disabled>
+  </div>
+  <div class="row" data-k="source" role="group" aria-label="O que tocar">
+    <button type="button" data-source="tone" aria-pressed="true">O tom</button>
+    <button type="button" data-source="voice" aria-pressed="false">A voz de quem liga</button>
+  </div>
+  <div class="bands" data-k="bands" hidden></div>
+  <div class="control" data-k="volume-control" hidden>
+    <label data-for="volume">Botão de volume: <output data-k="volume-out">×1,0</output></label>
+    <input data-k="volume" type="range" min="0.5" max="3" step="0.1" value="1" disabled>
+  </div>
+  <div class="row">
+    <button type="button" data-k="check" hidden>Conferir a linha</button>
+    <button type="button" data-k="play">Tocar</button>
+    <button type="button" data-k="route" class="k-toggle" aria-pressed="true">Passando pela rota</button>
+    <button type="button" data-k="boost" class="k-toggle" aria-pressed="true" hidden>Reforço ligado</button>
+    <button type="button" data-k="next">Próxima amostra</button>
+    <button type="button" data-k="prev">Voltar uma</button>
+    <button type="button" data-k="pin" disabled>Fixar este</button>
+    <button type="button" data-k="another" hidden>Tentar outra rota</button>
+    <button type="button" data-k="reset" class="quiet">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite"></p>
+  <pre data-k="code"></pre>
+</template>
+<div class="lab" id="lab"></div>

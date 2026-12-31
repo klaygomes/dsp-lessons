@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volta inteira, meia volta</title>
+<style>@font-face { font-family: "Rubik"; src: url("../../../site/fonts/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../../../site/fonts/literata-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../../../site/fonts/literata-latin-opsz-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../site/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #FBFAF7;
+  --panel: #FFFFFF;
+  --paper-2: #F1EEF4;
+  --ink: #1F1A24;
+  --ink-soft: #635B6C;
+  --ink-caption: #6B6373;
+  --ink-side: #555554;
+  --math-inline: rgb(126 35 179 / 0.11);
+  --math-inline-ink: #480F7B;
+  --code-inline: #E3F0CF;
+  --code-inline-ink: #315509;
+  --rule: #DDD3E4;
+  --accent: #B96F00;
+  --accent-ink: #8A4F00;
+  --accent-soft: #FBF0D3;
+  --input: #2456B3;
+  --input-soft: #DFE7F8;
+  --ok: #2C743C;
+  --ok-soft: #E4F1D3;
+  --brand: #480F7B;
+  --brand-2: #7E23B3;
+  --lilac: #EEE6F5;
+  --lilac-strong: #DED0EA;
+  --magenta: #B61A54;
+  --magenta-2: #C63F75;
+  --yellow: #FAD30B;
+  --brand-fill: #480F7B;
+  --brand-fill-ink: #FAD30B;
+  --link: var(--magenta);
+  --selection: var(--yellow);
+  --selection-ink: #25063C;
+  --tone-romanesco: var(--lilac);
+  --tone-romanesco-ink: var(--brand);
+  --tone-broccoli: #E4F1D3;
+  --tone-broccoli-ink: #2F5208;
+  --tone-cauliflower: #FBF0D3;
+  --tone-cauliflower-ink: #6B4A00;
+  --code-bg: #002B36;
+  --code-text: #D5DEDC;
+  --code-keyword: #B5C334;
+  --code-string: #8FD6B0;
+  --code-number: #4FC4BA;
+  --code-function: #6FBDF5;
+  --code-call: #A9CFF0;
+  --code-builtin: #E0AD1C;
+  --code-comment: #A3B1B1;
+  --code-faded: #6F878E;
+  --code-lit: #1D4A52;
+  --ink-faded: #A59DAD;
+  --lit: #FBE88F;
+  --lit-edge: #B96F00;
+
+  --font-body: "Literata", Georgia, serif;
+  --font-title: "Rubik", system-ui, sans-serif;
+  --font-ui: "Rubik", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-math: "Literata", "STIX Two Math", serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --weight-title: 700;
+  --weight-display: 800;
+
+  --text-fig: 12px;
+  --text-fig-tick: 12.5px;
+  --text-fig-name: 15px;
+  --text-fig-note: 17px;
+  --text-fig-math: 18px;
+  --text-micro: 14px;
+  --text-side: 15.725px;
+  --text-small: 15.3px;
+  --text-caption: 15.3px;
+  --text-ui: 17px;
+  --text-body: 19.125px;
+  --text-h3: 21.25px;
+  --text-result: 19px;
+  --text-lead: clamp(21.25px, 2.4vw, 23.375px);
+  --text-banner-lead: 25.5px;
+  --text-h2: 31.875px;
+  --text-h1: clamp(38.25px, 5vw, 63.75px);
+  --text-table: 16.15px;
+  --text-code: 14.875px;
+  --text-math: 1.02em;
+  --text-math-display: 1.12em;
+
+  --leading-body: 1.75;
+  --leading-ui: 1.55;
+  --leading-caption: 1.5;
+  --leading-code: 1.65;
+  --leading-heading: 1.2;
+  --leading-title: 1;
+  --tracking-title: -0.03em;
+  --tracking-heading: -0.02em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-18: 72px;
+  --space-20: 80px;
+
+  --space-gutter: 25px;
+  --space-block: var(--space-6);
+  --space-section: var(--space-14);
+  --space-heading-after: var(--space-4);
+  --space-header-gap: var(--space-3);
+  --space-header-top: 42px;
+  --space-header-after: var(--space-20);
+  --space-page-bottom: var(--space-20);
+  --space-list: var(--space-2);
+  --space-lab: var(--space-5);
+  --space-panel-x: var(--space-6);
+  --space-control: var(--space-3);
+  --space-cell-x: var(--space-5);
+  --space-cell-y: var(--space-2);
+
+  --layout-measure: 778px;
+  --layout-breakout: 778px;
+  --layout-side: 226px;
+  --layout-onpage: 226px;
+  --layout-bar: 74px;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --line-hair: 1px;
+  --line-strong: 2px;
+  --line-mark: 4px;
+  --focus-ring: 3px;
+  --shadow-card: 0 1px 2px rgb(72 15 123 / 0.08), 0 8px 24px -12px rgb(72 15 123 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(72 15 123 / 0.1), 0 18px 40px -16px rgb(72 15 123 / 0.35);
+  --motion-step: 650ms;
+
+  --measure: var(--layout-measure);
+  --column: var(--layout-breakout);
+  --block-gap: var(--space-block);
+  --section-gap: var(--space-section);
+}
+
+@media (max-width: 520px) {
+  :root {
+    --text-table: 12.5px;
+    --text-math-display: 0.77em;
+    --space-cell-x: var(--space-3);
+    --space-header-top: var(--space-6);
+    --space-header-after: var(--space-6);
+    --space-lab: var(--space-4);
+    --space-panel-x: var(--space-4);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-6); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: var(--leading-body); font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "kern", "liga"; }
+::selection { background: var(--selection); color: var(--selection-ink); }
+:focus-visible { outline: var(--focus-ring) solid var(--brand-2); outline-offset: var(--space-1); border-radius: 2px; }
+input, textarea { caret-color: var(--input); }
+a { color: var(--link); text-decoration-thickness: var(--line-hair); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: var(--line-strong); }
+strong, b { font-weight: var(--weight-bold); }
+code, .num { font-family: var(--font-mono); font-size: 0.85em; font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+:not(pre) > code { padding: 0.1em 0.4em; border-radius: 6.4px; background: var(--code-inline); color: var(--code-inline-ink); font-weight: var(--weight-medium); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+code.math { background: var(--math-inline); color: var(--math-inline-ink); }
+code[data-short], code.math > span { white-space: nowrap; }
+p { margin: 0; max-width: var(--measure); }
+p, li { text-wrap: pretty; hanging-punctuation: first; overflow-wrap: break-word; }
+li::marker { color: var(--magenta-2); font-weight: var(--weight-bold); }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-family: var(--font-title); font-weight: var(--weight-title); }
+
+.wrap { max-width: calc(var(--measure) + 2 * var(--space-gutter)); margin: 0 auto; padding: 0 max(var(--space-gutter), env(safe-area-inset-right, 0px)) var(--space-page-bottom) max(var(--space-gutter), env(safe-area-inset-left, 0px)); }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-ui); color: var(--brand); }
+.crumbs a { color: var(--brand); }
+header { display: grid; gap: var(--space-header-gap); }
+h1 { font-size: var(--text-h1); line-height: var(--leading-title); letter-spacing: var(--tracking-title); font-weight: var(--weight-bold); color: var(--brand); }
+.question { font-size: var(--text-banner-lead); line-height: 1.35; color: var(--magenta); }
+
+section { margin-top: var(--space-section); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-block); }
+section > *, figure > * { min-width: 0; }
+section > h2 { font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); color: var(--magenta); margin-bottom: calc(var(--space-heading-after) - var(--space-block)); }
+section h3 { font-size: var(--text-h3); line-height: var(--leading-ui); color: var(--brand-2); }
+section h4 { font-size: var(--text-body); line-height: var(--leading-ui); color: var(--brand-2); }
+section ul, section ol { margin: 0; padding-left: 1.3em; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-list); max-width: var(--measure); }
+
+figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+figcaption { font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--ink-caption); max-width: var(--measure); text-wrap: pretty; }
+.diagram { overflow-x: auto; }
+
+.lab { --paper: var(--panel); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); border-radius: var(--radius-lg); padding: var(--space-lab); background: var(--panel); box-shadow: var(--shadow-card); font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.lab p { max-width: none; }
+.ask { display: grid; gap: var(--space-2); }
+.ask p { font-weight: var(--weight-bold); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+button { font: var(--weight-bold) var(--text-ui)/1.25 var(--font-ui); color: var(--brand); background: var(--lilac); border: var(--line-strong) solid transparent; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); min-height: var(--space-10); cursor: pointer; }
+button:hover { background: var(--lilac-strong); }
+button[aria-pressed="true"] { background: var(--input-soft); border-color: var(--input); color: var(--ink); }
+button.quiet { background: transparent; border-color: var(--rule); color: var(--ink-soft); font-weight: var(--weight-medium); }
+button.quiet:hover { background: var(--paper-2); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+select, input[type="text"], input[type="number"] { font: inherit; color: var(--ink); background: var(--paper); border: var(--line-hair) solid var(--rule); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); max-width: 100%; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--input); }
+canvas.stage { width: 100%; display: block; background: var(--panel); border-block: var(--line-hair) solid var(--rule); }
+.key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); font-size: var(--text-caption); color: var(--ink-soft); }
+.control { display: grid; gap: var(--space-1); }
+.control label { font-weight: var(--weight-bold); }
+.control output { font-family: var(--font-mono); color: var(--input); }
+input[type="range"] { width: 100%; min-height: var(--space-8); accent-color: var(--input); }
+.readout { display: grid; gap: var(--space-1); }
+.readout .result { font-family: var(--font-mono); font-size: var(--text-result); font-variant-numeric: tabular-nums; }
+.readout .result .changed { color: var(--accent-ink); }
+.readout .compare { color: var(--ink-soft); }
+
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: var(--space-3); }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: var(--space-8) 1fr; gap: var(--space-3); }
+ol.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: var(--text-caption); width: var(--space-8); height: var(--space-8); border-radius: 50%; background: var(--brand-fill); color: var(--brand-fill-ink); display: grid; place-items: center; }
+
+.table { overflow-x: auto; max-width: 100%; }
+table.alt { border-collapse: collapse; width: 100%; font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+table.alt th { text-align: left; font-size: var(--text-small); font-weight: var(--weight-bold); color: var(--magenta); }
+table.alt th, table.alt td { padding: var(--space-cell-y) var(--space-cell-x) var(--space-cell-y) 0; border-bottom: var(--line-hair) solid var(--rule); vertical-align: top; }
+table.alt td:last-child, table.alt th:last-child { padding-right: 0; }
+table.alt .changed { color: var(--accent-ink); font-weight: var(--weight-bold); }
+
+.myth { border-left: var(--line-mark) solid var(--accent); padding-left: var(--space-4); display: grid; gap: var(--space-2); }
+.myth b { color: var(--accent-ink); }
+
+footer { margin-top: var(--space-section); border-top: var(--line-hair) solid var(--rule); padding-top: var(--space-4); max-width: var(--measure); font-family: var(--font-ui); font-size: var(--text-small); line-height: var(--leading-caption); color: var(--ink-soft); display: grid; gap: var(--space-1); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } html { scroll-behavior: auto; } }
+
+.k-fig { display: block; width: 100%; height: auto; --k-step: var(--motion-step); }
+.k-fig.k-narrow { display: none; max-width: 440px; margin: 0 auto; }
+@container k-fig (max-width: 600px) {
+  .k-fig.k-wide { display: none; }
+  .k-fig.k-narrow { display: block; }
+}
+.k-fig .k-bg { fill: var(--paper); }
+.k-fig .k-axis { stroke: var(--ink-soft); stroke-width: 1; }
+.k-fig .k-grid { stroke: var(--rule); stroke-width: 1; }
+.k-fig .k-frame { stroke: var(--rule); stroke-width: 1; }
+.k-fig .k-line { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.k-fig .k-guide { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+.k-fig .k-band { fill: var(--input-soft); }
+.k-fig .k-edge { stroke: var(--input); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.k-fig .k-curve { stroke: var(--ink); stroke-width: 2; fill: none; }
+.k-fig .k-curve-soft { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; }
+.k-fig .k-curve-faint { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; opacity: 0.35; }
+.k-fig .k-curve-accent { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; fill: none; }
+.k-fig .k-curve-input { stroke: var(--input); stroke-width: 2; fill: none; }
+.k-fig .k-fill { fill: var(--paper-2); }
+.k-fig .k-stem { stroke: var(--ink); stroke-width: 2; }
+.k-fig .k-stem-dot { fill: var(--ink); }
+.k-fig .k-stem-soft { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.k-fig .k-stem-soft-dot { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.5; }
+.k-fig .k-stem-accent { stroke: var(--accent); stroke-width: 2.5; }
+.k-fig .k-stem-accent-dot { fill: var(--accent); }
+.k-fig .k-stem-input { stroke: var(--input); stroke-width: 2; }
+.k-fig .k-stem-input-dot { fill: var(--input); }
+.k-fig .k-hollow { fill: var(--paper); stroke-width: 1.5; }
+.k-fig .k-stem-dot.k-hollow { stroke: var(--ink); }
+.k-fig .k-bar { fill: var(--ink); }
+.k-fig .k-bar-soft { fill: var(--ink-soft); }
+.k-fig .k-ring-missing { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.k-fig .k-row-tint { fill: var(--paper-2); }
+.k-fig .k-muted { opacity: 0.55; }
+.k-fig .k-bar-accent { fill: var(--accent); }
+.k-fig .k-bar-hatch { stroke: var(--accent); stroke-width: 1.5; }
+.k-fig .k-hatch-bg { fill: var(--accent-soft); }
+.k-fig .k-hatch { stroke: var(--accent); stroke-width: 2; }
+.k-fig .k-arrow { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.k-fig .k-arrow.k-accent { stroke: var(--accent); }
+.k-fig .k-arrow.k-input { stroke: var(--input); }
+.k-fig .k-head { fill: var(--ink-soft); }
+.k-fig .k-head-accent { fill: var(--accent); }
+.k-fig .k-head-input { fill: var(--input); }
+.k-fig .k-vec { stroke: var(--ink); stroke-width: 2; }
+.k-fig .k-wheel { stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .k-stop { fill: var(--ink-soft); }
+.k-fig .k-dot { fill: var(--accent); }
+.k-fig .k-spoke-line { stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.k-fig .k-mask { fill: var(--paper); }
+.k-fig .k-mask-box { fill: var(--paper); }
+.k-fig .k-box { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .k-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.k-fig .k-box-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; }
+.k-fig .k-name-ok { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--ok); }
+.k-fig .k-num-ok { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ok); font-weight: var(--weight-medium); }
+.k-fig .k-mark-ok { stroke: var(--input); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.k-fig .k-mark-bad { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.k-fig text { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink-soft); }
+.k-fig .k-label { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink-soft); }
+.k-fig .k-tick { font-family: var(--font-mono); font-size: var(--text-fig-tick); fill: var(--ink-soft); }
+.k-fig .k-num { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.k-fig .k-num-accent { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--accent-ink); font-weight: var(--weight-medium); }
+.k-fig .k-num-input { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--input); font-weight: var(--weight-medium); }
+.k-fig .k-name { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--ink); }
+.k-fig .k-name-accent { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--accent-ink); }
+.k-fig .k-note { font-family: var(--font-body); font-style: italic; font-size: var(--text-fig-note); fill: var(--ink-soft); }
+.k-fig .k-note-accent { font-family: var(--font-body); font-style: italic; font-size: var(--text-fig-note); fill: var(--accent-ink); }
+.k-fig .k-math { font-family: var(--font-math); font-style: italic; font-size: var(--text-fig-math); fill: var(--ink); }
+
+.k-fig [class*="k-a-"] {
+  animation-duration: calc(var(--len, 1) * var(--k-step));
+  animation-delay: calc(var(--d, 0) * var(--k-step));
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+.k-fig .k-a-in { animation-name: k-in; }
+.k-fig .k-a-fade { animation-name: k-fade; }
+.k-fig .k-a-flash { animation-name: k-flash; animation-timing-function: linear; }
+.k-fig .k-a-move { animation-name: k-move; }
+.k-fig .k-a-scale { animation-name: k-scale; transform-box: view-box; }
+.k-fig .k-a-turn { animation-name: k-turn; transform-box: view-box; animation-timing-function: steps(var(--steps), jump-none); }
+.k-fig .k-a-draw { animation-name: k-draw; stroke-dasharray: 1; animation-timing-function: ease-in-out; }
+@keyframes k-in { from { opacity: 0; } }
+@keyframes k-fade { from { opacity: var(--o0, 1); } }
+@keyframes k-flash { 0% { opacity: 0; } 12%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes k-move { from { transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+@keyframes k-scale { from { transform: scale(var(--sx, 1), var(--sy, 1)); } }
+@keyframes k-turn { from { transform: rotate(var(--r0, 0deg)); } }
+@keyframes k-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.k-fig.k-wait [class*="k-a-"] { animation-play-state: paused; }
+.k-fig.k-reset [class*="k-a-"], .k-fig.k-done [class*="k-a-"] { animation-name: none; }
+@media (prefers-reduced-motion: reduce) {
+  .k-fig [class*="k-a-"] { animation: none !important; }
+}
+@media print {
+  .k-fig [class*="k-a-"] { animation: none !important; }
+}
+.diagram { container: k-fig / inline-size; }
+.k-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.k-figure .diagram { --paper: var(--panel); background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-4); }
+.k-replay { justify-self: start; font-size: var(--text-small); padding: var(--space-2) var(--space-3); }
+@media (prefers-reduced-motion: reduce) { .k-replay { display: none; } }
+.k-fig .k-ghost { opacity: 0; }
+.k-fig .k-faint { opacity: 0.4; }
+.k-fig .k-legend-line { stroke-width: 2; }
+.k-fig .k-unseen { opacity: 0 !important; }
+.k-fig [data-motion-item] { transition: opacity 0.25s; }
+.k-notes { margin: 0; padding-left: 1.4em; font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.k-stepper { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-3); font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.k-stepper button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.k-stepper .k-count { font-family: var(--font-mono); font-size: var(--text-small); color: var(--ink-soft); }
+.k-stepper .k-note-line { grid-column: 1 / -1; max-width: none; min-height: 3em; }
+@media (prefers-reduced-motion: reduce) { .k-fig [data-motion-item] { transition: none; } }
+.k-fig .k-current .k-hold { opacity: 1; }
+
+body { padding: 40px 16px; }
+.frame { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+.frame .k-fig { display: block; max-width: none; }
+.frame h1 { font-size: 30px; }</style>
+<style id="fig-mid-turn-style">
+.k-fig .l-plain { stroke: var(--ink); stroke-width: 2; fill: none; }
+.k-fig .l-hann { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 7 4; fill: none; }
+.k-fig .l-mirror { stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 0.5 4; stroke-linecap: round; fill: none; }
+.k-fig .l-ref { stroke: var(--ink-soft); stroke-width: 1.2; fill: none; opacity: 0.55; }
+.k-fig .l-bar { stroke: var(--input); stroke-width: 2.2; fill: none; }
+.k-fig .l-total { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.k-fig .l-shade { fill: var(--paper-2); }
+.k-fig .l-tint { fill: var(--input-soft); }
+.k-fig .l-dot { fill: var(--ink); }
+.k-fig .l-dot-accent { fill: var(--accent); }
+.k-fig .l-sq { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .l-ring { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.5; }
+.k-fig .l-ring-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
+.k-fig .l-pad { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.k-fig .l-tri { fill: var(--ink-soft); }
+.k-fig .l-vec { stroke: var(--ink); stroke-width: 2; }
+.k-fig .l-vec-mirror { stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 0.5 4; stroke-linecap: round; }
+.k-fig .l-vec-col { stroke: var(--ink-soft); stroke-width: 2; }
+.k-fig .l-vec-total { stroke: var(--accent); stroke-width: 2.5; }
+.k-fig .l-head-ink { fill: var(--ink); }
+.k-fig .l-head-soft { fill: var(--ink-soft); }
+.k-fig .l-head-accent { fill: var(--accent); }
+.k-fig .l-circle { stroke: var(--rule); stroke-width: 1.5; fill: none; }
+.k-fig .l-in-bar { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.k-fig .l-out-bar { fill: var(--accent); }
+.k-fig .l-band-faint { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.2; }
+.k-fig .l-grey { opacity: 0.35; }</style>
+</head>
+<body>
+<div class="frame">
+<p class="topic">Lição 14 · análise de espectro com janelas</p>
+<h1>Volta inteira, meia volta</h1>
+<div class="diagram"><svg class="k-fig k-wide" id="fig-mid-turn" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mid-turn-title mid-turn-desc" data-motion-root data-motion-mode="reveal" data-step-count="6"><title id="mid-turn-title">Volta inteira, meia volta</title><desc id="mid-turn-desc">As 8 amostras de 1.000 Hz e de 1.500 Hz, com o ponto de cada tom numa roda: o de 1.000 Hz termina no começo depois de uma volta; o de 1.500 Hz para do outro lado depois de uma volta e meia.</desc><defs><marker id="mid-turn-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head" points="0 0, 8 3, 0 6"/></marker><marker id="mid-turn-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head-accent" points="0 0, 8 3, 0 6"/></marker><marker id="mid-turn-arrow-input" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head-input" points="0 0, 8 3, 0 6"/></marker><pattern id="mid-turn-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="k-hatch-bg"/><line x1="0" y1="0" x2="0" y2="6" class="k-hatch"/></pattern></defs><rect class="k-bg" width="720" height="430"/><defs><marker id="mid-turn-hi" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="l-head-ink" points="0 0, 8 3, 0 6"/></marker><marker id="mid-turn-hs" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="l-head-soft" points="0 0, 8 3, 0 6"/></marker><marker id="mid-turn-ha" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="l-head-accent" points="0 0, 8 3, 0 6"/></marker></defs><g ><text class="k-name" x="40" y="50" text-anchor="start">1.000 Hz: uma volta em 8 amostras</text><g ><line class="k-axis" x1="70" y1="130" x2="450" y2="130"/><text class="k-tick" x="62" y="84" text-anchor="end">1</text><text class="k-tick" x="62" y="184" text-anchor="end">−1</text><text class="k-tick" x="91.11" y="208" text-anchor="middle">n = 0</text><text class="k-tick" x="260" y="208" text-anchor="middle">4</text><text class="k-tick" x="428.89" y="208" text-anchor="middle">8</text></g><g data-motion-item="" data-step="1" aria-label="1.000 Hz: as 8 amostras do bloco, e a amostra 8, onde o próximo bloco começaria"><g ><path class="k-curve-faint" d="M91.11 80L93.22 80.04L95.33 80.15L97.44 80.35L99.56 80.62L101.67 80.96L103.78 81.38L105.89 81.88L108 82.45L110.11 83.09L112.22 83.81L114.33 84.59L116.44 85.45L118.56 86.38L120.67 87.37L122.78 88.43L124.89 89.55L127 90.73L129.11 91.98L131.22 93.28L133.33 94.64L135.44 96.06L137.56 97.53L139.67 99.05L141.78 100.61L143.89 102.22L146 103.88L148.11 105.57L150.22 107.3L152.33 109.07L154.44 110.87L156.56 112.69L158.67 114.55L160.78 116.43L162.89 118.33L165 120.25L167.11 122.18L169.22 124.12L171.33 126.08L173.44 128.04L175.56 130L177.67 131.96L179.78 133.92L181.89 135.88L184 137.82L186.11 139.75L188.22 141.67L190.33 143.57L192.44 145.45L194.56 147.31L196.67 149.13L198.78 150.93L200.89 152.7L203 154.43L205.11 156.12L207.22 157.78L209.33 159.39L211.44 160.95L213.56 162.47L215.67 163.94L217.78 165.36L219.89 166.72L222 168.02L224.11 169.27L226.22 170.45L228.33 171.57L230.44 172.63L232.56 173.62L234.67 174.55L236.78 175.41L238.89 176.19L241 176.91L243.11 177.55L245.22 178.12L247.33 178.62L249.44 179.04L251.56 179.38L253.67 179.65L255.78 179.85L257.89 179.96L260 180L262.11 179.96L264.22 179.85L266.33 179.65L268.44 179.38L270.56 179.04L272.67 178.62L274.78 178.12L276.89 177.55L279 176.91L281.11 176.19L283.22 175.41L285.33 174.55L287.44 173.62L289.56 172.63L291.67 171.57L293.78 170.45L295.89 169.27L298 168.02L300.11 166.72L302.22 165.36L304.33 163.94L306.44 162.47L308.56 160.95L310.67 159.39L312.78 157.78L314.89 156.12L317 154.43L319.11 152.7L321.22 150.93L323.33 149.13L325.44 147.31L327.56 145.45L329.67 143.57L331.78 141.67L333.89 139.75L336 137.82L338.11 135.88L340.22 133.92L342.33 131.96L344.44 130L346.56 128.04L348.67 126.08L350.78 124.12L352.89 122.18L355 120.25L357.11 118.33L359.22 116.43L361.33 114.55L363.44 112.69L365.56 110.87L367.67 109.07L369.78 107.3L371.89 105.57L374 103.88L376.11 102.22L378.22 100.61L380.33 99.05L382.44 97.53L384.56 96.06L386.67 94.64L388.78 93.28L390.89 91.98L393 90.73L395.11 89.55L397.22 88.43L399.33 87.37L401.44 86.38L403.56 85.45L405.67 84.59L407.78 83.81L409.89 83.09L412 82.45L414.11 81.88L416.22 81.38L418.33 80.96L420.44 80.62L422.56 80.35L424.67 80.15L426.78 80.04L428.89 80" fill="none"/><g ><line class="k-stem" x1="91.11" y1="130" x2="91.11" y2="80"/><circle class="l-dot" cx="91.11" cy="80" r="4"/></g><g ><line class="k-stem" x1="133.33" y1="130" x2="133.33" y2="94.64"/><circle class="l-dot" cx="133.33" cy="94.64" r="4"/></g><g ><line class="k-stem" x1="175.56" y1="130" x2="175.56" y2="130"/><circle class="l-dot" cx="175.56" cy="130" r="4"/></g><g ><line class="k-stem" x1="217.78" y1="130" x2="217.78" y2="165.36"/><circle class="l-dot" cx="217.78" cy="165.36" r="4"/></g><g ><line class="k-stem" x1="260" y1="130" x2="260" y2="180"/><circle class="l-dot" cx="260" cy="180" r="4"/></g><g ><line class="k-stem" x1="302.22" y1="130" x2="302.22" y2="165.36"/><circle class="l-dot" cx="302.22" cy="165.36" r="4"/></g><g ><line class="k-stem" x1="344.44" y1="130" x2="344.44" y2="130"/><circle class="l-dot" cx="344.44" cy="130" r="4"/></g><g ><line class="k-stem" x1="386.67" y1="130" x2="386.67" y2="94.64"/><circle class="l-dot" cx="386.67" cy="94.64" r="4"/></g><line class="l-ref" x1="428.89" y1="130" x2="428.89" y2="80"/><circle class="l-ring" cx="428.89" cy="80" r="4.5"/></g></g><circle class="k-wheel" cx="590" cy="130" r="62" fill="none"/><line class="k-axis" x1="518" y1="130" x2="662" y2="130"/><circle class="k-stop" cx="652" cy="130" r="2.8"/><circle class="k-stop" cx="633.84" cy="86.16" r="2.8"/><circle class="k-stop" cx="590" cy="68" r="2.8"/><circle class="k-stop" cx="546.16" cy="86.16" r="2.8"/><circle class="k-stop" cx="528" cy="130" r="2.8"/><circle class="k-stop" cx="546.16" cy="173.84" r="2.8"/><circle class="k-stop" cx="590" cy="192" r="2.8"/><circle class="k-stop" cx="633.84" cy="173.84" r="2.8"/><g data-motion-item="" data-step="2" aria-label="o ponto gira 45,0 graus por amostra, 8 vezes"><g class="k-a-turn" style="--r0:360deg;--steps:9;--d:1.2;--len:2.4;transform-origin:590px 130px"><line class="l-ref" x1="590" y1="130" x2="652" y2="130"/><circle class="k-dot" cx="652" cy="130" r="6"/></g></g><g data-motion-item="" data-step="3" aria-label="depois de 8 amostras: voltou ao começo"><g class="k-a-in" style="--d:3.8"><circle class="l-ring-accent" cx="652" cy="130" r="9"/><text class="k-note-accent" x="590" y="222" text-anchor="middle">n = 8: voltou ao começo</text></g></g><text class="k-tick" x="668" y="134" text-anchor="start">0</text></g><g ><text class="k-name" x="40" y="250" text-anchor="start">1.500 Hz: uma volta e meia em 8 amostras</text><g ><line class="k-axis" x1="70" y1="330" x2="450" y2="330"/><text class="k-tick" x="62" y="284" text-anchor="end">1</text><text class="k-tick" x="62" y="384" text-anchor="end">−1</text><text class="k-tick" x="91.11" y="408" text-anchor="middle">n = 0</text><text class="k-tick" x="260" y="408" text-anchor="middle">4</text><text class="k-tick" x="428.89" y="408" text-anchor="middle">8</text></g><g data-motion-item="" data-step="4" aria-label="1.500 Hz: as 8 amostras do bloco, e a amostra 8, onde o próximo bloco começaria"><g ><path class="k-curve-faint" d="M91.11 280L93.22 280.09L95.33 280.35L97.44 280.78L99.56 281.38L101.67 282.15L103.78 283.09L105.89 284.19L108 285.45L110.11 286.86L112.22 288.43L114.33 290.13L116.44 291.98L118.56 293.96L120.67 296.06L122.78 298.28L124.89 300.61L127 303.04L129.11 305.57L131.22 308.18L133.33 310.87L135.44 313.62L137.56 316.43L139.67 319.28L141.78 322.18L143.89 325.1L146 328.04L148.11 330.98L150.22 333.92L152.33 336.85L154.44 339.75L156.56 342.62L158.67 345.45L160.78 348.22L162.89 350.93L165 353.57L167.11 356.12L169.22 358.59L171.33 360.95L173.44 363.21L175.56 365.36L177.67 367.38L179.78 369.27L181.89 371.02L184 372.63L186.11 374.1L188.22 375.41L190.33 376.56L192.44 377.55L194.56 378.38L196.67 379.04L198.78 379.53L200.89 379.85L203 379.99L205.11 379.96L207.22 379.76L209.33 379.38L211.44 378.84L213.56 378.12L215.67 377.24L217.78 376.19L219.89 374.99L222 373.62L224.11 372.11L226.22 370.45L228.33 368.65L230.44 366.72L232.56 364.65L234.67 362.47L236.78 360.18L238.89 357.78L241 355.28L243.11 352.7L245.22 350.04L247.33 347.31L249.44 344.51L251.56 341.67L253.67 338.79L255.78 335.88L257.89 332.94L260 330L262.11 327.06L264.22 324.12L266.33 321.21L268.44 318.33L270.56 315.49L272.67 312.69L274.78 309.96L276.89 307.3L279 304.72L281.11 302.22L283.22 299.82L285.33 297.53L287.44 295.35L289.56 293.28L291.67 291.35L293.78 289.55L295.89 287.89L298 286.38L300.11 285.01L302.22 283.81L304.33 282.76L306.44 281.88L308.56 281.16L310.67 280.62L312.78 280.24L314.89 280.04L317 280.01L319.11 280.15L321.22 280.47L323.33 280.96L325.44 281.62L327.56 282.45L329.67 283.44L331.78 284.59L333.89 285.9L336 287.37L338.11 288.98L340.22 290.73L342.33 292.62L344.44 294.64L346.56 296.79L348.67 299.05L350.78 301.41L352.89 303.88L355 306.43L357.11 309.07L359.22 311.78L361.33 314.55L363.44 317.38L365.56 320.25L367.67 323.15L369.78 326.08L371.89 329.02L374 331.96L376.11 334.9L378.22 337.82L380.33 340.72L382.44 343.57L384.56 346.38L386.67 349.13L388.78 351.82L390.89 354.43L393 356.96L395.11 359.39L397.22 361.72L399.33 363.94L401.44 366.04L403.56 368.02L405.67 369.87L407.78 371.57L409.89 373.14L412 374.55L414.11 375.81L416.22 376.91L418.33 377.85L420.44 378.62L422.56 379.22L424.67 379.65L426.78 379.91L428.89 380" fill="none"/><g ><line class="k-stem" x1="91.11" y1="330" x2="91.11" y2="280"/><circle class="l-dot" cx="91.11" cy="280" r="4"/></g><g ><line class="k-stem" x1="133.33" y1="330" x2="133.33" y2="310.87"/><circle class="l-dot" cx="133.33" cy="310.87" r="4"/></g><g ><line class="k-stem" x1="175.56" y1="330" x2="175.56" y2="365.36"/><circle class="l-dot" cx="175.56" cy="365.36" r="4"/></g><g ><line class="k-stem" x1="217.78" y1="330" x2="217.78" y2="376.19"/><circle class="l-dot" cx="217.78" cy="376.19" r="4"/></g><g ><line class="k-stem" x1="260" y1="330" x2="260" y2="330"/><circle class="l-dot" cx="260" cy="330" r="4"/></g><g ><line class="k-stem" x1="302.22" y1="330" x2="302.22" y2="283.81"/><circle class="l-dot" cx="302.22" cy="283.81" r="4"/></g><g ><line class="k-stem" x1="344.44" y1="330" x2="344.44" y2="294.64"/><circle class="l-dot" cx="344.44" cy="294.64" r="4"/></g><g ><line class="k-stem" x1="386.67" y1="330" x2="386.67" y2="349.13"/><circle class="l-dot" cx="386.67" cy="349.13" r="4"/></g><line class="l-ref" x1="428.89" y1="330" x2="428.89" y2="380"/><circle class="l-ring" cx="428.89" cy="380" r="4.5"/></g></g><circle class="k-wheel" cx="590" cy="330" r="62" fill="none"/><line class="k-axis" x1="518" y1="330" x2="662" y2="330"/><circle class="k-stop" cx="652" cy="330" r="2.8"/><circle class="k-stop" cx="613.73" cy="272.72" r="2.8"/><circle class="k-stop" cx="546.16" cy="286.16" r="2.8"/><circle class="k-stop" cx="532.72" cy="353.73" r="2.8"/><circle class="k-stop" cx="590" cy="392" r="2.8"/><circle class="k-stop" cx="647.28" cy="353.73" r="2.8"/><circle class="k-stop" cx="633.84" cy="286.16" r="2.8"/><circle class="k-stop" cx="566.27" cy="272.72" r="2.8"/><g data-motion-item="" data-step="5" aria-label="o ponto gira 67,5 graus por amostra, 8 vezes"><g class="k-a-turn" style="--r0:540deg;--steps:9;--d:4.2;--len:2.4;transform-origin:590px 330px"><line class="l-ref" x1="590" y1="330" x2="528" y2="330"/><circle class="k-dot" cx="528" cy="330" r="6"/></g></g><g data-motion-item="" data-step="6" aria-label="depois de 8 amostras: a meia volta do começo"><g class="k-a-in" style="--d:6.8"><circle class="l-ring-accent" cx="652" cy="330" r="9"/><text class="k-note-accent" x="590" y="422" text-anchor="middle">n = 8: a meia volta do começo</text><text class="k-tick" x="510" y="334" text-anchor="middle">8</text></g></g><text class="k-tick" x="668" y="334" text-anchor="start">0</text></g></svg></div>
+</div>
+</body>
+</html>

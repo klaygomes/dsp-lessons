@@ -1,0 +1,160 @@
+{
+  "average": {
+    "title": "A média das vizinhas remove o apito",
+    "caption": "Cada saída é a média de uma amostra com a anterior. No apito, as vizinhas se cancelam. O tom lento de 500 Hz quase não sente.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O apito entra: +1, −1, e assim por diante.",
+      "Cada par de vizinhas tem uma para cima e uma para baixo, então toda média dá 0.",
+      "Agora um tom de voz, de 500 Hz. As vizinhas dele são quase iguais.",
+      "O tom sai um pouco menor, com meia amostra de atraso."
+    ]
+  },
+  "wheel": {
+    "title": "Todo tom gira uma roda",
+    "caption": "Um tom é um ponto que gira 360° × tom ÷ 8.000 por amostra. A posição dele da esquerda para a direita em cada parada é a amostra.",
+    "animated": false,
+    "phone": true
+  },
+  "midpoint": {
+    "title": "A média é um ponto do meio",
+    "caption": "A borda ampliada: a média de dois pontos é o ponto no meio do segmento entre eles. O vãozinho até a borda são os 2% que se perdem em 500 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "radians": {
+    "title": "Radianos: um giro medido pelo caminho",
+    "caption": "Os mesmos giros, medidos com outra régua: quanto você anda numa borda de raio 1.",
+    "animated": false,
+    "phone": true
+  },
+  "unit-circle": {
+    "title": "O círculo unitário: um lugar para cada tom",
+    "caption": "Cada tom ganha um endereço: onde o ponto dele vai parar depois de uma amostra. O ângulo é o giro do tom por amostra.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "0 Hz fica na direita, 2.000 Hz no topo e 4.000 Hz na extrema esquerda.",
+      "Todos os outros tons se encaixam no meio, em ordem: aqui estão 1.000 e 3.000 Hz."
+    ]
+  },
+  "zero": {
+    "title": "A média tem um zero",
+    "caption": "O quanto de um tom passa é a distância dele até o zero, comparada com 2, a distância de 0 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "j-turn": {
+    "title": "j é um quarto de volta",
+    "caption": "Multiplicar por j gira a seta um quarto de volta no sentido anti-horário. Dois quartos de volta viram a seta para o outro lado.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Comece pelo número 1, uma seta para a direita.",
+      "Vezes j: um quarto de volta, e você está em j.",
+      "Vezes j de novo: mais um quarto de volta, e você está em −1.",
+      "Todo ponto é um tanto para a direita, mais j vezes um tanto para cima."
+    ]
+  },
+  "multiply": {
+    "title": "Multiplicar pontos: os tamanhos se multiplicam, os ângulos se somam",
+    "caption": "As setas tracejadas entram, e a cheia é o produto: os ângulos se empilham e os comprimentos se multiplicam.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Pegue 0,71 + 0,71j, a 45°, vezes ele mesmo: os ângulos somam 90°.",
+      "O comprimento é 1 × 1 = 1, então o produto é j.",
+      "Agora 0,9j, a 90°, vezes ele mesmo: os ângulos somam 180°.",
+      "O comprimento é 0,9 × 0,9 = 0,81, então o produto é −0,81."
+    ]
+  },
+  "spinning-arrow": {
+    "title": "O tom é uma seta que gira",
+    "caption": "A sombra horizontal da seta que gira é a amostra que você lê na roda desde a lição 3.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Em n = 1, a seta de 1.000 Hz está em 45°, e a sombra dela marca 0,71.",
+      "Vá girando a seta, e as sombras escrevem o tom inteiro.",
+      "Uma multiplicação para treinar: vezes j soma 90° ao ângulo."
+    ]
+  },
+  "delay": {
+    "title": "Um atraso gira o ponto para trás",
+    "caption": "A cópia de uma amostra antes fica um giro atrás do ponto de agora, no sentido horário.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O ponto de agora de 1.000 Hz e o mesmo ponto uma amostra atrás.",
+      "Ir de agora até antes é vezes z⁻¹: o mesmo giro, ao contrário."
+    ]
+  },
+  "mirror-arrow": {
+    "title": "Um tom real são duas setas",
+    "caption": "Uma seta e a sua seta espelhada somam um tom real. Um zero em uma delas remove só aquela metade.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Duas setas de meio tamanho: uma gira no sentido anti-horário, e a espelhada, no horário.",
+      "Somadas ponta com cauda, elas caem no eixo horizontal: em n = 1, no 0,71.",
+      "Agora ponha um zero só no endereço da seta direta. Daquela seta não sobra nada.",
+      "A seta espelhada continua girando. Esse zero muda o tamanho e o giro dela (não desenhado aqui), mas não a remove."
+    ]
+  },
+  "dull": {
+    "title": "Zeros em ±j abafam 1.500 Hz",
+    "caption": "Multiplique as distâncias até os dois zeros e compare com 0 Hz: de 1.500 Hz passa só 38%.",
+    "animated": false,
+    "phone": true
+  },
+  "zero-pair": {
+    "title": "Um par de zeros em qualquer ângulo",
+    "caption": "Ponha o par no ângulo θ do apito e no espelho dele. O peso do meio do programa é −2cos θ.",
+    "animated": false,
+    "phone": true
+  },
+  "z-plane": {
+    "title": "O tamanho de H no plano inteiro",
+    "caption": "O tamanho de H desenhado como relevo, com a frente aberta bem no zero em j. Os tons só andam pela borda.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Há buracos onde estão os zeros e picos onde estão os polos. Em 500 Hz o caminhante está no alto, e em 2.000 Hz está no buraco.",
+      "Ande a borda inteira: o caminho só afunda perto de 2.000 Hz."
+    ]
+  },
+  "feedback": {
+    "title": "Realimentação: o filtro ouve a si mesmo",
+    "caption": "O loop depois da soma é a realimentação: uma saída volta duas amostras mais tarde, vezes −0,81.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "A entrada e a de duas amostras atrás se somam, e a soma é multiplicada por 0,905.",
+      "A saída espera duas amostras, é multiplicada por −0,81 e entra na conta de novo."
+    ]
+  },
+  "notch": {
+    "title": "Um polo ao lado do zero salva a voz",
+    "caption": "Longe da fenda, as distâncias de um tom até o zero e até o polo quase se cancelam. Só perto de 2.000 Hz o zero ganha.",
+    "animated": false,
+    "phone": true
+  },
+  "gain-curves": {
+    "title": "Três filtros, três curvas de ganho",
+    "caption": "O notch remove 2.000 Hz e deixa passar quase todo o resto. O filtro de duas atrás leva junto o meio da voz.",
+    "animated": false,
+    "phone": true
+  },
+  "echo": {
+    "title": "O raio do polo: quanto o eco conserva",
+    "caption": "Só o loop da realimentação, com um estalo na entrada. Cada eco é o anterior vezes −r².",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Polos dentro do círculo: o eco vai sumindo.",
+      "Polos em cima do círculo: ele não some nunca.",
+      "Polos do lado de fora: ele cresce. Essa fileira precisa de outra escala, 117 vezes mais alta."
+    ]
+  }
+}

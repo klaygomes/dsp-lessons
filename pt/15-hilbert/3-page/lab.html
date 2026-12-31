@@ -1,0 +1,54 @@
+<div class="lab" id="lab">
+  <h3>Laboratório: desloque um tom e siga as setas</h3>
+  <div id="a1-ask"></div>
+  <canvas id="a1-stage" class="stage" role="img" aria-label="A roda com as setas do tom da ligação, e o espectro do que a linha leva."></canvas>
+  <div class="key">
+    <span><i class="h-k-top"></i>seta direta</span>
+    <span><i class="h-k-mirror"></i>seta espelhada</span>
+    <span><i class="h-k-ghostarrow"></i>setas que criam o fantasma (grossas, tracejadas)</span>
+    <span id="a1-key-faint"><i class="h-k-faint"></i>clarinhas: as setas da própria ligação</span>
+    <span><i class="h-k-call"></i>o tom da ligação (tracejado)</span>
+    <span><i class="h-k-wanted"></i>cópia boa</span>
+    <span><i class="h-k-ghost"></i>fantasma</span>
+    <span id="a1-key-tick" hidden><i class="h-k-tick"></i>risquinho verde-azulado: o tom da roda</span>
+    <span id="a1-key-pin" hidden><i class="h-k-pin"></i>fixado</span>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" id="a1-result"></div>
+    <p id="a1-why"></p>
+    <p class="compare" id="a1-compare" hidden></p>
+  </div>
+  <div data-after="go">
+  <div class="controls">
+    <div class="control">
+      <label for="a1-tone">Tom da ligação: <output id="a1-tone-out">1.000 Hz</output></label>
+      <input id="a1-tone" type="range" min="100" max="3400" step="50" value="1000" disabled>
+    </div>
+    <div class="control">
+      <label for="a1-shift">Deslocamento: <output id="a1-shift-out">+300 Hz</output></label>
+      <input id="a1-shift" type="range" min="-500" max="500" step="25" value="300" disabled>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" id="a1-all" aria-pressed="false" hidden>Mostrar as quatro setas</button>
+  </div>
+  <div class="row" role="group" aria-label="O multiplicador">
+    <button type="button" data-mode="tone" aria-pressed="true" disabled>× um tom (duas setas)</button>
+    <button type="button" data-mode="arrow" aria-pressed="false" disabled>× uma seta (sem espelho)</button>
+    <button type="button" data-mode="analytic" aria-pressed="false" disabled>Tirar as setas espelhadas da ligação</button>
+  </div>
+  <div class="row" role="group" aria-label="O que tocar">
+    <button type="button" data-src="tone" aria-pressed="true">O tom</button>
+    <button type="button" data-src="voice" aria-pressed="false">Uma voz gravada</button>
+  </div>
+  <div class="row">
+    <button type="button" id="a1-play" disabled>Tocar</button>
+    <button type="button" id="a1-raw" aria-pressed="false" disabled>Ouvir sem deslocar</button>
+    <button type="button" id="a1-pause">Pausar as setas</button>
+    <button type="button" id="a1-pin" disabled>Fixar este</button>
+    <button type="button" id="a1-reset">Recomeçar</button>
+  </div>
+  <p class="k-now" id="a1-now" aria-live="polite">Nada tocando.</p>
+  </div>
+  <p class="jump"><a href="#disguise-the-callers">Que tal disfarçar uma voz de verdade? Pule para o deslocador.</a></p>
+</div>

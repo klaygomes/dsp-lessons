@@ -1,0 +1,6 @@
+- tom verdadeiro: o som que entrou no telefone, antes da amostragem (lição 4)
+- taxa de amostragem: o número de amostras em um segundo, aqui 8.000 (lição 4)
+- guarda: o que o telefone guarda depois da amostragem é a lista de amostras; nada além dela sobrevive; o tom guardado é o mais grave que dá essa lista (lição 4)
+- limite de Nyquist: metade da taxa de amostragem, aqui 4.000 Hz; os tons abaixo dele são guardados como são, e o próprio limite é o fio da navalha (lição 4)
+- alias: um tom falso, mais grave, que dá as mesmas amostras que um verdadeiro, mais agudo (lição 4)
+- frequência de corte: o tom em que um filtro passa de manter para tirar (lição 4)

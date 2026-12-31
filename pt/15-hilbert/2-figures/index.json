@@ -1,0 +1,96 @@
+{
+  "split": {
+    "title": "Entra uma voz, saem duas",
+    "caption": "A cópia boa e o fantasma se sobrepõem em quase tudo, então nenhum filtro consegue separar um do outro.",
+    "animated": false,
+    "phone": true
+  },
+  "negative-tone": {
+    "title": "Duas setas, uma sombra",
+    "caption": "A seta direta é +1.000 Hz, a espelhada é o tom negativo, −1.000 Hz. Aqui elas começam no mesmo lugar, então amostra por amostra fazem a mesma sombra.",
+    "animated": false,
+    "phone": true
+  },
+  "chip-boundary": {
+    "title": "Setas por dentro, sombras por fora",
+    "caption": "Dentro do chip uma amostra pode ser uma seta, dois números. Só o que vai para a linha precisa ser sombra. Como criar a seta a partir de um número só fica para depois do laboratório.",
+    "animated": false,
+    "phone": true
+  },
+  "ghost-arrows": {
+    "title": "A seta espelhada é o fantasma",
+    "caption": "Uma seta que gira a +300 Hz soma 13,5° por amostra às duas setas. A direta acelera até 1.300 Hz; a espelhada freia até −700 Hz, e a sombra dela é o fantasma de 700 Hz.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O multiplicador: uma seta que gira +13,5° por amostra.",
+      "Ela gira as duas setas mais para o sentido anti-horário.",
+      "A direta acelerou e a espelhada freou: a sombra dela é o fantasma."
+    ]
+  },
+  "analytic": {
+    "title": "O sinal analítico é o próprio ponto",
+    "caption": "O sinal analítico de um tom é o ponto: a parte horizontal é o cosseno que você guarda, a vertical é o seno que falta. Esse seno é a parte horizontal do ponto um quarto de volta atrás.",
+    "animated": false,
+    "phone": true
+  },
+  "hilbert": {
+    "title": "Dois quartos de volta cancelam a espelhada",
+    "caption": "Amostra 1 de um tom de 1.000 Hz, com as meias setas 45° acima e abaixo do eixo. Siga a espelhada: o filtro gira um quarto de volta para a frente, o j gira mais um, e ela termina bem ao contrário de onde começou. Somada à original, ela se cancela; a direta dobra.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O filtro gira a direta para trás e a espelhada para a frente.",
+      "Vezes j gira as duas um quarto para a frente, junto das originais.",
+      "Somando tudo, a direta dobra e a espelhada some."
+    ]
+  },
+  "delay-vs-quarter-turn": {
+    "title": "Atraso não é quarto de volta",
+    "caption": "Em cima, um atraso gira cada tom na proporção da frequência. Embaixo, o transformador de Hilbert gira todos os tons no mesmo quarto de volta.",
+    "animated": false,
+    "phone": true
+  },
+  "shifter": {
+    "title": "O deslocador de banda lateral única",
+    "caption": "Duas multiplicações e uma subtração por amostra, além das 16 multiplicações de um transformador de Hilbert de 31 coeficientes. A caixa de atraso mantém o caminho do cosseno no compasso.",
+    "animated": false,
+    "phone": true
+  },
+  "sideband": {
+    "title": "A banda lateral única fica com uma cópia",
+    "caption": "A multiplicação simples cria as duas bandas laterais. A banda lateral única fica com a superior, 1.300 Hz, e remove a inferior, o fantasma.",
+    "animated": false,
+    "phone": true
+  },
+  "hilbert-response": {
+    "title": "A resposta do transformador de Hilbert",
+    "caption": "Todo tom positivo é girado um quarto de volta para trás (desenhado para baixo), todo tom negativo para a frente (desenhado para cima). O filtro real de 31 coeficientes não consegue saltar em 0 Hz; ele faz uma rampa.",
+    "animated": false,
+    "phone": true
+  },
+  "h-sketch": {
+    "title": "De onde vem o 2 ÷ (πn)",
+    "caption": "Cada coeficiente é a média de sen(ωn) de 0 a π. n par: as meias-ondas se cancelam. n ímpar: sobra uma meia-onda para cima.",
+    "animated": false,
+    "phone": true
+  },
+  "taps": {
+    "title": "Os coeficientes do transformador de Hilbert",
+    "caption": "Os coeficientes ideais encolhem como 1 ÷ n e voltam no tempo. Fique com n de −15 a 15, suavize as pontas com a janela de Hann e atrase a lista em 15 amostras.",
+    "animated": false,
+    "phone": true
+  },
+  "delay-catch": {
+    "title": "A caixa de atraso esquecida",
+    "caption": "Sem a caixa de atraso, a seta espelhada não se cancela mais. O fantasma depende do tom, e nunca fica pequeno por muito tempo.",
+    "animated": false,
+    "phone": true
+  },
+  "edges": {
+    "title": "Onde um transformador curto falha",
+    "caption": "Em cima, o ganho do transformador de Hilbert de 31 coeficientes. Embaixo, o fantasma que sobra. Os dois falham perto de 0 Hz, e em 300 Hz nenhum bate a meta de 5%.",
+    "animated": false,
+    "phone": true
+  }
+}

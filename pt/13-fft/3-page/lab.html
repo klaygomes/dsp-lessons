@@ -1,0 +1,49 @@
+<div class="lab" id="lab">
+  <h3>Laboratório: divida oito amostras</h3>
+  <p class="note">Primeiro, uma pergunta. Depois que você responder, abrem os botões, os desenhos e os outros controles.</p>
+  <fieldset class="rec">
+    <legend>A gravação, oito números inteiros de −5 a 5</legend>
+    <div class="rec-cells" id="lab-rec"></div>
+  </fieldset>
+  <p class="err" id="lab-err" aria-live="polite"></p>
+  <div class="row" role="group" aria-label="Gravações prontas" data-after="first">
+    <button type="button" data-preset="tone">Tom cortado de 1.000 Hz</button>
+    <button type="button" data-preset="click">Alguns estalos</button>
+    <button type="button" data-preset="random">Números inteiros ao acaso</button>
+  </div>
+  <div class="row" role="group" aria-label="Qual bin k" data-after="first">
+    <span class="label">Bin k:</span>
+    <button type="button" data-k="0" aria-pressed="false">0 (e 4)</button>
+    <button type="button" data-k="1" aria-pressed="false">1 (e 5)</button>
+    <button type="button" data-k="2" aria-pressed="false">2 (e 6)</button>
+    <button type="button" data-k="3" aria-pressed="true">3 (e 7)</button>
+  </div>
+  <pre class="code" id="lab-code" data-after="first"></pre>
+  <canvas id="lab-stage" class="stage" role="img" data-after="first"></canvas>
+  <div class="key" data-after="first">
+    <span><i class="k-ink"></i>bin k, as setas e as partes dele</span>
+    <span><i class="k-acc"></i>bin k + 4 (tracejado): as setas dele, invertidas nas amostras ímpares, e o próprio bin</span>
+    <span><i class="k-faint"></i>parte ímpar antes do giro extra (pontilhada)</span>
+    <span id="lab-key-pin" hidden><i class="k-pin"></i>bins marcados (anéis tracejados)</span>
+  </div>
+  <div id="lab-ask"></div>
+  <div id="lab-ask2" data-after="first"></div>
+  <div class="readout" aria-live="polite" data-after="first">
+    <div class="result" id="lab-result"></div>
+    <p id="lab-why"></p>
+    <p class="compare" id="lab-compare" hidden></p>
+  </div>
+  <div class="row" role="group" aria-label="Como calcular os oito bins" data-after="first">
+    <span class="label">Os oito bins por:</span>
+    <button type="button" data-splits="0" aria-pressed="true">DFT simples</button>
+    <button type="button" data-splits="1" aria-pressed="false">uma divisão</button>
+    <button type="button" data-splits="3" aria-pressed="false">divisão até o fim</button>
+  </div>
+  <p class="bins" id="lab-bins" aria-live="polite" data-after="first"></p>
+  <p class="k-now" id="lab-count" aria-live="polite" data-after="first"></p>
+  <div class="row" data-after="first">
+    <button type="button" id="lab-pin">Marcar estes bins</button>
+    <button type="button" id="lab-reset">Recomeçar</button>
+  </div>
+  <p class="jump" id="lab-jump"><a href="#make-it-keep-up">Vamos ao problema de verdade? Faça o detector dar conta.</a></p>
+</div>

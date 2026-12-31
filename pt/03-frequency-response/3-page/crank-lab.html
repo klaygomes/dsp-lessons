@@ -1,0 +1,21 @@
+<div class="lab" id="crank-lab">
+  <canvas data-k="stage" class="stage crank-stage" role="img"></canvas>
+  <div class="key">
+    <span><i class="k-outdot"></i>o ponto e a amostra dele: quanto está à esquerda ou à direita</span>
+    <span><i class="k-stops"></i>onde ele já parou</span>
+  </div>
+  <div class="control">
+    <label for="crank-tone">Tom: <output data-k="tone-out">1.000 Hz</output></label>
+    <input id="crank-tone" data-k="tone" type="range" min="0" max="4000" step="250" value="1000">
+  </div>
+  <div class="control">
+    <label for="crank-n">A manivela, amostra n: <output data-k="n-out">0</output></label>
+    <input id="crank-n" data-k="n" type="range" min="0" max="32" step="1" value="0">
+  </div>
+  <div class="row">
+    <button type="button" data-k="next">Próxima amostra</button>
+    <button type="button" data-k="back" class="quiet">Voltar uma</button>
+  </div>
+  <pre data-k="code"></pre>
+  <p data-k="why" aria-live="polite"></p>
+</div>

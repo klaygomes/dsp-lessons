@@ -282,7 +282,7 @@ export default k => {
     const tones = range(0, 15).map(i => i * 500);
     const at = (f, r) => [cx + r * cosd(360 * f / FS), cy - r * sind(360 * f / FS)];
     return [
-      line(cx - R - 18, cy, cx + R + 18, cy, { cls: 'k-axis' }),
+      line(cx - R - 8, cy, cx + R + 18, cy, { cls: 'k-axis' }),
       circle(cx, cy, R, { cls: 'c-ring' }),
       range(1, 7).map(i => { const [x, y1] = at(i * 500, R), [, y2] = at(FS - i * 500, R); return line(x, y1, x, y2, { cls: 'k-guide' }); }),
       tones.map(f => { const [x, y] = at(f, R), [tx, ty] = at(f, lr); return g({}, circle(x, y, 4.5, { cls: f > 4000 ? 'c-echo-dot' : 'c-tone-dot' }), text(tx, ty + 4, hz(f), { cls: ph ? 'c-small' : 'k-tick' })); }),

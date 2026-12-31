@@ -1,0 +1,56 @@
+<template id="dft-lab">
+  <h3 data-k="title">Laboratório: um tom, uma roda de teste e a caminhada</h3>
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <div data-k="ask2"></div>
+  <div data-k="ask3"></div>
+  <pre data-k="code"></pre>
+  <canvas data-k="walk" class="stage" role="img"></canvas>
+  <div class="row l12-timeline" data-k="timeline" role="group" aria-label="Qual bloco da gravação mostrar" hidden></div>
+  <canvas data-k="bars" class="stage l12-bars" role="img"></canvas>
+  <p class="note" data-k="bars-note"></p>
+  <div class="key" data-k="key"></div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div class="control" data-k="tone-control">
+    <label data-for="tone">Tom: <output data-k="tone-out">2.000 Hz</output></label>
+    <input data-k="tone" type="range" min="0" max="4000" step="10" value="2000" disabled>
+  </div>
+  <div class="control" data-k="phase-control">
+    <label data-for="phase">Onde o ponto começa: <output data-k="phase-out">à direita</output></label>
+    <input data-k="phase" type="range" min="0" max="345" step="15" value="0" disabled>
+  </div>
+  <div class="control" data-k="n-control">
+    <label data-for="n">Tamanho do bloco: <output data-k="n-out">N = 8</output></label>
+    <div class="l12-pair">
+      <input data-k="n" type="range" min="8" max="256" step="1" value="8" disabled>
+      <button type="button" class="l12-step" data-k="n-down" aria-label="Uma amostra a menos" disabled>−1</button>
+      <button type="button" class="l12-step" data-k="n-up" aria-label="Uma amostra a mais" disabled>+1</button>
+    </div>
+    <p class="l12-status" data-k="n-status" aria-live="polite"></p>
+  </div>
+  <div class="control" data-k="k-control">
+    <label data-for="k">Roda de teste: <output data-k="k-out">2 voltas</output></label>
+    <input data-k="k" type="range" min="0" max="4" step="1" value="2" disabled>
+  </div>
+  <div class="l12-picks" data-k="picks" hidden>
+    <p><b>Bin de fileira que passa da nota de corte:</b></p>
+    <div class="row" data-k="rows" role="group" aria-label="Bin de fileira que passa da nota de corte"></div>
+    <p><b>Bin de coluna que passa da nota de corte:</b></p>
+    <div class="row" data-k="cols" role="group" aria-label="Bin de coluna que passa da nota de corte"></div>
+    <p class="l12-feedback" data-k="pick-feedback" tabindex="-1" aria-live="polite"></p>
+    <p>Número da conta até agora: <span class="l12-digits" data-k="digits">_ _ _ _</span></p>
+  </div>
+  <div class="row">
+    <button type="button" data-k="play">Tocar</button>
+    <button type="button" data-k="pin" disabled>Fixar esta</button>
+    <button type="button" data-k="another" hidden>Outra ligação</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite"></p>
+  <p class="jump" data-k="jump"><a href="#read-the-account-number">Quer ir logo para o defeito de verdade? Pule para lá.</a></p>
+</template>
+<div class="lab" id="lab"></div>

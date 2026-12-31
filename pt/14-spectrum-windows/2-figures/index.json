@@ -1,0 +1,195 @@
+{
+  "blocks-apart": {
+    "title": "Blocos um depois do outro",
+    "caption": "Aqui o toque se divide entre dois blocos, e nenhum dos dois pega tudo.",
+    "animated": false,
+    "phone": true
+  },
+  "blocks-overlap": {
+    "title": "Blocos que se sobrepõem",
+    "caption": "Com um bloco novo a cada 64 amostras, sempre um deles fica inteiro dentro do toque, não importa onde o toque comece.",
+    "animated": false,
+    "phone": true
+  },
+  "four-walks": {
+    "title": "Três caminhadas com quatro amostras",
+    "caption": "As mesmas quatro amostras, três rodas. Uma semelhança completa são 2 passos. Setas que voltam por cima do próprio caminho aparecem um pouco mais abaixo.",
+    "animated": false,
+    "phone": true
+  },
+  "spectrum-screen": {
+    "title": "A tela de espectro dos engenheiros",
+    "caption": "Um 5 fraco na linha rural. A tela desenha todos os bins, então o seu olho acha os dois picos. O detector só lê os oito bins do teclado, e os dois ficam abaixo da nota de corte de 12%.",
+    "animated": false,
+    "phone": true
+  },
+  "leakage": {
+    "title": "Um tom, cinco bins",
+    "caption": "Em cima de um bin, o tom enche um bin só. No meio entre dois bins, ele se espalha por todos. As barras listradas são vazamento: semelhanças além dos dois bins mais próximos do tom.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Um tom de 1.000 Hz cai em cima de um bin: uma barra em 100% e nada em nenhum outro lugar.",
+      "Agora o tom anda meio caminho até o próximo bin, para 1.500 Hz.",
+      "A única barra alta dá lugar a cinco mais baixas.",
+      "As barras listradas são vazamento: bins além dos dois mais próximos do tom."
+    ]
+  },
+  "mid-turn": {
+    "title": "Volta inteira, meia volta",
+    "caption": "O ponto de 1.000 Hz termina o bloco onde começou. O de 1.500 Hz fica a meia volta dali: a amostra seguinte (o círculo vazio) vale −1,00, e o bloco começou em 1,00.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "1.000 Hz: as oito amostras do bloco, e onde cairia a nona.",
+      "O ponto dele gira 45° por amostra.",
+      "Depois de oito amostras, ele está de novo onde começou.",
+      "1.500 Hz: as oito amostras dele.",
+      "O ponto dele gira 67,5° por amostra, uma volta e meia no total.",
+      "Ele para do outro lado: a nona amostra vale −1,00, e não o 1,00 do começo."
+    ]
+  },
+  "two-arrows": {
+    "title": "Duas setas fazem um tom",
+    "caption": "Cada seta tem meio tamanho. A seta espelhada é sempre o reflexo da seta direta no eixo horizontal, então as partes verticais se cancelam e as horizontais somadas dão a amostra.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Amostra 0: as duas meias setas apontam para a direita, e juntas dão 1.",
+      "Amostra 1: uma virou para cima e a espelhada para baixo, pelos mesmos 67,5°.",
+      "Amostra 2: emendadas uma na ponta da outra, as duas terminam no eixo horizontal, em −0,71."
+    ]
+  },
+  "leftover": {
+    "title": "A seta que sobra",
+    "caption": "À esquerda, a seta que sobra gira 22,5° por amostra, meia volta no total, e a corrente chega a 64% de uma semelhança completa. À direita, gira 45° por amostra, uma volta inteira, e a corrente fecha.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "As duas primeiras setas de cada corrente.",
+      "Mais duas. A corrente da esquerda faz uma curva suave, e a da direita vira duas vezes mais rápido.",
+      "Já são seis setas, e a corrente da direita está voltando para casa.",
+      "As oito setas de cada corrente.",
+      "A corrente da esquerda para em 64% de uma semelhança completa. A da direita fecha, 0%."
+    ]
+  },
+  "two-chains": {
+    "title": "Duas correntes por bin",
+    "caption": "A corrente espelhada pode apontar para qualquer ponto do círculo pequeno, conforme onde o tom começa. Na nossa partida, ela aponta a 112,5° e puxa a semelhança para baixo, até 60%.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "A corrente espelhada, curta, fica pendurada na ponta da outra, e a partida decide para onde ela aponta.",
+      "Nesta partida, as duas emendadas chegam a 60%.",
+      "No bin de 2.000 Hz, a corrente espelhada ajuda um pouco: 70%.",
+      "No bin de 3.000 Hz, a corrente é de só 22,5%, e as duas juntas dão 30%."
+    ]
+  },
+  "main-lobe": {
+    "title": "O lóbulo principal",
+    "caption": "O morro que você conheceu na lição 10, com o nome mais usado. O lóbulo principal cai a zero a um bin de cada lado, onde a seta que sobra dá uma volta inteira.",
+    "animated": false,
+    "phone": true
+  },
+  "side-lobes": {
+    "title": "Os lóbulos laterais",
+    "caption": "Além do lóbulo principal, a curva sobe em lóbulos laterais que encolhem devagar. O bin do 7 e o bin do 1 ficam em lóbulos laterais do tom de 770 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "keypad-leak": {
+    "title": "Um 770 Hz forte nos bins das fileiras",
+    "caption": "O bin do 7 (843,75 Hz) fica no segundo lóbulo lateral da curva de 770 Hz e pega 13%, acima da nota de corte de 12%.",
+    "animated": false,
+    "phone": true
+  },
+  "phase-wobble": {
+    "title": "Por que só às vezes",
+    "caption": "A corrente de 770 Hz não muda. As correntes menores mudam com as partidas, então o fim cai em algum ponto de uma pequena nuvem. Os pontos cheios caem acima da nota de corte: esta fileira descarta esses toques, e a fileira do 1, outros 60.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "A corrente que vai de 770 Hz para o bin 27.",
+      "Três correntes pequenas entram na ponta dela.",
+      "Cada um dos 256 pares de partidas termina num lugar. Os pontos cheios passaram da nota de corte.",
+      "A semelhança vai de 8,9% a 14,6%, e este bin sozinho descarta 144 dos 256 toques."
+    ]
+  },
+  "bar-seesaw": {
+    "title": "Nenhuma nota de corte serve",
+    "caption": "As duas faixas se cruzam. Para ouvir as teclas rurais, a nota de corte precisa ficar abaixo de 7,7%; para barrar o vazamento, acima de 14,6%.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "As duas faixas: o vazamento de um 4 forte e os bins próprios das teclas rurais.",
+      "Uma nota de corte em 12% fica acima de toda tecla rural, que nunca é ouvida.",
+      "Uma nota de corte em 6% fica abaixo de todo vazamento forte, e o toque é descartado.",
+      "As teclas rurais precisam da nota de corte abaixo de 7,7%, mas o 4 forte precisa dela em 14,6% ou mais, então nenhuma serve."
+    ]
+  },
+  "chain-gap": {
+    "title": "O vão é o numerador da fração",
+    "caption": "As setas de uma corrente giram todas pelo mesmo ângulo, então percorrem um círculo só. Medindo com o raio desse círculo valendo 1, o vão é o numerador da fração e um passo é o denominador.",
+    "animated": false,
+    "phone": true
+  },
+  "chord": {
+    "title": "A corda",
+    "caption": "O segmento do centro até o meio da corda divide o ângulo x ao meio e a corda em duas metades, cada uma medindo sen(x/2).",
+    "animated": false,
+    "phone": true
+  },
+  "hann-taper": {
+    "title": "Suavize as pontas",
+    "caption": "A janela encolhe as setas perto das duas pontas do bloco. As setas inteiras nas pontas da corrente sem janela deixam um vão largo, e as curtas da corrente com Hann deixam o contorno quase fechado.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "A janela de Hann sobe de 0 até 1 e desce de novo.",
+      "Multiplicada pelo bloco, ela encolhe as duas pontas até sumirem.",
+      "A corrente sem janela para a 12,2% de uma semelhança completa do começo.",
+      "A corrente com Hann entra e sai de mansinho, e termina a só 2,7%."
+    ]
+  },
+  "effective-length": {
+    "title": "Metade do bloco faz o serviço",
+    "caption": "Um bloco com janela de Hann age mais ou menos como um bloco com a metade do comprimento, e o lóbulo principal dele é duas vezes mais largo.",
+    "animated": false,
+    "phone": true
+  },
+  "hann-three-curves": {
+    "title": "Três correntes sem janela fazem a curva de Hann",
+    "caption": "Somadas como setas e depois reescaladas para um tom no próprio bin marcar 100%. Cada curva sem janela é zero em todo bin inteiro menos no centro dela, então a soma é zero em todo bin inteiro, menos em −1, 0 e +1.",
+    "animated": false,
+    "phone": true
+  },
+  "window-trade": {
+    "title": "A troca que a janela faz",
+    "caption": "Com 128 amostras, o lóbulo principal de Hann engole o tom da fileira vizinha. Com 256, ele para antes de chegar lá.",
+    "animated": false,
+    "phone": true
+  },
+  "lobe-vs-length": {
+    "title": "Onde os bins caem",
+    "caption": "Cada marca é um comprimento de bloco. A posição vertical dela mostra a distância entre um tom vizinho e o bin que você lê. Com teclas fortes dez vezes maiores que as fracas, menos de cerca de 1,75 bin é perto demais. Uma linha com volume mais alto faz vazamentos maiores e precisa de mais espaço. Todo bloco com menos de 176 também falha.",
+    "animated": false,
+    "phone": true
+  },
+  "zero-padding": {
+    "title": "Completar com zeros",
+    "caption": "Os bins novos caem exatamente na mesma curva. Agora tem um bin em cima do tom, mas o vazamento em 843,75 Hz não mudou.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Os bins do próprio bloco de 256 amostras, a 31,25 Hz um do outro.",
+      "Com os zeros aparecem muito mais pontos, todos na mesma curva.",
+      "Um ponto cai perto do tom e marca 100%. Em 843,75 Hz, o vazamento é o que era."
+    ]
+  },
+  "padding-myth": {
+    "title": "Completar com zeros não estreita o morro",
+    "caption": "Mais pontos, mesmo morro. O tom de 770 Hz continua dentro dele, com 38%.",
+    "animated": false,
+    "phone": true
+  }
+}

@@ -1,0 +1,4 @@
+- tom negativo: um ponto que gira no sentido horário; −1.000 Hz gira −45° por amostra, e a sombra dele soa exatamente como +1.000 Hz (lição 15)
+- sinal analítico: uma versão do sinal feita só de tons positivos, sem nenhuma seta espelhada (lição 15)
+- transformador de Hilbert: um filtro passa-tudo que gira todo tom positivo um quarto de volta para trás e todo tom negativo um quarto de volta para a frente (lição 15)
+- banda lateral única: um deslocamento que fica com só uma das duas bandas laterais, as duas cópias que a multiplicação simples cria dos dois lados de cada tom da ligação (lição 15)

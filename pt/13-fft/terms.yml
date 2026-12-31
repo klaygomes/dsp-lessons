@@ -1,0 +1,51 @@
+multiplicação:
+  also: [multiplicações]
+  kind: idea
+  lesson: 13
+  only: ["13"]
+  tip: "Um número vezes outro: o único custo que esta lição conta."
+parte par:
+  also: [partes pares]
+  kind: idea
+  lesson: 13
+  only: ["13"]
+  tip: "As setas das amostras de número par, somadas uma vez só."
+parte ímpar:
+  also: [partes ímpares]
+  kind: idea
+  lesson: 13
+  only: ["13"]
+  tip: "As setas das amostras de número ímpar, somadas uma vez só."
+borboleta:
+  also: [borboletas]
+  kind: idea
+  lesson: 13
+  tip: "Gire a parte ímpar com uma seta da roda de teste, some à parte par para o bin k e subtraia para o bin k + N ÷ 2."
+camada:
+  also: [camadas]
+  kind: idea
+  lesson: 13
+  only: ["13"]
+  tip: "Todas as borboletas que juntam DFTs pequenas de um tamanho em DFTs com o dobro desse tamanho."
+FFT:
+  also: ["transformada rápida de Fourier", "fast Fourier transform"]
+  kind: idea
+  lesson: 13
+  tip: "A DFT dividida em amostras pares e ímpares, de novo e de novo, até só restarem borboletas."
+Goertzel:
+  also: ["algoritmo de Goertzel", "filtro de Goertzel"]
+  kind: idea
+  lesson: 13
+  tip: "Um filtro com um par de polos no círculo unitário, no ponto de um bin, cujas duas últimas saídas dão aquele bin."
+"formula 300":
+  tex: W_N^k
+  kind: symbol
+  lesson: 13
+  only: ["13"]
+  tip: "O giro extra do bin k: uma seta de comprimento 1, girada para trás k N-ésimos de volta."
+"formula 301":
+  tex: \left(1 - p\, z^{-1}\right)\left(1 - \bar p\, z^{-1}\right) = 1 - \left(p + \bar p\right) z^{-1} + p \bar p\, z^{-2}
+  kind: symbol
+  lesson: 13
+  only: ["13"]
+  tip: "A parte de baixo do H(z) com um polo em p e outro no espelho dele, já multiplicado."

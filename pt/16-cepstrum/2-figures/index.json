@@ -1,0 +1,93 @@
+{
+  "echo-samples": {
+    "title": "O mesmo eco, mais forte aqui, mais fraco ali",
+    "caption": "O eco é meia cópia de cada tom, com 4 amostras de atraso. Em 2.000 Hz, a cópia cai em cima do tom; em 1.000 Hz, puxa contra ele.",
+    "animated": false,
+    "phone": true
+  },
+  "gain-ripple": {
+    "title": "O ganho do eco ondula",
+    "caption": "O ganho do eco de 4 amostras em todos os tons de 0 a 4.000 Hz, com seis dos valores marcados. Há um pico a cada 2.000 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "echo-wheel": {
+    "title": "A seta do eco dá a volta",
+    "caption": "Em cada tom, a seta do eco fica 4 passos de amostra atrás da original: 90° em 500 Hz, 180° em 1.000 Hz, uma volta inteira em 2.000 Hz. O comprimento da seta da soma é o ganho.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "500 Hz: o eco fica 90° atrás, em ângulo reto, e a soma tem comprimento 1,12.",
+      "1.000 Hz: ele fica 180° atrás, apontando direto para trás, e só sobra 0,50.",
+      "2.000 Hz: ele fica uma volta inteira atrás, em cima, e a soma é 1,50.",
+      "Junte os comprimentos, tom após tom, e você tem a ondulação."
+    ]
+  },
+  "delay-vs-ripple": {
+    "title": "Um atraso mais longo aperta a ondulação",
+    "caption": "Dois morros largos contra vinte estreitos. Com dez vezes o atraso, a ondulação fica dez vezes mais apertada.",
+    "animated": false,
+    "phone": true
+  },
+  "log-spectrum": {
+    "title": "O log deixa a ondulação do mesmo tamanho",
+    "caption": "Em cima, a ondulação do eco é enorme no morro da voz e invisível no vale. Embaixo, depois do log, a mesma ondulação tem o mesmo tamanho em todo lugar.",
+    "animated": false,
+    "phone": true
+  },
+  "tone-circle": {
+    "title": "Dezesseis tons em volta do círculo",
+    "caption": "O ganho do eco é medido nestes 16 tons, sem voz e sem gravação. Cada tom abaixo do eixo espelha um de cima e tem o mesmo ganho.",
+    "animated": false,
+    "phone": true
+  },
+  "list-dft": {
+    "title": "A DFT da lista aponta a posição 4",
+    "caption": "A lista se repete a cada 4 bins, então completa 4 voltas nos 16, e a DFT responde na posição 4, que é o atraso. A posição 12 é o espelho dela.",
+    "animated": false,
+    "phone": true
+  },
+  "lapping-echo": {
+    "title": "O eco fica para trás, volta após volta",
+    "caption": "Em 2.000 Hz o eco já ficou uma volta inteira para trás. Enquanto o tom sobe de 0 a 8.000 Hz, o atraso do eco soma 4 voltas inteiras, então o log do ganho tem 4 ondulações.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "500 Hz: o tom girou 22,5°, e o eco está 90° atrás dele.",
+      "1.000 Hz: 180° atrás, do lado oposto. É o fundo de um vale.",
+      "1.500 Hz: 270° atrás, já perto de se alinhar de novo.",
+      "2.000 Hz: uma volta inteira atrás, alinhado outra vez. É uma ondulação.",
+      "Mais três voltas até 8.000 Hz: quatro ondulações, uma para cada amostra de atraso."
+    ]
+  },
+  "cepstrum": {
+    "title": "O cepstro: o espectro de um espectro",
+    "caption": "A receita num relance.",
+    "animated": false,
+    "phone": true
+  },
+  "bins-vs-ripple": {
+    "title": "O bloco precisa ter mais que 2D amostras",
+    "caption": "Com mais de dois bins por ondulação, o pico aparece no lugar certo, 1.200, com blocos de 8.192 amostras. Com blocos curtos demais, ele cai numa quefrência errada, 176 ou 848.",
+    "animated": false,
+    "phone": true
+  },
+  "real-cepstrum": {
+    "title": "Um bloco contra a média de oito",
+    "caption": "A mesma ligação, num bloco só e depois na média de oito. O eco está no mesmo lugar todas as vezes, então fica. A altura da voz não para de mudar, então os picos dela somem.",
+    "animated": false,
+    "phone": true
+  },
+  "lopsided-log": {
+    "title": "A ondulação torta",
+    "caption": "O log achata os picos e estica os vales. Para descrever essa ondulação torta, entram cossenos com o dobro e o triplo da rapidez: são os piquinhos em 2D e 3D.",
+    "animated": false,
+    "phone": true
+  },
+  "canceller": {
+    "title": "Dois canceladores",
+    "caption": "Se você subtrai uma cópia atrasada do que ouviu, sobra o eco do eco, −0,25 em 2D. Se subtrai uma cópia atrasada do sinal limpo, não sobra nada.",
+    "animated": false,
+    "phone": true
+  }
+}

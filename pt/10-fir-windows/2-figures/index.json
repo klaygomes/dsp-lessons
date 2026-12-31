@@ -1,0 +1,175 @@
+{
+  "wheel16k": {
+    "title": "A roda a 16.000 amostras por segundo",
+    "caption": "No lado de banda larga, um tom gira 360° × tom ÷ 16.000 por amostra, então 4.000 Hz é um quarto de volta. O filtro deve deixar passar o quarto de cima à direita e remover o de cima à esquerda.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Guarde o quarto de cima à direita e remova o de cima à esquerda. A metade de baixo só tem os espelhos.",
+      "O anel de dentro segue um tom de 4.000 Hz: um quarto de volta por amostra, e em quatro ele dá a volta inteira."
+    ]
+  },
+  "cutoff": {
+    "title": "O filtro que a gente quer: um degrau",
+    "caption": "A resposta desejada: guardar inteiro tudo abaixo de 4.000 Hz e remover tudo acima. A frequência de corte fica no meio do degrau.",
+    "animated": false,
+    "phone": true
+  },
+  "fir": {
+    "title": "Um filtro FIR responde a um estalo com os próprios coeficientes",
+    "caption": "Sem realimentação, um estalo faz sair a lista de coeficientes, um número por amostra, e depois acaba. Esses cinco números são só um exemplo.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Entra um estalo, e cada coeficiente tem a sua vez de multiplicar.",
+      "Eles saem, um por amostra.",
+      "Depois do último não sobra nada para mandar."
+    ]
+  },
+  "ideal": {
+    "title": "Os coeficientes do passa-baixas ideal não acabam nunca",
+    "caption": "A lista ideal se estende do meio para os dois lados e não acaba. Ela produz o degrau perfeito.",
+    "animated": false,
+    "phone": true
+  },
+  "truncation": {
+    "title": "A lista truncada: o ganho em 0 Hz passa do ponto e depois estabiliza",
+    "caption": "Cada par de coeficientes empurra o total para um lado. O total passa do ponto, em 1,1366, mergulha, balança em volta de 1 e termina em 0,9802 com 31 coeficientes.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O coeficiente do meio sozinho dá 0,5000, e o primeiro par leva o total a 1,1366.",
+      "O par seguinte derruba o total para 0,9244.",
+      "Sobe de novo, para 1,0517.",
+      "Desce para 0,9608.",
+      "Sobe para 1,0315.",
+      "Desce para 0,9737.",
+      "Sobe para 1,0226.",
+      "Com 31 coeficientes, ele está em 0,9802."
+    ]
+  },
+  "pair-cosine": {
+    "title": "Um par de coeficientes iguais dá uma soma na horizontal",
+    "caption": "O coeficiente h[m] vê a seta voltada m passos para trás, e h[−m], a seta girada para a frente. A soma fica deitada: 2 h[m] cos(m × passo). Em 90°, como em 4.000 Hz com m ímpar, ela é zero.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Um tom de 2.000 Hz gira 45° por amostra. No par h[1] e h[−1], uma seta gira para a frente e a outra para trás.",
+      "Juntas, elas ficam deitadas.",
+      "Em 4.000 Hz o passo é 90°: as setas apontam uma para cima e a outra para baixo, e somam zero."
+    ]
+  },
+  "pair-bars": {
+    "title": "Um ganho negativo, montado peça por peça",
+    "caption": "Em 4.500 Hz, todos os pares puxam o ganho para baixo, e juntos eles chegam a −0,090: 9% do tom atravessa o filtro, de cabeça para baixo.",
+    "animated": false,
+    "phone": true
+  },
+  "sweep-ghost": {
+    "title": "A varredura e o fantasma dela, no tempo",
+    "caption": "A varredura que sobe aparece como um fantasma que desce, crescendo e sumindo a cada 500 Hz mais ou menos, bem no meio da faixa da voz.",
+    "animated": false,
+    "phone": true
+  },
+  "gibbs": {
+    "title": "Com mais coeficientes, a lombada afina, mas o pico fica",
+    "caption": "Mais coeficientes espremem a ondulação para perto do degrau, mas toda lombada continua chegando a 1,09.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "15 coeficientes: a lombada mais alta chega a 1,09.",
+      "63 coeficientes: ela fica mais perto do degrau, com o mesmo pico.",
+      "255 coeficientes: mais perto ainda, e continua em 1,09."
+    ]
+  },
+  "decibels": {
+    "title": "Porcentagem e decibéis",
+    "caption": "Cada fator de dez são 20 dB. O vazamento de Gibbs, 9%, fica em cerca de −21 dB, e a meta, 1%, em −40 dB.",
+    "animated": false,
+    "phone": true
+  },
+  "wiggles": {
+    "title": "A curva é uma soma de ondinhas",
+    "caption": "Cada par de coeficientes define o tamanho de uma ondinha. Três ondinhas e o coeficiente do meio já se aproximam do degrau.",
+    "animated": false,
+    "phone": true
+  },
+  "average": {
+    "title": "Ondinhas diferentes dão média zero",
+    "caption": "Duas ondinhas diferentes multiplicadas têm média zero sobre todos os tons, e uma ondinha vezes ela mesma tem média 0,5.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Duas ondinhas diferentes, multiplicadas: a média acumulada termina em zero.",
+      "Uma ondinha vezes ela mesma: a média acumulada termina em 0,5."
+    ]
+  },
+  "gibbs-build": {
+    "title": "Somar pares constrói o degrau, mas a sobra continua",
+    "caption": "Cada par deixa a descida mais íngreme e leva a lombada para mais perto do degrau, mas ela nunca fica abaixo de 1,09, mais ou menos.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "3 coeficientes: uma rampa suave, com uma lombada de 1,137.",
+      "7 coeficientes: mais íngreme.",
+      "15 coeficientes: mais íngreme ainda.",
+      "31 coeficientes: a lombada está estreita, e continua perto de 1,09."
+    ]
+  },
+  "window": {
+    "title": "Truncar é multiplicar por um retângulo",
+    "caption": "Guardar 31 coeficientes é o mesmo que multiplicar a lista ideal por um retângulo de uns.",
+    "animated": false,
+    "phone": true
+  },
+  "rect-response": {
+    "title": "Uma janela tem uma resposta só dela",
+    "caption": "As pontas afiadas do retângulo dão lóbulos laterais à resposta dele, e o primeiro tem 22% do tamanho do morro. Com o mesmo comprimento, as pontas suaves do Hamming deixam um morro mais ou menos duas vezes mais largo e quase nenhum lóbulo lateral.",
+    "animated": false,
+    "phone": true
+  },
+  "smear": {
+    "title": "A resposta deslizando pelo degrau",
+    "caption": "O ganho do filtro truncado em cada tom é a fração da área da resposta da janela que ainda está do lado que passa. Os lóbulos do retângulo que ficam de fora valem −9%, então sobram 109%.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "A resposta do retângulo desenha uma curva com uma lombada de 9%.",
+      "A resposta do Hamming desenha uma rampa suave, sem lombada visível."
+    ]
+  },
+  "spec": {
+    "title": "O serviço de verdade, e onde cada faixa vai parar",
+    "caption": "Tudo o que está acima de 4.600 Hz vai parar na faixa da voz e precisa sair. A rampa pode morar entre 3.400 e 4.600 Hz, porque ela cai na margem vazia.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Na entrada: passar, rampa, remover.",
+      "Depois de reduzir a taxa, a faixa removida cai em cima das vozes, e a rampa cai na margem."
+    ]
+  },
+  "taper": {
+    "title": "A janela suave de Hamming sobre a lista ideal",
+    "caption": "O Hamming quase não mexe nos coeficientes grandes do meio e achata os pequenos de fora.",
+    "animated": false,
+    "phone": true
+  },
+  "transition-band": {
+    "title": "A faixa de transição do filtro de Hamming",
+    "caption": "O filtro de Hamming de 31 se afasta mais de 1% do valor inteiro pela primeira vez em 3.191 Hz e fica abaixo de 1% a partir de 4.809 Hz. A faixa de transição é o trecho entre os dois.",
+    "animated": false,
+    "phone": true
+  },
+  "trade": {
+    "title": "A troca entre janelas: o formato decide a ondulação",
+    "caption": "Mesmo comprimento, formatos diferentes: ao lado do degrau, a ondulação do retângulo chega a −21 dB, e as seguintes são mais baixas. A do Hamming fica abaixo de −51 dB de 5.000 Hz para cima.",
+    "animated": false,
+    "phone": true
+  },
+  "done": {
+    "title": "Como fica o serviço pronto",
+    "caption": "Hamming com 45 coeficientes: faixa da voz dentro de 0,24%, fantasma de no máximo 0,24%, e a rampa só na margem.",
+    "animated": false,
+    "phone": true
+  }
+}

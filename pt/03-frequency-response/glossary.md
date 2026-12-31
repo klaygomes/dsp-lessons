@@ -1,0 +1,5 @@
+- ganho: o quanto um sistema aumenta ou diminui um tom: o tamanho da saída dividido pelo tamanho da entrada (lição 3)
+- fase: quantos graus o ponto da saída fica atrás do ponto da entrada (lição 3)
+- tom como roda: um ponto que gira no sentido anti-horário, 360° × frequência ÷ 8.000 por amostra, e cuja posição esquerda-direita é a amostra; 45° para cada 1.000 Hz (lição 3)
+- resposta em frequência: para cada tom, o quanto o sistema aumenta ou diminui o tom e o quanto ele atrasa (lição 3)
+- faixa: um trecho de tons vizinhos que fica por conta de um botão de reforço, com o nome do tom do meio; entre um meio e outro, o reforço passa aos poucos do valor de um botão para o do seguinte (lição 3)

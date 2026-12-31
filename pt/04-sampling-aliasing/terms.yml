@@ -1,0 +1,47 @@
+# Formato: ../docs/terms.instructions.md. Símbolos e fórmulas têm o mesmo nome e o mesmo tex de ../terms.yml.
+tom verdadeiro:
+  also: [tons verdadeiros]
+  kind: idea
+  lesson: 4
+  tip: "O som que entrou no telefone, antes da amostragem."
+taxa de amostragem:
+  also: [taxas de amostragem]
+  kind: idea
+  lesson: 4
+  tip: "O número de amostras em um segundo. Na sua linha, 8.000."
+guarda:
+  also: [guardam, guardado, guardada, guardados, guardadas]
+  kind: idea
+  lesson: 4
+  only: ["4"]
+  tip: "O que o telefone guarda é só a lista de amostras. O tom guardado é o mais grave que dá essa lista."
+limite de Nyquist:
+  kind: idea
+  lesson: 4
+  tip: "Metade da taxa de amostragem, ou seja, 4.000 Hz nas 8.000 amostras por segundo da sua linha. Os tons abaixo dele são guardados como são. Bem em cima dele é o fio da navalha."
+alias:
+  also: [aliases]
+  kind: idea
+  lesson: 4
+  tip: "Um tom falso, mais grave, que dá as mesmas amostras que um verdadeiro, mais agudo."
+frequência de corte:
+  also: [frequências de corte]
+  kind: idea
+  lesson: 4
+  tip: "O tom em que um filtro passa de manter para tirar."
+faixa da voz:
+  kind: line
+  lesson: 4
+  tip: "De 0 a 3.400 Hz, o que uma linha telefônica promete levar."
+"formula 50":
+  tex: A\cos(2\pi f t + \theta)
+  kind: symbol
+  lesson: 4
+  only: ["4"]
+  tip: "Um tom verdadeiro: tamanho A, f voltas por segundo, e o ponto começa no ângulo θ."
+"formula 51":
+  tex: r = f - 8000k
+  kind: symbol
+  lesson: 4
+  only: ["4"]
+  tip: "O que sobra da frequência depois de tirar o múltiplo de 8.000 mais próximo. Pode ser negativo."

@@ -1,0 +1,3 @@
+- impulso: um sinal que vale 1 em n = 0 e 0 em todo o resto, escrito δ[n]: um único estalo (lição 2)
+- resposta ao impulso: o que um sistema devolve quando a entrada é o impulso, escrita h[n] (lição 2)
+- convolução: montar a saída como uma soma de cópias deslocadas da resposta ao impulso, cada uma multiplicada por uma amostra da entrada, escrita x * h (lição 2)

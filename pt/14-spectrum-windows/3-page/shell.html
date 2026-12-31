@@ -1,0 +1,63 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As teclas que se confundem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="lesson.css">
+<style>
+<!--KIT:fig.css-->
+<!--KIT:page.css-->
+.key i { display: inline-block; vertical-align: middle; margin-right: 6px; font-style: normal; }
+.key .k-own { width: 12px; height: 12px; background: var(--ink); }
+.key .k-leak { width: 12px; height: 12px; background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, var(--accent-soft) 1.5px 4px); border: 1px solid var(--accent); }
+.key .k-tone { width: 0; height: 14px; border-left: 2px solid var(--input); }
+.key .k-long { width: 22px; border-top: 2px solid var(--ink); }
+.key .k-mirror { width: 22px; border-top: 2px dotted var(--ink-soft); }
+.key .k-total { width: 22px; border-top: 3px dashed var(--accent); }
+.key .k-pin { width: 16px; border-top: 2px dashed var(--input); }
+.key .k-bar { width: 22px; border-top: 2.5px solid var(--input); }
+.key .k-leakmark { color: var(--accent); font-size: 12px; }
+.key .k-faintmark { color: var(--ink); font-size: 13px; }
+.lab .lab-label { font-weight: 600; margin-right: 4px; }
+.lab canvas.stage { cursor: default; }
+.act2 { display: grid; }
+.pads { display: flex; flex-wrap: wrap; gap: 18px 28px; }
+.pad { display: grid; gap: 6px; }
+.pad-title { font-weight: 600; font-size: 15px; }
+.pad-grid { display: grid; grid-template-columns: repeat(4, minmax(44px, 1fr)); gap: 6px; }
+.pad-key { font-family: var(--font-mono); font-size: 15px; padding: 9px 6px; min-width: 44px; }
+.pad-key.k-ok { border-color: var(--input); }
+.pad-key.k-thrown { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.pad-key.k-unheard { border-color: var(--rule); color: var(--ink-soft); border-style: dashed; }
+.pad-key.k-wrong { border-color: var(--accent); border-style: dotted; }
+.pad-key.sel { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pad-key[aria-pressed="true"] { background: inherit; }
+.pad-key.k-thrown[aria-pressed="true"] { background: var(--accent-soft); }
+@media (max-width: 520px) {
+  table.worked { font-size: 12px; }
+  table.worked td, table.worked th { padding: 5px 5px 5px 0; }
+  table.worked td:first-child, table.worked th:first-child { min-width: 0; }
+  table.alt th { font-size: 11px; letter-spacing: 0; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>As teclas que se confundem</h1>
+    <p class="question">Você baixou a nota de corte para que quem chega fraquinho conseguisse passar, mas agora um 4 forte é descartado. Até onde chega o som de um tom só?</p>
+  </header>
+
+<!--BODY-->
+
+  <footer></footer>
+</div>
+
+<script>
+<!--KIT:lab.js-->
+</script>
+<script>
+<!--KIT:page.js-->
+</script>
+<script>
+<!--FILE:lab.js-->
+</script>

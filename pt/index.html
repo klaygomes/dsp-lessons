@@ -21,7 +21,7 @@
 <div class="banner"><div class="banner-text"><header><h1>A linha telefônica</h1><p class="question">Monte uma linha telefônica digital e conserte cada defeito que os clientes conseguem ouvir.</p></header>
 </div></div>
 <div class="site">
-<nav class="site-side" id="site-side" aria-label="Lições"><a class="side-home current" href="./index.html">Comece aqui</a><details><summary>O que a linha faz com a voz</summary><ol><li><a href="./01-signals-and-systems/3-page/3-page.html"><span class="n">1</span><span>O zumbido de quem fala alto</span></a></li></ol></details><div class="side-more"><a class="edition" href="../index.html" lang="en" hreflang="en">English</a><a href="./glossary.html">Glossário</a><a href="https://www.estacouveflor.com/stm32-lessons/pt/">STM32, passo a passo</a><a href="https://www.estacouveflor.com/">Esta couve flor</a></div></nav>
+<nav class="site-side" id="site-side" aria-label="Lições"><a class="side-home current" href="./index.html">Comece aqui</a><details><summary>O que a linha faz com a voz</summary><ol><li><a href="./01-signals-and-systems/3-page/3-page.html"><span class="n">1</span><span>O zumbido de quem fala alto</span></a></li><li><a href="./02-impulse-response/3-page/3-page.html"><span class="n">2</span><span>A sua própria voz, um quarto de segundo depois</span></a></li><li><a href="./03-frequency-response/3-page/3-page.html"><span class="n">3</span><span>A parede no meio da linha</span></a></li></ol></details><details><summary>Oito mil vezes por segundo</summary><ol><li><a href="./04-sampling-aliasing/3-page/3-page.html"><span class="n">4</span><span>O assobio que mudou de nota</span></a></li></ol></details><details><summary>Filtros, e o preço que eles cobram</summary><ol><li><a href="./06-zeros-and-poles/3-page/3-page.html"><span class="n">6</span><span>O apito na linha dois</span></a></li><li><a href="./09-finite-precision/3-page/3-page.html"><span class="n">9</span><span>O chip que fica zumbindo</span></a></li></ol></details><details><summary>Projetando um filtro do zero</summary><ol><li><a href="./10-fir-windows/3-page/3-page.html"><span class="n">10</span><span>O fantasma na varredura</span></a></li><li><a href="./11-bilinear-transform/3-page/3-page.html"><span class="n">11</span><span>A central que saiu do lugar</span></a></li></ol></details><details><summary>Que tons tem aí dentro?</summary><ol><li><a href="./12-dft/3-page/3-page.html"><span class="n">12</span><span>Que tecla foi essa?</span></a></li><li><a href="./13-fft/3-page/3-page.html"><span class="n">13</span><span>O detector que não dava conta</span></a></li><li><a href="./14-spectrum-windows/3-page/3-page.html"><span class="n">14</span><span>As teclas que se confundem</span></a></li></ol></details><details><summary>Fantasmas e ecos</summary><ol><li><a href="./15-hilbert/3-page/3-page.html"><span class="n">15</span><span>A voz por baixo da voz</span></a></li><li><a href="./16-cepstrum/3-page/3-page.html"><span class="n">16</span><span>O eco sem endereço</span></a></li></ol></details><div class="side-more"><a class="edition" href="../index.html" lang="en" hreflang="en">English</a><a href="./glossary.html">Glossário</a><a href="https://www.estacouveflor.com/stm32-lessons/pt/">STM32, passo a passo</a><a href="https://www.estacouveflor.com/">Esta couve flor</a></div></nav>
 <main class="wrap" id="story">
 <section id="start-here">
 <h2>Comece aqui</h2>
@@ -35,6 +35,43 @@
 <h2>O que a linha faz com a voz</h2>
 <ol class="course">
 <li><span class="n">1</span><div><h3><a href="./01-signals-and-systems/3-page/3-page.html">O zumbido de quem fala alto</a></h3><p>A voz de quem fala alto sai com um zumbido áspero, mas a de quem fala baixo sai limpa.</p><p class="extras">Sinais e sistemas</p></div></li>
+<li><span class="n">2</span><div><h3><a href="./02-impulse-response/3-page/3-page.html">A sua própria voz, um quarto de segundo depois</a></h3><p>Quem liga ouve a própria voz voltar 0,25 s depois.</p><p class="extras">Resposta ao impulso e convolução</p></div></li>
+<li><span class="n">3</span><div><h3><a href="./03-frequency-response/3-page/3-page.html">A parede no meio da linha</a></h3><p>As ligações saem abafadas, como se viessem de trás de uma parede.</p><p class="extras">Resposta em frequência</p></div></li>
+</ol>
+</section>
+<section id="part-2">
+<h2>Oito mil vezes por segundo</h2>
+<ol class="course">
+<li><span class="n">4</span><div><h3><a href="./04-sampling-aliasing/3-page/3-page.html">O assobio que mudou de nota</a></h3><p>Um assobio de 5.000 Hz sai em 3.000 Hz.</p><p class="extras">Amostragem e aliasing</p></div></li>
+</ol>
+</section>
+<section id="part-3">
+<h2>Filtros, e o preço que eles cobram</h2>
+<ol class="course">
+<li><span class="n">6</span><div><h3><a href="./06-zeros-and-poles/3-page/3-page.html">O apito na linha dois</a></h3><p>Dois apitos acompanham toda ligação, um em 4.000 Hz e outro em 2.000 Hz.</p><p class="extras">Zeros e polos</p></div></li>
+<li><span class="n">9</span><div><h3><a href="./09-finite-precision/3-page/3-page.html">O chip que fica zumbindo</a></h3><p>O filtro que funciona no computador zumbe e estoura no chip barato de 8 bits.</p><p class="extras">Precisão finita</p></div></li>
+</ol>
+</section>
+<section id="part-4">
+<h2>Projetando um filtro do zero</h2>
+<ol class="course">
+<li><span class="n">10</span><div><h3><a href="./10-fir-windows/3-page/3-page.html">O fantasma na varredura</a></h3><p>Uma varredura de tons agudos volta como um fantasma que desce pela faixa da voz.</p><p class="extras">Projeto de filtros FIR com janelas</p></div></li>
+<li><span class="n">11</span><div><h3><a href="./11-bilinear-transform/3-page/3-page.html">A central que saiu do lugar</a></h3><p>A cópia do filtro da central antiga corta na frequência errada.</p><p class="extras">Copiar um filtro analógico: a transformação bilinear</p></div></li>
+</ol>
+</section>
+<section id="part-5">
+<h2>Que tons tem aí dentro?</h2>
+<ol class="course">
+<li><span class="n">12</span><div><h3><a href="./12-dft/3-page/3-page.html">Que tecla foi essa?</a></h3><p>A linha precisa descobrir, pelos dois tons, que tecla foi apertada.</p><p class="extras">A DFT</p></div></li>
+<li><span class="n">13</span><div><h3><a href="./13-fft/3-page/3-page.html">O detector que não dava conta</a></h3><p>O detector de teclas é lento demais para rodar ao vivo no chip.</p><p class="extras">A FFT</p></div></li>
+<li><span class="n">14</span><div><h3><a href="./14-spectrum-windows/3-page/3-page.html">As teclas que se confundem</a></h3><p>O detector às vezes confunde um 4 com duas teclas e não percebe as mais fracas.</p><p class="extras">Análise de espectro com janelas</p></div></li>
+</ol>
+</section>
+<section id="part-6">
+<h2>Fantasmas e ecos</h2>
+<ol class="course">
+<li><span class="n">15</span><div><h3><a href="./15-hilbert/3-page/3-page.html">A voz por baixo da voz</a></h3><p>Deslocar a voz em 300 Hz, para disfarçar quem faz uma denúncia, cria outra voz 300 Hz abaixo da original.</p><p class="extras">A transformada de Hilbert</p></div></li>
+<li><span class="n">16</span><div><h3><a href="./16-cepstrum/3-page/3-page.html">O eco sem endereço</a></h3><p>Pela rede de uma parceira, cada palavra chega duas vezes, e ninguém sabe com quanto atraso.</p><p class="extras">O cepstro</p></div></li>
 </ol>
 </section>
 <section id="more-to-come">
@@ -42,12 +79,12 @@
 <p>As outras lições em português estão a caminho. Enquanto isso, o curso inteiro está disponível em inglês: <a href="../index.html" lang="en" hreflang="en">The Phone Line</a></p>
 </section>
 </main>
-<aside class="site-onpage"><nav aria-label="Nesta página"><p>Nesta página</p><ul><li><a href="#start-here">Comece aqui</a></li><li><a href="#part-1">O que a linha faz com a voz</a></li><li><a href="#more-to-come">As próximas lições</a></li></ul></nav></aside>
+<aside class="site-onpage"><nav aria-label="Nesta página"><p>Nesta página</p><ul><li><a href="#start-here">Comece aqui</a></li><li><a href="#part-1">O que a linha faz com a voz</a></li><li><a href="#part-2">Oito mil vezes por segundo</a></li><li><a href="#part-3">Filtros, e o preço que eles cobram</a></li><li><a href="#part-4">Projetando um filtro do zero</a></li><li><a href="#part-5">Que tons tem aí dentro?</a></li><li><a href="#part-6">Fantasmas e ecos</a></li><li><a href="#more-to-come">As próximas lições</a></li></ul></nav></aside>
 </div>
 <footer class="site-footer">
 <p>Segue o livro <cite>Discrete-Time Signal Processing</cite>, de Oppenheim e Schafer (1989), com as nossas próprias palavras.</p>
 <ul><li><a href="https://github.com/klaygomes/dsp-lessons">Código no GitHub</a></li><li><a href="./credits.html">Créditos e licença</a></li></ul>
 </footer>
-<script src="../site/site.js?v=408386abca" defer></script>
+<script src="../site/site.js?v=fc44a025de" defer></script>
 
 </html>

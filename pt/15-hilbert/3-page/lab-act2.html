@@ -1,0 +1,82 @@
+<div class="act2" id="act2-mount">
+  <button type="button" id="start-act2">Abrir o laboratório do deslocador</button>
+  <div class="lab" id="lab2" hidden>
+    <h3>Laboratório: monte o deslocador de banda lateral única</h3>
+    <div class="task"><p id="a2-task"></p></div>
+    <div id="a2-ask"></div>
+    <svg class="circuit" id="a2-circuit" viewBox="-12 0 384 236" role="img" aria-labelledby="a2-circuit-title">
+      <title id="a2-circuit-title">O deslocador como está ligado agora</title>
+      <defs><marker id="a2-head" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="head" points="0 0, 8 3, 0 6"/></marker></defs>
+      <text x="180" y="16" text-anchor="middle" class="name">x[n], a ligação</text>
+      <path d="M180 24V40M92 40H268M92 40V58M268 40V58" marker-end="url(#a2-head)"/>
+      <path d="M92 40V58" marker-end="url(#a2-head)"/>
+      <rect x="6" y="60" width="168" height="50" rx="6"/>
+      <text x="92" y="80" text-anchor="middle" class="name">caixa de atraso</text>
+      <text x="92" y="99" text-anchor="middle" class="live" id="a2-c-delay">0 amostras</text>
+      <rect x="186" y="60" width="168" height="50" rx="6"/>
+      <text x="268" y="80" text-anchor="middle" class="name">transf. de Hilbert</text>
+      <text x="268" y="99" text-anchor="middle" class="live" id="a2-c-hilbert">31, Hann</text>
+      <path d="M92 110V136" marker-end="url(#a2-head)"/><path d="M268 110V136" marker-end="url(#a2-head)"/>
+      <circle cx="92" cy="150" r="14"/><text x="92" y="155" text-anchor="middle" class="name">×</text>
+      <circle cx="268" cy="150" r="14"/><text x="268" y="155" text-anchor="middle" class="name">×</text>
+      <text x="72" y="147" text-anchor="end" class="side">cos</text><text x="72" y="164" text-anchor="end" class="live side" id="a2-c-cos">+300 Hz</text>
+      <text x="288" y="147" class="side">sen</text><text x="288" y="164" class="live side" id="a2-c-sin">+300 Hz</text>
+      <path d="M92 164V188H158M268 164V188H202" marker-end="url(#a2-head)"/>
+      <circle cx="180" cy="188" r="14"/><text x="180" y="193" text-anchor="middle" class="name">−</text>
+      <text x="140" y="180" text-anchor="middle">+</text><text x="220" y="180" text-anchor="middle">−</text>
+      <text x="180" y="226" text-anchor="middle" class="name">y[n]</text>
+    </svg>
+    <canvas id="a2-stage" class="stage" role="img" aria-label="O fantasma como parte da cópia boa, tom a tom."></canvas>
+    <div class="key">
+      <span><i class="h-k-curve"></i>fantasma em cada tom, como parte da cópia boa</span>
+      <span><i class="h-k-target"></i>a meta</span>
+      <span><i class="h-k-band"></i>a faixa a proteger</span>
+      <span><i class="h-k-worst"></i>pior tom da faixa</span>
+    </div>
+    <div class="k-meter" id="a2-meter">
+      <span id="a2-meter-label">Medidor de fantasma</span>
+      <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+      <output aria-live="polite">?</output>
+      <div class="scale" aria-hidden="true"><span>0%</span><span id="a2-target-label">5%</span><span>10%</span></div>
+    </div>
+    <div class="readout" aria-live="polite">
+      <div class="result" id="a2-result"></div>
+      <p id="a2-why"></p>
+    </div>
+    <div data-after="knobs">
+    <div class="controls">
+      <div class="control">
+        <label for="a2-len">Transformador de Hilbert: <output id="a2-len-out">31 coeficientes</output></label>
+        <input id="a2-len" type="range" min="7" max="63" step="4" value="31" disabled>
+      </div>
+      <div class="control">
+        <label for="a2-delay">Caixa de atraso: <output id="a2-delay-out">0 amostras</output></label>
+        <input id="a2-delay" type="range" min="0" max="31" step="1" value="0" disabled>
+      </div>
+    </div>
+    <div data-after="more">
+    <div class="controls">
+      <div class="control">
+        <label for="a2-shift">Deslocamento: <output id="a2-shift-out">+300 Hz</output></label>
+        <input id="a2-shift" type="range" min="-600" max="600" step="50" value="300" disabled>
+      </div>
+    </div>
+    <div class="row" role="group" aria-label="Janela">
+      <button type="button" data-win="hann" aria-pressed="true" disabled>Janela de Hann</button>
+      <button type="button" data-win="none" aria-pressed="false" disabled>Sem janela</button>
+    </div>
+    </div>
+    <div class="row" role="group" aria-label="O que tocar">
+      <button type="button" data-out="shifter" aria-pressed="true">O seu deslocador</button>
+      <button type="button" data-out="plain" aria-pressed="false">Multiplicação simples (o defeito)</button>
+      <button type="button" data-out="raw" aria-pressed="false">A ligação, sem deslocar</button>
+    </div>
+    <div class="row">
+      <button type="button" id="a2-play" disabled>Tocar</button>
+      <button type="button" id="a2-another" hidden>Tentar outra linha</button>
+      <button type="button" id="a2-reset">Recomeçar</button>
+    </div>
+    <p class="k-now" id="a2-now" aria-live="polite">Nada tocando.</p>
+    </div>
+  </div>
+</div>

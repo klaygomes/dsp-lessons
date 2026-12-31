@@ -1,0 +1,60 @@
+<template id="tone-lab">
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="key" data-k="key-explore">
+    <span><i class="k-true"></i>o tom verdadeiro</span>
+    <span><i class="k-sample"></i>uma amostra</span>
+    <span><i class="k-stored"></i>o tom que o telefone guarda</span>
+    <span><i class="k-ring"></i>o ponto verdadeiro, girando entre as amostras</span>
+    <span><i class="k-n">0</i>em volta da roda: o número n da amostra</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>anéis azuis e onda tracejada: o tom fixado</span>
+  </div>
+  <div class="key" data-k="key-fix" hidden>
+    <span><i class="k-voice"></i>a voz</span>
+    <span><i class="k-alias"></i>um tom ou um alias; a barra mostra a parte que sobrou</span>
+    <span><i class="k-gain"></i>o ganho do filtro: total até 600 Hz abaixo da frequência de corte, metade nela (ponto), nada a partir de 600 Hz acima</span>
+    <span><i class="k-gone"></i>removido</span>
+  </div>
+  <div class="k-meter" data-k="meter">
+    <span data-k="meter-name">Tom guardado</span>
+    <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+    <output aria-live="polite">?</output>
+    <div class="scale" aria-hidden="true"><span data-k="meter-lo">0 Hz</span><span data-k="meter-hi">4.000 Hz</span></div>
+  </div>
+  <div class="k-meter" data-k="meter2" hidden>
+    <span>Voz mantida em 3.400 Hz</span>
+    <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+    <output aria-live="polite">?</output>
+    <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <pre data-k="code"></pre>
+  <div class="control" data-k="tone-control">
+    <label data-for="tone">Tom verdadeiro: <output data-k="tone-out">5.000 Hz</output></label>
+    <input data-k="tone" type="range" min="0" max="8000" step="100" value="5000" disabled>
+  </div>
+  <div class="row" data-k="place" role="group" aria-label="Onde o filtro fica" hidden>
+    <button type="button" data-place="none" aria-pressed="true">Sem filtro</button>
+    <button type="button" data-place="after" aria-pressed="false">Filtro depois do amostrador</button>
+    <button type="button" data-place="before" aria-pressed="false">Filtro antes do amostrador</button>
+  </div>
+  <div class="control" data-k="cut-control" hidden>
+    <label data-for="cut">Frequência de corte: <output data-k="cut-out">4.800 Hz</output></label>
+    <input data-k="cut" type="range" min="1000" max="6000" step="50" value="4800" disabled>
+  </div>
+  <div class="row">
+    <button type="button" data-k="play-true">Ouvir o tom verdadeiro</button>
+    <button type="button" data-k="play">Ouvir o que o telefone guarda</button>
+    <button type="button" data-k="freeze" class="k-toggle" aria-pressed="false">Congelar a roda</button>
+    <button type="button" data-k="pin" disabled>Fixar este</button>
+    <button type="button" data-k="another" hidden>Tentar outra chamada</button>
+    <button type="button" data-k="reset" class="quiet">Desfazer tudo</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite">Nada tocando.</p>
+</template>
+<div class="lab" id="lab"></div>

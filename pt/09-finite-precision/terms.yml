@@ -1,0 +1,217 @@
+# Formato: ../../docs/terms.instructions.md. Símbolos e fórmulas têm o mesmo nome e o mesmo tex de ../../terms.yml.
+coeficiente:
+  also: [coeficientes]
+  kind: idea
+  lesson: 9
+  tip: "Um número fixo na regra de um filtro, pelo qual uma amostra é multiplicada."
+quantização:
+  kind: idea
+  lesson: 9
+  tip: "Arredondar um número para o valor mais próximo que o chip consegue guardar."
+fator de volume:
+  also: ["fatores de volume"]
+  kind: idea
+  lesson: 9
+  tip: "O número na frente do lado da entrada de um filtro, escolhido para que o tom de 0 Hz saia com exatamente 100%."
+seção de segunda ordem:
+  also: ["seções de segunda ordem"]
+  kind: idea
+  lesson: 9
+  tip: "Um filtro que olha no máximo duas amostras para trás, na entrada e na saída, então tem um par de polos e um par de zeros."
+cascata:
+  also: [cascatas]
+  kind: idea
+  lesson: 9
+  tip: "Filtros que rodam um depois do outro, cada um passando a saída para a entrada do próximo."
+"formula 200":
+  tex: "H(z) = \\frac{0{,}905\\,(1 + z^{-2})}{1 + 0{,}81\\,z^{-2}}"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O notch da lição 6: o lado da entrada em cima, o lado da realimentação embaixo."
+"formula 201":
+  tex: "z^2 = -0{,}81"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "Onde a parte de baixo do notch no notebook é zero: os dois polos dele."
+"formula 202":
+  tex: "\\sqrt{0{,}81} = 0{,}9"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O raio do polo no notebook."
+"formula 203":
+  tex: "z^2 = -0{,}8125"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "A mesma coisa, com o 0,8125 que o chip arredondou."
+"formula 204":
+  tex: "\\sqrt{0{,}8125} = 0{,}9014"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O raio do polo no chip."
+"formula 205":
+  tex: "Q(w) = 32w^3 + 91w^2 + 88w + 28"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "A parte de baixo no chip, vezes 32z⁶, com w no lugar de z²."
+"formula 206":
+  tex: "w_1"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "A raiz de Q que fica entre −0,71 e −0,7."
+"formula 207":
+  tex: "z^2 = w"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "Cada raiz w de Q dá os polos cujo quadrado é w."
+"formula 208":
+  tex: "1 - 2r\\cos\\theta\\,z^{-1} + r^2 z^{-2}"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "Um par de pontos no raio r, nos ângulos θ e −θ."
+"formula 209":
+  tex: "1 + (2 \\times 0{,}9604 - 0{,}1538^2)\\,z^{-2} + 0{,}9604^2 z^{-4}"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "Os lados da realimentação de 1.900 e 2.100 Hz multiplicados: as potências ímpares se cancelam."
+"formula 210":
+  tex: "1 + 2{,}8576\\,z^{-2} + 2{,}7444\\,z^{-4} + 0{,}8858\\,z^{-6}"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O lado da realimentação da regra expandida, os três notches em um."
+"formula 211":
+  tex: "P(z) = z^6 + 2{,}8576\\,z^4 + 2{,}7444\\,z^2 + 0{,}8858"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "A parte de baixo da regra em potências positivas. As seis raízes são os seis polos."
+"formula 213":
+  tex: "p_1"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O primeiro dos seis polos."
+"formula 214":
+  tex: "p_6"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O último dos seis polos."
+"formula 215":
+  tex: "q"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O lugar para onde o arredondamento leva um polo."
+"formula 216":
+  tex: "(q - p_1)(q - p_2)\\cdots(q - p_6) = -E(q)"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "Os seis fatores no novo polo têm que cancelar o que o arredondamento somou."
+"formula 217":
+  tex: "q - p_1"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O quanto o polo andou."
+"formula 218":
+  tex: "-E(p_1)"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O que o arredondamento somou, medido no polo antigo, com mais trocado por menos."
+"formula 219":
+  tex: "(p_1 - p_2)\\cdots(p_1 - p_6)"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "Uma seta de cada um dos outros polos até p₁, todas multiplicadas."
+"formula 220":
+  tex: "|z^4|"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O tamanho de z⁴."
+"formula 221":
+  tex: "|z^2|"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O tamanho de z²."
+"formula 222":
+  tex: "0{,}98j"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O ponto bem no alto, a 0,98 do centro."
+"formula 223":
+  tex: "z^2 = -0{,}9604"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "(0,98j)², já que j × j = −1."
+"formula 224":
+  tex: "z^4 = 0{,}922"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "(0,98j)⁴."
+"formula 225":
+  tex: "z^4"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "z elevado à quarta."
+"formula 226":
+  tex: "z^2"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "z ao quadrado."
+"formula 227":
+  tex: "(p_1 - p_k)"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "A seta do polo p_k até o polo p₁."
+"formula 228":
+  tex: "A_1"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O lado da realimentação da primeira seção."
+"formula 229":
+  tex: "B_1"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O lado da entrada da primeira seção."
+"formula 230":
+  tex: "A_2"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O lado da realimentação da segunda seção."
+"formula 231":
+  tex: "B_2"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O lado da entrada da segunda seção."
+"formula 232":
+  tex: "\\sqrt{61/64}"
+  kind: symbol
+  lesson: 9
+  only: ["9"]
+  tip: "O raio do polo lido no 61 guardado."

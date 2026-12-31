@@ -1,0 +1,76 @@
+# Formato: ../../docs/terms.instructions.md. Termos e fórmulas da lição 2.
+impulso:
+  also: [impulsos]
+  kind: idea
+  lesson: 2
+  tip: "Um único estalo: 1 em n = 0 e 0 em todo o resto."
+resposta ao impulso:
+  also: ["respostas ao impulso"]
+  kind: idea
+  lesson: 2
+  tip: "O que um sistema devolve quando a entrada é o impulso, escrito h[n]."
+convolução:
+  also: [convoluções]
+  kind: idea
+  lesson: 2
+  tip: "Uma soma de cópias deslocadas da resposta ao impulso, cada uma multiplicada por uma amostra da entrada. Escreve-se x * h."
+"formula 7":
+  tex: \delta[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "“Delta de n”: o impulso, um único estalo de tamanho 1 em n = 0."
+"formula 8":
+  tex: \delta[n - 3]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "O mesmo estalo, 3 amostras mais tarde."
+"formula 9":
+  tex: 0{,}8\,\delta[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "O mesmo estalo, com tamanho 0,8."
+"formula 10":
+  tex: y[n] = \sum_{k} x[k]\, h[n - k]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "Cada amostra da entrada solta, a partir do seu lugar, uma cópia de h multiplicada pelo tamanho dela, e todas as cópias se somam."
+"formula 11":
+  tex: h[n - k]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "Uma cópia de h que começa k amostras mais tarde."
+"formula 12":
+  tex: y[n] = x[n] * h[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "O jeito curto de escrever a convolução. Aqui o asterisco não é multiplicação."
+"formula 13":
+  tex: x * h = h * x
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "Troque de lugar o sinal e a resposta ao impulso, e a saída é a mesma."
+"formula 14":
+  tex: \text{fone}[n] = \text{outro}[n] + (x * h)[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "O que chega a quem liga: a voz do outro lado, mais o próprio eco."
+"formula 15":
+  tex: \text{fone}[n] - (x * h)[n] = \text{outro}[n]
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "Subtraia o eco que você calculou, e só sobra a voz do outro lado."
+"formula 16":
+  tex: T\{x[n]\} = \sum_{k} x[k]\, h[n - k].
+  kind: symbol
+  lesson: 2
+  only: ["2"]
+  tip: "A saída do sistema é a convolução da entrada com a resposta ao impulso dele."

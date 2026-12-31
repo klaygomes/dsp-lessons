@@ -1,0 +1,56 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Que tecla foi essa?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="lesson.css">
+<style>
+<!--KIT:fig.css-->
+<!--KIT:page.css-->
+.key i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.key .l12-k-walk { width: 22px; border-top: 2px solid var(--ink); }
+.key .l12-k-match { width: 22px; border-top: 3px dashed var(--accent); }
+.key .l12-k-pin { width: 22px; border-top: 2px dashed var(--input); }
+.key .l12-k-start { width: 10px; height: 10px; border-radius: 50%; background: var(--input); }
+.key .l12-k-bar { width: 10px; height: 14px; background: var(--ink); }
+.key .l12-k-faint { width: 10px; height: 14px; background: var(--ink-soft); opacity: 0.35; }
+.key .l12-k-pick { width: 10px; height: 14px; background: var(--paper); outline: 2px solid var(--input); outline-offset: 0; }
+.key .l12-k-line { width: 22px; border-top: 2px dashed var(--ink-soft); }
+.key .l12-k-tone { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid var(--ink-soft); }
+.lab canvas.l12-bars { height: 220px; }
+.lab .l12-pair { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: end; }
+.lab .l12-step { padding: 11px 14px; min-width: 44px; }
+.lab .l12-status { font-size: 16px; }
+.lab .l12-status.k-bad { color: var(--ink); }
+.lab .l12-status b { font-weight: 600; }
+.lab .l12-picks { display: grid; gap: 8px; }
+.lab .l12-picks .row button { font-family: var(--font-mono); font-size: 14px; padding: 10px 12px; }
+.lab .l12-digits { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.12em; }
+.lab .l12-feedback { min-height: 1.6em; }
+.lab .l12-timeline button { font-size: 15px; padding: 9px 12px; }
+.lab .l12-timeline button.l12-done::after { content: "\00a0\2713"; color: var(--input); }
+table.worked:has(thead th:nth-child(9)) :is(th, td):not(:first-child) { width: 9%; }
+.act2 { display: grid; }
+@media (max-width: 520px) { .lab .l12-picks .row button { font-size: 13px; padding: 9px 9px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Que tecla foi essa?</h1>
+    <p class="question">Um cliente aperta uma tecla, e a sua linha só recebe uma lista de amostras. Como perguntar a essa lista quais são os dois tons que estão dentro dela?</p>
+  </header>
+
+<!--BODY-->
+
+  <footer></footer>
+</div>
+
+<script>
+<!--KIT:lab.js-->
+</script>
+<script>
+<!--KIT:page.js-->
+</script>
+<script>
+<!--FILE:lab.js-->
+</script>

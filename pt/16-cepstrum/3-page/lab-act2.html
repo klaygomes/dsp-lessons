@@ -1,0 +1,46 @@
+<div class="act2" id="act2-mount">
+  <button type="button" id="start-act2">Abrir a ligação da rede parceira</button>
+  <div class="lab" id="lab2" hidden>
+    <h3>Laboratório: cancele um eco que ninguém anunciou</h3>
+    <div class="task"><p id="a2-task"></p></div>
+    <div id="a2-ask"></div>
+    <canvas id="a2-stage" class="stage" role="img" aria-label="O cepstro da saída do cancelador."></canvas>
+    <div class="key">
+      <span><i class="c-k-curve"></i>cepstro do que o cancelador deixa passar</span>
+      <span><i class="c-k-line"></i>o marcador: o atraso do seu cancelador</span>
+      <span><i class="c-k-shade"></i>abaixo da quefrência 100: o formato da voz, pule</span>
+    </div>
+    <div class="readout" aria-live="polite">
+      <div class="result" id="a2-result"></div>
+      <p id="a2-why"></p>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <label for="a2-delay">Atraso do cancelador: <output id="a2-delay-out">2.000 amostras</output></label>
+        <input id="a2-delay" type="range" min="1" max="3000" step="1" value="2000" disabled>
+        <div class="row">
+          <button type="button" id="a2-minus" aria-label="Uma amostra a menos" disabled>−1</button>
+          <button type="button" id="a2-plus" aria-label="Uma amostra a mais" disabled>+1</button>
+        </div>
+      </div>
+      <div class="control">
+        <label for="a2-strength">Força do cancelador: <output id="a2-strength-out">0,00</output></label>
+        <input id="a2-strength" type="range" min="0" max="0.9" step="0.01" value="0" disabled>
+      </div>
+    </div>
+    <div class="row" role="group" aria-label="O que o cancelador subtrai">
+      <button type="button" data-mode="feedback" aria-pressed="true" disabled>Subtrair cópia atrasada do limpo</button>
+      <button type="button" data-mode="feedforward" aria-pressed="false" disabled>Subtrair cópia atrasada do ouvido</button>
+    </div>
+    <div class="row" role="group" aria-label="O que tocar">
+      <button type="button" data-out="clean" aria-pressed="true">A saída do cancelador</button>
+      <button type="button" data-out="heard" aria-pressed="false">A ligação como chegou</button>
+    </div>
+    <div class="row">
+      <button type="button" id="a2-play" disabled>Tocar</button>
+      <button type="button" id="a2-another" hidden>Tentar outra ligação</button>
+      <button type="button" id="a2-reset">Recomeçar</button>
+    </div>
+    <p class="k-now" id="a2-now" aria-live="polite">Sem tocar.</p>
+  </div>
+</div>

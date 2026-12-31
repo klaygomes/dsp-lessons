@@ -1,0 +1,20 @@
+<div class="lab" id="knife">
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="control">
+    <label for="knife-start">Onde o ponto começa, no sentido anti-horário a partir da direita: <output data-k="start-out">0°</output></label>
+    <input id="knife-start" data-k="start" type="range" min="0" max="355" step="5" value="0">
+  </div>
+  <pre data-k="code"></pre>
+  <div class="k-meter" data-k="meter">
+    <span>Tamanho do bate e volta guardado</span>
+    <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+    <output aria-live="polite">1</output>
+    <div class="scale" aria-hidden="true"><span>0</span><span>1, tamanho cheio</span></div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p data-k="other"></p>
+  </div>
+  <noscript><p>Começando na direita, o tom guarda 1; −1; 1; −1. Começando em 60°, guarda 0,5; −0,5; 0,5; −0,5. Começando no alto, todas as amostras são 0.</p></noscript>
+</div>

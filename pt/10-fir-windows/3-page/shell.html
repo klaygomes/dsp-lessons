@@ -1,0 +1,116 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O fantasma na varredura</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="lesson.css">
+<style>
+<!--KIT:fig.css-->
+<!--KIT:page.css-->
+.key i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.key .k-curve { width: 22px; border-top: 2px solid var(--ink); }
+.key .k-ideal { width: 22px; border-top: 2px dashed var(--ink-soft); }
+.key .k-pin { width: 22px; border-top: 3px dotted var(--input); }
+.key .k-ghost-mark { width: 22px; height: 6px; background: var(--accent); border-radius: 3px; }
+.key .k-ghost-ok { width: 22px; height: 8px; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; }
+.key .k-dip { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ink); box-sizing: border-box; }
+.key .k-limit { width: 22px; border-top: 2px dashed var(--ink-soft); }
+.key .k-peak { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.key .k-zone { width: 16px; height: 12px; background: var(--input-soft); }
+.lab canvas.stage { height: 470px; }
+.lab input[type="range"] { margin: 0; min-width: 0; }
+.lab button { max-width: 100%; line-height: 1.25; text-align: left; }
+.lab .control { min-width: 0; }
+.lab pre.code { font-size: 13px; }
+.lab [data-k="task-text"] { white-space: pre-line; }
+.k-meter .bar { position: relative; }
+.k-meter .bar::after { content: ""; position: absolute; left: var(--limit, 10%); top: -2px; bottom: -2px; border-left: 2px solid var(--ink); }
+.k-meter.k-ok .fill { background: var(--input); }
+.k-meter.k-ok output { color: var(--input); }
+.k-meter.k-off .fill { background: var(--ink-soft); opacity: 0.45; }
+.k-meter.k-off output { color: var(--ink-soft); }
+.meters { display: grid; gap: 12px; }
+.meters .k-meter { grid-template-columns: 1fr auto; }
+.meters .k-meter > span:first-child { grid-column: 1 / -1; }
+.meters .k-meter .bar { grid-column: 1; grid-row: 2; }
+.meters .k-meter output { grid-column: 2; grid-row: 2; }
+.meters .k-meter .scale { grid-column: 1; grid-row: 3; }
+.act2 { display: grid; }
+@media (max-width: 560px) {
+  .meters .k-meter { grid-template-columns: 1fr; }
+  .meters .k-meter output { grid-column: 1; grid-row: 4; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>O fantasma na varredura</h1>
+    <p class="question">Um tom que sobe de 4.000 a 8.000 Hz deveria sair do seu filtro como silêncio, mas um fantasma dele desce pelo meio das vozes. Como é que ele atravessa o filtro?</p>
+  </header>
+
+<!--BODY-->
+
+  <footer></footer>
+</div>
+
+<template id="fir-lab">
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <div class="row" data-k="windows" role="group" aria-label="Formato da janela" hidden>
+    <button type="button" data-window="rect" aria-pressed="true">Retângulo (truncamento simples)</button>
+    <button type="button" data-window="hamming" aria-pressed="false">Hamming</button>
+  </div>
+  <div class="control">
+    <label data-for="len">Comprimento: <output data-k="len-out">31 coeficientes</output></label>
+    <input data-k="len" type="range" min="7" max="255" step="2" value="31" disabled>
+  </div>
+  <pre data-k="code"></pre>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="key">
+    <span><i class="k-curve"></i>ganho em cada tom de entrada</span>
+    <span data-k="key-step"><i class="k-ideal"></i>o degrau ideal</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>curva fixada</span>
+    <span data-k="key-ghost-item"><i class="k-ghost-mark"></i><span data-k="key-ghost">o fantasma, mais grosso onde é mais alto</span></span>
+    <span data-k="key-ok" hidden><i class="k-ghost-ok"></i><span data-k="key-ok-text">fantasma dentro do limite desta linha</span></span>
+    <span data-k="key-dip"><i class="k-dip"></i>o mergulho depois da frequência de corte, na tira</span>
+    <span data-k="key-worst" hidden><i class="k-peak"></i>onde a faixa mais erra, ou o fantasma mais vaza, acima do limite</span>
+    <span data-k="key-db" hidden><i class="k-limit"></i><span data-k="key-db-text">em dB: a marca de −40 dB, 1%</span></span>
+  </div>
+  <div class="meters" data-k="meters" hidden>
+    <div class="k-meter" data-k="m-band">
+      <span data-label></span>
+      <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+      <output aria-live="polite">?</output>
+      <div class="scale" aria-hidden="true"><span>0%</span><span>10%</span></div>
+    </div>
+    <div class="k-meter" data-k="m-ghost">
+      <span data-label></span>
+      <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+      <output aria-live="polite">?</output>
+      <div class="scale" aria-hidden="true"><span>0%</span><span>10%</span></div>
+    </div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div class="row">
+    <button type="button" data-k="play" disabled>Tocar a varredura</button>
+    <button type="button" data-k="on" class="k-toggle" aria-pressed="true">Filtro ligado</button>
+    <button type="button" data-k="db" class="k-toggle" aria-pressed="false" disabled>Mostrar em dB</button>
+    <button type="button" data-k="pin" disabled>Fixar esta</button>
+    <button type="button" data-k="another" hidden>Tentar outra linha</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite">Nada tocando.</p>
+</template>
+<script>
+<!--KIT:lab.js-->
+</script>
+<script>
+<!--KIT:page.js-->
+</script>
+<script>
+<!--FILE:lab.js-->
+</script>

@@ -1,0 +1,144 @@
+# Formato: ../../docs/terms.instructions.md
+filtro:
+  also: [filtros]
+  kind: idea
+  lesson: 6
+  tip: "Uma regra que monta cada amostra de saída com amostras da entrada e, quando há realimentação, também com saídas anteriores dele mesmo."
+deixa passar / remove:
+  also: [deixa passar, deixam passar, remove, removem, removido, removida]
+  kind: idea
+  lesson: 6
+  only: ["6"]
+  tip: "O quanto de um tom um filtro deixa passar é o ganho dele, em porcentagem. Um tom que sai com 0% foi removido."
+círculo unitário:
+  kind: idea
+  lesson: 6
+  tip: "Uma roda de raio 1 com todos os tons nela ao mesmo tempo, cada um onde o ponto dele cai depois de uma amostra: 0 Hz na direita, 4.000 Hz na esquerda."
+radiano:
+  also: [radianos]
+  kind: idea
+  lesson: 6
+  tip: "Um giro medido pela caminhada na borda de uma roda de raio 1. A volta inteira é 2π."
+par de zeros:
+  also: [pares de zeros]
+  kind: idea
+  lesson: 6
+  tip: "Um zero no ponto do tom e outro no espelho dele. Com pesos comuns, remover um tom real pede os dois. Só 0 Hz e 4.000 Hz se viram com um."
+um zero:
+  not: ["um zero só", "par de zeros"]
+  kind: idea
+  lesson: 6
+  only: ["6"]
+  tip: "Um ponto onde a saída do filtro é nada de nada. Um tom em cima de um zero é removido, depois que o começo passa."
+seta espelhada:
+  also: [setas espelhadas]
+  kind: idea
+  lesson: 6
+  tip: "Um tom real são duas setas de meio tamanho girando em sentidos opostos. A que gira no sentido horário é a seta espelhada."
+j:
+  kind: idea
+  lesson: 6
+  tip: "Um quarto de volta no sentido anti-horário, então j × j = −1."
+H(z):
+  kind: idea
+  lesson: 6
+  tip: "A função do sistema: o número pelo qual um tom z^n é multiplicado quando passa pelo filtro."
+realimentação:
+  kind: idea
+  lesson: 6
+  tip: "Quando o filtro também olha para as próprias saídas passadas."
+polo:
+  also: [polos]
+  kind: idea
+  lesson: 6
+  tip: "Um ponto onde a parte de baixo de H(z) é zero, e por isso a resposta dispara ali perto. Vem da realimentação, e a distância dele até o centro é o quanto um eco conserva a cada amostra."
+filtro notch:
+  also: [filtros notch]
+  kind: idea
+  lesson: 6
+  tip: "Um filtro com uma única fenda estreita numa resposta que no resto é plana."
+estável:
+  also: [estáveis]
+  kind: idea
+  lesson: 6
+  not: ["estável o bastante"]
+  tip: "Todos os polos estritamente dentro do círculo unitário: as sobras do começo vão sumindo, e entradas limitadas dão saídas limitadas."
+função do sistema:
+  also: [funções do sistema]
+  kind: idea
+  lesson: 6
+  tip: "H(z): o número pelo qual um tom z^n é multiplicado quando passa pelo filtro."
+"formula 110":
+  tex: \omega = 2\pi \times \frac{\text{tom}}{8000}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "O giro de um tom por amostra, em radianos: a volta inteira vezes a fração que o tom é de 8.000."
+"formula 111":
+  tex: e^{j\theta} = \cos\theta + j\operatorname{sen}\theta
+  kind: symbol
+  lesson: 6
+  tip: "O ponto no ângulo θ do círculo unitário: cos θ para a direita, mais j vezes sen θ para cima."
+"formula 112":
+  tex: z^n = e^{j\omega n}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "O ponto que gira: um giro de ω, feito n vezes."
+"formula 113":
+  tex: z^{n-1} = z^{-1} \times z^n
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "Uma amostra atrás é o ponto de agora girado ω no sentido horário."
+"formula 114":
+  tex: \tfrac{1}{2}\big(z^n + z^{-1}z^n\big) = \underbrace{\tfrac{1}{2}\big(1 + z^{-1}\big)}_{H(z)} \times z^n
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "A média recebendo um ponto que gira: sai o mesmo ponto, vezes um número só, H(z)."
+"formula 115":
+  tex: H(z) = \tfrac{1}{2}\big(1 + z^{-2}\big) = 0 \quad\text{quando}\quad z^2 = -1
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "O filtro de duas amostras atrás não dá nada quando z vezes z é −1."
+"formula 116":
+  tex: \Big|\tfrac{1}{2}\big(1 + z^{-1}\big)\Big| = \Big|\frac{z + 1}{2z}\Big| = \frac{|z - (-1)|}{2}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "O ganho da média é a distância de z até o zero em −1, dividida por 2."
+"formula 117":
+  tex: \cos(\omega n) = \tfrac{1}{2}e^{j\omega n} + \tfrac{1}{2}e^{-j\omega n}
+  kind: symbol
+  lesson: 6
+  tip: "Um tom real: meia seta girando para um lado, mais meia seta espelhada."
+"formula 118":
+  tex: \begin{aligned} &(0{,}71 + 0{,}71j)(0{,}71 + 0{,}71j) \\ &= 0{,}5 + 0{,}5j + 0{,}5j + 0{,}5\,j^2 \\ &= 0{,}5 + j - 0{,}5 = j \end{aligned}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "Álgebra comum, com j × j escrito como −1: 45° duas vezes dá 90°."
+"formula 119":
+  tex: \begin{aligned} &\big(1 - e^{j\theta} z^{-1}\big)\big(1 - e^{-j\theta} z^{-1}\big) \\ &= 1 - 2\cos\theta\; z^{-1} + z^{-2} \end{aligned}
+  kind: symbol
+  lesson: 6
+  tip: "Um zero no ângulo θ e outro no espelho dele, multiplicados até virar três pesos comuns."
+"formula 120":
+  tex: \begin{aligned} H(z)\,z^n = {} & 0{,}905\,\big(1 + z^{-2}\big)\,z^n \\ & - 0{,}81\,z^{-2}\,H(z)\,z^n \end{aligned}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "O programa com realimentação, com um ponto que gira na entrada e outro esperado na saída."
+"formula 121":
+  tex: H(z) = \frac{0{,}905\,(1 + z^{-2})}{1 + 0{,}81\,z^{-2}}
+  kind: symbol
+  lesson: 6
+  tip: "A função do sistema do filtro notch: o lado da entrada em cima, o da realimentação embaixo."
+"formula 122":
+  tex: H(z) = 0{,}905 \cdot \frac{(z - j)(z + j)}{(z - 0{,}9j)(z + 0{,}9j)}
+  kind: symbol
+  lesson: 6
+  only: ["6"]
+  tip: "O mesmo filtro notch, um fator por ponto: zeros em cima, polos embaixo."

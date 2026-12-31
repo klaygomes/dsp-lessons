@@ -1,0 +1,110 @@
+{
+  "overlay-bug": {
+    "title": "A cópia desanda nos agudos",
+    "caption": "O que a medição mostrou. Em 1.000 Hz as duas batem, 99,6% e 99,5%. Em 3.000 Hz a central deixa passar 78,9%, e a sua cópia, só 29,2%.",
+    "animated": false,
+    "phone": true
+  },
+  "analog": {
+    "title": "Filtro analógico e filtro digital",
+    "caption": "O filtro analógico trabalha na própria tensão, a todo instante, e tem resposta em todas as frequências. O filtro digital trabalha com amostras e para em 4.000 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "prototype": {
+    "title": "O ganho da central, além da parede",
+    "caption": "O protótipo analógico: o filtro da central. Ele tem resposta muito além de 4.000 Hz, aonde a sua linha não consegue ir.",
+    "animated": false,
+    "phone": true
+  },
+  "wrap-vs-squeeze": {
+    "title": "Enrolar ou espremer",
+    "caption": "Quando a régua se enrola, frequências diferentes dividem o mesmo lugar. Quando ela é curvada uma vez só, cada frequência ganha o seu.",
+    "animated": false,
+    "phone": true
+  },
+  "arctan": {
+    "title": "O formato da arctan",
+    "caption": "Os números pequenos voltam quase iguais, e os grandes se amontoam debaixo do teto.",
+    "animated": false,
+    "phone": true
+  },
+  "warping": {
+    "title": "A curva da distorção",
+    "caption": "Suba a partir do eixo analógico e vá para o lado para achar onde uma frequência cai.",
+    "animated": false,
+    "phone": true
+  },
+  "arrows": {
+    "title": "A seta direta e a seta espelhada",
+    "caption": "Quando você soma a seta direta com a espelhada, as partes verticais se cancelam, e, quando subtrai, quem se cancela são as partes horizontais. Na conta da tan, θ é ω/2.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "A seta direta e a espelhada fazem o mesmo ângulo, uma para cima e a outra para baixo.",
+      "Somando as duas, você ganha uma seta deitada.",
+      "Subtraindo, você ganha uma seta em pé."
+    ]
+  },
+  "two-radians": {
+    "title": "Dois tipos de radiano",
+    "caption": "Os tons digitais contam radianos por amostra e param em π. As frequências analógicas contam radianos por segundo e não param nunca.",
+    "animated": false,
+    "phone": true
+  },
+  "s-line": {
+    "title": "Subindo a régua analógica",
+    "caption": "Suba a régua lendo o tamanho de H: é a fórmula de ganho do manual. Em 3.400 Hz a parte de baixo de H aponta direto para cima.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Suba a régua até 3.400 Hz, lendo o tamanho de H pelo caminho.",
+      "Continue subindo, e a curva continua caindo.",
+      "Em 3.400 Hz a parte de baixo de H aponta direto para cima, o que dá 71%."
+    ]
+  },
+  "bilinear": {
+    "title": "A transformação bilinear como máquina",
+    "caption": "Uma única substituição transforma uma fórmula em s em cinco números que dá para rodar, amostra por amostra.",
+    "animated": false,
+    "phone": true
+  },
+  "zplane": {
+    "title": "O filtro do script no círculo",
+    "caption": "O zero duplo fica em 4.000 Hz, onde o infinito caiu. Os polos ficam bem dentro do círculo, então o filtro é estável.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Um tom percorre a metade de cima do círculo enquanto a gente lê o ganho.",
+      "Em 2.363 Hz a cópia deixa passar 71%."
+    ]
+  },
+  "prewarp": {
+    "title": "Prewarping: a curva lida ao contrário",
+    "caption": "Comece onde você quer que a frequência de corte caia e volte até a frequência analógica que cai ali.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Comece no tom que você quer, 3.400 Hz, e vá para o lado até a curva.",
+      "Desça até o eixo analógico e leia 10.607 Hz."
+    ]
+  },
+  "echo": {
+    "title": "O eco da cópia com prewarping",
+    "caption": "De n = 1 em diante, o eco troca mais por menos em quase toda amostra, porque os novos polos ficam perto da ponta esquerda do círculo, onde um tom gira quase meia volta por amostra. Os dois pares estão dentro dele: estável.",
+    "animated": false,
+    "phone": true
+  },
+  "squeezed-prototype": {
+    "title": "O protótipo espremido na linha",
+    "caption": "O trecho até a frequência de corte do protótipo cai abaixo de 3.400 Hz, espremido de um jeito desigual: os tons graves consultam só o comecinho dele, que é a parte mais plana.",
+    "animated": false,
+    "phone": true
+  },
+  "overlay": {
+    "title": "Três curvas, um ponto acertado",
+    "caption": "O prewarping acerta um ponto em cheio. Abaixo dele a cópia é mais plana que a central, e acima cai mais depressa.",
+    "animated": false,
+    "phone": true
+  }
+}

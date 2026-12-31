@@ -1,0 +1,123 @@
+{
+  "the-line": {
+    "title": "Onde o eco nasce",
+    "caption": "Quem fala, quem ouve e onde o eco nasce: a caixa da esquina deixa parte da voz de quem liga vazar de volta pela linha.",
+    "animated": false,
+    "phone": true
+  },
+  "impulse": {
+    "title": "O impulso, deslocado e com outro tamanho",
+    "caption": "Em cima, o impulso δ[n]. No meio, δ[n − 3], o mesmo estalo 3 amostras depois. Embaixo, 0,8 δ[n], o mesmo estalo com outro tamanho. As bolinhas vazias são amostras que valem 0.",
+    "animated": false,
+    "phone": true
+  },
+  "impulse-response": {
+    "title": "Entra um estalo, sai h",
+    "caption": "O estalo entra na caixa que você não pode abrir. O que volta é a resposta ao impulso: 2.000 zeros, depois 0,4 e 0,2.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Você manda um estalo para dentro da caixa.",
+      "Por um quarto de segundo, não volta nada.",
+      "Aí aparece 0,4 do seu estalo.",
+      "Uma amostra depois vem 0,2, e é só isso."
+    ]
+  },
+  "word-as-clicks": {
+    "title": "Uma palavra são quatro estalos",
+    "caption": "Cada amostra da palavra é um estalo com o seu próprio tamanho, no seu próprio lugar. Somando as quatro fileiras, a palavra volta.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Aqui está a palavra, com quatro amostras.",
+      "Desmontando, cada amostra é um estalo separado.",
+      "Cada estalo tem nome: um impulso, deslocado e com o seu tamanho.",
+      "Somando as quatro fileiras, a palavra volta."
+    ]
+  },
+  "copies": {
+    "title": "Cada estalo solta uma cópia de h",
+    "caption": "Cada estalo solta uma cópia de h com duas barrinhas, multiplicada pelo tamanho dele e começando 2.000 amostras depois. Somando as cópias coluna por coluna, sai o eco.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Comece pelos quatro estalos da palavra.",
+      "Os dois primeiros soltam as suas cópias de h.",
+      "Os outros dois também.",
+      "Agora some cada coluna, e aí está o eco."
+    ]
+  },
+  "convolution-rule": {
+    "title": "A soma de convolução, peça por peça",
+    "caption": "O mesmo número marca a mesma peça na fórmula e no código. Na fórmula, x * h é o nome do loop inteiro, e não de uma multiplicação.",
+    "animated": false,
+    "phone": true
+  },
+  "flip-slide": {
+    "title": "Vire h, deslize, multiplique, some",
+    "caption": "Uma amostra de saída por vez: vire h, deslize embaixo da palavra, multiplique cada par e some. Cada fileira é um passo a mais para a direita.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Escreva h de trás para a frente, pronto para deslizar.",
+      "Em n = 2.000 só um produto não é zero: 0,32.",
+      "Um passo à direita, e dois produtos somam 0,32.",
+      "Mais um passo: 0,08 e −0,24 dão −0,16."
+    ]
+  },
+  "smoother-response": {
+    "title": "O suavizador e a sua resposta ao impulso",
+    "caption": "Primeiro, a resposta ao impulso do suavizador: 0,5 e 0,5. Depois o tom (pontos numa curva fraca) e a convolução dele com 0,5 e 0,5 (barrinhas cheias). A primeira saída, no círculo, é a que a lição 1 deixou em branco.",
+    "animated": false,
+    "phone": true
+  },
+  "booster-fails": {
+    "title": "O amplificador que corta quebra a regra",
+    "caption": "A resposta do amplificador antigo a um estalo não prevê a resposta a outro. Ele não é linear, então a convolução não vale.",
+    "animated": false,
+    "phone": true
+  },
+  "pile-of-clicks": {
+    "title": "Por que um estalo basta",
+    "caption": "A demonstração, caixa por caixa. Cada seta diz qual propriedade usa.",
+    "animated": false,
+    "phone": true
+  },
+  "two-readings": {
+    "title": "Dois jeitos de montar o mesmo eco",
+    "caption": "Quatro cópias de h ou duas cópias da palavra: o eco é o mesmo, porque x * h = h * x.",
+    "animated": false,
+    "phone": true
+  },
+  "canceller": {
+    "title": "O cancelador de eco",
+    "caption": "Siga uma palavra pelos dois caminhos. O eco e o palpite do cancelador chegam juntos ao sinal de menos e se anulam, e a voz do outro lado segue em frente.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Quem liga fala, e a palavra vai para a caixa.",
+      "A caixa devolve um pouco dela, misturado com a outra voz.",
+      "O seu equipamento guardou uma cópia e passa para o cancelador.",
+      "O cancelador monta o palpite do eco.",
+      "Eco menos palpite dá zero, e a outra voz passa."
+    ]
+  },
+  "off-by-one": {
+    "title": "Uma amostra de atraso no “oi”",
+    "caption": "O eco, o palpite uma amostra atrasado (tracejado) e a sobra. No “oi”, a sobra é maior que o próprio eco.",
+    "animated": false,
+    "phone": true
+  },
+  "slip-tones": {
+    "title": "Uma amostra de atraso, tom por tom",
+    "caption": "Quanto mais agudo o tom, mais caro sai o atraso de uma amostra. Acima do tracejado, o cancelador piora o eco.",
+    "animated": false,
+    "phone": true
+  },
+  "pointwise": {
+    "title": "Multiplicar amostra por amostra não prevê nada",
+    "caption": "Em x[n] × h[n], todo produto é zero. Já a convolução solta uma cópia de h a partir de cada amostra, e é essa soma que dá o eco.",
+    "animated": false,
+    "phone": true
+  }
+}

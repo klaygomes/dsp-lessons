@@ -1,0 +1,3 @@
+- vazamento (*leakage*): a parte de um tom que aparece nos bins além de um ou dois mais próximos dele; acontece porque o bloco termina no meio de uma volta (lição 14)
+- lóbulo principal: o morro de semelhanças em volta de um tom, até o primeiro zero de cada lado (lição 14)
+- completar com zeros (*zero padding*): acrescentar zeros no fim de um bloco antes da DFT, o que deixa os bins dela mais juntos (lição 14)
