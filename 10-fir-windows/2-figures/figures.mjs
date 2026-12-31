@@ -381,8 +381,8 @@ export default k => {
         k.curve(P, fn, { cls: 'w-thin', n: 400 }),
         line(P.x0, P.Y(avgVal), P.x1, P.Y(avgVal), { cls: 'k-guide' }),
         step(d + 1, `the running average of ${title} settles on ${avgLabel}`,
-          path(dpath, { cls: 'w-main', style: 'stroke:var(--accent);stroke-width:3', pathLength: 1, anim: { k: 'draw', d: 0.3 + d * 2.6, len: 2.2 } })),
-        text(P.x0, P.y1 + 40, `thick line: running average → ${avgLabel}`, { anchor: 'start', cls: 'k-num-accent' }));
+          path(dpath, { cls: 'w-main', style: 'stroke:var(--accent);stroke-width:3', pathLength: 1, anim: { k: 'draw', d: 0.3 + d * 2.6, len: 2.2 } }),
+          text(P.x0, P.y1 + 40, `thick line: running average → ${avgLabel}`, { anchor: 'start', cls: 'k-num-accent' })));
     };
     return [
       panel(ph ? 50 : 50, 54, f => Math.cos(tf(f)) * Math.cos(3 * tf(f)), 'cos(turn) × cos(3 × turn)', '0', 0, 0),
@@ -426,7 +426,7 @@ export default k => {
         stems(P, ns.map(n => [n, fn(n)]), { cls, dot: ph ? 2.6 : 3 }),
         i === 0 ? g({}, arrow(L.slug, [[P.X(-19), P.y0 + 18], [P.x0, P.y0 + 18]]), arrow(L.slug, [[P.X(19), P.y0 + 18], [P.x1, P.y0 + 18]]), text(P.x1, P.y0 + 6, 'continues', { anchor: 'end', cls: 'k-tick' }), text(P.x0, P.y0 + 6, 'continues', { anchor: 'start', cls: 'k-tick' })) : '',
         i === 1 ? text(P.X(19), P.Y(0) - 12, '0', { cls: 'k-num-input' }) : '',
-        i === 1 ? text(P.X(0), P.Y(1) - 10, '1 from −15 to 15', { cls: 'k-num-input' }) : '',
+        i === 1 ? text(ph ? P.x1 : P.X(0), ph ? y - 12 : P.Y(1) - 10, '1 from −15 to 15', { anchor: ph ? 'end' : 'middle', cls: 'k-num-input' }) : '',
 '');
     });
   };

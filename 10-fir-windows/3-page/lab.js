@@ -192,7 +192,7 @@
       if (st.N < 31) return `Shorter than lesson 5’s filter: a gentler cliff, and the bump further from the cutoff, ${pk}. ${leak}`;
       if (st.N === 31) return `Lesson 5’s filter, the bug. The bump is ${pk}: the top of a wideband voice comes out 9% louder, which is what you hear on real calls. ${leak}`;
       const strip = `On the strip, the dip’s ghost is still ${pct1(-a.dip)} of the sweep; it only comes sooner and shorter, heard at ${hz(8000 - a.dipF)} Hz, above the 3,400 Hz where voices end. But inside the range where voices live, 0 to 3,400 Hz, the ripples still reach ${pct(a.gh)}${a.gh < 0.015 ? ' (too thin to stand out on the strip)' : ''}: the plain cut only gets under 1% there at 271 coefficients, more than five times the 47 your chip can afford.`;
-      if (st.N === 255) return `The longest the slider goes, more than eight times lesson 5’s filter. The bump sits at ${hz(a.peakF)} Hz, only ${hz(4000 - a.peakF)} Hz below the cutoff, and it is still ${f3(a.peak)}. Look at the very top left of the strip for its ghost, a short blip. ${leak} ${strip}`;
+      if (st.N === 255) return `The longest the slider goes, more than eight times lesson 5’s filter. The bump sits at ${hz(a.peakF)} Hz, only ${hz(4000 - a.peakF)} Hz below the cutoff, and it is still ${f3(a.peak)}. ${leak} That dip is the short blip at the very top left of the strip. ${strip}`;
       return `Longer than lesson 5’s filter: the bump has moved to ${hz(a.peakF)} Hz, ${hz(4000 - a.peakF)} Hz below the cutoff, and got narrower. Its height: ${f3(a.peak)}. ${leak}${st.N >= 127 ? ` ${strip}` : ''}`;
     }
     function pinCompare(a) {
@@ -214,10 +214,12 @@
       }
       if (!pass && st.kind === 'rect' && J.tol < 0.09) {
         const top = `${pct1(a.peak - 1)}`;
-        const fault = a.peakF < J.P && a.at(J.P) < 1 - J.tol
+        const fault = a.peakF < J.P && 1 - a.at(J.P) > Math.max(J.tol, a.peak - 1)
           ? `its slope is too wide. At ${hz(J.P)} Hz, the band’s edge, the gain has already fallen to ${f3(a.at(J.P))}. Its tallest ripple, ${top}, is over the limit too`
           : a.peakF <= J.P
-            ? `its ripple is too tall. The tallest, ${top}, sits at ${hz(a.peakF)} Hz, inside the band`
+            ? `its ripple is too tall. The tallest, ${top}, sits at ${hz(a.peakF)} Hz, inside the band${1 - a.at(J.P) > J.tol ? `. Its slope is too wide as well: at ${hz(J.P)} Hz, the band’s edge, the gain has fallen to ${f3(a.at(J.P))}` : ''}`
+            : a.at(J.P) > 1 + J.tol && Math.abs(a.fb - J.P) < 15
+              ? `its ripple is too tall. The tallest, ${top}, peaks past the band’s edge, at ${hz(a.peakF)} Hz, but its near side is already ${pct(a.vb)} high at the edge`
             : `its ripple is too tall. The tallest, ${top}, is past the band’s edge, at ${hz(a.peakF)} Hz, but the smaller ones still reach ${pct(a.vb)} inside`;
         return `Plain cut ${st.N}: ${fault}. So ${where}. This line allows ${lim()}.${same}`;
       }
@@ -227,7 +229,7 @@
       if (st.caseIx === 1) {
         return `Fixed. ${tail} The engineer runs her sweep again. The first moment still leaks, fading below 1% by ${hz(a.edgeHi)} Hz, but it all lands in the empty margin. After that, nothing above 1% reaches the voice band, and a wideband voice at 3,500 Hz now comes out at ${f3(a.at(3500))} instead of 1.090.`;
       }
-      if (st.caseIx === 0) return `Fixed for the intercom. ${tail} The intercom forgives ${lim()}, so a ripple near 9% is allowed, and then the narrow slope is what counts. Next, your own line, which forgives only 1%.`;
+      if (st.caseIx === 0) return `Fixed for the intercom. ${tail} The intercom forgives ${lim()}, so a ripple near 9% is allowed, and then the steeper cliff is what counts. Next, your own line, which forgives only 1%.`;
       return `Fixed. ${tail} What still reaches this line’s band stays within the ${lim()} it allows.`;
     }
 
@@ -309,7 +311,7 @@
           both: 'Both keep their ripple under 10%. So what else does this job ask for, and do both windows have it at 31 coefficients?',
           neither: 'The plain cut’s ripple stays near 9% at any length, under this line’s 10%. What else could stop it?',
         },
-        explain: 'Only the plain cut. Its ripple, near 9%, fits under the intercom’s 10%, and at the same length its slope is narrower than Hamming’s. Now find a length that does it: the window and the length are yours, so watch both bars.',
+        explain: 'Only the plain cut. Its ripple, near 9%, fits under the intercom’s 10%, and at the same length its cliff is steeper than Hamming’s. Now find a length that does it: the window and the length are yours, so watch both bars.',
         onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => host.querySelector('[data-window="rect"]'),
       });
     }

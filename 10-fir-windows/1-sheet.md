@@ -103,7 +103,7 @@ Numbers (computed in python3 with math, no numpy available; fs = 16,000, ω_c = 
   | 255 | 1.0895 | 3,937.5 (0.5 Hz grid) |
 
   The limit is 0.5 + Si(π)/π = 1.0895, so the left-out lobes are −0.0895.
-- History: Gibbs described the overshoot in letters to Nature (1898 to 1899); Bôcher analysed it and named it after Gibbs (1906); Wilbraham had found it in 1848 (not in the prose).
+- History: Gibbs described the overshoot in letters to Nature (1898 to 1899); Bôcher analysed it and named it after Gibbs (1906); Wilbraham had found it in 1848.
 - dB conversions:
 
   | gain | dB |

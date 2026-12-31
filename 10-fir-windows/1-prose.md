@@ -4,11 +4,11 @@
 
 Remember lesson 5’s wideband line? Before one of its calls can reach yours, you have to throw away every second sample, and before you do that, a filter is supposed to remove everything above 4,000 Hz. A test engineer has just checked it by playing a tone that climbs from there all the way up to 8,000 Hz. You should hear nothing at all on your side, and instead there’s a faint ghost of her tone, sliding *down* through the voices.
 
-A filter like that, which passes the low tones and removes the high ones, is called a **low-pass** filter, and a tone that glides steadily from one pitch to another is a **sweep**. Hers takes ten seconds. It starts with a short chirp at the very top of your line, which you could shrug off as something happening right at the edge. The ghost doesn’t stop there, though. On its way down it swells, fades to nothing and swells again, and at its biggest it has 9% of the strength of her tone. Real calls show a second symptom: the top of a wideband voice arrives on your side 9% *louder* than it left.
+A filter like that, which passes the low tones and removes the high ones, is called a **low-pass** filter, and a tone that glides steadily from one pitch to another is a **sweep**. Hers takes ten seconds. It starts with a short chirp at the very top of your line, which you could shrug off as something happening right at the edge. The ghost doesn’t stop there, though. On its way down it swells, fades to nothing and swells again, and after that first chirp it reaches up to 9% of the strength of her tone. Real calls show a second symptom: the top of a wideband voice arrives on your side 9% *louder* than it left.
 
 You can already explain why the ghost slides downward. Lesson 5 showed that dropping every second sample turns a tone between 4,000 and 8,000 Hz into an alias at 8,000 minus that pitch, so a rising sweep comes out falling. But why does anything get through the filter at all? Why does it come in waves? And how can a filter that only multiplies and adds make a tone louder than it was?
 
-The filter is one from the bridge team’s shelf. Lesson 5 told you where its numbers came from, a recipe for a perfect cliff, cut off after a while, and it said the recipe could wait. It can’t wait any longer, so let’s build that filter again from scratch.
+The filter is one from the bridge team’s shelf. Lesson 5 told you where its numbers came from, a recipe for a perfect cliff, cut off after a while, and it left the recipe for later. So let’s build that filter again from scratch, recipe included.
 
 ## The wheel, twice as fast
 
@@ -181,7 +181,7 @@ And the waves, a little more than a second apart? Between one swell and the next
 
 [[diagram:sweep-ghost]]
 
-That’s all three questions answered. The cut left ripple on the step: above 1 on one side, which makes voices louder, and around 0 on the other, which makes the ghost.
+So all three questions have the same answer. The cut left ripple on the step: above 1 on one side, which makes voices louder, and around 0 on the other, which makes the ghost.
 
 ## More coefficients, then?
 
@@ -191,9 +191,9 @@ This stubborn overshoot is the **Gibbs phenomenon**: when you add up only some o
 
 [[diagram:gibbs]]
 
-People who design filters don’t usually talk about a 9% leak, though. They count in **decibels**, written dB, which is 20 × log10 of the gain. (The log10 of a number is the power of ten that makes it, so log10 of 0.01 is −2.) Every factor of ten becomes a step of 20: a gain of 10% is −20 dB, 1% is −40 dB and 0.1% is −60 dB. The Gibbs leak comes to about −21 dB.
+People who design filters don’t usually talk about a 9% leak, though. They count in **decibels**, written dB, which is 20 × log10 of the gain’s size, so without its sign. (The log10 of a number is the power of ten that makes it, so log10 of 0.01 is −2.) Every factor of ten becomes a step of 20: a gain of 10% is −20 dB, 1% is −40 dB and 0.1% is −60 dB. The Gibbs leak comes to about −21 dB.
 
-\[ \text{dB} = 20 \log_{10}(\text{gain}) \]
+\[ \text{dB} = 20 \log_{10}(\text{size of the gain}) \]
 
 [[diagram:decibels]]
 
@@ -205,7 +205,7 @@ So what decides the height, if the length doesn’t? To answer that we need to k
 
 ## Where the coefficients come from
 
-This part is good for one thing: it turns any gain curve you wish for into the (endless) list of coefficients that makes it, so you aren’t stuck with shapes somebody else worked out. The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), covers this method in chapter 7. The rule is short: **each coefficient is the average, over all the tones, of the gain you want times that coefficient’s own wiggle.**
+Here’s what this part gives you: it turns any gain curve you wish for into the (endless) list of coefficients that makes it, so you aren’t stuck with shapes somebody else worked out. The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), covers this method in chapter 7. The rule is short: **each coefficient is the average, over all the tones, of the gain you want times that coefficient’s own wiggle.**
 
 \[ h[m] = \text{average of } \big(\text{gain} \times \cos(m \times \text{turn})\big) \]
 
@@ -319,11 +319,11 @@ Slide one step, so that the last number hangs over the cliff: −0.1, 0.1, 0.5, 
 
 Three numbers count, and they make 0.5, the half gain you found at the cutoff.
 
-Now the real thing. The rectangle’s response has a tall **hump** in the middle and smaller bumps and dips on each side, which are called **side lobes**. The first one on each side is negative, about 22% as deep as the hump is tall, and after that they alternate, shrinking slowly. They come from the rectangle’s sharp edges. A window of the same length whose weights fade smoothly from 1 in the middle to almost nothing at the ends is called a **taper**. Its hump is about twice as wide, and its side lobes are too small to see.
+Now the real thing. The rectangle’s response has a tall **hump** in the middle and smaller bumps and dips on each side, which are called **side lobes**. The first one on each side is negative, about 22% as deep as the hump is tall, and after that they alternate, shrinking slowly. They come from the rectangle’s sharp edges. A window of the same length whose weights fade smoothly from 1 in the middle to almost nothing at the ends is called a **taper**. The one in the figure has a hump about twice as wide, and side lobes too small to see.
 
 [[diagram:rect-response]]
 
-And there’s your 9%. Center the rectangle’s response well clear of the cliff, and nearly all of it counts, so the gain is close to 1. Slide it until the hump just touches the cliff. Past the cliff now lie the first negative lobe and everything after it, and together they’re worth about −9% of the whole area. Leave out a part worth *minus* 9%, and what you keep is 109%.
+That’s also where the 9% comes from. Center the rectangle’s response well clear of the cliff, and nearly all of it counts, so the gain is close to 1. Slide it until the hump just touches the cliff. Past the cliff now lie the first negative lobe and everything after it, and together they’re worth about −9% of the whole area. Leave out a part worth *minus* 9%, and what you keep is 109%.
 
 Length doesn’t help because a longer rectangle’s response is very nearly the same shape, only squeezed, so the part you leave out is still about −9%.
 
@@ -438,19 +438,19 @@ It squashes the little outer coefficients, the ones whose sudden disappearance c
 The even ones stay zero, because zero times anything is zero.
 :::
 
-Is the taper any good? Look at a tone just past the cutoff, 4,300 Hz, with 31 coefficients each way. The plain cut lets 0.6% of it through there, and Hamming lets through 22%. That’s the wider hump at work, turning the cliff into a slope. (4,300 Hz happens to sit right beside one of the plain cut’s silent spots, at 4,306 Hz, so this one tone flatters it.)
+Is the taper any good? Look at a tone just past the cutoff, 4,300 Hz, with both filters 31 long. The plain cut lets 0.6% of it through there, and Hamming lets through 22%. That’s the wider hump at work, turning the cliff into a slope. (4,300 Hz happens to sit right beside one of the plain cut’s silent spots, at 4,306 Hz, so this one tone flatters it.)
 
 The slope has an exact name. The **transition band** runs from where the gain first strays more than 1% from whole to where it drops below 1% and stays there. We’ll go on saying slope, and its width is the width of this band. For Hamming with 31 coefficients it runs from 3,191 to 4,809 Hz, about 1,600 Hz, which is too wide for your job, with its room for 1,200. Make the list 89 long and it narrows to about 540 Hz, from 3,729 to 4,271. The plain cut of 31 doesn’t have one. Its ripple is bigger than 1% all the way down to 0 Hz and all the way up to 8,000, so there’s no place where you could say the slope starts or ends.
 
 [[diagram:transition-band]]
 
 ::: romanesco
-The window’s **shape** sets how tall the ripples are. Its **length and shape together** set how wide the slope is. Ripples too tall? Change the window, because length won’t shrink the tallest one. Slope too wide? Add length, or, if your budget is used up, take a window with a narrower hump, provided you can live with its taller ripples.
+The window’s **shape** sets how tall the ripples are. Its **length and shape together** set how wide the slope is. Ripples too tall? Change the window, because length won’t shrink the tallest one. Slope too wide? Add length, or, if your budget is used up, take a window with a narrower hump. Its cliff is steeper, but its ripples are taller, so that only works for a job that can live with them.
 :::
 
 [[diagram:trade]]
 
-For a fair fight, put the two at the same length, 45, which your chip can run.
+Now compare the two at the same length, 45, which your chip can run.
 
 ::: fold Tone by tone, both at 45 coefficients
 | tone in | plain cut, 45 | Hamming, 45 |
@@ -517,7 +517,7 @@ At 2,000 Hz. The list only knows turns, and its cliff is at a quarter turn per s
 :::
 
 ::: fold A Hamming filter’s slope is twice as wide as you can afford. What do you change?
-The length, to about twice as many coefficients. Switching to a plain cut would narrow the slope too, but it would bring the 9% back.
+The length, to about twice as many coefficients. Switching to a plain cut would make the cliff steeper, but it would bring the 9% back.
 :::
 
 ## Can you spot the bug?

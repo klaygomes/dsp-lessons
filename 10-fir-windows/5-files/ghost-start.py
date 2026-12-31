@@ -64,7 +64,7 @@ def report():
     ghost = max(abs(gain(h, f)) for f in range(4600, 8001, 10))
     print(f"coefficients: {len(h)}")
     print(f"voice band strays by up to {100 * band:.2f}%")
-    print(f"ghost: up to {100 * ghost:.2f}% gets through")
+    print(f"ghost among the voices: up to {100 * ghost:.2f}%")
     done = band <= 0.01 and ghost <= 0.01 and len(h) <= 47
     print("done!" if done else "there's a ghost. not yet")
     save("sweep.wav", sweep(), RATE)
