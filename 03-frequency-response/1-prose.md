@@ -26,7 +26,7 @@ out[n] = (0.15 * x[n]
           + 0.15 * x[n - 2])
 ```
 
-You could predict any call with this, sample for sample. Now read those three numbers again. Where does it say “muffled”? Where does it say what to turn up? Nowhere. We have a perfect description of the route that’s no help at all, so we need to ask it a different question.
+We’ll call that the route’s *click rule*. You could predict any call with it, sample for sample. Now read those three numbers again. Where does it say “muffled”? Where does it say what to turn up? Nowhere. We have a perfect description of the route that’s no help at all, so we need to ask it a different question.
 
 ::: fold The click rule, sliding along a signal
 [[diagram:convolution]]
@@ -82,7 +82,7 @@ A 3,000 Hz tone starts with its dot at the right. Where is the dot two samples l
 + Straight down, reading 0: Yes: 135° per sample, twice, makes 270°.
 - Back at the right, reading +1: That’s 4,000 Hz, two half turns. 3,000 Hz turns less than that.
 ---
-Now take the crank and turn it yourself. Every step is one sample, and the line of code beside it is all it takes to make a tone.
+Now take the crank and turn it yourself. Every step is one sample, and the three lines of code under it are all it takes to make a tone.
 :::
 
 [[crank-lab]]
@@ -132,7 +132,7 @@ Here’s the east route’s, at a few tones:
 | 3,000 Hz | 0.488 | 135° |
 | 4,000 Hz | 0.400 | 180° |
 
-(At 4,000 Hz, 180° behind and 180° ahead are the same spot. We count it as behind, like the rest, since nothing comes out of the route before the click that caused it.)
+(At 4,000 Hz, 180° behind and 180° ahead are the same spot. We say behind, because this route runs one sample late at every tone, and one sample is 180° here.)
 
 [[diagram:response]]
 
@@ -205,7 +205,7 @@ So the answer to your manager is no. One knob treats every tone alike, and the t
 
 What you want is a knob for every tone. That’s a lot of knobs, so you’ll settle for one per **band**: a stretch of neighboring tones looked after by one knob, named by the tone at its middle. Your new boost box sits after the route and has seven knobs, at 500, 1,000, 1,500, 2,000, 2,500, 3,000 and 3,400 Hz.
 
-Each knob sets the boost right at its middle tone, and between two middles the box slides evenly from one knob’s value to the next. (Past the first and last, the end knob’s value simply holds.) Inside, it’s only another click rule, a long one: 65 weights worked out from your seven knobs.
+Each knob sets the boost at its middle tone (very nearly, unless its neighbors are turned to something wildly different), and between two middles the box slides evenly from one knob’s value to the next. (Past the first and last, the end knob’s value simply holds.) Inside, it’s only another click rule, a long one: 65 weights worked out from your seven knobs.
 
 There’s a catch, and it’s a good one. The *west* route, opened last month, has started sending the very same tickets, and its smoothing circuit is one that nobody documented. That’s the one you’re fixing first. Its click is hidden from you, and the east route’s numbers are no use there. You’ll have to measure it.
 
@@ -238,7 +238,7 @@ Hang on. The east route’s top band needs × 2.31, more than the × 2 that your
 
 Yours isn’t perfect. There are seven knobs and a tolerance, so here and there a tone may come out a few percent bigger than it went in. A real boost box also needs a little time of its own: the one in the lab looks at 65 samples and answers 32 samples late, about four thousandths of a second. Building one well is a craft for later on. A few percent is what headroom is for. Doubling everything doesn’t fit in it.
 
-And there’s one honest cost. The boost puts back *everything* at those tones, crackle and hiss included. Your crackling exchange has retired, so you’re fine. On a noisy cable you’d be trading crisp consonants for crisp noise.
+And there’s one honest cost. The boost makes *everything* at those tones bigger, crackle and hiss included. Your crackling exchange has retired, so you’re fine. On a noisy cable you’d be trading crisp consonants for crisp noise.
 
 ## You had the answer all along
 
@@ -261,11 +261,11 @@ So how long is the sum? No ruler needed. Split every arrow into two moves: how f
 | 0.15 at 90° | 0.000 | 0.150 |
 | the sum | 0.645 | 0.645 |
 
-Add up each column, and Pythagoras does the rest: the length is √(0.645² + 0.645²) = 0.912. That’s the gain at 1,000 Hz. The end point is as far down as it is right, so it sits 45° clockwise: that’s the phase. (When the two differ, `atan2(down, right)` in Python gives you the angle, clockwise.)
+Add up each column, and Pythagoras does the rest: the length is √(0.645² + 0.645²) = 0.912. That’s the gain at 1,000 Hz. The end point is as far down as it is right, so it sits 45° clockwise: that’s the phase. (When the two differ, in Python, `degrees(atan2(down, right))` gives you the angle, clockwise. Both live in `math`, and `atan2` alone answers in another unit.)
 
 Past a quarter turn, the cosine or the sine turns negative all by itself, and that means left or up. And a weight below zero flips its arrow right around, so both of its moves change sign. Had the last weight been −0.15, that arrow would point up, and the sum would go only 0.495 − 0.150 = 0.345 down.
 
-And every number you needed came from the click. So **one click gives you the gain and phase of every tone**, with no test tones at all (as long as the click’s answer dies out, as this one does).
+And every number you needed came from the click. So **one click gives you the gain and phase of every tone**, with no test tones at all (as long as the click’s answer comes to an end, as this one does).
 
 For the east route you hardly even need to draw them. The two small arrows sit at the same angle on either side of the big one: one a turn ahead of it, one a turn behind. Their sideways parts cancel. What’s left points along the big arrow, and each gives 0.15 × cos of the turn. So for every tone,
 
@@ -306,7 +306,7 @@ Here are the three arrows at five tones. Watch the chain curl up as the tone ris
 The shortcut needs a click that reads the same forwards and backwards, as this one does. The arrows work for any click.
 
 ::: cauliflower
-You already have the recipe: split, add, Pythagoras. The next line proves that it works for any click that dies out, and it can wait for a day when a cosine sounds like fun.
+You already have the recipe: split, add, Pythagoras. The next line proves that it works for any click whose answer comes to an end, and it can wait for a day when a cosine sounds like fun.
 :::
 
 ::: fold The full recipe, for any short impulse response, in six steps
@@ -437,12 +437,12 @@ Compare sizes, never two samples at the same n. The output is usually late.
 
 **The file.** Compare yours with the finished one. It sends each band’s tone, measures the size that comes back, and sets the knob to 1 ÷ that.
 
-**The other box.** A weight of 1 goes 1 to the right. The weight of −1 is an arrow at 45° clockwise, turned right around: 0.707 *left* and 0.707 *up*. The sum goes 1 − 0.707 = 0.293 right and 0.707 up. Its length is √(0.293² + 0.707²) = 0.77, as lesson 1 said, and `atan2(-0.707, 0.293)` is −67.5°: minus clockwise, so *counter*-clockwise. The output’s dot is ahead.
+**The other box.** A weight of 1 goes 1 to the right. The weight of −1 is an arrow at 45° clockwise, turned right around: 0.707 *left* and 0.707 *up*. The sum goes 1 − 0.707 = 0.293 right and 0.707 up. Its length is √(0.293² + 0.707²) = 0.77, as lesson 1 said, and `degrees(atan2(-0.707, 0.293))` is −67.5: minus clockwise, so *counter*-clockwise. The output’s dot is ahead.
 :::
 
 ## Next on the line
 
-Both routes sound crisp. The baker gets sixty when somebody orders sixty.
+You set the east route’s knobs from your table as well, and now both routes sound crisp. The baker gets sixty when somebody orders sixty.
 
 Then a hearing clinic, which runs check-ups over your line, files a ticket. They play a pure test whistle at 5,000 Hz, and their patients report a clear, steady tone at 3,000 Hz. Not a fuzzy 5,000, not a faint 5,000. A clean, wrong 3,000.
 

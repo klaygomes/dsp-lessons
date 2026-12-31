@@ -184,7 +184,7 @@
         const v = state.volume, set = `×${v.toFixed(1)}`, moves = v > 1 ? 'lifts' : 'lowers';
         const alone = t.map(x => Math.round(x / v * 100));
         const off = alone.findIndex(x => x < 95 || x > 105);
-        const start = `Start with the volume knob: at ${set} it ${moves} every band by the same factor, so 500 Hz reads ${r[0]}% and 3,400 Hz ${r[6]}%.`;
+        const start = `Start with the volume knob: at ${set} it ${moves} every band by the same factor. Right now 500 Hz reads ${r[0]}% and 3,400 Hz ${r[6]}%.`;
         if (off < 0) return `${start} Your boosts are on target by themselves. Set the volume back to ×1.0.`;
         if (allSame) return `${start} It changes the loudness, not the recipe: 3,400 Hz is still only ${pct(1 / ratio)} as strong as 500 Hz. Set it back to ×1.0 and use the band knobs.`;
         return `${start} Your boosts need work too: without the volume knob, ${hz(BANDS[off])} Hz would be at ${alone[off]}%. Set it back to ×1.0, then check again.`;
@@ -447,6 +447,10 @@
     $('back').addEventListener('click', () => go(state.n - 1));
     const canvas = $('stage');
     const angle = e => { const r = canvas.getBoundingClientRect(); return Math.atan2(geo.cy - (e.clientY - r.top), e.clientX - r.left - geo.cx) * 180 / Math.PI; };
+    canvas.addEventListener('touchstart', e => {
+      const r = canvas.getBoundingClientRect(), t = e.touches[0];
+      if (Math.hypot(t.clientX - r.left - geo.cx, t.clientY - r.top - geo.cy) <= geo.R + 28) e.preventDefault();
+    }, { passive: false });
     canvas.addEventListener('pointerdown', e => {
       const r = canvas.getBoundingClientRect();
       if (Math.hypot(e.clientX - r.left - geo.cx, e.clientY - r.top - geo.cy) > geo.R + 28) return;

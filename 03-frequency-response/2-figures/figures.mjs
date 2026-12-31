@@ -206,7 +206,7 @@ export default k => {
         text(ox + s * 0.32, oy - 34, 'tip to tail', { cls: 'k-tick' }))),
       step(3, 'one sample later: everything has turned 45 degrees',
         g({ cls: 'k-faint' }, next.dots.map(d => circle(...d, 10, { cls: 'k-halo' })), vec(slug, ...next.pts[0], ...next.pts[3], true)),
-        g({}, path(arcD(ox, oy, s * 0.912 + 20, -39, -5), { cls: 'k-arc-accent' }), path(arcD(cx, cy, R + 14, 14, 40), { cls: 'k-arc-accent' }),
+        g({}, path(arcD(ox, oy, s * 0.912 + 20, -24, -5), { cls: 'k-arc-accent' }), path(arcD(cx, cy, R + 14, 14, 40), { cls: 'k-arc-accent' }),
           text(ph ? 180 : 360, L.H - 30, ph ? 'faint: one sample later' : 'Faint: one sample later. Every copy and the sum have turned the same 45°.', { cls: 'k-note' }),
           text(ph ? 180 : 360, L.H - 8, 'same speed, same tone', { cls: 'k-note' }))),
     ];
@@ -222,7 +222,7 @@ export default k => {
     return [
       rect(P.X(300), P.Y(1), P.X(1000) - P.X(300), P.Y(0) - P.Y(1), { cls: 'k-region' }),
       rect(P.X(2000), P.Y(1), P.X(3400) - P.X(2000), P.Y(0) - P.Y(1), { cls: 'k-accent-band' }),
-      text(P.X(650), P.y1 - 12, ph ? 'vowels' : 'vowel swell', { cls: 'k-label' }),
+      text(P.X(650), P.y1 - 12, ph ? 'vowels' : 'body of a vowel', { cls: 'k-label' }),
       text(P.X(2700), P.y1 - 12, ph ? 'consonants' : 'consonant edges', { cls: 'k-label', style: 'fill:var(--accent-ink)' }),
       line(P.X(300), yb, P.X(3400), yb, { cls: 'k-line' }), line(P.X(300), yb - 5, P.X(300), yb + 5, { cls: 'k-line' }), line(P.X(3400), yb - 5, P.X(3400), yb + 5, { cls: 'k-line' }),
       text(P.X(1850), yb - 8, ph ? 'phone band, 300 to 3,400 Hz' : 'the phone band: 300 to 3,400 Hz', { cls: 'k-tick' }),

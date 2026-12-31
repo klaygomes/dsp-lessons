@@ -30,6 +30,9 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 - Too much locked. Lock only what gives an answer away, never the recap, and read the page once without answering anything: does every sentence still point at something visible?
 - The text right after an unanswered guess giving its answer. End the held part with `::: /guess` after the last sentence that does.
 - A wrong option whose label holds the reason, so that the reply starts in the middle of a thought. Short labels, whole sentences as replies.
+- Code a reader will try that answers in another unit or format than the text says (`atan2` in radians). Run every snippet, even the ones in a sentence.
+- A name used as if it were known ("the click rule"). Say it once: "we'll call this...".
+- A thread of the story left hanging: every route, caller or ticket that gets opened gets closed.
 - A lab that says "right" after checking only a part of what makes it right.
 - Moving the focus in a lab so that its instructions scroll off the screen.
 

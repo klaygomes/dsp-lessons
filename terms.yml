@@ -194,6 +194,7 @@ convolution:
   tip: "The output of the system is the convolution of the input with its impulse response."
 tone as a wheel:
   also: [wheel, wheels]
+  not: ["car wheel", "its wheel now"]
   kind: idea
   lesson: 3
   tip: "A dot turning counter-clockwise, 360° × tone ÷ 8,000 per sample. Its left-right position is the sample."
@@ -299,7 +300,7 @@ stores:
 the limit:
   kind: idea
   lesson: 4
-  tip: "Half the sampling rate, here 4,000 Hz. Tones safely below it are stored truthfully. The limit itself is a knife edge."
+  tip: "Half the sampling rate, so 4,000 Hz at your line’s 8,000 samples per second. Tones safely below it are stored truthfully. The limit itself is a knife edge."
 alias:
   also: [aliases]
   kind: idea
@@ -332,7 +333,7 @@ cutoff:
   kind: symbol
   lesson: 4
   only: ["4"]
-  tip: "The samples of the tone: the dot turns ω from each sample to the next, and ω is the pitch’s share of 8,000, in full turns."
+  tip: "The samples of the tone: the dot turns ω from each sample to the next, and ω is that turn: the pitch divided by 8,000 is the number of full turns, times 2π."
 "formula 54":
   tex: x[n] = A\cos\Big(2\pi \frac{r}{8000}\, n + \theta\Big).
   kind: symbol
