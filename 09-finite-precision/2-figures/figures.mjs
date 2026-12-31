@@ -73,7 +73,7 @@ export default k => {
       line(P.x0, P.Y(1), P.x1, P.Y(1), { cls: 'k-grid' }),
       k.curve(P, f => gain(LB, LA, f), { n: 600 }),
       WHINES.map(tri),
-      text(P.X(2000), P.y0 - 28, ph ? 'the three whine pitches' : 'the whine hops between three pitches', { cls: 'k-label' }),
+      text(P.X(2000), P.y0 - 28, ph ? 'the three whine pitches' : 'the whine moves between three pitches', { cls: 'k-label' }),
       ph ? '' : text(P.X(1600), P.Y(1) + 22, 'the voice passes: 99.6% at 1,500 Hz', { cls: 'k-tick' }),
     ];
   };
@@ -186,7 +186,7 @@ export default k => {
       path(arcPath(P, 1, 1680, 2320), { cls: 'k-wheel' }),
       text(P.X(0.255), P.Y(0.955), 'unit circle', { anchor: 'end', cls: 'k-tick' }),
       step(1, 'the laptop poles at radius 0.98, at 1,900, 2,000 and 2,100 Hz',
-        g({}, lap.map(([x, y]) => laptopPole(x, y)), toneLab, ph ? text(P.X(-0.25), P.Y(0.885), 'laptop poles: 0.98', { anchor: 'start', cls: 'k-num' }) : text(lap[2][0] - 14, lap[2][1] + 4, 'radius 0.98', { anchor: 'end', cls: 'k-num' }))),
+        g({}, lap.map(([x, y]) => laptopPole(x, y)), toneLab, ph ? text(P.X(-0.25), P.Y(0.885), 'laptop poles: 0.98', { anchor: 'start', cls: 'k-num' }) : text(lap[2][0] - 14, lap[2][1] - 9, 'radius 0.98', { anchor: 'end', cls: 'k-num' }))),
       step(2, 'on the chip the outer pairs slide out past the circle and the middle pair slides in',
         chip.map(([x, y], i) => g({ anim: { k: 'move', dx: lap[i][0] - x, dy: lap[i][1] - y, d: 1, len: 2 } }, chipPole(x, y, i !== 1)))),
       step(3, 'where they land: 1.0567 at 1,817 and 2,183 Hz, 0.8378 at 2,000 Hz',
@@ -265,13 +265,13 @@ export default k => {
       [p19, p20, p21].map(p => laptopPole(...unit(P, ...p))),
       draw(c19, true, 1), draw(c21, false, -1), draw(c20, true, 1),
       text(P.X(end19[0]) + 8, P.Y(end19[1]) - 26, ph ? '1,900 Hz pole:' : 'the 1,900 Hz pole:', { anchor: 'start', cls: 'k-tick' }),
-      text(P.X(end19[0]) + 8, P.Y(end19[1]) - 10, 'total 0.32, out', { anchor: 'start', cls: 'k-num-accent' }),
+      text(P.X(end19[0]) + 8, P.Y(end19[1]) - 10, 'estimate: 0.32 out', { anchor: 'start', cls: 'k-num-accent' }),
       text(P.X(c21[2][1][0]) - 8, P.Y(c21[2][1][1]) - 26, ph ? '2,100 Hz:' : 'the 2,100 Hz pole:', { anchor: 'end', cls: 'k-tick' }),
-      text(P.X(c21[2][1][0]) - 8, P.Y(c21[2][1][1]) - 10, 'total 0.32, out', { anchor: 'end', cls: 'k-num-accent' }),
+      text(P.X(c21[2][1][0]) - 8, P.Y(c21[2][1][1]) - 10, 'estimate: 0.32 out', { anchor: 'end', cls: 'k-num-accent' }),
       text(P.X(end20[0]) + 12, P.Y(end20[1]) - 12, ph ? '2,000 Hz pole:' : 'the 2,000 Hz pole:', { anchor: 'start', cls: 'k-tick' }),
-      text(P.X(end20[0]) + 12, P.Y(end20[1]) + 4, 'total 0.65, in', { anchor: 'start', cls: 'k-num-accent' }),
-      ph ? g({}, keyRow(28, L.H - 54, [[keyLaptop, 'pole on the laptop']]), text(18, L.H - 22, 'each arrow: one rounded coefficient’s push', { anchor: 'start', cls: 'k-label' }))
-        : g({}, keyRow(14, L.H - 40, [[keyLaptop, 'pole on the laptop']]), text(14, L.H - 14, 'each arrow: the push from one rounded coefficient, in the order 2.8576, 2.7444, 0.8858', { anchor: 'start', cls: 'k-label' })),
+      text(P.X(end20[0]) + 12, P.Y(end20[1]) + 4, 'estimate: 0.65 in', { anchor: 'start', cls: 'k-num-accent' }),
+      ph ? g({}, keyRow(28, L.H - 54, [[keyLaptop, 'pole on the laptop']]), text(18, L.H - 22, 'arrows: the rule’s estimate, not the real move', { anchor: 'start', cls: 'k-label' }))
+        : g({}, keyRow(14, L.H - 40, [[keyLaptop, 'pole on the laptop']]), text(14, L.H - 14, 'arrows: the rule’s estimate for each rounded coefficient, in the order 2.8576, 2.7444, 0.8858', { anchor: 'start', cls: 'k-label' })),
     ];
   };
 
@@ -308,7 +308,7 @@ export default k => {
     return g({}, items.map(([cls, s], i) => {
       const lx = stacked ? x : x + i * 220, ly = stacked ? y + i * 22 : y;
       return g({}, line(lx, ly - 4, lx + 26, ly - 4, { cls: `${cls} k-legend-line` }), text(lx + 34, ly, s, { anchor: 'start', cls: 'k-label' }));
-    }), text(stacked ? x : x, y + (stacked ? 70 : 26), 'the slide is ε ÷ the steepness of the tangent', { anchor: 'start', cls: 'k-label' }));
+    }), text(stacked ? x : x, y + (stacked ? 70 : 26), 'the slide is about ε ÷ the steepness', { anchor: 'start', cls: 'k-label' }));
   };
 
   const crowd = L => {
@@ -390,7 +390,7 @@ export default k => {
       line(O.x0, O.Y(0), O.x1, O.Y(0), { cls: 'k-axis' }),
       k.stems(O, shown, { dot: 1.8, cls: 'k-stem' }),
       text(O.x0, O.y0 - 26, ph ? 'out: the click, then a ring that dies' : 'out: the click,', { anchor: 'start', cls: 'k-tick' }),
-      ph ? '' : text(O.x0, O.y0 - 10, 'then a ring that dies', { anchor: 'start', cls: 'k-tick' }),
+      ph ? '' : text(O.x0, O.y0 - 10, 'then a dying ring', { anchor: 'start', cls: 'k-tick' }),
       text(O.x0, O.y1 + 18, ph ? 'ring drawn 20 times taller; 1% by 24 ms' : 'ring drawn ×20', { anchor: 'start', cls: 'k-tick' }));
     const top = ph ? [40, 40, 280, 120] : [180, 40, 300, 120];
     const mixed = g({},
@@ -402,16 +402,13 @@ export default k => {
       text(top[0] + 14, top[1] + 102, 'outside, the hum', { anchor: 'start', cls: 'k-tick' }),
       mini(top[0] + top[2] - 56, top[1] + top[3] / 2, 40, CHIP_POLES, [2000], 'k-stem-accent'),
       cross(top[0] + top[2] - 8, top[1] + 10));
-    const pulse = g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 2, len: 2.2 } },
-      g({ anim: ph ? { k: 'move', dy: -(wire[7][1] - wire[0][1]), d: 2, len: 2.2 } : { k: 'move', dx: -(wire[7][0] - wire[0][0]), d: 2, len: 2.2 } }, circle(...wire[7], 6, { cls: 'k-dot' })));
     return [
       step(1, 'the multiplied-out rule: six crowded poles, two pairs outside on the chip', mixed),
       step(2, 'the cascade: three sections in a row, each with one pole pair at 0.9763 and one zero pair on the circle',
         g({ anim: { k: 'in', d: 1, len: 0.8 } }, boxes.map((b, i) => secBox(b, secs[i])), wires,
           text(...(ph ? [180, 254] : [20, 278]), 'a click', { anchor: ph ? 'middle' : 'start', cls: 'k-tick' }),
           ph ? text(L.W / 2, 290, '', {}) : '')),
-      step(3, 'a click travels through the three sections', pulse),
-      step(4, 'it leaves as the click and a faint ring that dies', g({ anim: { k: 'in', d: 4.2, len: 0.8 } }, out)),
+      step(3, 'a click leaves the three sections as the click and a faint ring that dies', g({ anim: { k: 'in', d: 2, len: 0.8 } }, out)),
     ];
   };
 
@@ -442,7 +439,7 @@ export default k => {
     ];
   };
 
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, eyebrow: 'Lesson 9 · finite precision', body: (kk, L) => body(L) });
+  const fig = (name, size, title, desc, caption, body, notes) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, ...(notes && { notes }), steps: notes ? notes.length : 0, eyebrow: 'Lesson 9 · finite precision', body: (kk, L) => body(L) });
 
   return [
     fig('three-notches', [300, 300], 'Three notches, one per whine',
@@ -450,34 +447,34 @@ export default k => {
       'The laptop design: one narrow dip on each whine pitch, and everything else passes untouched.', threeNotches),
     fig('hum', [400, 450], 'One click, laptop against chip',
       'After one click of size 0.1, the laptop’s output, drawn ten times taller, rings faintly and dies; the chip’s output grows 15.8 times every 50 samples, first hits the limit at sample 76 (9.5 ms), then swings between +1 and −1.',
-      'The same rule after one click. On the laptop the ring dies; on the chip it grows ×15.8 every 50 samples, then clips on both sides.', hum, 3),
+      'The same rule after one click. On the laptop the ring dies; on the chip it grows ×15.8 every 50 samples, then clips on both sides.', hum, ['On the laptop, the click passes and leaves a faint ring that fades.', 'On the chip, the ring grows until it hits the top and the bottom.', 'It grows 15.8 times every 50 samples, and after clipping it never dies.']),
     fig('coefficients', [300, 290], 'A filter is its coefficients',
       'Lesson 6’s notch as a flow: x[n] and x[n − 2] each multiplied by 0.905, y[n − 2] multiplied by −0.81, all added into y[n]. The three multipliers are the coefficients.',
       'Lesson 6’s notch, one wire per sample. The three numbers in the circles are its coefficients: change a number, change the filter.', coefficients),
     fig('chip-steps', [620, 640], 'The chip snaps every coefficient to a tick',
       '0.81 between ticks 103 and 104 of step 1/128 snaps to 104, which is 0.8125, an error of +0.0025; 2.8576 between ticks of step 1/32 snaps to 91, which is 2.84375, an error of −0.0138. Steps of 1/128, 1/64 and 1/32 reach 0.99, 1.98 and 3.97.',
-      'Each coefficient is stored as the nearest whole number of steps. One step serves the whole rule, so the biggest coefficient decides how coarse every tick is.', chipSteps, 4),
+      'Each coefficient is stored as the nearest whole number of steps. One step serves the whole rule, so the biggest coefficient decides how coarse every tick is.', chipSteps, ['Lesson 6’s 0.81 falls between two marks of the 1/128 ruler.', 'It snaps to mark 104, which is 0.8125.', 'The rule’s 2.8576 falls between two marks of the coarser 1/32 ruler.', 'It snaps to mark 91, which is 2.84375.']),
     fig('pole-drift', [450, 500], 'Rounding moves the crowded poles',
       'The top of the unit circle, 1,700 to 2,300 Hz. The laptop poles at radius 0.98 at 1,900, 2,000 and 2,100 Hz move on the chip to 1.0567 at 1,817 and 2,183 Hz, outside the circle, and to 0.8378 at 2,000 Hz, inside. Lesson 6’s notch at the same zoom moves from 0.9 to 0.9014.',
-      'Zoomed on the top of the unit circle. The outer pole pairs cross the rim; lesson 6’s notch, at the same zoom, barely moves.', poleDrift, 4),
+      'Zoomed on the top of the unit circle. The outer pole pairs cross the rim; lesson 6’s notch, at the same zoom, barely moves.', poleDrift, ['On the laptop, all three poles sit at radius 0.98.', 'On the chip, the middle pole slides in and the outer two slide out past the circle.', 'The outer ones land at 1.0567, where echoes grow.', 'Lesson 6’s lone notch moved too, but you can’t see it.']),
     fig('pile-up', [580, 680], 'Multiplying piles the numbers up',
       'Three tidy feedback sides, each tied to its own pole pair, multiply into one rule: the z to the minus 2 number grows from 0.9604 to 1.8972 to 2.8576, past the 1.98 that step 1/64 reaches, and no number belongs to one pole any more.',
-      'Multiply the notches one at a time: the numbers grow like the 1, 3, 3, 1 of (1 + x)³, and none of them is tied to one pole any more.', pileUp, 4),
+      'Multiply the notches one at a time: the numbers grow like the 1, 3, 3, 1 of (1 + x)³, and none of them is tied to one pole any more.', pileUp, ['Three feedback sides, each tied to its own pole pair.', 'Multiply the first and the last: the z⁻² number is now 1.8972.', 'Multiply in the middle one: 2.8576, too big for a step of 1/64.', 'And no number belongs to any one pole now.']),
     fig('push', [450, 470], 'Each rounding error pushes each pole',
       'The top of the unit circle with the laptop poles at 0.98. The 1,900 Hz pole gets pushes of 0.143, 0.061 and 0.122 end to end, outward, total 0.32; the 2,000 Hz pole gets 0.286, 0.121 and 0.244, inward, total 0.65; the 2,100 Hz pole gets the same pushes as the 1,900 Hz one, flipped left for right, total 0.32, outward.',
-      'Each rounding error pushes each pole, and the pushes add like arrows: the middle pole is pushed in, its neighbors out.', push),
+      'The rule’s estimate: each rounding error pushes each pole, and the pushes add like arrows. In for the middle pole, out for its neighbors. The real moves are smaller.', push),
     fig('tangent', [370, 640], 'A flat curve slides its crossing far',
-      'Two curves crossing zero, each lifted by the same small error ε: the steep one’s crossing slides 0.17, the flat one’s slides 0.84. The slide is ε divided by the steepness of the tangent.',
-      'Lift a curve by ε and its crossing slides by ε ÷ steepness. Steep: a short slide. Flat: a long one.', tangent),
+      'Two curves crossing zero, each lifted by the same small error ε: the steep one’s crossing slides 0.17, the flat one’s slides 0.84. The slide is about ε divided by the steepness of the tangent.',
+      'Lift a curve by ε and its crossing slides by about ε ÷ steepness: 0.16 when steep, 0.70 when flat. The curves bend, so they really slide 0.17 and 0.84.', tangent),
     fig('crowd', [400, 760], 'Crowded poles have a big multiplier',
       'Six laptop poles at 0.98. From the 2,000 Hz pole, two short arrows of 0.077 come in from its neighbors and three of about 1.96 from the mirrors: product 0.045, multiplier 22. A lone pair has one arrow of 1.96: multiplier 0.5.',
-      'The steepness at a pole is the product of the arrows from the other poles to it. Two short arrows make it tiny, and the multiplier huge.', crowd),
+      'Multiply the lengths of the arrows from the other poles. Two short ones make the product tiny, and the multiplier huge.', crowd),
     fig('section', [400, 570], 'In a section, every number means something',
       'The 1,900 Hz section’s program, output[n] = 0.9802 × (input[n] − 0.1569 × input[n − 1] + input[n − 2]) + 0.1538 × output[n − 1] − 0.9604 × output[n − 2], with each number tied to what it sets: the volume, the zero angle, the zeros on the circle, the pole angle, the pole radius squared.',
       'The 1,900 Hz section. Every number is something you can see: the volume, the zeros’ angle and place on the circle, the poles’ angle and radius.', section),
     fig('cascade', [380, 790], 'A cascade keeps each pair alone',
       'The multiplied-out rule with its six crowded poles, crossed out, above a cascade of three sections at 1,900, 2,000 and 2,100 Hz, each with one pole pair at 0.9763 and one zero pair on the circle; a click passes through all three and leaves with a faint ring that dies.',
-      'The same filter, built as three second-order sections in a row. Each pole pair is rounded on its own and lands at 0.9763.', cascade, 4),
+      'The same filter, built as three second-order sections in a row. Each pole pair is rounded on its own and lands at 0.9763.', cascade, ['One big rule: six crowded poles, and two pairs outside on the chip.', 'Three small rules in a row, each with one pole pair inside the circle.', 'A click comes out with a faint ring that dies.']),
     fig('bits', [340, 380], 'More bits: the multiplied-out rule',
       'Largest pole radius of the multiplied-out rule against bits per coefficient: 1.0567 at 8 bits, exactly 1 from 9 to 12 bits with the pole sitting on a zero, about 0.98 from 13 bits up (0.985 at 14). The cascade at 8 bits sits at 0.9763.',
       'The multiplied-out rule needs 13 bits to stay safely inside the circle. The cascade is already at 0.9763 with 8.', bits),

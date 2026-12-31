@@ -8,7 +8,9 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 4. Figures: replace every animation with `notes`, one short sentence per step. For guesses in the text, use `::: guess` (`_kit/README.md`). The first step of a figure must already show something, and the last must read as a still. Nothing moves by itself.
 5. Labs keep their behavior and get the new voice. A control that stands for a value in a program changes a line of code (`Kit.code`). One new small lab is welcome where the reader can discover something by hand.
 6. `3-page/shell.html` and `build.py` follow lesson 1. The footer stays empty, because the build adds it. Lock with `working` whatever gives away a lab's or a bet's answer, but never lock the only definition of a term.
-7. `5-files/NAME-start.py` and `NAME-finished.py`, standard library only.
+7. `5-files/NAME-start.py` and `NAME-finished.py`, standard library only. The page runs the starting file, so it finishes within a few seconds and writes at most three `.wav` files.
+8. Formulas a reader has to understand get `::: formula` (`_kit/README.md`), two or three per lesson: from the inside out, one piece and one plain sentence at a time, beside short Python that prints a number the text already uses. Not for proof steps. Lesson 2 shows how. Such a formula needs no tip in `terms.yml`. Part names are lower case.
+9. Every `python` block on the page can be run by the reader. Run them all.
 
 ## What readers of lesson 1 stumbled over
 

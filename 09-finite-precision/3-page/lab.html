@@ -39,6 +39,7 @@
     <label data-for="step">The chip's step: <output data-k="step-out">1/128</output></label>
     <input data-k="step" type="range" min="0" max="6" step="1" value="0" disabled aria-valuetext="1/128">
   </div>
+  <pre data-k="code" hidden></pre>
   <div class="row" data-k="form" role="group" aria-label="How the rule is stored" hidden>
     <button type="button" data-form="multi" aria-pressed="true">Multiplied-out rule</button>
     <button type="button" data-form="cascade" aria-pressed="false">Cascade of sections</button>
@@ -54,6 +55,6 @@
     <button type="button" data-k="reset">Reset</button>
   </div>
   <p class="k-now" data-k="now" aria-live="polite">Not playing.</p>
-  <p class="jump" data-k="jump"><a href="#your-turn">Ready for the real bug? Jump to the challenge.</a></p>
+  <p class="jump" data-k="jump"><a href="#put-the-cascade-on-the-chip">Ready for the real bug? Jump to the challenge.</a></p>
 </template>
 <div class="lab" id="lab"></div>

@@ -101,9 +101,9 @@
   const runCascade = (cas, x, clip) => cas.chips.filter(Boolean).reduce((y, c) => run(c.b, c.a, y, clip), x.map(v => v * cas.k.v));
 
   const CASES = [
-    { whines: [1729.7, 1830.1, 1930.6], text: 'The coast exchange runs its clock chip hot, so its whine hops between three pitches of its own. Find them on the chart of the call’s tones. Its team multiplied three notches with poles at 0.98 into one rule, just as yours did, and loaded it onto the 8-bit chip.' },
-    { whines: [2039.5, 2139.8, 2239.9], text: 'The valley exchange: another clock chip, another three whine pitches to find on the chart. Same story: three notches multiplied into one rule, loaded onto the 8-bit chip.' },
-    { whines: [2250.6, 2352.3, 2457.7], text: 'The harbour exchange whines higher. Find its three pitches on the chart; its multiplied-out rule hums too.' },
+    { whines: [1729.7, 1830.1, 1930.6], text: 'The coast exchange runs its clock chip hot, so its whine moves between three pitches of its own. Find them on the chart of the call’s tones. Their team did the same as yours: they multiplied three notches with poles at 0.98 into one rule and loaded it onto the 8-bit chip.' },
+    { whines: [2039.5, 2139.8, 2239.9], text: 'The valley exchange has the same problem with a different clock chip. Find its three whine pitches on the chart. It runs the same kind of multiplied-out rule on the same chip.' },
+    { whines: [2250.6, 2352.3, 2457.7], text: 'The harbor exchange whines higher. Find its three pitches on the chart. Its multiplied-out rule hums too.' },
     { whines: [1667.7, 1770.3, 1870.2], text: 'The hill exchange whines low, close to the voice at 1,500 Hz. Find its three pitches on the chart. This one needs care.' },
   ];
   const ORDINAL = ['lowest', 'middle', 'highest'];
@@ -254,6 +254,7 @@
     const defaults = () => [0, 1, 2].map(() => ({ f: null, r: 0.85, text: '' }));
     if (act2) st.secs = defaults();
 
+    const code1 = act2 ? null : K.code($('code'), 'b = {bw}/{den}   # {b}\na = {aw}/{den}   # {a}\ny[n] = b * (x[n] + x[n-2])\n       - a * y[n-2]');
     const stage = K.stage($('stage'), s => stageDraw(s, view()), { height: w => stageHeight(act2, w) });
     const spec = { spanIx: 0, centre: 2000 };
     const specView = () => {
@@ -316,17 +317,17 @@
       const d = a.den, n = a.n;
       const head = `0.905 × ${d} = ${fmt(0.905 * d, 2)}, stored as ${n.b.w} (${fmt(n.b.v, 4)}); 0.81 × ${d} = ${fmt(0.81 * d, 2)}, stored as ${n.a.w} (${fmt(n.a.v, 4)}).`;
       const g0 = a.g(0);
-      if (d === 128) return `${head} Worked example 1: the poles move from 0.9 to ${fmt(a.r, 4)}, and 0 Hz stays at ${pct1(g0)}. Now make the step coarser.`;
-      if (d >= 32) return `${head} The same stored 0.8125 as at 1/128: the poles sit at ${fmt(a.r, 4)}, out by 0.0014, and 0 Hz stays at ${pct1(g0)}. A lone pair barely notices.`;
+      if (d === 128) return `${head} The poles move from 0.9 to ${fmt(a.r, 4)}, and 0 Hz stays at ${pct1(g0)}. That’s hardly any change. Now make the step coarser.`;
+      if (d >= 32) return `${head} Still the same 0.8125 as at 1/128: poles at ${fmt(a.r, 4)}, out by 0.0014, and 0 Hz at ${pct1(g0)}. A pole pair on its own hardly notices.`;
       if (d === 16) return `${head} The 0.905 rounds down to 0.875, so 0 Hz drops to ${pct1(g0)}, but 0.81 still lands on 0.8125: the poles stay at ${fmt(a.r, 4)}.`;
       if (d === 8 || d === 4) return `${head} Now 0.81 rounds down to 0.75, so the poles move in, to ${fmt(a.r, 3)}. Inside means stable: the notch just gets wider, and 1,900 Hz drops to ${pct(a.g(1900))}. ${d === 4 ? `The 0.905 rounds up to 1, so 0 Hz is at ${pct1(g0)}.` : ''}`;
-      return `${head} 0.81 rounds up to 1: the poles land exactly on the circle at 2,000 Hz, on top of the zeros. It never goes past the rim, but on the rim is no notch at all: zero and pole cancel, and the filter passes every tone at 100%, the whine included. One speck of rounding noise in the loop would ring there forever.`;
+      return `${head} 0.81 rounds up to 1: the poles land exactly on the circle at 2,000 Hz, on top of the zeros. It never goes past the rim, but on the rim is no notch at all: zero and pole cancel, and the filter passes every tone at 100%, the whine included. The loop inside the program now has its poles on the circle, so it isn’t stable: rounding noise that gets in there never drains away.`;
     }
 
     function act2Feedback(cz) {
       const whines = CASES[st.caseIx].whines;
       const bad = st.secs.map((s, i) => [s, i]).filter(([s]) => s.bad);
-      if (bad.length) return { ok: false, msg: `Fix the tone in section ${bad[0][1] + 1} first: type a whole number of hertz from 100 to 3,900.` };
+      if (bad.length) return { ok: false, msg: `Fix the tone in section ${bad[0][1] + 1} first: type a whole number of hertz from 200 to 3,800.` };
       const filled = st.secs.map((s, i) => i).filter(i => st.secs[i].f !== null);
       if (!filled.length) return { ok: false, msg: 'Give each section a tone: the whine pitches you read off the chart of the call’s tones. Zoom in until you can read each one to within a few hertz.' };
       const onCircle = filled.filter(i => cz.cas.chips[i].a[2] >= RIM);
@@ -335,6 +336,8 @@
         if (ch.a[1] === ch.b[1]) return { ok: false, msg: `${head} The chip rounds its zeros to the very same spot, so pole and zero cancel: the strip stays flat, but this notch is gone and its whine passes. On a real chip, one speck of rounding noise in the loop would ring there forever. Bring that radius in.` };
         return { ok: false, msg: `${head} Its zeros land just beside them, so nothing cancels: the output strip shows the ring that never dies. Bring that radius in.` };
       }
+      const out = filled.find(i => quad(cz.cas.chips[i].a[1], cz.cas.chips[i].a[2]).some(onRim));
+      if (out !== undefined) return { ok: false, msg: `Section ${out + 1}: after rounding, one of its poles is on or outside the circle, so it isn’t stable. Bring its radius in, or give it one of the whine’s pitches.` };
       const gW = whines.map(f => gainOf(cz.cas.B, cz.cas.A, f));
       const zeroTone = i => toneOf(quad(cz.cas.chips[i].b[1], 1)[0]);
       const onWhine = i => whines.findIndex(f => Math.abs(zeroTone(i) - f) < 2);
@@ -369,7 +372,7 @@
       }
       const rs = filled.map(i => fmt(Math.sqrt(cz.cas.chips[i].a[2]), 4));
       const over = v > 1.005 ? ', a little over 100%: the volume factor sets 0 Hz to 100%, and poles this close to the circle lift the tones beside their notches a few percent' : '';
-      return { ok: true, msg: `Fixed. Every chip pole is inside the circle (radii ${joinList([...new Set(rs)])}), the whine is at ${joinList(gW.map(pct))} at ${joinList(whines.map(hz))} Hz, and the voice at 1,500 Hz keeps ${pct(v)}${over}. Play it: the hum is gone, and so is the whine.` };
+      return { ok: true, msg: `Fixed! Every chip pole is inside the circle (radii ${joinList([...new Set(rs)])}), the whine is at ${joinList(gW.map(pct))} at ${joinList(whines.map(hz))} Hz, and the voice at 1,500 Hz keeps ${pct(v)}${over}. Play it: the hum is gone, and so is the whine.` };
     }
 
     function nowText() {
@@ -411,6 +414,8 @@
           $('result').textContent = 'Lesson 6’s notch on the laptop: poles at 0.9, zeros on the circle at 2,000 Hz.';
           $('why').textContent = 'Answer the question above, then the step is yours.';
         }
+        $('code').hidden = !st.revealed;
+        if (st.revealed) code1({ den: a.den, bw: a.n.b.w, aw: a.n.a.w, b: fmt(a.n.b.v, 5).replace(/\.?0+$/, ''), a: fmt(a.n.a.v, 5).replace(/\.?0+$/, '') });
         $('compare').hidden = !st.pinned; $('key-pin').hidden = !st.pinned;
         if (st.pinned) {
           const p = st.pinned, rim = r => r >= 1 - 1e-9;
@@ -440,10 +445,12 @@
           K.meter($('meter'), pinnedShare(), { max: 1 });
           host.querySelectorAll('.sec').forEach((el, i) => {
             const ch = cz.cas.chips[i];
+            el.querySelector('[data-code]').hidden = !ch;
+            if (ch) el.code({ b1: signed(ch.whole[1]), a1: signed(ch.whole[3]), a2: ch.whole[4] });
             if (!ch) el.querySelector('.chipnote').textContent = st.secs[i].bad ? '' : 'No tone yet: this section passes the call through untouched.';
             else {
               const z = toneOf(quad(ch.b[1], 1)[0]), p = quad(ch.a[1], ch.a[2])[0];
-              el.querySelector('.chipnote').textContent = `on the chip: whole numbers 64, ${signed(ch.whole[1])}, 64 | ${signed(ch.whole[3])}, ${ch.whole[4]} · zeros ${hz1(z)} Hz · poles ${fmt(radius(p), 4)} at ${hz1(toneOf(p))} Hz`;
+              el.querySelector('.chipnote').textContent = `on the chip: zeros ${hz1(z)} Hz · poles ${fmt(radius(p), 4)} at ${hz1(toneOf(p))} Hz`;
             }
             el.querySelector('output').textContent = fmt(st.secs[i].r, 3);
             el.querySelector('input[type="range"]').setAttribute('aria-valuetext', fmt(st.secs[i].r, 3));
@@ -470,7 +477,9 @@
           <div class="field"><input type="text" inputmode="numeric" id="${tid}" aria-describedby="${eid}" autocomplete="off"><span>Hz</span><span class="err" id="${eid}" aria-live="polite"></span></div>
           <label for="${rid}">Pole radius: <output></output></label>
           <input type="range" id="${rid}" min="0.8" max="1" step="0.005">
+          <pre data-code hidden></pre>
           <p class="chipnote"></p>`;
+        el.code = K.code(el.querySelector('[data-code]'), 'x1 = {b1}/64\ny1 = {a1}/64\ny2 = {a2}/64\ny[n] = x[n] + x1*x[n-1] + x[n-2]\n       - y1*y[n-1] - y2*y[n-2]');
         const t = el.querySelector('input[type="text"]'), r = el.querySelector('input[type="range"]'), err = el.querySelector('.err');
         t.value = s.text; r.value = s.r;
         const apply = () => {
@@ -478,17 +487,17 @@
           if (!raw) { s.bad = false; s.f = null; s.text = ''; err.textContent = ''; render(); return; }
           if (!/^\d+$/.test(raw)) { s.bad = true; err.textContent = 'Type a whole number of hertz, like 2,150.'; render(); return; }
           const v = Number(raw);
-          if (v < 100 || v > 3900) { s.bad = true; err.textContent = `${hz(v)} Hz is outside 100 to 3,900 Hz.`; render(); return; }
+          if (v < 200 || v > 3800) { s.bad = true; err.textContent = `${hz(v)} Hz is outside 200 to 3,800 Hz.`; render(); return; }
           s.bad = false; err.textContent = ''; s.f = v; s.text = hz(v); render();
         };
         t.addEventListener('change', () => { apply(); if (!s.bad) t.value = s.text; });
-        t.addEventListener('input', () => { const raw = t.value.replace(/[,\s]/g, ''); if (!raw || (/^\d+$/.test(raw) && Number(raw) >= 100 && Number(raw) <= 3900)) apply(); });
+        t.addEventListener('input', () => { const raw = t.value.replace(/[,\s]/g, ''); if (!raw || (/^\d+$/.test(raw) && Number(raw) >= 200 && Number(raw) <= 3800)) apply(); });
         t.addEventListener('keydown', e => {
           if (e.key === 'Enter') { apply(); if (!s.bad) t.value = s.text; }
           if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
             e.preventDefault();
             const step = (e.shiftKey ? 10 : 1) * (e.key === 'ArrowUp' ? 1 : -1);
-            s.f = Math.max(100, Math.min(3900, (s.bad || s.f === null ? 2000 : s.f) + step)); s.bad = false; s.text = hz(s.f); t.value = s.text; err.textContent = ''; render();
+            s.f = Math.max(200, Math.min(3800, (s.bad || s.f === null ? 2000 : s.f) + step)); s.bad = false; s.text = hz(s.f); t.value = s.text; err.textContent = ''; render();
           }
         });
         r.addEventListener('input', () => { s.r = Math.round(Number(r.value) * 1000) / 1000; render(); });
@@ -522,7 +531,7 @@
     }
 
     if (act2) {
-      ['step-control', 'jump', 'pin'].forEach(k => { $(k).remove(); });
+      ['step-control', 'jump', 'pin', 'code'].forEach(k => { $(k).remove(); });
       ['task', 'form', 'meter', 'spec'].forEach(k => { $(k).hidden = false; });
     } else {
       ['task', 'spec', 'meter', 'form', 'ask2', 'sections', 'another'].forEach(k => { $(k).remove(); });
@@ -570,15 +579,6 @@
     render();
     return { stop: () => audio.stop() };
   }
-
-  K.ask(document.getElementById('predict-drift'), {
-    question: 'The chip’s errors are about a hundredth each. The poles sit at 0.98, so a move of 0.02 outward is enough to cross the rim. How far will the errors move the poles?',
-    options: [['003', 'About 0.03'], ['01', 'About 0.1'], ['03', 'About 0.3'], ['1', 'About 1']],
-    right: '01',
-    hints: { '003': 'That is just enough to cross, three times the errors. But on each half of the circle the three poles sit only 4.5° from their neighbors, and errors in a crowded rule are amplified far more than that. The real move is bigger.', '03': 'That would throw a pole from 0.98 out to 1.28 or in to 0.68. A straight-line estimate, coming up below, does say about 0.3, but the real move is smaller.', '1': 'A move of 1 would carry a pole from the rim to the middle of the circle. The real move is much smaller.' },
-    explain: 'About ten times the errors: the poles move 0.10 to 0.14, and two pairs land at 1.0567, outside the circle. Here is the computer’s answer.',
-    onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-drift' })),
-  });
 
   const act1 = mount(document.getElementById('lab'), 'explore');
   document.getElementById('start-act2').addEventListener('click', () => {

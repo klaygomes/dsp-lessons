@@ -130,3 +130,16 @@
       where: "Fix the print shop’s fax"
     - goal: "Say why a minimum-phase filter can’t be made earlier without changing its gains"
       where: "The earliest a filter can be"
+09-finite-precision:
+  subject: "Why a filter that is fine on a laptop hums on an 8-bit chip, and how to build it so that it doesn’t"
+  goals:
+    - goal: "Round a filter’s coefficients the way an 8-bit chip does, and find where one notch’s poles land"
+      where: "One notch on the chip, no harm done"
+    - goal: "Show that a rounded rule has a pole outside the circle, and say what that does"
+      where: "Three notches on the chip"
+    - goal: "Explain why crowded poles move far more than lone ones"
+      where: "Poles that stand too close"
+    - goal: "Build a filter as a cascade of second-order sections, volume factor included"
+      where: "Give every pair its own room"
+    - goal: "Make a cascade on the chip remove a hopping whine and keep the voice"
+      where: "Put the cascade on the chip"

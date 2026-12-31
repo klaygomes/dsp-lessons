@@ -2,7 +2,7 @@
 
 Objective: after this, you can round a filter's coefficients the way an 8-bit chip does, find where the rounded coefficients put the poles, explain why crowded poles move far more than lone ones (error × 1 / product of distances to the other poles), and build a fragile multiplied-out filter as a cascade of second-order sections, zeros, poles and volume factor included, that survives the chip.
 
-Bug: the whine hops between 1,900, 2,000 and 2,100 Hz. Three notches at those tones, poles at radius 0.98, multiplied into one sixth-order rule, work on the laptop but hum and blow up on the 8-bit chip. The biggest coefficient (2.8576) forces a step of 1/32. Rounding moves two pole pairs to radius 1.0567 at 1,817 and 2,183 Hz, so a click grows 5.7% per sample (ringing at 1,817 and 2,183 Hz) until it hits the chip's limits after 76 samples (9.5 ms) for a 0.1 click, about 20 ms for 0.001; the clipped loop then swings between the two limits forever, a full-volume hum (after a click, a pattern repeating every 6 samples, near 1,333 Hz and 2,667 Hz). The input side also rounds to exactly 0.9375 (1 + z⁻²)³, so all three zero pairs collapse onto 2,000 Hz and the 1,900 / 2,100 Hz whines leak at 12.9%.
+Bug: the whine hops between 1,900, 2,000 and 2,100 Hz. Three notches at those tones, poles at radius 0.98, multiplied into one sixth-order rule, work on the laptop but hum and blow up on the 8-bit chip. The biggest coefficient (2.8576) forces a step of 1/32. Rounding moves two pole pairs to radius 1.0567 at 1,817 and 2,183 Hz, so a click grows 5.7% per sample (ringing at 1,817 and 2,183 Hz) until it hits the chip's limits after 76 samples (9.5 ms) for a 0.1 click, about 20 ms for 0.001; the clipped loop then swings between the two limits forever, a full-volume hum (after a click, a pattern repeating every 6 samples, near 1,333 Hz and 2,667 Hz). The input side also rounds to exactly 0.9375 (1 + z⁻²)³, so all three zero pairs collapse onto 2,000 Hz (no gain is quoted for the whines there: the rounded rule is unstable, so it has none).
 Fix: act 2 of the lab: build a cascade of three second-order sections, each rounded on its own at step 1/64. Every pole lands at radius 0.9763; the whine at 1,900, 2,000 and 2,100 Hz is at 1.3%, 0% and 1.3%; the voice at 1,500 Hz at 99.5%.
 
 Honest variant (deviation from the series table): the table names lesson 6's notch y[n] = 0.905 (x[n] + x[n−2]) − 0.81 y[n−2]. With plain 8-bit rounding (step 1/128) its poles move from 0.9 to 0.9014 and nothing goes wrong; that is worked example 1. The blow-up needs crowded poles and big coefficients, so the bug filter is the three-notch rule. The table's fix (a cascade of second-order sections) only applies to a higher-order filter, which this variant supplies.
@@ -64,3 +64,14 @@ Assumptions:
 - The tangent idea (a curve near a root behaves like its tangent) is shown with a picture, not proved; the complex case is stated in one sentence.
 - Lesson 7 left the line's notch at 0.85; the hopping whine and the three-notch filter replace it in this lesson's story.
 - "Anti-aliasing filter" in the cliffhanger is the filter lesson 5 used before downsampling.
+
+## Retelling (docs/style.md)
+
+Where this section and the text above disagree, this one holds.
+
+- Sections: a hum that doesn’t stop; a ruler with 256 marks; one notch on the chip; three notches on the chip; where the big numbers come from; poles that stand too close; give every pair its own room; would more bits save it; put the cascade on the chip; recap, guesses, spot the bug, your turn, next on the line.
+- The drift prediction is a `::: guess` in the text (no `predict-drift.html`). A second guess: x(x − 2) against x(x − 0.1), each lifted by 0.0021, roots move 0.00105 and 0.03. A pencil proof shows a pole outside the circle: Q(w) = 32w³ + 91w² + 88w + 28 with w = z², Q(−0.7) = 0.014, Q(−0.71) = −0.060052.
+- The rule is now exact before it is approximate: the factors (q − p_k) multiply to −E(q). At the middle pole's new spot the distances give 0.0216 ÷ 0.152 = 0.142, the computed move.
+- Rounding: only coefficients are rounded in every number; samples and sums are kept at 16 bits. With samples rounded to the nearest 16-bit value, a simulated cascade keeps at most 11/32,768 ringing after a click. With 8-bit samples it keeps up to 9/128.
+- The hum's cycle 1, 0, −1, 0, 0.05, 0 is exact (checked with fractions).
+- Lab: each step and section also shows a line of code; section tones are limited to 200 to 3,800 Hz.

@@ -1,14 +1,16 @@
 # The Chip That Hums
 
-## Perfect on the laptop
+## A hum that doesn’t stop
 
-The fax goes through, and the company orders ten thousand cheap chips, one for every exchange. The catch is printed on the box: it's an 8-bit chip. It can only store a few hundred different numbers, where your laptop stores almost any decimal you like.
+Your filters now run on ten thousand cheap 8-bit chips, one in every exchange, and the newest filter is in trouble. On your laptop it was perfect. On the chip, something as small as a cough on the line starts a loud drone, and the drone never stops, even after the caller has gone quiet.
 
-Meanwhile, the clock chip's whine has learned a new trick. It no longer sits politely at 2,000 Hz. It hops: depending on how warm the clock chip runs, it whines at 1,900 Hz, at 2,000 Hz or at 2,100 Hz. One notch can't cover all three. So the team builds three narrow notches, one on each whine, each with its pole pair at radius 0.98 so the voice beside it stays crisp. (A reminder from lesson 6: every pure tone is a point on the unit circle, at angle 360° × its frequency ÷ 8,000, so 2,000 Hz sits straight up. A zero pair on the circle removes its tone, and a pole pair just inside at the same angle keeps that notch narrow. A pole's radius is how much an echo keeps per sample.) The picture shows what the three do together: three narrow dips in an otherwise flat line.
+The new filter is there because the whine is back, and it no longer stays at 2,000 Hz. It moves between 1,900, 2,000 and 2,100 Hz, depending on how warm the clock chip gets. A notch narrow enough to spare the voices can’t cover all three, so your team built three notches, one for each pitch.
+
+You know the recipe from lesson 6. A tone lives on the unit circle at the angle 360° × tone ÷ 8,000, so 2,000 Hz is straight up. A zero pair on the circle removes it, and a pole pair just inside, at the same angle, keeps the gap narrow. Your team used a pole radius of 0.98 in all three, so that the voice tones nearby get through almost untouched.
 
 [[diagram:three-notches]]
 
-To keep the chip's job simple, the team multiplies the three notches together into a single rule:
+Then, to keep the chip’s job simple, your team multiplied the three notches together, so that the chip only has to run one rule in one loop:
 
 ```
 output[n] = 0.9418 × input[n]
@@ -20,35 +22,73 @@ output[n] = 0.9418 × input[n]
           - 0.8858 × output[n - 6]
 ```
 
-One rule, one loop. Where these numbers come from is worth a section of its own, and it gets one below. On the laptop the rule is beautiful. The whine is removed at 1,900, 2,000 and 2,100 Hz, a voice tone at 1,500 Hz keeps 99.6%, and a click dies away as fast as it should.
-
-Then it's loaded onto the chip, and the first test call is a disaster. A hum starts the moment anything gets in: a click, a breath, the first syllable. The figure shows the output after a single click, on the laptop and on the chip. On the laptop it dies away. On the chip it grows sample by sample until it slams into the largest numbers the chip can hold, positive and negative. From then on it swings from one limit to the other and back, at full volume, for as long as the call lasts.
+On the laptop, the whine is removed at all three pitches, a voice tone at 1,500 Hz keeps 99.6%, and a click dies away quietly. On the chip, the same click starts something that grows with every sample until it slams into the largest numbers the chip can hold, and then swings from one limit to the other for as long as the call lasts.
 
 [[diagram:hum]]
 
-Same rule. Same numbers. Or are they?
+The code is the same on both machines, so what does the chip do differently? Let’s start with the numbers in the rule.
 
-## What the chip can store
+## A ruler with 256 marks
 
-Every number in that rule, the 0.9418, the 2.8576 and the rest, is a **coefficient**: a fixed number in a filter's rule that a sample is multiplied by. The figure takes lesson 6's notch apart to show its coefficients: each one sits on its own wire, multiplying one sample on its way to the output.
+Look at the rule again, at the 0.9418, the 2.8576 and friends. Each is a **coefficient**: a fixed number in a filter’s rule that a sample is multiplied by. Change one and you have a different filter. Here’s lesson 6’s notch taken apart, so you can see its three, each on its own wire.
 
 [[diagram:coefficients]]
 
-A filter is its coefficients. Change one and you have a different filter.
+Your laptop stores such a number with about sixteen digits. In this story, the chip has 8 bits for it, and 8 bits can tell only 256 things apart: the whole numbers from −128 to 127. There’s no 0.81 in there. There isn’t even a one half.
 
-Your laptop stores each coefficient with about sixteen digits. The chip gives each one 8 bits, and 8 bits can hold only 256 different whole numbers, from −128 to 127. So to store 0.81, the chip picks a step, say 1/128. It stores the whole number of steps that comes closest. Here 0.81 × 128 = 103.68, so it stores 104, which stands for 104/128 = 0.8125.
+So the chip uses a trick called [fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic). It picks a **step**, say 1/128, which you can think of as the distance between the marks on a ruler. Then it stores *how many steps* come closest. Here it is for 0.81:
 
-Rounding a number to the nearest value the chip can store is called **quantization**. The stored value is always within half a step of the real one, but almost never equal to it. The figure shows the chip's tick marks, and a coefficient snapping to the nearest one.
+::: formula
+\[ \text{worth} = \part{count}{\text{round}\Big(\part{steps}{\frac{\text{value}}{\text{step}}}\Big)} \times \part{step}{\text{step}} \]
+
+```python
+value, step = 0.81, 1 / 128
+stored = <<count|round(<<steps|value / step>>)>>
+print(stored, stored * <<step|step>>)
+```
+
+```text
+104 0.8125
+```
+
+- steps: How many steps fit into the number?
+  Here: 0.81 ÷ (1/128) is 0.81 × 128, which is 103.68.
+- count: The chip can only store a whole number of them, so it takes the closest one. That’s the number it really keeps.
+  Here: 104.
+- step: When the filter runs, the stored number counts for that many steps.
+  Here: 104 × 1/128 = 0.8125.
+- all: What the chip works with is close to 0.81, but it isn’t 0.81.
+:::
+
+Rounding a number to the nearest value the chip can store is called **quantization**. The stored value is never more than half a step off, but it’s hardly ever exact.
+
+A step of 1/128 has a catch: the biggest whole number is 127, so it only reaches 127/128, a hair under 1. A bigger coefficient needs a bigger step. A step of 1/64 reaches 1.98, and 1/32 reaches 3.97. And this chip uses **one step for a whole rule**, which matters more than it sounds, because the small coefficients have to live with the step that the biggest one needs.
+
+::: talk
+**0.81:** Why am I being stored in steps of 1/32? I’d fit fine with steps of 1/128.
+
+**2.8576:** Because I wouldn’t. With steps of 1/128 I’d need 366 of them, and the chip stops at 127.
+
+**0.81:** So because you’re big, my rounding gets four times as coarse?
+
+**2.8576:** Yes, as long as we’re in the same rule, because a rule only gets one step.
+
+**0.81:** And if you weren’t in the rule?
+
+**2.8576:** Then you could have your fine steps back. That turns out to be worth remembering.
+:::
+
+The figure shows both rulers, with a coefficient snapping to the nearest mark on each. Step through it.
 
 [[diagram:chip-steps]]
 
-The chip rounds one more thing: the result of every multiplication it does, because that has to fit back into 8 bits too. That adds a tiny noise to every sample. This lesson is about the coefficients, but keep the noise in mind: it matters once, near the end.
+::: cauliflower
+The samples have to be stored too, and you can skip this the first time. In this lesson the chip keeps samples and sums with 16 bits, like the chip in lesson 1, and every number here rounds **only the coefficients**, plus lesson 1’s clipping at −1 and +1. Rounding samples as well adds a faint noise. It can even keep a tiny leftover ringing after the input has stopped, known as a [limit cycle](https://ccrma.stanford.edu/~dattorro/EffectDesignPart1.pdf). In a simulation with samples rounded to the nearest 16-bit value, the fix you’ll build today leaves less than 0.04% of full scale ringing after a click.
+:::
 
-There's a catch with the step. A step of 1/128 only reaches up to 127/128, just under 1. To store a bigger coefficient, the chip has to use a bigger step: 1/64 reaches up to 1.98, and 1/32 reaches up to 3.97. And the chip uses one step for the whole rule. So the biggest coefficient decides how coarsely every coefficient gets rounded. Keep an eye on that.
+## One notch on the chip, no harm done
 
-## Worked example 1: lesson 6's notch survives
-
-Before we hunt the hum, let's put a filter we trust on the chip. Here is lesson 6's notch:
+Before hunting the hum, put a filter you trust on the chip: lesson 6’s notch.
 
 ```
 output[n] = 0.905 × input[n]
@@ -56,40 +96,38 @@ output[n] = 0.905 × input[n]
           - 0.81 × output[n - 2]
 ```
 
-Its biggest coefficient is 0.905, under 1, so the chip can use the fine step of 1/128.
+Its biggest coefficient is under 1, so it gets the fine ruler, 1/128.
 
-| coefficient | × 128 | stored | worth | error |
+| number | × 128 | stored | worth | error |
 |---|---|---|---|---|
 | 0.905 | 115.84 | 116 | 0.90625 | +0.00125 |
 | 0.81 | 103.68 | 104 | 0.8125 | +0.0025 |
 
-So the chip runs a slightly different filter, with 0.90625 and 0.8125. Where are its poles now?
+So the chip runs a slightly different filter. Where did that put the poles? Lesson 6 wrote a filter as one number, the **system function H(z)**: what a tone \(z^n\) is multiplied by on its way through. The input side goes on top. The feedback side goes underneath, where the program’s minus turns into a plus, because the term crosses the equals sign.
 
-Recall lesson 6's **system function H(z)**: the number a tone \(z^n\) is multiplied by when it passes through the filter. (A tone \(z^n\) is a point \(z\) on the unit circle multiplied by itself once per sample, so it turns by the same angle every sample.) For a filter like this one, it's a fraction. The top comes from the input side, the bottom from the feedback side. One sign needs care. The program subtracts `0.81 × output[n - 2]`. Move that term to the left of the equals sign and the left side becomes `output[n] + 0.81 × output[n - 2]`. So a minus in the program is a plus in the bottom. In it, \(z^{-1}\) and \(z^{-2}\) stand for one and two samples ago:
+\[ H(z) = \frac{0.905\,(1 + z^{-2})}{1 + 0.81\,z^{-2}} \]
 
-\[ H(z) = \frac{0.905\,(1 + z^{-2})}{1 + 0.81\, z^{-2}} \]
+The poles are where the bottom is zero: \(z^2 = -0.81\), so radius \(\sqrt{0.81} = 0.9\), straight up and straight down. On the chip, \(z^2 = -0.8125\), so the radius is \(\sqrt{0.8125} = 0.9014\). The poles moved out by 0.0014, and that’s all the damage there is.
 
-The poles sit where the bottom is zero. In lesson 6 that was at \(z^2 = -0.81\): radius \(\sqrt{0.81} = 0.9\), straight up and straight down. On the chip the bottom is \(1 + 0.8125\, z^{-2}\), so the poles sit at radius \(\sqrt{0.8125} = 0.9014\), still straight up and down. They moved outward by 0.0014. That's all.
+The zeros? Both input coefficients were rounded alike, so the top is 0.90625 × (1 + z⁻²), still exactly zero at 2,000 Hz. The whine is still removed. The voice barely notices: 1,500 Hz kept 96.9% on the laptop and keeps 97.0% on the chip.
 
-And the zeros? Both input coefficients were rounded the same way, so the top is still \(0.90625\,(1 + z^{-2})\). It's zero exactly at the top and bottom of the circle, so the whine is still removed completely. The voice hardly notices: 1,500 Hz kept 96.9% on the laptop and keeps 97.0% on the chip, and 1,900 Hz goes from 60.0% to 60.5%.
+And 0 Hz? There’s a shortcut. On the circle, 0 Hz is the point z = 1, and every power of 1 is 1. So the gain at 0 Hz is the top’s coefficients added up, divided by the bottom’s. On the chip, that’s 1.8125 ÷ 1.8125, which is still exactly 100%.
 
-What about 0 Hz? Here's a handy shortcut. On the unit circle, 0 Hz is the point \(z = 1\), and every power of 1 is 1. So the gain at 0 Hz is just the sum of the top's coefficients divided by the sum of the bottom's. On the chip that's (0.90625 + 0.90625) ÷ (1 + 0.8125) = 1.8125 ÷ 1.8125 = 1. Still exactly 100%.
+That’s what the 0.905 in front of the input side is for. We’ll call it the **volume factor**: the number in front of a filter’s input side, chosen so that 0 Hz comes out at exactly 100%.
 
-That's the job of the 0.905 in front of the input side. Call it the notch's **volume factor**: the number in front of a filter's input side, chosen so that 0 Hz comes out at exactly 100%. Lesson 6 got the same number from its distance rule.
+The notch your line runs today, lesson 7’s with poles at 0.85, gets away with it too: they land at 0.848.
 
-The notch your line runs today, lesson 7's version with poles at 0.85, fares just as well: its poles land at 0.848.
-
-In the lab, you can be the chip. Pick a step, watch each coefficient snap to its tick, and see where the poles go. Try to make lesson 6's notch fail. Before you start, guess: how coarse must the step be before its poles reach the rim? (The rim is the unit circle itself, seen from a pole inside it.)
+Now you be the chip. In the lab, pick a step, watch both coefficients snap, and see where the poles go. Try your best to break this notch.
 
 [[lab]]
 
-(The answer, in words: only at a step of 1/2 does 0.81 round up to 1, and that puts the poles exactly on the circle, on top of the zeros. They never go past it. But on the rim the notch is gone, and a speck of rounding noise would ring there forever: a ring that never dies.)
+(The answer, in words: only at a step of 1/2 does 0.81 round up to 1, and that puts the poles exactly on the circle, right on top of the zeros. They never go past it. But a loop with its poles on the circle isn’t stable, even where the zeros cancel them on paper. Lesson 6 said nobody should ship that.)
 
-So why does the three-notch rule fall over?
+So a single notch survives the chip with hardly a change. Why don’t three of them?
 
-## Worked example 2: the three-notch rule on the chip
+## Three notches on the chip
 
-Let's round the three-notch rule the way the chip does. Its biggest coefficient is 2.8576. A step of 1/64 only reaches 1.98, so the chip is forced to the step of 1/32, four times coarser than the notch above got. Here are the feedback coefficients, the ones that make the poles:
+The big rule’s biggest coefficient is 2.8576. The step 1/64 stops at 1.98, so the chip is forced to 1/32, a ruler four times as coarse as the one the single notch enjoyed. Here’s the feedback side, the part that makes the poles:
 
 | laptop | × 32 | stored | worth | error |
 |---|---|---|---|---|
@@ -97,145 +135,242 @@ Let's round the three-notch rule the way the chip does. Its biggest coefficient 
 | 2.7444 | 87.82 | 88 | 2.75 | +0.0056 |
 | 0.8858 | 28.35 | 28 | 0.875 | −0.0108 |
 
-Each is off by about a hundredth. Small, you'd think.
+The input side gets rounded too, and something odd happens there. 0.9418 becomes 30/32 and 2.8021 becomes 90/32, and 90 is exactly 3 × 30. So the chip’s input side is 0.9375 × (1 + 3z⁻² + 3z⁻⁴ + z⁻⁶), which is 0.9375 × (1 + z⁻²)³: the 2,000 Hz zero pair, three times over. The zeros that sat on 1,900 and 2,100 Hz have moved to 2,000. So rounding has lost two of your three gaps, without any warning.
 
-[[predict-drift]]
+That would let the whine through, but it wouldn’t make a hum. For that we have to look at the poles.
 
-The input side is rounded too, and something odd happens there. 0.9418 becomes 30/32 = 0.9375, and 2.8021 becomes 90/32 = 2.8125. Divide the second by the first: exactly 3. So the stored input side is \(0.9375\,(1 + 3z^{-2} + 3z^{-4} + z^{-6})\), which is \(0.9375\,(1 + z^{-2})^3\): lesson 6's 2,000 Hz notch, three times over. All three zero pairs have collapsed onto 2,000 Hz. The whine at 1,900 or 2,100 Hz now gets through at 12.9%. The rounding has quietly thrown away two of your three notches.
+::: guess
+Each feedback coefficient is off by about a hundredth. The poles sit at radius 0.98, only 0.02 from the circle. How far will those errors move them?
+- About 0.01, like the errors: A fair bet, and lesson 6’s notch moved even less than its errors. That’s not what happens here.
++ About 0.1: Yes, ten times the errors. Look where they land.
+- About 1, to the middle or far outside: That would be a hundred times the errors. The real moves are smaller.
+---
+The computer finds the points where the stored bottom is zero:
 
-But the zeros aren't what makes the hum. Find the points where the bottom of the stored rule's system function is zero. With the minus signs turned to plus as in worked example 1, it's \(1 + 2.84375\, z^{-2} + 2.75\, z^{-4} + 0.875\, z^{-6}\). That's a polynomial of degree six, so this step is for the computer.
-
-| | on the laptop | on the chip |
+| pole pair | laptop | chip |
 |---|---|---|
-| pole pair near 1,900 Hz | radius 0.98, at 1,900 Hz | radius **1.0567**, at 1,817 Hz |
-| pole pair at 2,000 Hz | radius 0.98, at 2,000 Hz | radius 0.8378, at 2,000 Hz |
-| pole pair near 2,100 Hz | radius 0.98, at 2,100 Hz | radius **1.0567**, at 2,183 Hz |
-
-The figure draws both sets of poles on the unit circle. Watch the two outer pairs cross the rim.
+| 1,900 Hz | 0.98 | **1.0567** at 1,817 Hz |
+| 2,000 Hz | 0.98 | 0.8378 at 2,000 Hz |
+| 2,100 Hz | 0.98 | **1.0567** at 2,183 Hz |
 
 [[diagram:pole-drift]]
 
-Two pole pairs have jumped outside the unit circle. You know what that means from lesson 6. A pole's radius is how much an echo keeps per sample, and a pole at 1.0567 keeps more than all of it. The echo of a single click grows by 5.7% every sample. After 50 samples, about 6 ms, it's 15.8 times bigger. Over 400 samples, 50 ms, the growth is a factor of nearly four billion.
+The outer two pairs have left the circle. From lesson 6 you know what that means: a pole’s radius is how much of an echo survives each sample, and at 1.0567, *more than all of it* survives. The echo of one click grows by 5.7% every sample. After 50 samples, about 6 ms, it’s 15.8 times bigger. After 50 ms, nearly four billion times.
 
-The chip can't hold numbers like that. The figure's click, of size 0.1, makes the echo hit the chip's limits after 76 samples, 9.5 ms, and even a click a hundred times smaller gets there within about 20 ms, ringing at the poles' tones, 1,817 and 2,183 Hz, as it grows. From then on every sample that would go past a limit is clipped, the same clipping that gave loud callers their harsh buzz in lesson 1. The clipped echo can't die, because the feedback keeps feeding it back. So the output swings from the top limit to the bottom one and back again, forever: a harsh, full-volume hum. (The clipping even moves its pitch: after a click, the pinned pattern repeats every 6 samples, so the hum sits near 1,333 Hz and its double.)
+That’s what “blows up” means for a filter that starts at rest: with no ceiling, the output grows past any number you name. Silence in still gives silence out. But one click, one breath, one syllable is enough to start it.
 
-That's the bug. The rule on the chip isn't your rule. It's a neighbor of your rule, and that neighbor isn't stable.
+The real chip has a ceiling. A cough reaches it within milliseconds, and after that every sample that wants to go past is clipped, lesson 1’s clipping again. You’d think flattening would calm things down. It doesn’t, because the clipped samples go straight back into the loop and ask for too much all over again.
+:::
 
-But why? Lesson 6's notch had rounding errors too, and its poles barely moved. Here the errors are only about five times bigger. Yet the poles moved by 0.10 to 0.14, seventy to a hundred times as far as lesson 6's, and two pairs crossed the circle. Notice too that the middle pair moved inward while its neighbors moved out. Something about this rule amplifies its errors enormously, and gives each pole its own direction.
+You don’t have to take the computer’s word that a pole is outside. You can catch it with fractions.
+
+::: pencil
+The chip’s bottom is 1 + (91/32)z⁻² + (88/32)z⁻⁴ + (28/32)z⁻⁶. Multiply by 32z⁶ and write w for z²:
+
+\[ Q(w) = 32w^3 + 91w^2 + 88w + 28 \]
+
+Work out Q(−0.7) and Q(−0.71). Then use this: the three roots of Q multiply to −28/32. What does that tell you about the other two?
+
+:::: answer Check your answer
+Q(−0.7) = +0.014 and Q(−0.71) = −0.060052. The sign changes, so a root \(w_1\) sits between them, and its size is below 0.71. The other two sizes must then multiply to more than 0.875 ÷ 0.71, which is over 1.2. So at least one of them is bigger than 1. A pole is where \(z^2 = w\), so that pole is outside the circle too. You’ve shown it with exact numbers, without asking a computer.
+
+(Why do the roots multiply to that? Q(w) is 32(w − w₁)(w − w₂)(w − w₃), and at w = 0 it says 28 = −32 w₁w₂w₃.)
+::::
+:::
+
+::: fold The hum itself, checked by hand
+Watch every second sample once the click is over (the ones in between are 0). Each is −(91 × last + 88 × the one before + 28 × the one before that) ÷ 32, then clipped.
+
+Suppose the last three were 1, then −1, then 0.05. (That’s 1/20.)
+
+| the last three | the rule gives | clipped |
+|---|---|---|
+| 1, −1, 0.05 | 1.73 | 1 |
+| −1, 0.05, 1 | −2.11 | −1 |
+| 0.05, 1, −1 | 0.05 | 0.05 |
+
+You’re back to 1, −1, 0.05, so it goes round forever: 1, 0, −1, 0, 0.05, 0, a pattern six samples long. In simulation, a single click gets there (shifted or with the signs flipped, depending on the click) and stays. Six samples is 1,333 Hz, and the flat tops add its partner at 2,667 Hz. So the clipped hum doesn’t even sit at the poles’ pitch. A click of size 0.1 first hits the ceiling after 76 samples (9.5 ms), and one a hundred times smaller after 162 (20 ms).
+:::
+
+So the chip is running a rule that’s only close to yours, and the close one isn’t stable.
+
+But that’s only *what* happened. Lesson 6’s notch had errors too, and these are only about five times bigger. Yet these poles moved 0.10 to 0.14, some seventy to a hundred times as far. Something in this rule is amplifying tiny errors, and it even gives each pole its own direction.
+
+::: /guess
 
 ## Where the big numbers come from
 
-Short version first: multiplying three tidy notches together makes the numbers big, and makes them stop meaning anything you can see. The animation multiplies the three notches one at a time and shows the coefficients piling up.
+One at a time, your three notches have perfectly reasonable numbers. Lesson 6’s recipe for a pair of points at angle θ, with the radius put in as lesson 8 did, is \(1 - 2r\cos\theta\,z^{-1} + r^2 z^{-2}\). With r = 0.98, the three feedback sides are:
+
+| notch | angle | feedback side |
+|---|---|---|
+| 1,900 | 85.5° | 1, −0.1538, 0.9604 |
+| 2,000 | 90° | 1, 0, 0.9604 |
+| 2,100 | 94.5° | 1, +0.1538, 0.9604 |
+
+(Each row lists the numbers in front of 1, z⁻¹ and z⁻².) Look how readable they are. 0.9604 is the radius squared. 0.1538 tells you the angle. Nothing is bigger than 1. Now multiply them together, and watch the numbers pile up.
 
 [[diagram:pile-up]]
 
-Now the pencil version. In lesson 6, the 2,000 Hz notch had the input side \(1 + z^{-2}\), and lesson 6's zero-pair recipe covered a zero pair at any angle \(\theta\): \(1 - 2\cos\theta\, z^{-1} + z^{-2}\). A pole pair works the same way with the radius \(r\) put in, as lesson 8 showed: \(1 - 2r\cos\theta\, z^{-1} + r^2 z^{-2}\). With \(r = 0.98\), the three feedback sides are
+::: fold Multiplying them out, line by line
+The first and third first, because their odd powers cancel:
 
-| notch | angle | \(2r\cos\theta\) | \(r^2\) | feedback side |
-|---|---|---|---|---|
-| 1,900 Hz | 85.5° | 0.1538 | 0.9604 | \(1 - 0.1538\, z^{-1} + 0.9604\, z^{-2}\) |
-| 2,000 Hz | 90° | 0 | 0.9604 | \(1 + 0.9604\, z^{-2}\) |
-| 2,100 Hz | 94.5° | −0.1538 | 0.9604 | \(1 + 0.1538\, z^{-1} + 0.9604\, z^{-2}\) |
+\[ 1 + (2 \times 0.9604 - 0.1538^2)\,z^{-2} + 0.9604^2 z^{-4} \]
 
-Each one is tidy: the 0.9604 is the radius squared, the 0.1538 says the angle, and all of them are under 1.
+That’s 1 + 1.8972 z⁻² + 0.9224 z⁻⁴. Times the middle one, 1 + 0.9604 z⁻²:
 
-Now multiply the first and the last. The \(z^{-1}\) terms cancel (−0.1538 + 0.1538), and so do the \(z^{-3}\) terms. What's left is
+\[ 1 + 2.8576\,z^{-2} + 2.7444\,z^{-4} + 0.8858\,z^{-6} \]
 
-\[ 1 + (2 \times 0.9604 - 0.1538^2)\, z^{-2} + 0.9604^2\, z^{-4} \]
+That’s the rule’s feedback side, written with plus signs. The program writes minus signs because it moves those terms across the equals sign. The cancelling is also why only even delays appear.
 
-which is
+The input side comes from the zero pairs, which sit on the circle and so have no radius: 1 − 0.1569 z⁻¹ + z⁻² for 1,900 Hz, 1 + z⁻² for 2,000, and 1 + 0.1569 z⁻¹ + z⁻² for 2,100. Their product is 1 + 2.9754 z⁻² + 2.9754 z⁻⁴ + z⁻⁶.
 
-\[ 1 + 1.8972\, z^{-2} + 0.9224\, z^{-4} \]
+Each notch also has a volume factor from the 0 Hz shortcut: 0.98022, 0.98020 and 0.98019. They multiply to 0.94177, the rule’s 0.9418. And 0.94177 × 2.97538 = 2.8021.
+:::
 
-Multiply in the middle one, \(1 + 0.9604\, z^{-2}\):
+Two things went wrong at once. The numbers **grew**, the way multiplying out (1 + x)³ gives you 1, 3, 3, 1, and that forced the coarse ruler on everybody. And the numbers **stopped meaning anything**. No coefficient is “the radius of the 1,900 pole” any more. Each is a blend of all six poles, so an error in any one of them moves all six.
 
-\[ 1 + 2.8576\, z^{-2} + 2.7444\, z^{-4} + 0.8858\, z^{-6} \]
+How far they move depends on how close together they are, which is easier to see on something smaller.
 
-That's the feedback side of the laptop rule. (The program writes these with minus signs, because it moves them to the other side of the equals sign. More on that in a moment.) That cancelling is also why only even delays appear in the rule.
+## Poles that stand too close
 
-The input side comes from the zero pairs in the same way. The zeros sit on the circle, so they use \(2\cos\theta\) without the radius: 0.1569 at 1,900 Hz. Multiplied out, the three zero pairs give \(1 + 2.9754\, z^{-2} + 2.9754\, z^{-4} + z^{-6}\). Each notch also carries a volume factor, worked out by the 0 Hz shortcut from worked example 1. For each notch that factor is 0.9802, and three of them make 0.94177, rounded to 0.9418. That's the rule's first number. Its second is that factor times the 2.9754 (2.97538 before rounding): 0.94177 × 2.97538 = 2.8021.
+Leave filters alone for a minute and take two small equations. The first has its answers far apart: x(x − 2) = 0, so x is 0 or 2. The second has them close together: x(x − 0.1) = 0, so 0 or 0.1.
 
-Two things happened. The numbers grew. Multiplying three things that are each close to 1 piles them up, like the 1, 3, 3, 1 you get when you multiply out \((1 + x)^3\). (On the input side that pile-up is what the chip rounded to exactly 1, 3, 3, 1.) That's why the chip needed the coarse step. And the numbers stopped meaning anything you can see. No single coefficient is "the radius" or "the angle" of any pole any more. Each one is a blend of all six poles, so a rounding error in any coefficient tugs on all of them at once.
+Now nudge both by the same amount: add 0.0021 to the left side. In the first one, the answer near 0 moves to about 0.00105. What about the second?
 
-## Why crowded poles jump
+::: guess
+The same nudge, 0.0021. How far does the root at 0 move when its neighbor is only 0.1 away?
+- The same, about 0.001: The nudge is the same, so that’s the natural guess. But the root doesn’t only answer to the nudge.
+- About twice as far: Further than that. Its neighbor is twenty times closer.
++ Nearly thirty times as far: Yes. It goes to 0.03.
+---
+It lands at 0.03, and you can check it: (x − 0.03)(x − 0.07) = x² − 0.1x + 0.0021.
+:::
 
-Here's the answer first. It comes from chapter 6 of Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989). Measure a pole's distances to the five other poles, \(d_1\) to \(d_5\). A rounding error moves the pole by about
+The reason is the same one that makes your filter hum. The two factors multiplied together must make up for the nudge. One factor is the root’s own step away from home. The other is its distance to the neighbor. If the neighbor factor is big, a tiny step is enough. If it’s small, the root has to take a long step before the product is worth anything.
 
-\[ \text{its move} \approx \frac{\text{the error}}{d_1 \times d_2 \times d_3 \times d_4 \times d_5} \]
+::: /guess
 
-One over that product is the pole's **multiplier**: the error times the multiplier is the size of the move. The figure draws the distances as arrows, from every other pole to the one at 2,000 Hz, and beside it a lone pair.
+Your polynomial is the same thing with six roots. Multiply the top and bottom of H(z) by z⁶, and the bottom becomes
+
+\[ P(z) = z^6 + 2.8576\,z^4 + 2.7444\,z^2 + 0.8858 \]
+
+Its roots are the six poles, so it’s also the product of six factors (z − p), one per pole. The size of each factor is a distance, lesson 6 again. So a pole that has to make up for a rounding error gets help from **five** distances, and:
+
+**A pole moves by about the error, divided by the product of its distances to the other poles.**
+
+One over that product is the pole’s **multiplier**. (“About”: it’s for small moves. And an error that rides on a power of z arrives a little shrunk, since |z| is 0.98.) The figure measures the distances for your crowded poles and for a lonely pair.
 
 [[diagram:crowd]]
 
-Lesson 6's notch has two poles, 1.8 apart, so its multiplier is 1 ÷ 1.8 = 0.56. The error shrinks: 0.0025 × 0.56 = 0.0014, exactly the move you computed. A lone pole is calm.
+The pole at 2,000 Hz has neighbors 0.077 away on each side, and its three mirrors are about 1.96 away:
 
-The three-notch rule has six poles, and three of them are crammed together near the top of the circle. Take the one at 2,000 Hz. Its neighbors at 1,900 and 2,100 Hz are only 0.077 away on each side. (That's the straight-line distance between two points at radius 0.98 that are 4.5° apart: 2 × 0.98 × sin 2.25° = 0.077.) Its three mirror poles on the bottom half are about 1.96 away. The product of all five distances is
+::: formula
+\[ \text{multiplier} = \part{over}{\frac{1}{\part{product}{\part{near}{0.077 \times 0.077} \times \part{far}{1.96 \times 1.96 \times 1.96}}}} \]
 
-\[ 0.077 \times 0.077 \times 1.96 \times 1.96 \times 1.96 = 0.045 \]
+```python
+import cmath, math
 
-so its multiplier is 1 ÷ 0.045 = 22. For the poles at 1,900 and 2,100 Hz, whose product is 0.089, the multiplier is 11. A lone pole pair, with only its mirror 1.96 away, has a multiplier of 0.5. So these crowded poles feel every rounding error 22 or 11 times over, where a lone pair would feel half of it.
+def pole(tone):
+    return cmath.rect(0.98, 2 * math.pi * tone / 8000)
 
-Each error's push also has a direction, and the pushes add like arrows. On the middle pole they all point inward; on its two neighbors, outward. That's why the middle pair went in and its neighbors went out. The rule is a straight-line estimate, and moves this big are past where straight lines hold: it predicts 0.3 to 0.65, the computer finds 0.10 to 0.14. But it gets the directions right, and its warning is right: these poles are nowhere near where you put them.
+p = pole(2000)
+near = <<near|abs(p - pole(1900)) * abs(p - pole(2100))>>
+far = <<far|math.prod(abs(p - pole(-tone))
+                for tone in [1900, 2000, 2100])>>
+product = <<product|near * far>>
+print(round(product, 3), round(<<over|1 / product>>))
+```
 
-Where does the rule come from? The derivation uses one idea from calculus, the slope of a curve at a point, and its figures draw it instead of assuming it. It is worth reading once, but the rest of the lesson only needs the rule above.
+```text
+0.045 22
+```
 
-**Step one: switch to positive powers.** As in worked example 1, the program's minus signs become plus signs in the bottom, which reads \(1 + 2.8576\, z^{-2} + 2.7444\, z^{-4} + 0.8858\, z^{-6}\). Multiply the top and the bottom of the fraction by \(z^6\). That doesn't change \(H(z)\), and the bottom becomes a plain polynomial:
+- near: The two neighbors, one on each side. These distances are tiny.
+  Here: 0.077 × 0.077 is about 0.006.
+- far: The three mirrors, on the other side of the circle. (In the program, a mirror is the pole at minus the tone.)
+  Here: 1.96 × 1.96 × 1.96 is about 7.5.
+- product: All five distances together.
+  Here: About 0.045. The two short ones win.
+- over: One over that, and you know how much an error gets multiplied by.
+  Here: 1 ÷ 0.045 is about 22.
+- all: The closer the neighbors, the smaller the product, and the farther the pole moves.
+:::
 
-\[ P(z) = z^6 + 2.8576\, z^4 + 2.7444\, z^2 + 0.8858 \]
+So its multiplier is about **22**. For the poles at 1,900 and 2,100 Hz it’s about 11. A lone pair, with just its mirror 1.96 away, has 0.5. Lesson 6’s pair is 1.8 apart, so 1 ÷ 1.8 = 0.56, and 0.0025 × 0.56 = 0.0014. That’s exactly how far you saw it move.
 
-**Step two: the poles are its roots.** With the six poles called \(p_1\) to \(p_6\), the polynomial is the product of six factors, one per pole:
+So a pole on its own shrinks an error, and a pole in a crowd magnifies it.
 
-\[ P(z) = (z - p_1)(z - p_2)(z - p_3) \]
-
-\[ \times\, (z - p_4)(z - p_5)(z - p_6) \]
-
-**Step three: rounding nudges the curve.** Quantization changes one coefficient by a small error \(\varepsilon\). For the first feedback coefficient, that adds \(\varepsilon\, z^4\) to \(P\). Near a pole, \(z^4\) has a size close to 1 (0.98⁴ = 0.92). So near the pole, the error lifts the polynomial by about \(\varepsilon\).
-
-**Step four: a lifted curve moves its crossing.** The figure shows a curve crossing zero at a root, with a straight line touching it there: its tangent. Close to the root, the curve and its tangent are the same thing. Lift the curve by \(\varepsilon\), and the crossing slides sideways by \(\varepsilon\) divided by the tangent's steepness. A steep curve barely moves its crossing. A flat one moves it a long way.
-
-[[diagram:tangent]]
-
-So a pole slides by about the error divided by the steepness of \(P\) at the pole. (The poles are complex numbers, and so is the steepness, but the rule works the same way.)
-
-**Step five: the steepness is a product of arrows.** Take the factor for pole \(p_1\) out in front: \(P(z) = (z - p_1) \times\) (the other five factors). Close to \(p_1\), the first factor is tiny and changing fast, while the other five barely change. They're about \((p_1 - p_2)(p_1 - p_3)\cdots(p_1 - p_6)\): one arrow from every other pole to \(p_1\), multiplied together. So near the pole, \(P\) behaves like \((z - p_1)\) times that fixed product, and the product is the steepness: the five arrows in the figure above.
-
-**Step six: put it together.** A pole slides by the error divided by the steepness, and the steepness has the size of the product of its five arrows. So it moves by the error divided by the product of its distances to the other poles: the rule from the top of this section.
-
-Each coefficient's error gives its own push, and the pushes add up like arrows, so a push has a direction as well as a size.
-
-Work one out by hand, for the 2,000 Hz pole at the very top of the circle, \(z = 0.98j\). (Lesson 6's \(j\): the point at distance 1 straight up, whose square is \(-1\).) Each rounded coefficient lifts \(P\) by its error times \(z^4\), \(z^2\) or 1. At the top of the circle those powers are plain numbers: \(z^2 = -0.96\) and \(z^4 = +0.92\).
-
-| coefficient, and the power of z it multiplies | error | lift: error × power |
-|---|---|---|
-| 2.8576, times \(z^4 = +0.92\) | −0.0138 | −0.0127 |
-| 2.7444, times \(z^2 = -0.96\) | +0.0056 | −0.0054 |
-| 0.8858, times 1 | −0.0108 | −0.0108 |
-
-All three lifts are negative: every error pulls the curve the same way. In step four's figure the curve rises through its crossing, and lifting it slid the crossing backward, so each slide is minus the lift divided by the steepness. That makes three positive numbers, 0.0127, 0.0054 and 0.0108, each divided by the steepness. The steepness is step five's product \((p_1 - p_2)\cdots(p_1 - p_6)\), and for the top pole it has size 0.045 and points straight up, like \(j\). (Lesson 6: multiplying points adds their angles. The two short arrows, from the neighbors to the top pole, point left and right, 180° and 0°. The three long ones, from the bottom half, each point straight up, 90°. In all 450°, a full turn and 90° more: straight up.) Dividing takes that angle away again: a positive number, at 0°, divided by something at 90° ends up at −90°, pointing straight down. So all three pushes point down, toward the middle of the circle, with sizes of about 0.0127 ÷ 0.045 = 0.28, then 0.12 and 0.24. (The figure, which uses the unrounded product 0.0445, reads 0.286, 0.121 and 0.244.)
-
-The other poles work the same way, with tilted arrows instead of straight ones.
-
-The figure draws every push as an arrow on the circle, starting from the laptop pole.
+The errors also **push** in particular directions, and the pushes add like arrows, tip to tail. On the middle pole they all point inward, toward the center. On its neighbors, outward.
 
 [[diagram:push]]
 
-The 1,900 Hz pole gets pushes of 0.143, 0.061 and 0.122, all pointing outward, for 0.32 in total. The 2,000 Hz pole gets twice as much, 0.65, all pointing inward. That's why the middle pair went in and its neighbors went out. Those totals are the straight-line rule of step four, and here it overshoots: the computer's real moves, from worked example 2, are 0.10 to 0.14, about a tenth. A move that big is far outside the "close to the root" picture, so the exact positions need the computer. But the rule gets the directions right, and its warning is right: these poles are nowhere near where you put them.
+There’s a catch, though. Those arrows are only the rule’s estimate: 0.32 for an outer pole and 0.65 for the middle one. The computer says they really moved 0.10 and 0.14. So the rule overshot by a factor of three or more, and you might wonder what it’s good for.
 
-## The fix: keep each pair alone
+The trouble is that it assumes the distances stay put while the pole moves, and a move of 0.14 is bigger than the 0.077 to the neighbor. As the middle pole escapes the crowd, its two short arrows stretch from 0.077 to 0.159. The product grows from 0.045 to 0.152, and the error that reaches it down there is 0.0216. And 0.0216 ÷ 0.152 = 0.142: the computer’s number, to the digit. What the rule does get right is the direction of each push, and the warning that these poles will end up far from where you put them.
 
-So don't multiply them out. Build one notch at a time, the way lesson 6 did.
+This isn’t special to filters. There’s a well-known example, [Wilkinson’s polynomial](https://en.wikipedia.org/wiki/Wilkinson%27s_polynomial), where a change in the seventh decimal place of one coefficient moves several roots a long way.
 
-A **second-order section** is a filter that reaches back at most two samples on its input and its output. That means it holds one pole pair and one zero pair. Lesson 6's notch is one. So is lesson 8's all-pass, the filter that passes every tone at full strength and only delays some more than others. Here's the 1,900 Hz one, built from scratch:
+::: fold Where the rule comes from, step by step
+**Claim.** Let P have six different roots \(p_1\) to \(p_6\), and let rounding add a small polynomial E to it. If \(q\) is the new root near \(p_1\), then
 
-- **The zero pair** sits on the circle at 85.5°, right on the whine. Lesson 6's recipe gives the input side \(1 - 2\cos 85.5°\, z^{-1} + z^{-2}\), which is \(1 - 0.1569\, z^{-1} + z^{-2}\).
-- **The pole pair** sits just inside, at radius 0.98 and the same angle. The feedback side is \(1 - 0.1538\, z^{-1} + 0.9604\, z^{-2}\).
-- **The volume factor** sets 0 Hz to 100%. Without it, the 0 Hz gain would be the top's sum over the bottom's:
+\[ (q - p_1)(q - p_2)\cdots(q - p_6) = -E(q) \]
 
-\[ \frac{1 - 0.1569 + 1}{1 - 0.1538 + 0.9604} = \frac{1.8431}{1.8066} \]
+exactly, and for a small move, \(q - p_1\) is about \(-E(p_1)\) divided by \((p_1 - p_2)\cdots(p_1 - p_6)\).
 
-  So the factor is the inverse, 1.8066 ÷ 1.8431 = 0.9802.
+*Proof.*
 
-As a program, with the feedback moved back across the equals sign so its signs flip:
+::: steps
+P is the product of its six factors \((z - p)\).
+Why: multiplying the top and bottom of H(z) by \(z^6\) changes no value of H, and leaves a polynomial whose roots are the poles.
+
+Rounding one coefficient by ε adds \(\varepsilon z^4\), \(\varepsilon z^2\) or ε. Together, the errors add E(z).
+Why: the chip changes coefficients, and nothing else.
+
+A new pole q satisfies \(P(q) + E(q) = 0\), which is the line above.
+Why: it’s a root of the new bottom.
+
+Divide by the five factors that don’t belong to \(p_1\), taken at q. That gives \(q - p_1\) exactly.
+Why: q is near \(p_1\), so none of them is 0.
+
+If q is close to \(p_1\) compared with the other distances, put \(p_1\) in place of q on the right.
+Why: E and the five factors hardly change over that small step.
+:::
+
+The sizes then give the rule, because the size of a product is the product of the sizes, and \(|z^4|\) and \(|z^2|\) are a bit under 1 near a pole. \(\blacksquare\)
+
+That product of five differences has another life. It’s how steeply P climbs as you pass through \(p_1\), which calculus calls the derivative. The figure draws it for an ordinary curve: lift a flat one, and its crossing slides a long way.
+
+[[diagram:tangent]]
+
+The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), treats coefficient rounding in chapter 6.
+:::
+
+::: fold The three pushes on the top pole, by hand
+Take the pole at \(0.98j\), straight up. (Lesson 6’s j is the quarter turn, with j × j = −1.) There, \(z^2 = -0.9604\) and \(z^4 = 0.922\), plain numbers.
+
+| error, on | error × power |
+|---|---|
+| −0.0138, on \(z^4\) | −0.0127 |
+| +0.0056, on \(z^2\) | −0.0054 |
+| −0.0108, on 1 | −0.0108 |
+
+All three lifts are negative. The five factors \((p_1 - p_k)\) multiply to size 0.0445. Their angles: the two short arrows from the neighbors point at 180° and 0°, and the three long ones from below point at 90° each. That’s 450°, a full turn and a quarter, so the product points straight up, like j.
+
+The push is −E divided by that: a positive number divided by something at 90°, which lands at −90°, straight down. Three pushes toward the center, of about 0.29, 0.12 and 0.24, adding to 0.65.
+:::
+
+## Give every pair its own room
+
+Since the trouble comes from crowding all six poles into one rule, the fix is to keep them apart. Build one notch at a time, the way lesson 6 did, and never multiply them out.
+
+A **second-order section** is a filter that reaches back at most two samples on its input and its output. So it holds one pole pair and one zero pair, and that’s all. Lesson 6’s notch is one, and so is lesson 8’s all-pass. People also call it a [biquad](https://en.wikipedia.org/wiki/Digital_biquad_filter).
+
+Here’s the one for 1,900 Hz:
+
+- **Zeros** on the circle at 85.5°: the input side is 1, −0.1569, 1.
+- **Poles** just inside, at 0.98: the feedback side is 1, −0.1538, 0.9604.
+- **Volume factor:** at z = 1 the top adds up to 1.8431 and the bottom to 1.8066. So multiply by 1.8066 ÷ 1.8431 = 0.9802.
 
 ```
 output[n] = 0.9802 × (input[n]
@@ -245,82 +380,183 @@ output[n] = 0.9802 × (input[n]
           - 0.9604 × output[n - 2]
 ```
 
-The figure labels each of these numbers with what it controls. The 0.1569 sets the zeros' angle, the 1s keep them on the circle, the 0.9604 is the poles' radius squared, the 0.1538 sets their angle, and the 0.9802 sets the volume.
-
 [[diagram:section]]
 
-Then run the three sections one after another, the output of the first feeding the input of the second, and so on. Filters run one after another, each one's output feeding the next one's input, are called a **cascade**. The figure shows the three sections in a row, each with its own little circle.
+Then run the three sections one after another, the first one’s output feeding the second, and so on. Filters run one after another, each one’s output feeding the next one’s input, are called a **cascade**.
 
 [[diagram:cascade]]
 
-On paper a cascade is the same filter as the multiplied-out rule, since the system functions multiply either way. On the chip it's different, because each section's coefficients are stored and rounded on their own.
+In exact arithmetic, the cascade *is* the multiplied-out rule: same output for every input. On the chip they behave very differently, because each section is rounded by itself, with its own step, so an error in one can’t move the poles of another.
 
-Keep each volume factor out of its section for now. Then every section's biggest number is 1, so the chip can use a step of 1/64. (You could fold the 0.9802 into the input side instead, so that every number is under 1 and the step is 1/128. That works too: the poles land at 0.9803. Keeping the factors apart has one advantage, which comes up below.) Here is the 1,900 Hz section before and after:
+::: fold Why it’s the same filter on paper
+Write \(A_1\) and \(B_1\) for the first section’s feedback and input sides, read as “combine these delayed copies”, and \(A_2\), \(B_2\) for the second’s. Both sections start at rest.
+
+*Proof.*
+
+::: steps
+The first section says \(A_1 y_1 = B_1 x\), and the second \(A_2 y_2 = B_2 y_1\).
+Why: that’s each program, with the feedback moved to the left.
+
+Then \(A_1 A_2 y_2 = A_1 B_2 y_1 = B_2 A_1 y_1 = B_2 B_1 x\).
+Why: delaying and scaling can be done in either order (lesson 1’s time-invariance), so \(A_1\) and \(B_2\) swap.
+
+So \(y_2\) obeys the multiplied-out rule, and it starts at rest.
+Why: the two products are that rule’s two sides.
+
+A rule that starts at rest has only one output.
+Why: each sample is fixed by the ones before it.
+:::
+
+So the two outputs are equal, and a third section changes nothing in the argument. \(\blacksquare\)
+:::
+
+Keep the volume factors out of the sections for the moment. Then each section’s biggest number is 1, and it can use a step of 1/64. Here’s 1,900 Hz on the chip:
 
 | | input side | feedback side |
 |---|---|---|
-| on the laptop | 1, −0.1569, 1 | −0.1538, 0.9604 |
-| stored, step 1/64 | 1, −0.15625, 1 | −0.15625, 0.953125 |
-| as whole numbers | 64, −10, 64 | −10, 61 |
+| laptop | 1, −0.1569, 1 | −0.1538, 0.9604 |
+| stored | 64, −10, 64 | −10, 61 |
 
-The 2,000 Hz section has 0 in place of ∓0.15625, and the 2,100 Hz section has the signs flipped. Where do the poles land?
+(The stored numbers are counts of 1/64.) The 2,000 Hz section has 0 where this one has −10, and 2,100 Hz has +10.
 
-| section | pole on the laptop | pole on the chip |
+::: romanesco
+In a section you can read the poles straight off the stored numbers. For a pair off the horizontal line, the radius is the square root of the last feedback number, here \(\sqrt{61/64}\), and the other sections’ coefficients play no part in it.
+:::
+
+| section | laptop pole | chip pole |
 |---|---|---|
-| 1,900 Hz | radius 0.98, 1,900 Hz | radius 0.9763, 1,898 Hz |
-| 2,000 Hz | radius 0.98, 2,000 Hz | radius 0.9763, 2,000 Hz |
-| 2,100 Hz | radius 0.98, 2,100 Hz | radius 0.9763, 2,102 Hz |
+| 1,900 Hz | 0.98 | 0.9763, at 1,898 Hz |
+| 2,000 Hz | 0.98 | 0.9763, at 2,000 Hz |
+| 2,100 Hz | 0.98 | 0.9763, at 2,102 Hz |
 
-Every pole moved by less than 0.004, and inward. Check it against the derivation. The 0.9604 was rounded down by 0.0073, and a lone pair's multiplier is 1 ÷ 1.96, so the rule predicts a move of 0.0037. The real move is 0.0037. When a pole is alone, the simple rule matches to four decimal places.
+Every pole moved by less than 0.004, and inward. The rule agrees: 0.9604 was rounded down by 0.0073, a lone pair’s multiplier is 1 ÷ 1.96, and 0.0073 ÷ 1.96 = 0.0037.
 
-The zeros barely move either. They land at 1,900.4, 2,000 and 2,099.6 Hz, still on the circle. The whine at 2,000 Hz is removed completely, and the whines at 1,900 or 2,100 Hz keep only 1.3%. For the rounded sections, the three volume factors combine into one number, 0.931, stored once as 119/128 = 0.9297. With that, the voice keeps 99.5% at 1,500 Hz and 95.3% at 1,800 Hz, and 0 Hz comes out at 99.85%.
+The zeros barely budge: 1,900.4, 2,000 and 2,099.6 Hz. The three volume factors of the rounded sections combine into one number, 0.931, stored by itself as 119/128. All told, the whine keeps 0% at 2,000 Hz and 1.3% at the other two pitches, the voice keeps 99.5% at 1,500 Hz and 95.3% at 1,800 Hz, and 0 Hz comes out at 99.85%.
 
-Two questions the book asks about any cascade: does the order of the sections matter, and can the signal grow too big between them? Without its volume factor, each section boosts its loudest tone by up to 2.8%, two sections in a row by up to 5.1%, whichever two come first. That's where the separate factors pay off. Put the combined 0.9297 at the very front of the cascade. Then nothing inside the cascade ever gets bigger than 0.9297 × 1.051 = 0.98 times the input's size, so a steady tone never outgrows the chip between sections, in any order. (A sudden worst-case input can briefly reach about twice its size between sections, which is why real chips leave a little headroom.)
+::: questions
+**Tiny errors can only cause tiny trouble, can’t they?** For a lonely pair, yes: the multiplier is 0.5. For your crowded poles it’s 11 to 22. And a pole at 0.98 and one at 1.0567 don’t make slightly different filters, because the first one rings and dies while the second never stops. Stability has a sharp edge, the circle, and a small push can carry a pole across it.
+
+**Why not tuck each volume factor into its section?** You can. Then every number is under 1, the step is 1/128, and the poles land at 0.9803. It works. Keeping one factor apart has its own advantage, which is in the fold below.
+
+**Does the order of the sections matter?** Not on paper, but on a chip it can.
+:::
+
+::: fold Order, and room at the top
+Without its volume factor, each section boosts its loudest tone by up to 2.8%, and two in a row by up to 5.1%. Put the combined 119/128 at the very front. Then, for a steady tone no bigger than 1, nothing between the sections or at the end gets bigger than 1, in any order: the largest is about 0.999. A nasty, specially built input could briefly reach nearly two and a half times its size between sections, which is why real designs leave some headroom.
+:::
 
 ## Would more bits save it?
 
-The obvious objection: buy a better chip with more bits. That works, eventually. But look at how long it takes. The chart puts the multiplied-out rule on chips with more and more bits per coefficient. Across the bottom are the bits, from 8 to 16. Up the side is the largest pole radius, with a line at 1 for the unit circle.
+You might ask why not simply buy a better chip. That does work in the end, but it takes more bits than you’d expect. Here’s the multiplied-out rule on chips with 8 to 16 bits per coefficient.
 
 [[diagram:bits]]
 
-| bits per coefficient | step | where the poles land |
+| bits | step | where the poles land |
 |---|---|---|
-| 8 | 1/32 | two pairs outside, at 1.0567: the hum |
-| 9 to 12 | 1/64 to 1/512 | one pair exactly on the circle at 2,000 Hz |
-| 13 | 1/1,024 | all three pairs between 0.9797 and 0.9805 |
-| 16 | 1/8,192 | all three pairs between 0.9798 and 0.9805 |
+| 8 | 1/32 | two pairs outside: the hum |
+| 9 to 12 | 1/64 to 1/512 | one pair on the circle |
+| 13 | 1/1,024 | all between 0.9797 and 0.9805 |
+| 16 | 1/8,192 | all between 0.9798 and 0.9805 |
 
-From 9 to 12 bits, the rule is balanced on the edge. One pole pair lands exactly on the unit circle at 2,000 Hz: a ring that never dies. Only at 13 bits do all six poles come back close to where you put them.
+From 9 to 12 bits it balances on the edge. You need 13 before all six poles come home.
 
-Why does a pole on the circle ring, with a zero right on top of it? In exact arithmetic it would stay silent, because one of the zeros sits on exactly the same spot and cancels it. But remember the other rounding, of every product the chip computes. That tiny noise enters the feedback loop after the zeros have done their work, and nothing cancels it there. So on a real chip the pole on the circle would ring forever. The zeros aren't right either. At 8 bits they had collapsed onto 2,000 Hz; at 9 bits they've come back only to 1,917.8 and 2,082.2 Hz, so the whines at 1,900 and 2,100 Hz still get through. And even past 13 bits the improvement isn't steady: at 14 bits two of them wander off again before 15 bits settles them.
+::: fold A pole on the circle with a zero on top of it
+At 9 to 12 bits, one stored pole pair and one stored zero pair both sit exactly at 2,000 Hz. In exact arithmetic they cancel, and after a click the output dies away. But the program’s loop still has that pole on the circle, and a loop like that isn’t stable. Once the chip rounds its samples too, little errors enter the loop *after* the zeros have done their work, and whatever they put there never drains away. In a simulation at 9 bits with 16-bit samples rounded to the nearest value, one click built up to full scale.
 
-Each extra bit doubles the number of values a coefficient can take, and costs chip area and power in every multiplier. A sharper filter, with poles crowded closer, would demand even more. The cascade fixes the cause instead: it stops crowding the poles into one polynomial, and it's happy at 8 bits.
+The zeros aren’t right either: at 9 bits the outer two sit at 1,917.8 and 2,082.2 Hz. And more bits don’t help steadily. At 14 bits the poles spread out again, to radii from 0.970 to 0.985, before 15 bits settles them.
+:::
 
-## Your turn
+Extra bits cost chip area and power in every multiplier, and a sharper filter, with poles squeezed closer, would ask for more again. The cascade removes the cause, and it’s happy with 8.
 
-Now you put the filter on the chip yourself. The lab's exchange runs a hotter clock chip than yours, so its whine hops between three pitches of its own. Find them on the lab's chart of how strong each tone in the call is: zoom in until you can read each pitch to within a few hertz.
+## Put the cascade on the chip
 
-1. Load the multiplied-out rule onto the 8-bit chip and play a call. Watch the poles cross the rim, and hear the hum build.
-2. Switch to a cascade of three second-order sections. For each one, place its zero pair on a whine and its pole pair just inside at the same angle, the way you built the 1,900 Hz section above. The lab computes the volume factors and lets the chip round everything.
-3. You're done when all three of these hold on the chip:
-   - every pole is inside the unit circle;
-   - the whine is under 2% at each of its three pitches;
-   - the voice at 1,500 Hz is above 95%.
+Your turn at the controls. The coast exchange runs its clock chip hot, so its whine moves between three pitches of its own, and you’ll have to find them.
+
+1. Load the multiplied-out rule onto the chip and listen to the hum build up.
+2. Switch to the cascade. Read the whine’s pitches off the chart of the call, and give each section one.
+3. You’re done when every chip pole is inside the circle, the whine is under 2% at all three pitches, and the voice at 1,500 Hz is above 95%.
 
 [[lab-act2]]
 
-## What people get wrong
-
-It's natural to think that tiny rounding errors can only cause tiny trouble: the chip is off in the third decimal place, so the filter should be too. That's what happened to lesson 6's notch. But the size of the damage isn't the size of the error. A pole moves by the error times one over the product of its distances to the other poles. For a lone pair that multiplier is 0.5. For these crowded poles it's 11 and 22. And the damage isn't smooth. A pole at 0.98 and a pole at 1.0567 aren't slightly different filters: one rings and dies, the other hums forever. Stability is a line, and a small push in the wrong place carries you across it.
+::: broccoli
+If the whine is still there, zoom the chart to 100 Hz wide and read the peak again, because these notches are narrow. If the voice is too weak, your poles are too far inside. And if a notch has vanished altogether, look at its radius, since one very close to 1 rounds to exactly 1.
+:::
 
 ## Recap
 
-- A **coefficient** is a fixed number in a filter's rule that a sample is multiplied by. The filter is its coefficients.
-- **Quantization** rounds each one to the nearest value the chip can store. With 8 bits, that's a whole number from −128 to 127 times a step, and one big coefficient forces a coarse step on all of them.
-- A pole moves by the rounding error times one over the product of its distances to the other poles. That multiplier is 0.5 for a lone pair, and 11 to 22 for crowded ones.
-- Multiplying notches into one rule makes the coefficients big and the poles crowded. On the 8-bit chip, two pole pairs land outside the circle: the hum.
-- A **cascade** of **second-order sections** is the same filter, built so each pole pair is rounded alone, and it survives the chip.
+::: recap
+- A filter is its **coefficients**, and **quantization** rounds each to a whole number of steps. One big coefficient forces a coarse step on all of them.
+- A pole moves by about the error divided by the **product of its distances** to the other poles. Lonely poles shrink errors, crowded ones multiply them.
+- Multiplied into one rule, your three notches crowd six poles, and on 8 bits two pairs leave the circle.
+- A **cascade** of **second-order sections** is the same filter on paper, and on the chip each pole pair is rounded alone.
+:::
+
+## Before you go on, take a guess
+
+::: fold A rule’s biggest coefficient is 1.5. What step does the chip use?
+1/64. The step 1/128 stops at 0.99, and 1/64 reaches 1.98.
+:::
+
+::: fold A filter without feedback has crowded zeros. Can rounding make it unstable?
+No. Rounding can move its zeros a long way, so it may stop removing what it should. But without feedback its poles stay at the center, and there’s no loop for anything to grow in.
+:::
+
+::: fold You drop the 2,000 Hz notch and multiply just the other two. Is the 1,900 Hz pole still touchy?
+Much less. Its distances are now 0.154, 1.95 and 1.96, a product of 0.59, so its multiplier is about 1.7 instead of 11. Its close company went from two poles to one, and that one is twice as far as the nearest was. Rounded at step 1/64, both pairs stay at 0.980.
+:::
+
+## Can you spot the bug?
+
+A colleague checks your rounding before the next order of chips. “Every number within half a step,” they say. “Ship it.”
+
+```python
+def chip(c, step=1/128):
+    return round(c / step) * step
+
+for c in [2.8576, 2.7444, 0.8858]:
+    print(c, "->", chip(c))
+```
+
+::: fold Show me
+It prints reasonable-looking values like 2.859375, but the chip can’t store them. That one is 366 steps of 1/128, and an 8-bit chip stops at 127. The function never checks that the count fits. With `max(-128, min(127, round(c / step)))` the first coefficient would come out as 0.992, which is a different filter altogether. The step has to be chosen from the biggest coefficient: here 1/32.
+:::
+
+## Your turn
+
+1. A coefficient of 5.3 joins a rule. What step must the chip use, what does it store, and how big is the error?
+2. Take the file you start with, from the top of this page, and run it. It loads the multiplied-out rule onto the chip. Turn it into a cascade.
+3. The 1,900 Hz section has the input side 1, −0.1569, 1. Why can’t the chip use a step of 1/128 for it?
+
+::: fold Check your answers
+**The first one.** 1/32 stops at 3.97, so 1/16, which reaches 7.94. It stores 85, worth 5.3125: an error of +0.0125. And every other number in that rule now lives on the same coarse ruler.
+
+**The file.** Compare yours with the finished one. It hands the chip three short rules and a volume factor where the start file hands it one long rule.
+
+**The third one.** The 1 would be 128 steps, one more than the chip has. So it takes 1/64, or you fold the volume factor in and every number drops below 1.
+:::
+
+::: fold Build it: a chip of your own
+A whole 8-bit chip, as far as filters care, is small:
+
+```
+function chip(rule):
+    step = the finest 1/2^k with
+           127 × step >= the biggest number
+    round every number to whole steps
+    return the rounded rule
+
+signal = input
+for rule in cascade:
+    signal = run(chip(rule), signal)
+```
+
+The 1s need no multiplying, so that’s 1 multiplication for the input side and 2 for the feedback, per section and sample, plus 1 for the volume. The challenge: write `run` with a clip at −1 and +1, then give all three sections the same radius and find the lowest one that keeps the voice at 1,500 Hz above 95%.
+
+The answer: what counts is the stored r². At 55/64 the voice keeps a little under 95%, and at 56/64 it keeps 96%, so a chip radius of 0.935.
+:::
 
 ## Next on the line
 
-The chips go out, every exchange runs the cascade, and the whine is gone for good. Then the wideband line from lesson 5 starts to misbehave. Its anti-aliasing filter is supposed to stop everything above the limit before the rate drops. Instead it lets a faint ripple of high tones leak through: a test sweep above 4,000 Hz comes out as a ghost gliding down through the voices, and the top of every wideband voice arrives a little too loud. You can't simply make it stricter: on paper, it's already ideal. What's wrong with ideal? That's the next bug.
+The chips go back out with the cascade on them. The whine is gone, and so is the hum.
+
+Then the wideband line from lesson 5 starts misbehaving. Its anti-aliasing filter is meant to stop everything above 4,000 Hz before the rate drops. A test engineer plays a sweep from 4,000 up to 8,000 Hz and expects silence. Instead she hears a faint ghost of it gliding *down* through the voice band, and the top of every wideband voice arrives a little too loud. You can’t just make the filter stricter: on paper, it’s already ideal. So what’s wrong with ideal?
