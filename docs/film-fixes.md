@@ -41,3 +41,6 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 13 | `4-video/vo.txt`, line 8, and scene 8 | give away “three splits” | the page keeps it for the lab |
 | 13 | `4-video/vo.txt`, line 9, and scene 9 | “your turn, in the lab” | the section is “Make it keep up” |
 | 13 | `4-video/vo.txt`, line 11 | 12% is “the live line’s bar” | a new request from the operations team |
+| 14 | `4-video/vo.txt`, line 3 | “Shrink it to a napkin: eight samples” | the page starts with four samples, no napkin |
+| 14 | on screen | “call centre” | “call center” |
+| 14 | `4-video/storyboard.md`, “Departures” | old section names and sentences | rewritten |

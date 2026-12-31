@@ -94,8 +94,8 @@ export default k => {
 .k-fig .l-band-faint { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.2; }
 .k-fig .l-grey { opacity: 0.35; }`;
 
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({
-    name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, css, eyebrow: 'Lesson 14 · spectrum analysis with windows',
+  const fig = (name, size, title, desc, caption, body, notes) => ({
+    name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps: notes?.length ?? 0, ...(notes && { notes }), css, eyebrow: 'Lesson 14 · spectrum analysis with windows',
     body: (kk, L) => [heads(L.slug), body(L)].flat(Infinity),
   });
 
@@ -119,7 +119,7 @@ export default k => {
       lab(P.X(43 * 31.25) + 4, P.Y(colV) - 12, L.phone ? pct(colV) : `1,336 Hz: ${pct(colV)}`, 'k-num', 'start'),
       L.phone ? [lab(P.x1, 24, 'a faint 5: the eye sees the bumps;', 'k-note', 'end'), lab(P.x1, 46, 'the bar does not', 'k-note', 'end')]
         : lab(P.x1, 30, 'a faint 5 on the rural line: the eye sees the bumps; the bar does not', 'k-note', 'end'),
-      L.phone ? lab(P.x1, P.y1 + 40, 'bin tone, Hz (dots: the 8 keypad bins)', 'k-tick', 'end') : lab(P.x0, P.y1 + 36, 'dots: the eight keypad bins', 'k-tick', 'start'),
+      L.phone ? lab(P.x1, P.y1 + 40, 'bin tone, Hz (dots: the 8 keypad bins)', 'k-tick', 'end') : lab(P.x0, P.y1 + 56, 'dots: the eight keypad bins', 'k-tick', 'start'),
     ];
   };
 
@@ -169,7 +169,7 @@ export default k => {
       const first = r * 3 + 1;
       return g({},
         lab(P.x0 - 30, y0, `${hz(f)} Hz: ${f === 1000 ? 'one turn' : 'one and a half turns'} in 8 samples`, 'k-name', 'start'),
-        axes(P, { yTicks: [[1, '1'], [-1, `${M}1`]], xTicks: [[0, 'n = 0'], [4, '4'], [8, L.phone ? '8' : '8: next block']] }),
+        axes(P, { yTicks: [[1, '1'], [-1, `${M}1`]], xTicks: [[0, 'n = 0'], [4, '4'], [8, '8']] }),
         step(first, `${hz(f)} Hz: the 8 samples of the block, and sample 8 where the next block would start`,
           g({}, poly(wave, { cls: 'k-curve-faint' }),
             range(0, 7).map(n => g({}, line(P.X(n), P.Y(0), P.X(n), P.Y(val(n)), { cls: 'k-stem' }), dot(P.X(n), P.Y(val(n)), 4))),
@@ -238,7 +238,7 @@ export default k => {
     return [
       lab(L.phone ? 20 : 40, 30, '1,500 Hz tone, 1,000 Hz bin', 'k-name', 'start'),
       lab(L.phone ? 20 : 40, 50, 'leftover arrow: 22.5° per sample', 'k-tick', 'start'),
-      lab(L.phone ? 20 : 420, L.phone ? 330 : 30, '1,000 Hz tone, 2,000 Hz bin', 'k-name', 'start'),
+      lab(L.phone ? 20 : 420, L.phone ? 330 : 30, '2,000 Hz tone, 1,000 Hz bin', 'k-name', 'start'),
       lab(L.phone ? 20 : 420, L.phone ? 350 : 50, 'leftover arrow: 45° per sample', 'k-tick', 'start'),
       line(ox, oy, ox + 8 * a, oy, { cls: 'l-ref' }), lab(ox + 8 * a, oy + 20, 'full pile, 100%', 'k-tick', 'end'),
       ...[0, 1, 2, 3].map(s => step(s + 1, `arrows ${2 * s + 1} and ${2 * s + 2} of each chain, laid tip to tail`,
@@ -246,7 +246,7 @@ export default k => {
       step(5, `the left chain stops at ${pct(total)} of a full pile; the right one closes into a loop, 0%`,
         g({ anim: { k: 'in', d: 4.3 } }, line(ox, oy, ex, ey, { cls: 'l-total' }), circle(ox, oy, 4, { cls: 'l-dot-accent' }),
           masked(ox + (ex - ox) / 2 - 12, oy + (ey - oy) / 2 + 4, pct(total), { anchor: 'end', cls: 'k-num-accent', size: 13 }),
-          lab(ex + 10, ey - 6, 'end: 157.5° from the first arrow', 'k-tick', 'start')),
+          lab(ex + 10, ey - 6, L.phone ? 'end: 157.5°' : 'end: 157.5° from the first arrow', 'k-tick', 'start')),
         g({ anim: { k: 'in', d: 4.3 } }, circle(right[0][0], right[0][1], 7, { cls: 'l-ring-accent' }),
           lab(right[0][0] + 14, right[0][1] + 22, 'ends where it began: 0%', 'k-num-accent', 'start'))),
       lab(L.phone ? 180 : 360, L.phone ? 600 : 330, 'whole turns close, part turns leak', 'k-note'),
@@ -381,7 +381,7 @@ export default k => {
           line(mx, mY(0.12), mx + 48, mY(0.12), { cls: 'l-bar' }),
           lab(mx + 44, mY(hi) + 4, `up to ${pct(hi, 1)}`, 'k-num', 'start'), lab(mx + 44, mY(lo) + 4, `down to ${pct(lo, 1)}`, 'k-num', 'start'),
           lab(mx + 52, mY(0.12) + 4, 'bar 12%', 'k-num-input', 'start'),
-          lab(mx - 34, mTop + mH + 26, `${out.length} of 256`, 'k-num-accent', 'start'), lab(mx - 34, mTop + mH + 44, 'thrown out', 'k-num-accent', 'start'),
+          lab(mx - 34, mTop + mH + 26, `${out.length} of 256`, 'k-num-accent', 'start'), lab(mx - 34, mTop + mH + 44, 'thrown out here', 'k-num-accent', 'start'),
           lab(mx - 34, mTop - 16, "match in the 7's bin", 'k-tick', 'start'))),
       keys(L.slug, L.phone ? 24 : 40, L.phone ? 300 : 350, [['arrow', '770 Hz chain'], ['arrow-mirror', 'mirror chains'], ['arrow-col', '1,209 Hz chain, 2.3%'], ['out', 'end past the bar'], ['padded', 'end inside the bar']], { dx: 170, cols: L.phone ? 1 : 3, dy: 22 }),
     ];
@@ -404,9 +404,9 @@ export default k => {
           lab(cB + cw / 2, Y(0) + 20, L.phone ? 'rural keys' : "rural keys' own bins", 'k-label'),
           lab(cB + cw / 2, Y(0) + 38, '7.7% to 10.2%', 'k-num'))),
       step(2, 'with the bar at 12%, every rural key is below it: never heard',
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 1, len: 1.6 } }, line(ax, Y(0.12), right, Y(0.12), { cls: 'l-bar' }), masked(cB + cw / 2, Y(0.09) + 4, 'never heard', { cls: 'k-num-accent' }))),
+        g({ anim: { k: 'in', d: 1 } }, line(ax, Y(0.12), right, Y(0.12), { cls: 'l-bar' }), masked(cB + cw / 2, Y(0.09) + 4, 'never heard', { cls: 'k-num-accent' }))),
       step(3, 'with the bar at 6%, every loud leak clears it: thrown out',
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 2.6, len: 1.6 } }, line(ax, Y(0.06), right, Y(0.06), { cls: 'l-bar' }), masked(cA + cw / 2, Y(0.118) + 4, 'thrown out', { cls: 'k-num-accent' }))),
+        g({ anim: { k: 'in', d: 2.6 } }, line(ax, Y(0.06), right, Y(0.06), { cls: 'l-bar' }), masked(cA + cw / 2, Y(0.118) + 4, 'thrown out', { cls: 'k-num-accent' }))),
       step(4, 'to hear the rural keys the bar must sit below 7.7%; to keep out the leak, above 14.6%: no bar fits',
         g({ anim: { k: 'in', d: 4.2 } },
           path(`M${cA + cw / 2} ${Y(hiA) - 6}L${cA + cw / 2} ${Y(hiA) - 36}`, { cls: 'k-arrow', 'marker-end': `url(#${L.slug}-arrow)` }),
@@ -628,8 +628,8 @@ export default k => {
     const p224 = at(224), p256 = at(256);
     return [
       axes(P, { yTicks: [[1.5, '1.5'], [2, '2'], [2.5, '2.5']], xTicks: (L.phone ? [176, 224, 256, 320] : [176, 200, 224, 256, 288, 320]).map(n => [n, String(n)]) }),
-      lab(P.x1, P.y1 + 36, 'block length N, samples (the lab\'s steps of 8)', 'k-tick', 'end'),
-      lab(P.x0 - 30, P.y0 - 34, L.phone ? 'closest neighbour tone,' : 'closest neighbour tone, in bins from the bin you read', 'k-tick', 'start'),
+      lab(P.x1, P.y1 + 36, L.phone ? 'block length N, in samples' : 'block length N, samples (the lab\'s steps of 8)', 'k-tick', 'end'),
+      lab(P.x0 - 30, P.y0 - 34, L.phone ? 'closest neighbor tone,' : 'closest neighbor tone, in bins from the bin you read', 'k-tick', 'start'),
       L.phone ? lab(P.x0 - 30, P.y0 - 18, 'in bins from the bin you read', 'k-tick', 'start') : '',
       line(P.x0, P.Y(2), P.x1, P.Y(2), { cls: 'l-ref' }),
       lab(P.x0 + 4, P.Y(2) - 6, L.phone ? 'main lobe edge' : 'edge of the Hann main lobe: 2 bins', 'k-tick', 'start'),
@@ -678,28 +678,78 @@ export default k => {
     ];
   };
 
+  const fourWalks = L => {
+    const a = L.phone ? 62 : 90, x = [1, Math.SQRT1_2, 0, -Math.SQRT1_2];
+    const rows = [['bin 0, 0 Hz', [0, 0, 0, 0], '50%'], ['bin 1, 2,000 Hz', [0, 270, 180, 90], '87%'], ['bin 2, 4,000 Hz', [0, 180, 0, 180], '50%']];
+    const at = L.phone ? [[110, 60], [110, 170], [110, 340]] : [[60, 120], [300, 90], [540, 120]];
+    return rows.map(([name, turns, total], i) => {
+      const [ox, oy] = at[i];
+      let px = ox, py = oy;
+      const parts = x.map((v, n) => {
+        if (!v) return '';
+        const d = turns[n] * Math.PI / 180, nx = px + a * v * Math.cos(d), ny = py - a * v * Math.sin(d);
+        const lift = i === 1 ? 0 : n === 3 ? 14 : n === 1 && i === 2 ? 7 : 0;
+        const arrow = vec(L.slug, px, py + lift, nx, ny + lift, 'ink');
+        px = nx; py = ny;
+        return arrow;
+      });
+      const ey = py + (i === 1 ? 0 : 14);
+      return g({},
+        lab(ox - (L.phone ? 90 : 20), oy - 30, name, 'k-name', 'start'),
+        parts,
+        circle(ox, oy, 4, { cls: 'l-dot-accent' }), circle(px, ey, 4, { cls: 'l-dot-accent' }),
+        i === 1 ? line(ox, oy, px, py, { cls: 'l-total' }) : '',
+        lab(ox - (L.phone ? 90 : 20), oy + (i === 1 ? a * 1.41 + 30 : 46), `ends ${total} of a full match away`, 'k-num-accent', 'start'));
+    });
+  };
+
   return [
+    fig('four-walks', [280, 420], 'Three walks over four samples',
+      'The 1,000 Hz samples 1, 0.71, 0 and −0.71 walked against three test wheels: the walks end 50%, 87% and 50% of a full match from the start.',
+      'The same four samples, three wheels. A full match is 2 steps. Arrows that go back over their own path are drawn a little lower.', fourWalks),
     fig('spectrum-screen', [340, 330], "The engineers' spectrum screen",
       'Every bin of a 256-sample block of a faint key 5 plotted from 0 to 4,000 Hz: two small bumps near 770 and 1,336 Hz, about 8% and 9%, both under the 12% bar.',
       'A faint 5 on the rural line. The screen draws every bin, so your eye finds the two bumps. The detector reads only the eight keypad bins, and both sit under the 12% bar.', screen),
     fig('leakage', [380, 600], 'One tone, five bins',
       'Matches of an 8-sample block at the five bins: a 1,000 Hz tone gives 100% in one bin and 0% elsewhere; a 1,500 Hz tone gives 25, 60, 70, 30 and 25%.',
-      'On a bin, the tone fills one bin. Halfway between bins it spreads into every bin. The hatched bars are leakage: matches beyond the two bins nearest the tone.', leakage, 4),
+      'On a bin, the tone fills one bin. Halfway between bins it spreads into every bin. The hatched bars are leakage: matches beyond the two bins nearest the tone.', leakage, [
+      "A 1,000 Hz tone sits on a bin: one bar at 100% and nothing anywhere else.",
+      "Now the tone moves halfway to the next bin, to 1,500 Hz.",
+      "The one tall bar gives way to five shorter ones.",
+      "The hatched bars are leakage: bins beyond the two nearest the tone."]),
     fig('mid-turn', [430, 640], 'Whole turn, half a turn',
       'The 8 samples of 1,000 Hz and 1,500 Hz with each tone\'s dot on a wheel: 1,000 Hz ends back at the start after one turn; 1,500 Hz stops halfway round after one and a half.',
-      'The 1,000 Hz dot ends the block back where it started. The 1,500 Hz dot stops half a turn short, so the next sample (the hollow dot) jumps from 1.00 to −1.00.', midTurn, 6),
+      'The 1,000 Hz dot ends the block back where it started. The 1,500 Hz dot stops half a turn short, so the next sample (the hollow dot) jumps from 1.00 to −1.00.', midTurn, [
+      "1,000 Hz: the eight samples of the block, and where a ninth would fall.",
+      "Its dot turns 45° a sample.",
+      "After eight samples it’s back where it started.",
+      "1,500 Hz: eight samples of its own.",
+      "Its dot turns 67.5° a sample, one and a half turns in all.",
+      "It stops halfway round, so the next block would start with a jump."]),
     fig('two-arrows', [360, 560], 'Two arrows make one tone',
       'A 1,500 Hz tone as two half-size arrows, one turning counter-clockwise and its mirror clockwise; their left-right parts add to the samples 1.00, 0.38 and −0.71.',
-      'Each arrow is half size. The mirror arrow is always the counter-clockwise arrow reflected across the horizontal line, so the up-down parts cancel and the left-right parts add to the sample.', twoArrows, 3),
+      'Each arrow is half size. The mirror arrow is always the counter-clockwise arrow reflected across the horizontal line, so the up-down parts cancel and the left-right parts add to the sample.', twoArrows, [
+      "Sample 0: both half arrows point right, and together they make 1.",
+      "Sample 1: one has turned up and its mirror down, by the same 67.5°.",
+      "Sample 2: laid tip to tail, the two end on the horizontal line, at −0.71."]),
     fig('leftover', [350, 630], 'The leftover arrow',
-      'The 8 leftover arrows laid tip to tail: for 1,500 Hz against the 1,000 Hz bin they fan over half a turn and stop at 64% of a full pile; for 1,000 Hz against the 2,000 Hz bin they close into a loop.',
-      'Left: the leftover arrow turns 22.5° per sample, half a turn in all, and the chain reaches 64% as far as a full pile. Right: 45° per sample, one whole turn, and the chain closes.', leftover, 5),
+      'The 8 leftover arrows laid tip to tail: for 1,500 Hz against the 1,000 Hz bin they fan over half a turn and stop at 64% of a full pile; for 2,000 Hz against the 1,000 Hz bin they close into a loop.',
+      'Left: the leftover arrow turns 22.5° per sample, half a turn in all, and the chain reaches 64% as far as a full pile. Right: 45° per sample, one whole turn, and the chain closes.', leftover, [
+      "The first two arrows of each chain.",
+      "Two more. The left chain bends gently, the right one twice as fast.",
+      "Six arrows in. The right chain is coming home.",
+      "All eight arrows of each chain.",
+      "The left chain stops at 64% of a full pile. The right one closes, 0%."]),
     fig('two-chains', [360, 640], 'Two chains per bin',
       'At the 1,000 Hz bin the long chain, 64%, and the mirror chain, 15%, join end to end; depending on the start the total runs from 49% to 79%, 60% from this start. The 2,000 Hz bin gives 70% and the 3,000 Hz bin 30%.',
-      'The mirror chain can point anywhere on the small circle, depending on where the tone starts. From our start it points 112.5° away and pulls the match down to 60%.', twoChains, 4),
+      'The mirror chain can point anywhere on the small circle, depending on where the tone starts. From our start it points 112.5° away and pulls the match down to 60%.', twoChains, [
+      "The short mirror chain hangs off the end of the long one, and the start decides where it points.",
+      "From this start, the two laid end to end reach 60%.",
+      "At the 2,000 Hz bin the short chain helps a little: 70%.",
+      "At the 3,000 Hz bin the long chain is only 22.5%, and the two make 30%."]),
     fig('main-lobe', [330, 320], 'The main lobe',
       'The match of a plain block against distance from the tone, −3 to +3 bins: a hump that reaches 0 one bin away on each side, 31.25 Hz for a 256-sample block.',
-      'This is lesson 10\'s central hump, now named: the main lobe. It falls to zero one bin out on each side, where the leftover arrow makes one whole turn.', mainLobe),
+      'The hump you met in lesson 10, by its usual name. The main lobe falls to zero one bin out on each side, where the leftover arrow makes one whole turn.', mainLobe),
     fig('side-lobes', [370, 400], 'The side lobes',
       'The match of a 770 Hz tone from −11 to +11 bins: shaded side lobes, the first at 22%, shrinking like 1 ÷ (π × bins away) to 3% at 10.5 bins, with bin 27 at 13% and bin 22 at 10%.',
       'Beyond the main lobe the curve rises into side lobes that shrink slowly. The 7\'s bin and the 1\'s bin both sit on side lobes of the 770 Hz tone.', sideLobes),
@@ -708,34 +758,49 @@ export default k => {
       'The 7\'s bin (843.75 Hz) sits on the second side lobe of the 770 Hz curve and catches 13%, over the 12% bar.', keypadLeak),
     fig('phase-wobble', [400, 700], 'Why only sometimes',
       'The 7\'s bin as joined chains for a loud 4: the 770 Hz chain, 12.2%, plus its mirror and the 1,209 Hz column tone\'s chains; over 256 pairs of starts the total runs 8.9% to 14.6%, and 144 pass the 12% bar.',
-      'The long chain is fixed. The small chains move with the starts, so the end lands somewhere in a small cloud. Filled dots land past the bar: those presses are thrown out.', phaseWobble, 4),
+      'The long chain is fixed. The small chains move with the starts, so the end lands somewhere in a small cloud. Filled dots land past the bar: those presses are thrown out.', phaseWobble, [
+      "The long chain from 770 Hz into bin 27.",
+      "Three small chains are added to its end.",
+      "Each of 256 pairs of starts ends somewhere else. Filled dots are past the bar.",
+      "The match runs from 8.9% to 14.6%, and this bin alone throws out 144 of the 256 presses."]),
     fig('bar-seesaw', [360, 500], 'No bar fits',
       'On one scale from 0 to 16%: a loud 4\'s leak runs 8.9% to 14.6% and rural keys\' own bins 7.7% to 10.2%; a bar at 12% misses the rural keys, a bar at 6% throws out the loud ones.',
-      'The two ranges overlap. Hearing the rural keys needs a bar below 7.7%; keeping out the leak needs one above 14.6%.', barSeesaw, 4),
+      'The two ranges overlap. Hearing the rural keys needs a bar below 7.7%; keeping out the leak needs one above 14.6%.', barSeesaw, [
+      "The two ranges: a loud 4’s leak, and the rural keys’ own bins.",
+      "A bar at 12% is above every rural key: never heard.",
+      "A bar at 6% is below every loud leak: thrown out.",
+      "Rural keys need the bar below 7.7%, the loud 4 needs it at 14.6% or more. No bar fits."]),
     fig('chain-gap', [340, 500], 'The gap is the top of the fraction',
       'The 8-arrow chain for 1,500 Hz at the 1,000 Hz bin runs around a circle; with that circle\'s radius as 1, the gap from start to end is |1 − e^{jNΔ}| and one step is |1 − e^{jΔ}|.',
       'The arrows of a chain all turn by the same angle, so they run around one circle. Measured with that circle\'s radius as 1, the gap is the top of the fraction and one step is the bottom.', chainGap),
     fig('chord', [320, 400], 'The chord',
-      'The unit circle with the points 1 and e^{jx}: the chord between them is 2 sin(x/2), two half-chords split by the line from the centre at angle x/2.',
-      'The line from the centre to the chord\'s midpoint splits the angle x in half and the chord in two halves, each sin(x/2) long.', chord),
+      'The unit circle with the points 1 and e^{jx}: the chord between them is 2 sin(x/2), two half-chords split by the line from the center at angle x/2.',
+      'The line from the center to the chord\'s midpoint splits the angle x in half and the chord in two halves, each sin(x/2) long.', chord),
     fig('hann-taper', [580, 960], 'Taper the edges',
       'A 256-sample block of 770 Hz and the same block times the Hann window, then the chains into bin 27: the plain chain stops 12.2% of a full pile from the start, the Hann chain 2.7%.',
-      'The window shrinks the arrows near both ends of the block. The plain chain\'s full-length end arrows leave a wide gap; the Hann chain\'s short ones leave it nearly closed.', hannTaper, 4),
+      'The window shrinks the arrows near both ends of the block. The plain chain\'s full-length end arrows leave a wide gap; the Hann chain\'s short ones leave it nearly closed.', hannTaper, [
+      "The Hann window rises from 0 to 1 and falls back.",
+      "Multiplied into the block, it shrinks both ends to nothing.",
+      "The plain chain stops 12.2% of a full pile away from its start.",
+      "The Hann chain creeps in and out, and ends only 2.7% away."]),
     fig('effective-length', [360, 580], 'Half the block does the work',
       'The Hann window over 128 samples is above one half only from sample 32 to 96; its main lobe reaches 2 bins against the plain block\'s 1.',
       'A Hann-windowed block acts roughly like one half as long, and its main lobe is twice as wide.', effLength),
     fig('hann-three-curves', [490, 600], 'Three plain chains make the Hann curve',
       'Half the plain chain at the tone and a quarter of the plain chains one bin each way, added as arrows: the sum, rescaled, is the Hann curve, zero at every whole bin from 2 bins out.',
-      'Added as arrows, then rescaled so a tone on its bin reads 100%. Each plain curve is zero at every whole bin but its own centre, so the sum is zero everywhere except at −1, 0 and +1 bins.', threeCurves),
+      'Added as arrows, then rescaled so a tone on its bin reads 100%. Each plain curve is zero at every whole bin but its own center, so the sum is zero everywhere except at −1, 0 and +1 bins.', threeCurves),
     fig('window-trade', [370, 620], 'The window\'s trade',
       'Around 697 Hz with 128 samples, the Hann main lobe reaches 125 Hz and the 750 Hz bin reads 61%; with 256 samples it reaches 62.5 Hz and 770 Hz falls outside it.',
       'At 128 samples the Hann main lobe swallows the next row\'s tone. At 256 samples it stops short of it.', windowTrade),
     fig('lobe-vs-length', [380, 420], 'Where the bins land',
-      'For every Hann block length from 176 to 336 samples in steps of 8, the closest distance between a keypad tone and the bin read for its neighbouring row or column, in bins, marked by whether all 32 presses of the loud and rural customers decode.',
-      'Each mark is one block length. Its height is how close a neighbouring tone lands to the bin you read. For loud keys ten times the faint ones, closer than about 1.75 bins is too close: 224 fails, while 208, 216 and 232 just get through. A hotter line makes taller leaks and needs more room. Every block shorter than 176 fails too.', lobeLength),
+      'For every Hann block length from 176 to 336 samples in steps of 8, the closest distance between a keypad tone and the bin read for its neighboring row or column, in bins, marked by whether all 32 presses of the loud and rural customers decode.',
+      'Each mark is one block length. Its height is how close a neighboring tone lands to the bin you read. For loud keys ten times the faint ones, closer than about 1.75 bins is too close: 224 fails, while 208, 216 and 232 just get through. A hotter line makes taller leaks and needs more room. Every block shorter than 176 fails too.', lobeLength),
     fig('zero-padding', [380, 400], 'Zero padding',
       'The plain 256-sample curve of 770 Hz with its bins 31.25 Hz apart and, after padding to 2,048 samples, bins 3.9 Hz apart on the same curve: 769.5 Hz reads 100%, 843.75 Hz still 11.6% to 12.8%.',
-      'The padded bins fall on exactly the same curve. A bin now sits on the tone, but the leak at 843.75 Hz is unchanged.', zeroPad, 3),
+      'The padded bins fall on exactly the same curve. A bin now sits on the tone, but the leak at 843.75 Hz is unchanged.', zeroPad, [
+      "The 256-sample block’s own bins, 31.25 Hz apart.",
+      "After padding there are far more dots, all on the same curve.",
+      "One dot lands near the tone and reads 100%. At 843.75 Hz the leak is what it was."]),
     fig('padding-myth', [340, 560], 'Padding does not narrow the hump',
       'The 128-sample Hann hump of 697 Hz, once with its own bins and once with far finer padded bins: the same curve, reading 38% at 770 Hz both times.',
       'More dots, same hump. The 770 Hz tone is still inside it at 38%.', myth),

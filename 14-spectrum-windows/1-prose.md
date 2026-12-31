@@ -1,302 +1,477 @@
 # The Keys That Blur
 
-## A new complaint
+## A loud 4, thrown out
 
-Your keypad detector runs live. Every key sends a row tone and a column tone, and the DFT checks each block of samples against test wheels to find them (lesson 12: one wheel per bin, a dot that makes a whole number of turns in the block). Thanks to the FFT (lesson 13), the cheap chip keeps up. It reads blocks of 256 samples, 32 milliseconds of sound, and looks at the eight bins where the keypad tones land.
+You lowered the detector’s bar from 25% to 12% so that faint callers could get in, and for a week all was well. Then people who press 4 loudly start being ignored, because the row of 7 clears the new bar along with 4’s own row, and two rows at once means no key at all.
 
-| | 1,209 Hz | 1,336 Hz | 1,477 Hz | 1,633 Hz |
-|---|---|---|---|---|
-| **697 Hz** | 1 | 2 | 3 | A |
-| **770 Hz** | 4 | 5 | 6 | B |
-| **852 Hz** | 7 | 8 | 9 | C |
-| **941 Hz** | * | 0 | # | D |
-
-The rule comes from lesson 12. A tone counts when its bin's match clears the bar. A key counts only when exactly one row tone and one column tone clear it. The live bar is 12%. A match is a percentage of what a full-strength tone sitting exactly on its bin would score.
-
-Then two complaints arrive. First, presses of 4 keep getting thrown away. In those blocks the 852 Hz bin, the row of 7, clears the bar along with 770 Hz. It looks like 4 and 7 at once, so the press is thrown out. Second, on a long, faint rural line, keys arrive at a tenth of their usual strength. Their bins score 7.7% to 10.2%, and the detector never hears them. Yet the engineers' spectrum screen, which plots every bin's match from 0 to 4,000 Hz, shows those keys plainly.
+The faint callers on the long rural line still aren’t getting in either. What’s odd is that you can see their keys on the engineers’ spectrum screen, which draws the match at every bin, not only at the eight the keypad needs.
 
 [[diagram:spectrum-screen]]
 
-Easy, you think: lower the bar to 6%. The rural keys come through. But now every loud key in the top three rows clears the bar in two, three or even all four rows at once. Every one of those presses is thrown out, and many presses of *, 0 and # are too. Raise the bar back, and the rural line goes silent again.
+So you reach for the same knob again and cut the bar in half. The rural keys come through, and now every loud press in the top three rows gets thrown out, along with plenty from the bottom one. You raise it back, and the rural line goes quiet.
 
-On paper, the detector is fine. Bin k sits at k × 8,000 ÷ N Hz, where N is the block length, so with 256 samples the bins are 31.25 Hz apart. The closest keypad tones are 73 Hz apart, and every tone has its own bin: the 7's row, 852 Hz, is read at bin 27, 843.75 Hz. So why does a loud 4 light up the bin that belongs to 7?
+On paper nothing is wrong. Every keypad tone has a bin of its own. So why does a key in one row light up a bin that belongs to another?
 
-## Eight samples, two tones
+## Four samples you can walk yourself
 
-Let's shrink the problem until it fits on a napkin. Take a block of only 8 samples. The bins are then 8,000 ÷ 8 = 1,000 Hz apart, so the test wheels sit at 0, 1,000, 2,000, 3,000 and 4,000 Hz.
+Let’s shrink the problem until you can do it with a pencil. Take a block of only four samples. Its bins are 0, 2,000 and 4,000 Hz, and a full match is what you got in lesson 12 for a tone sitting on its bin: half as many steps as there are samples, so 2 steps here.
 
-First, a tone that lands right on a bin: 1,000 Hz.
+A 2,000 Hz tone, 1, 0, −1, 0, behaves itself. Its own wheel walks 2 steps, so 100%, and the other two bins read 0%.
 
-| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| 1,000 Hz | 1.00 | 0.71 | 0.00 | −0.71 | −1.00 | −0.71 | 0.00 | 0.71 |
+Now play 1,000 Hz, halfway between the first two bins. Its dot turns only 45° a sample, so the four samples are 1, 0.71, 0 and −0.71.
 
-The matches at the five bins are 0%, 100%, 0%, 0%, 0%. One tone, one bin, everything else exactly zero. That's the picture lesson 12 started from.
+::: guess
+Of the three bins, 0, 2,000 and 4,000 Hz, how many read zero?
+- One, the far one: 4,000 Hz is a long way from 1,000 Hz, so it feels safe. Walk it and see.
+- All three: There’s a tone in the list, so at least one bin has to hear it.
++ None of them: Every one catches something, even the far one.
+---
+Start with bin 0, whose wheel never turns, so you only add: 1 + 0.71 + 0 − 0.71 is 1 step. That’s half of a full match, 50%, at 0 Hz, where nothing is playing.
+:::
 
-Now move the tone halfway between two bins, to 1,500 Hz. Before you look at the numbers, guess what the five bins catch.
+::: pencil
+Now walk the other two. Bin 1’s wheel (2,000 Hz) points right, down, left, up. Bin 2’s (4,000 Hz) points right, left, right, left. How far from the start does each walk end?
 
-[[predict-split]]
+:::: answer Check your answer
+**Bin 1:** 1 step right, then 0.71 down, then nothing, then −0.71 along “up”, which is another 0.71 down. That’s 1 right and 1.41 down, and Pythagoras makes it 1.73 steps: **87%**.
 
-| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| 1,500 Hz | 1.00 | 0.38 | −0.71 | −0.92 | 0.00 | 0.92 | 0.71 | −0.38 |
+**Bin 2:** 1 − 0.71 + 0 + 0.71 is 1 step: **50%**.
 
-| bin | 0 Hz | 1,000 Hz | 2,000 Hz | 3,000 Hz | 4,000 Hz |
-|---|---|---|---|---|---|
-| match | 25% | 60% | 70% | 30% | 25% |
+[[diagram:four-walks]]
+::::
+:::
 
-Not even close. The two nearest bins catch 60% and 70%, and neither sees the full tone. Every other bin matches something too, even the 0 Hz bin, and nothing is playing anywhere near 0 Hz. Remember the spill from lesson 12, when 770 Hz landed between two bins? It finally gets its name. **Leakage** is the part of a tone that shows up in bins beyond the one or two nearest it. It happens because the block ends partway through a turn.
+::: /guess
+
+So a single tone has reached all three bins, and not one of them reports it properly.
+
+## The same thing with eight samples
+
+With eight samples there are five bins, 1,000 Hz apart, from 0 to 4,000. A 1,000 Hz tone sits on one of them, and the five matches come out 0, 100, 0, 0 and 0%. Move the tone halfway to the next bin, 1,500 Hz, and they come out 25, 60, 70, 30 and 25%.
 
 [[diagram:leakage]]
 
-What makes 1,500 Hz different? Look at the two tones across the block. The 1,000 Hz tone makes exactly one turn in 8 samples and ends ready to start again. The 1,500 Hz tone makes one and a half turns and stops halfway round, partway through a turn.
+You met this in lesson 12, where we called it spill and said its real name would come back. **Leakage** is the part of a tone that shows up in bins beyond the one or two nearest it. It happens because the block ends partway through a turn.
+
+You can see that last part if you watch the two dots. In eight samples, the 1,000 Hz dot makes exactly one turn and is back where it started. The 1,500 Hz dot makes one and a half, so the block stops while the dot is on the far side.
 
 [[diagram:mid-turn]]
 
-Now let's see why stopping halfway spreads the tone into every bin.
+That’s a strange thing for a list of numbers to care about, so let’s find out what a bin does with a tone that isn’t finished.
 
-## Two arrows per tone
+## The arrow that’s left over
 
-First, a picture from earlier lessons. Remember the wheel from lesson 3: a tone is a dot turning counter-clockwise, 360° × tone ÷ 8,000 per sample, which is 45° for every 1,000 Hz. The sample is how far left or right the dot sits.
-
-Lesson 6 added a second arrow. A real tone, the cosine we hear, is two half-size arrows. One turns counter-clockwise. Its mirror arrow turns clockwise at the same speed. Both go all the way round, but at every sample each is the other's reflection across the horizontal line: when one is above the line, the other is below it. So their up-down parts always cancel, and their left-right parts add up to the sample. You need both to make a real tone.
+A real tone is two half-size arrows turning opposite ways: one going counter-clockwise, and its **mirror arrow** going clockwise, as in lesson 6. Their up-down parts cancel, and their left-right parts add up to the sample you hear.
 
 [[diagram:two-arrows]]
 
-Lesson 12 showed what a bin does with the pair. Its test wheel turns every arrow back, and the turned arrows are laid tip to tail into a chain. For a tone on the bin, that freezes the counter-clockwise arrow, so its copies pile up into one straight chain. Call that the full pile. It's the 100% every match is measured against, and since each arrow is half-size, a full pile is N ÷ 2 long, with N the block length. The mirror arrow, meanwhile, now turns clockwise twice as fast, and its chain curls up to nothing. So every bin builds two chains, one from each arrow.
+A bin takes its test wheel and turns both arrows back, sample by sample. Then it lays the turned arrows tip to tail. That’s lesson 12’s walk, done once for each arrow, and we’ll call each of those two walks a **chain**.
 
-## The leftover arrow
+Follow the counter-clockwise arrow first. When the tone sits on the bin, the test wheel takes away exactly as much turn as the tone adds, so the arrow stands still and all its copies pile into one straight line. That line is the **full pile**, the 100% that every match is measured against.
 
-When the tone and the test wheel turn at different speeds, the frozen arrows aren't frozen anymore. They keep turning at the difference between the two speeds. Lesson 12 called the arrow that carries it the leftover arrow.
+Off the bin, the arrow doesn’t stand still. It keeps turning at the difference between the two speeds, and we’ll call it the **leftover arrow**. In your four-sample walk, the tone turned 45° a sample and bin 1’s wheel turned 90° back, which leaves 45° a sample, clockwise. Four arrows fanning out like that can’t reach as far as four in a straight line.
 
-Take the 1,500 Hz tone and the 1,000 Hz bin. The tone's counter-clockwise arrow turns 67.5° per sample. The test wheel turns it back 45°, so the leftover arrow turns 22.5° per sample. Over 8 samples that's 8 × 22.5° = 180°, half a turn.
+Now take eight samples of 1,500 Hz against the 1,000 Hz bin. The tone turns 67.5° a sample and the wheel takes 45° back, so the leftover arrow turns 22.5°. Over eight samples that’s half a turn.
 
 [[diagram:leftover]]
 
-Laid tip to tail, the 8 arrows fan out, the last one 157.5° from the first. They don't pile up into a straight chain. They don't close into a loop either, because half a turn isn't enough to come back around. The chain reaches 64% as far as a full pile.
+The chain fans out and stops 64% as far as a full pile. The other chain in the figure is lesson 12’s octagon: its leftover arrow makes one whole turn, so it walks all the way round and ends where it began.
 
-So here's the rule hiding on the napkin:
+**When the leftover arrow makes a whole number of turns in the block, one or more, its chain closes and adds nothing. When it makes no turn at all, you get the full pile. Anything else leaves something behind.** (Count each sample’s turn the short way round, so that a whole circle in one sample is the same as standing still.)
 
-> If the leftover arrow makes a whole number of turns during the block, the chain closes into a loop and adds nothing. If it doesn't, something is left over, and that's leakage.
+::: pencil
+Eight samples again, and the 3,000 Hz bin, whose wheel turns back 135° a sample. Does the counter-clockwise chain close for a 1,000 Hz tone? For a 1,500 Hz tone?
 
-Check it on the 1,000 Hz tone. Against the 2,000 Hz bin, its leftover arrow turns 45° per sample, 360° in 8 samples: exactly one turn, so the chain closes. Against 3,000 Hz it makes two turns and closes again. The mirror arrow's chains close too, because the mirror also makes whole turns against every bin. A tone on a bin makes whole turns everywhere, so it leaks nowhere.
+:::: answer Check your answer
+1,000 Hz turns 45° a sample, so the leftover is 90° clockwise. Eight samples make 720°, two whole turns: it closes. 1,500 Hz turns 67.5°, so the leftover is 67.5° clockwise, and 540° is one turn and a half: it doesn’t.
+::::
+:::
+
+A tone that sits on a bin makes whole turns in the block, so against every other bin its chains close, both of them. That’s why it leaks nowhere.
 
 ## The second chain
 
-The mirror arrow builds a chain too. Against the 1,000 Hz bin its leftover arrow spins fast, −112.5° per sample, two and a half turns over the block. Not whole, so this chain doesn't close either, but its arrows mostly cancel and it ends up short: 15%.
+The mirror arrow builds a chain too. After the test wheel it usually spins fast, so its arrows mostly cancel and the chain comes out short. At the 1,000 Hz bin, for our 1,500 Hz tone, the long chain is 64% and the mirror chain 15%.
 
-The bin's match is the two chains joined end to end: the long one from the counter-clockwise arrow, and the short mirror chain.
+The bin’s match is the two chains laid end to end. Point the short one the same way as the long one and you’d get 79%, point it straight back and you’d get 49%. Which way it points depends on where the dot was when the block began.
+
+For our start it points partly backward at the 1,000 Hz bin, and partly forward at the 2,000 Hz bin. That’s why the two nearest bins read 60% and 70%, although their long chains are both 64%.
 
 [[diagram:two-chains]]
 
-If they point the same way, the lengths add: 64 + 15 = 79%. Opposite, they subtract: 64 − 15 = 49%. Which way the short one points depends on where the dot sits when the block begins. Our tone starts at the far right, and from there the short chain points 112.5° away from the long one, partly backwards, so the match drops to 60%.
+Your 87% at four samples was the same thing: a 65% chain and a 27% chain, 45° apart.
 
-The other bins work the same way. At the 2,000 Hz bin the chains are 64% and 13%, only 67.5° apart, so the short one pulls partly forwards: 70%. At the 3,000 Hz bin, 22.5% and 13%, 67.5° apart, give 30%.
-
-So the long chain sets the size of a leak, and the short one nudges it up or down with the start. Hold on to that nudge. Nothing here is broken: a bin can only cancel a tone that makes whole turns in the block, and real tones don't care where your block stops.
-
-Try it. Slide the tone between two bins and watch the matches spread. Then change the tone's starting point, and watch the matches breathe.
+So the long chain sets the size of a leak, and the short one nudges it up or down with the start. Now move things yourself: the tone, where it starts, and how long the block is.
 
 [[lab]]
 
-## The shape of a leak
+## One curve behind every bin
 
-Drag the tone slowly from one bin to the next, in the lab or in your head, and the matches aren't random. They follow one smooth curve centred on the tone, and the bins just sample it wherever they happen to sit.
+As you drag the tone from one bin to the next, the matches don’t jump around at random. Leave the short chain aside for a moment, and the long one follows a single smooth curve, centered on the tone. The bins only read it wherever they happen to sit.
 
-In the middle is the hump you met in lesson 10, around the tone itself. It falls to zero exactly one bin away on each side, where the leftover arrow makes one whole turn. That hump is the **main lobe**: the hump of matches around a tone, out to the first zero on each side. With 256 samples one bin is 31.25 Hz, so the main lobe runs from 31.25 Hz below the tone to 31.25 Hz above it.
+Here’s the nice part. A bin that’s d bins away from the tone sees a leftover arrow that makes d turns in the block. So one bin away it makes one turn, two bins away two turns, and the curve has to touch zero at each of them.
+
+In the middle is the hump you met in lesson 10, around the tone itself. Its usual name is the **main lobe**: the hump of matches around a tone, out to the first zero on each side. With no window it reaches one bin each way, which in a 256-sample block is 31.25 Hz.
 
 [[diagram:main-lobe]]
 
-Beyond it, the curve rises again into a row of smaller humps, one between each pair of whole turns. These are lesson 10's side lobes, now named precisely. Each **side lobe** is a smaller hump beyond the main lobe, carrying leakage to bins far from the tone. The first side lobe, about one and a half bins out, reaches 22% of the tone. The ones after it shrink slowly.
+Between the other zeros the curve comes back up, again and again. Those are lesson 10’s side lobes: each **side lobe** is a smaller hump beyond the main lobe, carrying leakage to bins far from the tone. The first reaches 22% of a full pile, about one and a half bins out, and the later ones shrink slowly.
 
 [[diagram:side-lobes]]
 
-Now back to the loud 4.
+You can write the whole curve in one line. Call d the distance from the tone to the bin, counted in bins, and N the block length, as before. The angles are in lesson 6’s radians, where π is half a turn.
 
-## The keypad at 256 samples
+::: formula
+\[ \part{match}{\text{match}} = \part{size}{\left| \frac{\part{top}{\sin(\part{turns}{\pi d})}}{\part{bottom}{N \sin(\pi d / N)}} \right|} \]
 
-The four row bins are 22, 25, 27 and 30, at 687.5, 781.25, 843.75 and 937.5 Hz. None of the tones sits on its bin: 770 Hz, for instance, sits at 24.64 bins, a third of a bin below bin 25. Here are the four row tones, each alone at full strength, matched by those bins.
+```python
+import math
 
-| tone | 697 bin | 770 bin | 852 bin | 941 bin |
+N, d = 8, 0.5
+x = <<turns|math.pi * d>>
+top = <<top|math.sin(x)>>
+bottom = <<bottom|N * math.sin(x / N)>>
+<<match|print(round(<<size|abs(top / bottom)>>, 2))>>
+```
+
+```text
+0.64
+```
+
+- turns: Half a turn for every bin of distance.
+  Here: half a bin, so a quarter turn.
+- top: Zero whenever d is a whole number. Those are the zeros of the curve.
+  Here: sin of a quarter turn, which is 1.
+- bottom: It grows as you move away from the tone, so the side lobes shrink.
+  Here: 8 × sin(11.25°), about 1.56.
+- size: A match is a length, so the sign goes.
+  Here: 1 ÷ 1.56.
+- match: The long chain alone, with no window, for d other than 0. At d = 0 the match is 1.
+  Here: 0.64, your fan of eight arrows.
+:::
+
+::: fold Where the formula comes from, in four steps
+The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), works this out in chapter 10. What we show: with no window, one arrow of a tone d bins from a bin makes a chain whose length, as a share of the full pile, is the formula above.
+
+Three reminders from lesson 6. The angle per sample in radians is \(\omega = 2\pi \times \text{tone} / 8000\). The letter \(j\) is a quarter turn counter-clockwise, so \(j \times j = -1\). And \(e^{j\omega n}\) is the dot itself after \(n\) samples.
+
+*Proof.*
+
+::: steps
+Take the counter-clockwise arrow at full size, and bin k’s test wheel, which turns back \(\omega_k = 2\pi k / N\) a sample. The bin adds
+\[ X[k] = \sum_{n=0}^{N-1} e^{j\omega n} e^{-j\omega_k n} = \sum_{n=0}^{N-1} e^{j\Delta n}, \qquad \Delta = \omega - \omega_k. \]
+Why: the two turns add into one, which is the leftover arrow, turning \(\Delta\) a sample.
+
+If \(\Delta\) is not a whole number of full turns, then
+\[ \sum_{n=0}^{N-1} e^{j\Delta n} = \frac{1 - e^{j\Delta N}}{1 - e^{j\Delta}}. \]
+Why: it’s the geometric series of lesson 12. The top is the gap between the chain’s start and its end.
+
+For any angle x, \(\left|1 - e^{jx}\right| = 2\left|\sin(x/2)\right|\).
+Why: \(1 - e^{jx} = e^{jx/2}\left(e^{-jx/2} - e^{jx/2}\right) = -2j\, e^{jx/2} \sin(x/2)\), and \(-j\) and \(e^{jx/2}\) only turn an arrow.
+
+So the length is \(\left| \sin(N\Delta/2) / \sin(\Delta/2) \right|\). Divide by N, the length of a full pile of full-size arrows, and put in \(\Delta = 2\pi d / N\):
+\[ \text{match} = \left| \frac{\sin(\pi d)}{N \sin(\pi d / N)} \right| \]
+Why: a tone d bins above the bin makes d more turns than the wheel over the block (d below it, d fewer, and the length is the same). A real tone’s arrows and its full pile are both half as long, so the share doesn’t change.
+:::
+
+\(\blacksquare\)
+
+The mirror arrow gives the same sum with \(-\omega\) in place of \(\omega\): that’s the short chain.
+
+Here’s the gap of step two, and the chord of step three.
+
+[[diagram:chain-gap]]
+
+[[diagram:chord]]
+
+For a distance of many bins, though still small next to N, the top swings between 0 and 1 and the bottom is about \(\pi d\). So the side lobes shrink like 1 ÷ (π d): 22% near one and a half bins, still 3% at ten and a half.
+:::
+
+## Back to the loud 4
+
+Your blocks are 256 samples, so the bins are 31.25 Hz apart. The keypad’s four row tones are read at bins 22, 25, 27 and 30, and none of them sits on its bin. The 4’s row tone, 770 Hz, is about a third of a bin below bin 25, so it leaks.
+
+Where does it leak to? Bin 27, where you read for the row of 7, is a little over two bins away, on the second side lobe.
+
+[[diagram:keypad-leak]]
+
+A loud 770 Hz tone reads 81% in its own bin and 13% in the 7’s. That’s over your bar, all on its own.
+
+::: fold All four row tones at all four row bins
+Each tone alone, at full strength, starting at the right of the wheel.
+
+| tone | bin 22 | bin 25 | bin 27 | bin 30 |
 |---|---|---|---|---|
 | 697 Hz | **86%** | 10% | 5% | 3% |
 | 770 Hz | 10% | **81%** | 13% | 6% |
 | 852 Hz | 5% | 11% | **89%** | 8% |
 | 941 Hz | 2% | 2% | 4% | **98%** |
 
-Read the 770 Hz row. A 770 Hz tone matches 81% in its own bin and 13% in the 852 bin, bin 27, which sits two and a third bins away on its second side lobe. That's the biggest leak on the keypad, and it has company: 10% into the 1's row.
+Bins 22, 25, 27 and 30 are where you read the rows of 1, 4, 7 and *.
+:::
 
-[[diagram:keypad-leak]]
+A real 4 has its 1,209 Hz column tone too, and each tone starts wherever it starts. Those change the small chains, so the leak of a loud 4 into the 7’s bin lands anywhere from 8.9% to 14.6%. That’s the “sometimes”. Of 256 pairs of starts, spread evenly round the wheel, 204 get the press thrown out, most by the 7’s row and the rest by the row of 1.
 
-Now the nudge. A real 4 is two tones, each with its own start, and each sends its chains into bin 27. Join them all as arrows and a loud 4 lands anywhere from 8.9% to 14.6% in the 7's bin.
-
-The long chain from 770 Hz into bin 27 is 12.2%. The mirror arrow is about 52 bins away, so its chain is tiny, 0.6%, and the tone alone matches 11.6% to 12.8% there. The 4's 1,209 Hz column tone adds a chain of its own, 2.3%, from an unrelated start.
+::: fold Why only sometimes: the chains, one by one
+The long chain from 770 Hz into bin 27 is 12.2%. Its mirror arrow is about 52 bins away from that bin, so its chain is tiny, 0.6%. The column tone adds a chain of its own, 2.3%, from an unrelated start.
 
 [[diagram:phase-wobble]]
+:::
 
-That's the "sometimes". Over 256 different pairs of starts, a loud 4 cleared the 12% bar in the 7's row 144 times, and in the 1's row another 60 times. That's 204 presses thrown out, and the 5, 6 and B in the same row fare about as badly.
-
-Now put the rural keys on the same scale.
+Now put the rural keys on the same scale. They arrive at a tenth of the strength, so their own bins read from 7.7% to 10.2%.
 
 [[diagram:bar-seesaw]]
 
-To hear every rural key, the bar must sit below 7.7%. To keep a loud 4's leak out of the 7's row, it must sit above 14.6%. No bar is both. A faint key's real tone is weaker than a loud key's leak. Moving the bar was never going to work, because the bar was never the problem.
+To hear every rural key, the bar has to sit below 7.7%. To keep every loud 4 out of the 7’s row, it has to sit at 14.6% or higher. **A faint key’s real tone can be weaker than a loud key’s leak**, and then there’s no bar that works. Moving it was never going to help.
 
-The spectrum screen draws the whole curve, so your eye finds the rural bumps. The detector sees eight bins and a bar, and there a leak and a faint tone look the same.
+## Soften the edges
 
-## Why the leak has this shape
+So the trouble starts at the two ends of the block. The turn is cut off there, and the arrows at the cut are as long as the ones in the middle, so the unfinished part counts in full.
 
-Here is the whole curve in one line. Call d the distance from the tone to the bin, counted in bins. With no window, the long chain's match is
+You’ve cured a sharp cut before. In lesson 10, chopping the ideal filter made it ring, and you tapered the chop with a Hamming window. Do the same to the samples: before the FFT, multiply the block by weights that fade in from zero and back out. We’ll use Hamming’s close cousin, the **Hann window**, a single cosine that starts at 0, rises to 1 in the middle and falls back.
 
-\[ \text{match} = \left| \frac{\sin(\pi d)}{N \sin(\pi d / N)} \right| \]
+A match now needs a new full pile, because the window has shrunk the arrows. So we divide by half the sum of the weights, and a tone sitting on its bin still reads 100%.
 
-Read it like this. The angles are in radians, where π is half a turn, so the top is zero whenever d is a whole number, which is when the leftover arrow makes whole turns: those are the zeros, one bin apart, so the main lobe reaches one bin out on each side. Between the zeros the top swings back up to 1 while the bottom, about \(\pi d\), keeps growing. So the side lobes shrink like 1 ÷ (π d). Near one and a half bins that's the first side lobe's 22%. At ten and a half bins it's still 3%. That slow fall is why a loud tone reaches so far.
+::: formula
+\[ \begin{aligned} \part{weight}{w[n]} &= \tfrac12 - \tfrac12 \cos(2\pi n / N) \\ \part{match}{\text{match}} &= \frac{\part{walk}{\left| \sum_{n=0}^{N-1} \part{soft}{w[n]\, x[n]}\, \part{wheel}{e^{-j 2\pi k n / N}} \right|}}{\part{full}{\tfrac12 \sum_{n=0}^{N-1} w[n]}} \end{aligned} \]
 
-Check it on the napkin: 8 samples, the tone half a bin away, so the match is \(1 / (8 \sin(\pi/16)) = 0.64\). There's the fan of arrows.
+```python
+import cmath, math
 
-The formula comes from chapter 10 of Oppenheim and Schafer's *Discrete-Time Signal Processing* (1989), and it's one sum lesson 12 already showed you. The four steps are below if you want them.
+N, k = 256, 27
+X = full = 0
+for n in range(N):
+    a = 2 * math.pi * n / N
+    w = <<weight|0.5 - 0.5 * math.cos(a)>>
+    x = math.cos(2*math.pi*770*n/8000)
+    wheel = <<wheel|cmath.exp(-1j * a * k)>>
+    <<walk|X += <<soft|w * x>> * wheel>>
+    <<full|full += w / 2>>
+<<match|print(round(<<walk|abs(X)>> / full, 3))>>
+```
 
-Two reminders from lesson 6 first. The angle per sample in radians is \(\omega = 2\pi \times \text{tone} / 8000\), so \(\pi\) means 4,000 Hz. And \(j\) is a quarter turn counter-clockwise, so \(j \times j = -1\), and \(e^{j\omega n}\) is the dot itself after \(n\) samples.
+```text
+0.027
+```
 
-**Step one: one arrow, one bin.** Bin k's test wheel makes k turns in N samples, so it turns \(\omega_k = 2\pi k / N\) per sample. Take the counter-clockwise arrow at full size, \(e^{j\omega n}\), and the test wheel turning back, \(e^{-j\omega_k n}\). The bin multiplies each arrow by its test wheel and adds:
-
-\[ X[k] = \sum_{n=0}^{N-1} e^{j\omega n} e^{-j\omega_k n} = \sum_{n=0}^{N-1} e^{j\Delta n}, \qquad \Delta = \omega - \omega_k \]
-
-The tone and the test wheel combine into one arrow turning at the difference \(\Delta\). That's the leftover arrow, in symbols. The mirror arrow gives the same sum with \(-\omega\) in place of \(\omega\): the short second chain. We'll follow the long one.
-
-**Step two: add up the arrows.** Each term is the one before times \(e^{j\Delta}\), a geometric series, as in lesson 12:
-
-\[ \sum_{n=0}^{N-1} e^{j\Delta n} = \frac{1 - e^{j\Delta N}}{1 - e^{j\Delta}} \]
-
-In lesson 12, \(\Delta N\) was always a whole number of turns, so the top was zero. Now it isn't. In the picture, the chain is a polygon, and the gap between its start and its end is the top of this fraction.
-
-[[diagram:chain-gap]]
-
-**Step three: take the length.** One fact first. Lesson 6 built a cosine as the sum of two mirror arrows, \(e^{jy} + e^{-jy} = 2\cos y\). Their difference gives the sine: \(e^{jy} - e^{-jy} = 2j \sin y\), because the left-right parts cancel and the up-down parts add. Now, both the top and the bottom of the fraction have the shape \(1 - e^{jx}\). Pull out half the angle, and the difference of two mirror arrows is left:
-
-\[ 1 - e^{jx} = e^{jx/2}\left(e^{-jx/2} - e^{jx/2}\right) = -2j\, e^{jx/2} \sin(x/2) \]
-
-The factors \(e^{jx/2}\) and \(-j\) only turn the arrow, so they have length 1. That leaves \(\left|1 - e^{jx}\right| = 2\left|\sin(x/2)\right|\). In a picture, it's the chord from the point 1 to the point \(e^{jx}\) on the circle.
-
-[[diagram:chord]]
-
-Use it on the top, with \(x = N\Delta\), and on the bottom, with \(x = \Delta\). The 2s cancel:
-
-\[ \left| X[k] \right| = \left| \frac{\sin(N\Delta/2)}{\sin(\Delta/2)} \right| \]
-
-**Step four: divide by N** to get the long chain's match. We used a full-size arrow, whose full pile is N long. A real tone's arrows are half-size, so both its chain and its full pile are halved, and the halves cancel: the match is the same. A tone d bins from the bin has \(\Delta = 2\pi d / N\), so \(N\Delta/2 = \pi d\) and \(\Delta/2 = \pi d / N\):
-
-\[ \text{match} = \left| \frac{\sin(N\Delta/2)}{N \sin(\Delta/2)} \right| = \left| \frac{\sin(\pi d)}{N \sin(\pi d / N)} \right| \]
-
-That's the line we started from.
-
-## Taper the edges
-
-So the trouble is at the edges of the block. The leftover arrow is cut off mid-turn. The arrows at the cut are as long as the ones in the middle, so the unfinished part of the turn counts in full.
-
-You met a cure for a sharp cut in lesson 10. Chopping the ideal low-pass made it ring, and you tapered the chop with the Hamming window. Do the same here. Before the FFT, multiply the block by a window that fades in from zero and fades back out. We'll use the Hamming window's close cousin, the Hann window:
-
-\[ w[n] = \tfrac12 - \tfrac12 \cos(2\pi n / N) \]
-
-It's Hamming's shape with a half and a half in place of 0.54 and 0.46, so it reaches 0 at both ends. Hamming would fix this keypad too. We use Hann because its far side lobes die faster: ten and a half bins out, Hann leaks 0.03% and Hamming 0.4%.
+- weight: Half of one minus a cosine: 0 at the start of the block, 1 in the middle, and back toward 0.
+  Here: at sample 64, a quarter of the way in, it’s one half.
+- soft: Each sample turned down by its weight, one multiplication each.
+  Here: the first and last few samples nearly vanish.
+- wheel: Bin k’s test wheel at sample n, turning backward.
+  Here: bin 27, where you read the row of 7.
+- walk: The same walk as ever, over the softened samples, and its length.
+  Here: a loud 770 Hz tone.
+- full: What a tone on its own bin would walk: half of all the weights.
+  Here: 64 steps, in place of 128.
+- match: The share of a full pile.
+  Here: 2.7%, where the plain block read 13%.
+:::
 
 [[diagram:hann-taper]]
 
-Now the arrows near the cut are short. In the picture, look at the two ends of the chain: the first and last arrows have almost no length. So the unfinished turn barely counts, and the chain ends nearly where a whole turn would have put it. With a Hann window the first side lobe drops from 22% to 2.7% of the tone. The window also shrinks the full pile, to half the window's total instead of half of N, so we divide by that. A tone on its bin still matches 100%.
+Look at the two ends of the chains. The plain chain stops with a full-length arrow partway round, and the softened one creeps in and out, so it ends nearly where it started. The first side lobe falls from 22% to 2.7%. The price is 256 multiplications a block, small next to the FFT’s 4,096.
 
-Windowing costs one multiplication per sample. That's 256 per block, small next to the FFT's 4,096 multiplications, counted the way lesson 13 counts them: four ordinary multiplications per butterfly, the FFT's step that combines two values into two.
+Now try whole keys, every key, both customers, with 256 pairs of starts each. The worst leak is 2.7%, the weakest loud tone reads 92% in its own bin, and the weakest rural one 9.2%. Put the bar at 5% and all 32 keys decode.
 
-Here's the keypad at 256 samples with a Hann window, each row tone alone.
+::: fold Why Hann and not Hamming
+Hamming’s window, 0.54 − 0.46 cos(2πn/N), fixes this keypad as well. Its far side lobes die more slowly, though: ten and a half bins out, Hamming leaks 0.4% and Hann 0.03%. Hann also reaches exactly 0 at the ends, where Hamming stops at 0.08.
+:::
 
-| tone | 697 bin | 770 bin | 852 bin | 941 bin |
-|---|---|---|---|---|
-| 697 Hz | **94%** | 2% | 0% | 0% |
-| 770 Hz | 2% | **92%** | 3% | 0% |
-| 852 Hz | 0% | 3% | **96%** | 1% |
-| 941 Hz | 0% | 0% | 0% | **99%** |
+## Why not half the wait too?
 
-Now try whole keys, both tones, every key, many starts. The worst leak is 2.7%, and the weakest own bin is 92%, so a rural key scores at least 9.2%. Put the bar at 5% and every press decodes, loud and faint.
+A colleague likes this a lot. “The leaks are tiny now,” she says, “so let’s use blocks of 128 samples and answer twice as fast.”
 
-So, just add a window? Not quite. Why not a shorter block too, and half the wait? Try 128 samples with Hann. The bins move to 687.5, 750, 875 and 937.5 Hz.
+::: guess
+You keep the Hann window and halve the block. What happens to the leaks?
+- They stay tiny: The window still softens the edges, so it sounds safe. But count how far apart the bins are now.
+- The far ones grow: The far side lobes are as low as ever. Look closer to home.
++ The near ones explode: Yes, and by a lot.
+---
+A loud 1, at 697 Hz, reads **61%** in the bin you use for 770 Hz. That’s no side lobe. The next row’s tone is now standing inside the main lobe.
+:::
 
-| tone | 697 bin | 770 bin | 852 bin | 941 bin |
-|---|---|---|---|---|
-| 697 Hz | **99%** | 61% | 1% | 0% |
-| 770 Hz | 27% | **94%** | 9% | 2% |
-| 852 Hz | 2% | 11% | **92%** | 24% |
-| 941 Hz | 0% | 0% | 46% | **100%** |
-
-A disaster. A loud 1 now matches 61% in the 4's bin. The far bins stayed quiet, but the near ones got far louder. Why?
-
-The window paid for its low side lobes with a fatter main lobe. Look at where its weight sits. The Hann window is above one half only in the middle half of the block, from sample 32 to sample 96 out of 128. So the windowed block acts roughly like a block half as long, and half the length means a main lobe about twice as wide.
+The window bought its low side lobes with a wider main lobe. Look at where its weight sits: it’s above one half only in the middle half of the block. So the softened block acts roughly like one half as long, and a shorter block has a wider lobe.
 
 [[diagram:effective-length]]
 
-In fact it's exactly twice: the Hann curve's first zero sits two bins out, not one. The reason is below, if you want it.
+In fact the Hann main lobe reaches exactly twice as far as the plain one, two bins each way.
 
-The window's cosine is two mirror arrows, one bin's turn each way. So the Hann chain is built from three plain chains, added as arrows before any rescaling: half the plain chain at the tone, minus a quarter of the plain chain shifted one bin each way. Each plain curve is zero at every whole bin except its own centre. Add the three as arrows, and the Hann curve is zero at every whole bin except the tone's own and the two next to it.
+::: fold Why exactly two bins
+The window’s cosine is two mirror arrows, turning one bin’s worth each way over the block. So a Hann chain is three plain chains added as arrows: half the plain one at the tone, minus a quarter of the plain one shifted one bin each way. Each plain curve is zero at every whole bin but its own center, so the sum is zero at every whole bin except the tone’s own and the two beside it.
 
 [[diagram:hann-three-curves]]
+:::
 
-At 128 samples that's 125 Hz on each side of the tone, and 770 Hz is only 73 Hz from 697. The neighbor isn't catching a side lobe anymore. It's standing inside the main lobe.
+At 128 samples, two bins is 125 Hz on each side, and 770 Hz is only 73 Hz from 697. At 256 samples it’s 62.5 Hz, and the neighbor is outside.
 
 [[diagram:window-trade]]
 
-That's the trade every window makes. Low side lobes hear a faint tone far from a loud one. A narrow main lobe tells close tones apart. A plain cut has the narrowest main lobe and the worst side lobes, and a taper flips that.
+::: /guess
 
-## Choose both
+That’s the trade every window makes. Low side lobes let you hear a faint tone far from a loud one, and a narrow main lobe lets you tell two close tones apart. A plain cut has the narrowest main lobe and the worst side lobes, and a window that fades trades one for the other.
 
-So the keypad needs both. The faint line needs low side lobes, so: a Hann window. The close rows need something too, and it's tempting to say "keep the main lobe narrower than 73 Hz". For Hann that means 2 × 8,000 ÷ N < 73, so any block longer than 219 samples. But 224 samples clears that and still fails.
+## Where the bins land
 
-Here's why. The detector never reads the curve, only the bins. So the leak of 770 Hz into the 1's row is the 770 Hz curve read at the 1's row bin, wherever that bin happens to land. At 224 samples the bins are 35.7 Hz apart, and the 697 Hz row's bin lands at 714.3 Hz, only 55.7 Hz from 770 Hz. That's 1.56 bins, deep inside the Hann main lobe: a loud 4 leaks 14% into the 1's row, far above any rural key.
+The keypad needs both, then: the Hann window for the faint line, and a block long enough for the close rows. “Long enough” sounds easy to work out. Keep one side of the Hann main lobe, 2 × 8,000 ÷ N Hz, under the 73 Hz between the closest tones, and you need more than 219 samples.
 
-So measure each length the way the detector does: how many bins does each neighbouring tone land from the bin you read? The main lobe ends at 2 bins, and near its edge the Hann curve is already small: 5% at 1.79 bins, but 9% at 1.67 and 14% at 1.56. So the rule is about where the bins land. With loud keys about ten times as strong as the faint ones, as here, every neighbouring tone must land at least about 1.75 bins from the bin you read. A hotter line makes taller leaks and needs more room.
+::: guess
+224 samples is longer than 219. With a Hann window, does it decode the loud and rural customers?
+- Yes, it clears 219: That’s what the sum says. The sum forgot where the bins are, though.
++ No, it still fails: Yes. The sum measured the wrong distance.
+---
+The detector never sees the curve, only the bins. So what counts is how far a neighboring tone is from the bin you actually read, wherever that bin fell.
+:::
+
+::: pencil
+At 224 samples the bins are 8,000 ÷ 224 = 35.7 Hz apart, and you read the row of 1 at bin 20. How many bins is a 770 Hz tone from there?
+
+:::: answer Check your answer
+Bin 20 is at 20 × 35.7 = 714.3 Hz. That’s 55.7 Hz from 770 Hz, or **1.56 bins**: well inside the main lobe, where a loud 4 puts 14% into the row of 1.
+::::
+:::
+
+::: /guess
+
+Near its edge the Hann main lobe is already low: about 14% at 1.56 bins, 9% at 1.67 and 5% at 1.79. So a neighbor doesn’t have to be all the way outside. **With loud keys about ten times as strong as the faint ones, every neighboring tone has to land at least about 1.75 bins from the bin you read.** A hotter line makes taller leaks and needs more room.
+
+There’s a ceiling as well. A key press can be as short as about 40 ms, which is 320 samples, and a block has to fit inside one press. Your 256 samples fit, and their closest neighbor lands 2.26 bins away. Longer isn’t automatically better inside that limit: 208 samples works, and 224 doesn’t.
 
 [[diagram:lobe-vs-length]]
 
-There's a ceiling too. A key press can be as short as about 40 milliseconds, 320 samples, and the block must fit inside one press. Your 256 samples pass: the closest neighbour, 852 Hz, lands 2.26 bins from the 770 Hz row's bin at 781.25 Hz. Lesson 13 picked 256 for the FFT. Now it has a second reason. Longer isn't automatically better, though: 208 works and 224 doesn't.
+Could length do the whole job without a window? The longest block that fits a press, 320 samples with a plain cut, still leaks up to 10.7%, while the faintest rural key reads 6.9%. So you need the window for how faint a tone you have to hear, and a length whose bins land clear for how close two tones can be.
 
-Could length alone do it? The longest block that fits a press, 320 samples with no window, still leaks up to 10.7%, while faint keys score as little as 6.9%. Window alone failed at 128. You need both: the window for how faint a tone you must hear, and a length whose bins land clear of the neighbours, for how close a pair you must tell apart.
+## Can’t you just add zeros?
 
-## Zero padding
+Your colleague has one more idea. “Keep the short block,” she says, “and stick a pile of zeros on the end. The FFT gets a longer list, so the bins move closer together.” She’s right about the bins. That’s **zero padding**: adding zeros to the end of a block before the DFT, which puts its bins closer together.
 
-There's one more knob people reach for. Take the 256-sample block, add 1,792 zeros to the end, and run the FFT on all 2,048 samples. That's **zero padding**: adding zeros to the end of a block before the DFT, which puts its bins closer together. Here they end up 8,000 ÷ 2,048 = 3.9 Hz apart.
-
-The 770 Hz tone matched 81% because it fell a third of a bin from bin 25. Now a bin sits at 769.5 Hz and matches about 100%. Padding put a bin where the tone is.
-
-And the leak? The padded bin at 843.75 Hz, where the 7's bin used to be, still matches the same as before. The zeros add no sound, so they change nothing about the curve.
+Pad your 256 samples of 770 Hz out to 2,048, and the bins are 3.9 Hz apart. One of them now sits almost on the tone and reads about 100%. But the bin at 843.75 Hz, where you read the 7’s row, reads what it did before.
 
 [[diagram:zero-padding]]
 
-## Your turn
+The zeros add no sound, so they can’t change the curve. They only read it in finer steps. **Zero padding never narrows the main lobe.** A 128-sample Hann block of a loud 697 Hz tone still reads 38% at 770 Hz, however far you pad it. To tell close tones apart you need more real samples.
 
-Now you fix the detector. In the lab a call centre joins the line, with headsets so hot that its keys arrive twice as strong as the loud customer's. It and the rural customer each press all 16 keys. You have three controls: the window, the block length, and the bar.
+::: fold The same hump with a few dots and with many
+[[diagram:padding-myth]]
+:::
 
-1. Find a setting where all 32 presses decode correctly.
-2. Keep the block inside one 40 millisecond key press.
+## Fix your detector
 
-The lab draws two marks on one scale: the worst leak from any loud key, and the weakest own bin of any faint key. A setting works when the faint mark sits above the leak mark and your bar sits in the gap between them.
+Time to set your detector yourself. A call center has joined the line, with headsets so hot that its keys arrive twice as strong as your loud customer’s. It and the rural customer each press all 16 keys. You choose the window, the block length and the bar.
+
+1. Get all 32 presses to decode.
+2. Keep the block inside one 40 ms press.
+
+The lab marks the worst leak of any loud key and the weakest own bin of any rural key on one scale. You’re done when the leak is on the left, the rural key on the right, and your bar between them.
 
 [[lab-act2]]
 
-## What people get wrong
-
-The most common belief is that zero padding improves frequency resolution. It looks that way. The bins get closer, the curve gets smoother, and the peaks look sharper. But telling two tones apart means seeing two humps. The width of each hump is set by the real samples and the window, never by the zeros. Take the 128-sample Hann block of a loud 697 Hz tone and pad it out to a million samples. The curve still reads 38% at 770 Hz, inside the main lobe.
-
-[[diagram:padding-myth]]
-
-Zero padding shows the same curve in finer steps. To separate close tones, you need more real samples.
+::: broccoli
+A press thrown out? Some leak is over the bar. A press never heard? The bar is over a real key. If no bar can do both, the two marks are the wrong way round, and it’s the window or the length that has to change.
+:::
 
 ## Recap
 
-- A tone that doesn't land on a bin spreads beyond its nearest bins into all the others. That's **leakage**, and it comes from the block ending partway through a turn of the leftover arrow.
-- Each bin builds two chains, one per arrow. The long one sets the leak. The short one, and other tones' leaks, nudge it with the starts.
-- The matches follow one curve around the tone: the **main lobe** out to the first zeros, then the **side lobes** carrying leakage to far bins.
-- With no window, the main lobe reaches one bin, 8,000 ÷ N Hz, to each side and the first side lobe is 22% of the tone.
-- A Hann window drops the side lobes to 2.7% but doubles the main lobe's reach.
-- The keypad needs Hann and a block length whose bins land clear of every neighbouring tone: at least about 1.75 bins when loud keys are ten times the faint ones, more for a hotter line. 256 does; 224 doesn't, even though it's longer than 208, which does.
-- **Zero padding** puts more bins on the same curve. It never narrows the main lobe.
+::: recap
+- **Leakage** comes from the block ending partway through a turn of the **leftover arrow**. A whole number of turns, one or more, closes the chain.
+- Each bin builds two **chains**. The long one sets the leak, and the short one nudges it with the start.
+- The matches follow one curve: the **main lobe** around the tone, then **side lobes** carrying leakage to far bins.
+- A **Hann window** lowers the first side lobe from 22% to 2.7% and doubles the main lobe’s reach, so the block length has to suit where the neighbors’ bins land.
+- **Zero padding** reads the same curve in finer steps. It never narrows the main lobe.
+:::
+
+## Before you go on, take a guess
+
+::: fold A block of 64 samples holds exactly 5 turns of a tone. With no window, what leaks into bin 9?
+Nothing. Against bin 9 the counter-clockwise leftover arrow makes 4 turns and the mirror one 14, so both chains close.
+:::
+
+::: fold A 400-sample block. How many Hz does the Hann main lobe reach on each side?
+The bins are 8,000 ÷ 400 = 20 Hz apart, and two bins is 40 Hz. That block lasts 50 ms, though, too long for your keypad.
+:::
+
+::: fold A faint tone sits about 10 bins from a loud one that isn’t on a bin. Window or no window?
+Window. With none, the side lobes out there still reach about 3% of the loud tone. Hann’s are about a hundred times lower.
+:::
+
+## Can you spot the bug?
+
+A colleague adds the Hann window to the detector and tests it on a tone that sits right on bin 32.
+
+```python
+import cmath, math
+
+N, k = 256, 32
+total = 0
+for n in range(N):
+    a = 2 * math.pi * n / N
+    w = 0.5 - 0.5 * math.cos(a)
+    x = math.cos(a * k)
+    total += w * x * cmath.exp(-1j * a * k)
+
+full = N / 2
+print(round(abs(total) / full, 2))
+```
+
+::: fold Show me
+It prints 0.5, and it should print 1. She still divides by N ÷ 2, the full pile of a plain block, but the window has thrown away half of that. Every match is halved, so at a bar of 5% the faintest rural key, which reads 9.2% when measured properly, reads 4.6% and is never heard. The full pile is half the sum of the weights.
+:::
+
+## Your turn
+
+1. Eight samples, a 3,500 Hz tone and the 3,000 Hz bin. How much does the leftover arrow of the counter-clockwise half turn over the block, and does the chain close?
+2. You pad a block to 2,048 samples. How far apart are the bins, and which one is nearest 770 Hz?
+3. Run the file you start with, from the top of this page. It throws out loud keys and never hears faint ones. Change two lines until it says done.
+
+::: fold Check your answers
+**The first one.** 157.5° − 135° is 22.5° a sample, so half a turn in all. It doesn’t close.
+
+**The second one.** 8,000 ÷ 2,048 is about 3.9 Hz apart, and the nearest one to 770 is bin 197, at 769.5 Hz.
+
+**The file.** It’s `WINDOW = "hann"`, and a `BAR` above the worst leak and below the weakest faint key, such as 0.05. The 256 samples can stay.
+:::
+
+::: fold Build it: your own windowed match
+Write `match(x, k)`: a block of samples and a bin number in, the share of a full pile out, with a Hann window. The tests use the loud 770 Hz tone from above.
+
+```python
+import cmath, math
+
+def match(x, k):
+    ...
+
+x = [math.cos(2*math.pi*770*n/8000)
+     for n in range(256)]
+assert round(match(x, 25), 2) == 0.92
+assert round(match(x, 27), 3) == 0.027
+```
+:::
+
+::: fold One way to write it
+```python
+import cmath, math
+
+def match(x, k):
+    N = len(x)
+    total = full = 0
+    for n in range(N):
+        a = 2 * math.pi * n / N
+        w = 0.5 - 0.5 * math.cos(a)
+        total += w * x[n] * cmath.exp(-1j*a*k)
+        full += w / 2
+    return abs(total) / full
+
+x = [math.cos(2*math.pi*770*n/8000)
+     for n in range(256)]
+print(round(match(x, 25), 2))
+print(round(match(x, 27), 3))
+```
+:::
 
 ## Next on the line
 
-The keypad works. A new customer arrives with a strange request: a newspaper's anonymous tip line that disguises every caller by shifting the whole call up 300 Hz. Easy, you think. Multiply by a 300 Hz tone, the way you'd speed up any wheel. You try it, and every caller now comes with a second voice underneath, mumbling the same words a little lower. Where does that copy come from? That's the next bug.
+The keypad works, and the next request comes from a newspaper. People will call its tip line with stories they shouldn’t be telling, so every voice has to be disguised before a reporter hears it. The plan is to move every tone in the call up by 300 Hz, which keeps the words and loses the owner.
+
+You know how to make a wheel turn faster: multiply by another wheel. So you multiply the call by a 300 Hz tone and ship it. An hour later the reporters ring to say that there’s a second voice under every caller, a little lower, mumbling the same words.
+
+Where did a second voice come from, when all you did was multiply?

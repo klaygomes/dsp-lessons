@@ -991,11 +991,6 @@ taper:
   kind: idea
   lesson: 10
   tip: "A window whose weights fade smoothly toward the ends instead of stopping dead."
-side lobe:
-  also: [side lobes]
-  kind: idea
-  lesson: 10
-  tip: "One of the smaller humps on each side of a window response’s tall central hump."
 transition band:
   kind: idea
   lesson: 10
@@ -1226,3 +1221,42 @@ Goertzel:
   lesson: 13
   only: ["13"]
   tip: "The bottom of H(z) with one pole at p and one at its mirror, multiplied out."
+leakage:
+  kind: idea
+  lesson: 14
+  tip: "The part of a tone that shows up in bins beyond the one or two nearest it, because the block ends partway through a turn."
+main lobe:
+  also: [main lobes]
+  kind: idea
+  lesson: 14
+  tip: "The hump of matches around a tone, out to the first zero on each side."
+side lobe:
+  also: [side lobes]
+  kind: idea
+  lesson: 10
+  tip: "One of the smaller humps on each side of the tall one in the middle."
+chain:
+  also: [chains]
+  kind: idea
+  lesson: 14
+  only: ["14"]
+  tip: "One of a tone’s two arrows, turned back by the test wheel sample by sample and laid tip to tail."
+full pile:
+  kind: idea
+  lesson: 14
+  only: ["14"]
+  tip: "The straight chain of a tone sitting on its bin: the 100% a match is measured against."
+leftover arrow:
+  also: [leftover arrows]
+  kind: idea
+  lesson: 14
+  tip: "A tone’s arrow after the test wheel has turned it back. It turns at the difference between the two speeds."
+Hann window:
+  kind: idea
+  lesson: 14
+  tip: "Weights shaped like one cosine, 0 at the start of the block and 1 in the middle, multiplied into the samples before the DFT."
+zero padding:
+  also: [zero-padding]
+  kind: idea
+  lesson: 14
+  tip: "Adding zeros to the end of a block before the DFT, which puts its bins closer together."

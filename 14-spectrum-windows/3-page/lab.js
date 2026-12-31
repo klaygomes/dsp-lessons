@@ -117,11 +117,11 @@
   }
 
   const CASES = [
-    { loud: 2, faint: 0.1, off: 0.31, names: ['Call centre', 'Rural customer'], text: 'A call centre has joined the line. Its headsets run hot, so its keys arrive twice as strong as the loud customer\'s, and their own bins read near 200%. The rural customer is calling too. Each presses all 16 keys. Find a window, a block length and a bar that decode all 32 presses, with the block inside one 40 ms press.',
-      end: 'The call centre stops reporting phantom keys, and the rural customer gets through on the first try.' },
-    { loud: 1, faint: 0.04, off: 0.6, names: ['Loud customer', 'Far rural exchange'], text: 'A second rural exchange comes online, fainter still, and the loud customer is back at the usual strength. Measure the two marks and set the detector again.',
+    { loud: 2, faint: 0.1, off: 0.31, names: ['Call center', 'Rural customer'], text: 'The call center’s headsets run hot: its keys arrive twice as strong as your loud customer’s, so their own bins read near 200%. The rural customer is on the line too, and each presses all 16 keys. Find a window, a block length and a bar that decode all 32, with the block inside one 40 ms press.',
+      end: 'The call center stops losing keys, and the rural customer gets through on the first try.' },
+    { loud: 1, faint: 0.04, off: 0.6, names: ['Loud customer', 'Far rural exchange'], text: 'Good news travels, and a second rural exchange wants in. It’s fainter still, and your loud customer is back at the usual strength. Set the detector again.',
       end: 'The far exchange decodes too.' },
-    { loud: 1.6, faint: 0.05, off: 0.13, names: ['Hot headset', 'Very faint line'], text: 'Both at once: a headset 1.6 times as strong as the loud customer\'s and a line half as strong as the rural one. Set the detector again.',
+    { loud: 1.6, faint: 0.05, off: 0.13, names: ['Hot headset', 'Very faint line'], text: 'Both troubles at once: a headset 1.6 times as strong as your loud customer’s, and a line half as strong as the rural one. Can you still fit a bar in?',
       end: 'Both customers decode, through a gap that was barely there.' },
   ];
   const keyName = (r, c) => LABELS[r][c];
@@ -138,6 +138,7 @@
       ? { N: 16, f: 1250, phi: 0, bin: 3, revealed: false, dial: false, pinned: null, steady: false }
       : { caseIx: 0, win: 'none', N: 256, bar: 0.12, unlocked: false, sel: { who: 'loud', r: 1, c: 0 }, solved: false };
     let pattern = null, patternKey = '';
+    const code = K.code($('code'), explore ? 'N = {n}\ntone = {f}\nstart = {deg}  # degrees\nk = {k}  # bin with chains' : 'WINDOW = "{w}"\nN = {n}\nBAR = {bar}');
     const stepOf = N => FS / N / 8;
 
     const stage = K.stage($('stage'), s => {
@@ -155,7 +156,7 @@
       pen.text('0 Hz', A.x, A.y + A.h + 16, { color: c.soft, size: 10, align: 'left' }); pen.text('2,000', X(nb / 2), A.y + A.h + 16, { color: c.soft, size: 10 }); pen.text('4,000 Hz', A.x + A.w, A.y + A.h + 16, { color: c.soft, size: 10, align: 'right' });
       pen.text(`match at each bin, ${N} samples`, A.x, A.y - 8, { align: 'left', color: c.soft, size: 11 });
       if (!st.revealed) {
-        pen.text('Answer the question above to see the matches.', A.x + A.w / 2, A.y + A.h / 2, { color: c.soft, size: 12 });
+        pen.text('Make your guess above to see the matches.', A.x + A.w / 2, A.y + A.h / 2, { color: c.soft, size: 12 });
         return;
       }
       const m = blockMatches(st.f, st.phi, N), fb = st.f * N / FS, lo = Math.floor(fb + 1e-9), hi = Math.ceil(fb - 1e-9);
@@ -223,7 +224,7 @@
       const M = stacked ? { x: 24, y: 290, w: w - 48, h: h - 300 } : { x: Math.round(w * 0.56) + 16, y: 26, w: w - Math.round(w * 0.56) - 40, h: h - 60 };
       const sx = v => M.x + Math.min(v, 0.2) / 0.2 * M.w, axisY = M.y + Math.min(M.h / 2 + 8, 110);
       pen.text('one scale, 0% to 20%', M.x, M.y, { align: 'left', color: c.soft, size: 11 });
-      if (!st.unlocked) { pen.text('Answer the question to see the marks.', M.x + M.w / 2, axisY, { color: c.soft, size: 11 }); return; }
+      if (!st.unlocked) { pen.text('Guess first, then the marks.', M.x + M.w / 2, axisY, { color: c.soft, size: 11 }); return; }
       const L = sv.leak.v, F = sv.faint.v;
       if (L < F) pen.rect(sx(L), axisY - 12, sx(F) - sx(L), 24, c.inputSoft);
       pen.line([[M.x, axisY], [M.x + M.w, axisY]], c.soft, 1);
@@ -345,6 +346,8 @@
     const audio = K.player({ rate: FS, gain: 0.3, onChange: on => { $('play').textContent = on ? 'Stop' : explore ? 'Play the block on repeat' : 'Play this key'; $('now').textContent = nowText(); } });
 
     function render() {
+      code(explore ? { n: st.N, f: Number(st.f.toFixed(2)), deg: Math.round(st.phi * 180 / Math.PI), k: st.bin }
+        : { w: st.win, n: st.N, bar: num(st.bar, 3) });
       if (explore) {
         const N = st.N, step = stepOf(N), m = blockMatches(st.f, st.phi, N);
         host.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === N)));
@@ -363,7 +366,7 @@
           $('why').textContent = `${exploreWhy(m)} ${chainText()}`;
         } else {
           $('result').textContent = `${N} samples · bins ${hzx(FS / N)} apart · tone ${hzx(st.f)}`;
-          $('why').textContent = 'Answer the question above to see what the bins catch.';
+          $('why').textContent = 'Make your guess above to see what the bins catch.';
         }
         $('key-pin').hidden = !st.pinned;
         $('compare').hidden = !st.pinned;
@@ -392,7 +395,7 @@
         const loudOk = sv.presses.filter(p => p.who === 'loud' && p.decoded === p.total).length, faintOk = sv.presses.filter(p => p.who === 'faint' && p.decoded === p.total).length;
         if (!st.unlocked) {
           $('result').textContent = `${st.win === 'hann' ? 'Hann' : 'No window'} · ${st.N} samples · bar ${num(st.bar * 100, 1)}%`;
-          $('why').textContent = 'Answer the question above to unlock the controls.';
+          $('why').textContent = 'Make your guess above, and the controls are yours.';
         } else {
           $('result').textContent = `${st.win === 'hann' ? 'Hann' : 'No window'} · ${st.N} samples · bar ${num(st.bar * 100, 1)}% · decoded: loud ${loudOk} of 16, rural ${faintOk} of 16`;
           const fb = fixFeedback(sv);
@@ -431,11 +434,11 @@
       const q = document.createElement('div');
       $('ask2').append(q);
       K.ask(q, {
-        question: 'Before you touch anything. The figure in "Choose both" shows three Hann lengths under 240 that decode the loud customer and the rural line: 208, 216 and 232. The call centre\'s keys are twice as strong. Which of the three still work for it?',
+        question: 'Before you touch anything. The figure in "Where the bins land" shows three Hann lengths under 240 that decode the loud customer and the rural line: 208, 216 and 232. The call center\'s keys are twice as strong. Which of the three still work for it?',
         options: [['all', 'All three'], ['one', 'Only 208'], ['none', 'None of them']], right: 'one',
         hints: { all: 'Something about the line changed. What does it do to every leak?',
           none: 'Look again at the three marks in the figure.' },
-        explain: 'Only 208. The call centre makes every leak twice as tall, and 216 and 232 land closer to their neighbours than 208 does. The controls are yours.',
+        explain: 'Only 208. The call center makes every leak twice as tall, and 216 and 232 land closer to their neighbors than 208 does. The controls are yours.',
         onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => host.querySelector('[data-win="hann"]'),
       });
     }
@@ -501,14 +504,6 @@
     render();
     return { stop: () => audio.stop() };
   }
-
-  K.ask(document.getElementById('predict-split'), {
-    question: 'What do the five bins read for the 1,500 Hz tone?',
-    options: [['split', '50% in two bins, 0% in three'], ['one', '100% in one bin, 0% in four'], ['near', 'Something in all five bins']], right: 'near',
-    hints: { split: 'Remember lesson 12: when 770 Hz fell between two bins, did the bins next door stay empty?', one: 'The tone sits exactly halfway between the 1,000 and 2,000 Hz bins. What would make one side win?' },
-    explain: 'Every bin catches some of it, and neither nearest bin sees the whole tone. Here are the numbers.',
-    onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-split' })),
-  });
 
   const act1 = mountLab(document.getElementById('lab'), 'explore');
   document.getElementById('start-act2').addEventListener('click', () => {

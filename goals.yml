@@ -199,3 +199,18 @@
       where: "205 won’t halve"
     - goal: "Say when Goertzel beats the FFT, and why it gives the same bin"
       where: "Do you even need every bin?"
+14-spectrum-windows:
+  subject: "Why a short block leaks each tone into other bins, and how to choose a window and a length that keep the keypad apart"
+  goals:
+    - goal: "Say by hand what each bin reads for a tone between bins"
+      where: "Four samples you can walk yourself"
+    - goal: "Explain leakage by the leftover arrow not making whole turns"
+      where: "The arrow that’s left over"
+    - goal: "Name the main lobe and side lobes, and say how far the main lobe reaches"
+      where: "One curve behind every bin"
+    - goal: "Apply a Hann window and measure a match with it"
+      where: "Soften the edges"
+    - goal: "Choose a block length by where the bins land"
+      where: "Where the bins land"
+    - goal: "Say what zero padding can and cannot do"
+      where: "Can’t you just add zeros?"
