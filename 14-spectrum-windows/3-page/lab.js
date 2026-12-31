@@ -117,7 +117,7 @@
   }
 
   const CASES = [
-    { loud: 2, faint: 0.1, off: 0.31, names: ['Call center', 'Rural customer'], text: 'The call center’s headsets run hot: its keys arrive twice as strong as your loud customer’s, so their own bins read near 200%. The rural customer is on the line too, and each presses all 16 keys. Find a window, a block length and a bar that decode all 32, with the block inside one 40 ms press. Here every block starts with its press.',
+    { loud: 2, faint: 0.1, off: 0.31, names: ['Call center', 'Rural customer'], text: 'The call center’s headsets run hot: its keys arrive twice as strong as your loud customer’s, so their own bins read far above 100%. The rural customer is on the line too, and each presses all 16 keys. Find a window, a block length and a bar that decode all 32, with the block inside one 40 ms press. Here every block starts with its press.',
       end: 'The call center stops losing keys, and the rural customer gets through on the first try.' },
     { loud: 1, faint: 0.04, off: 0.6, names: ['Loud customer', 'Far rural exchange'], text: 'Good news travels, and a second rural exchange wants in. It’s fainter still, and your loud customer is back at the usual strength. Set the detector again.',
       end: 'The far exchange decodes too.' },
@@ -204,7 +204,7 @@
       const sel = sv.presses.find(p => p.who === st.sel.who && p.r === st.sel.r && p.c === st.sel.c);
       const label = `${sel.who === 'loud' ? 'loud' : 'rural'} ${keyName(sel.r, sel.c)}, its worst start`;
       pen.text(st.unlocked ? label : 'the eight keypad bins', A.x, A.y - 26, { align: 'left', color: c.soft, size: 11 });
-      if (st.unlocked && sel.who === 'loud' && CASES[st.caseIx].loud > 1) pen.text(`its own bins pass 100%: ${num(CASES[st.caseIx].loud, 1)} times a full-strength tone`, A.x, A.y + A.h + 46, { align: 'left', color: c.soft, size: stacked ? 9 : 10 });
+      if (st.unlocked && sel.who === 'loud' && CASES[st.caseIx].loud > 1) pen.text(`own bins pass 100%: tones ${num(CASES[st.caseIx].loud, 1)} times as strong`, A.x, A.y + A.h + 46, { align: 'left', color: c.soft, size: stacked ? 9 : 10 });
       const slot = A.w / 8, bw = Math.min(26, slot * 0.55);
       [...ROWS, ...COLS].forEach((f, i) => {
         const x = A.x + slot * (i + 0.5);
@@ -250,7 +250,7 @@
       }
       const lo = Math.floor(fb), hi = lo + 1, far = m.map((v, k) => (k === lo || k === hi ? 1 : v)).reduce((a, b) => Math.min(a, b), 1);
       const half = near(Math.abs(fb - lo), 0.5, 1e-6);
-      const edge = fb < 1 || fb > N / 2 - 1 ? ` The tone is within one bin of ${fb < 1 ? '0 Hz' : '4,000 Hz'}, where its mirror arrow sits close by, so the mirror chain is long too. It adds on top of the other chain, which can push a match past 100% in a short block, and the start moves the matches a lot.` : '';
+      const edge = fb < 1 || fb > N / 2 - 1 ? ` The tone is within one bin of ${fb < 1 ? '0 Hz' : '4,000 Hz'}, where its mirror arrow sits close by, so the mirror chain is long too. Depending on the start, it adds to the other chain or works against it, so a match can pass 100% or nearly vanish.` : '';
       const whole = Math.max(m[lo] ?? 0, m[hi] ?? 0) < 0.995;
       const head = half ? `${hzx(st.f)} sits halfway between bins ${lo} and ${hi}, ${spacing} apart. ${whole ? 'Neither sees the whole tone:' : 'The two nearest bins read'} ${p0(m[lo])} and ${p0(m[hi])}.`
         : `${hzx(st.f)} sits ${num(Math.abs(d), 2)} of a bin from bin ${kk}. The nearest bins read ${p0(m[lo] ?? 0)} and ${p0(m[hi] ?? 0)}.`;
@@ -274,7 +274,7 @@
         const src = tones.reduce((a, b) => (Math.abs(b - binHz) < Math.abs(a - binHz) ? b : a)), d = Math.abs(src - binHz) / (FS / N);
         const where = d < 1.75 ? 'inside its main lobe, which reaches 2 bins' : 'near the edge of its main lobe';
         const louder = CASES[st.caseIx].loud, fainter = 0.1 / CASES[st.caseIx].faint, x = v => (near(v, 2, 1e-6) ? 'twice' : `${num(v, 1)} times`);
-        const changed = [louder > 1 ? `your loud keys are ${x(louder)} as strong, so every leak is ${x(louder)} as tall` : '', fainter > 1 ? `the rural keys arrive ${x(fainter)} fainter, so there is that much less room under them` : ''].filter(Boolean).join(', and ');
+        const changed = [louder > 1 ? `your loud keys are ${x(louder)} as strong, so every leak is ${x(louder)} as tall` : '', fainter > 1 ? `the rural keys arrive at only ${Math.round(100 / fainter)}% of the strength they had, so there’s that much less room under them` : ''].filter(Boolean).join(', and ');
         const room = d < 1.75 ? '' : ` That much room was enough when the loud keys were ten times the faint ones. On this line ${changed}.`;
         return `With Hann at ${N} samples the bins are ${hzx(FS / N)} apart. The bin for ${rowOf(L.bin)} lands at ${hzx(binHz)}, ${hzx(Math.abs(src - binHz))} (${num(d, 2)} bins) from the ${hz(src)} Hz tone, ${where}: ${lname}, above the rural mark.${room}`;
       }
@@ -426,7 +426,7 @@
           options: [['up', 'Closer to 100%'], ['same', 'About the same'], ['down', 'Closer to 0%']], right: 'same',
           hints: { up: 'Count in bins, not in hertz. At 32 samples, how far is 1,125 Hz from the bins on each side, measured in bins? And at 16 samples?',
             down: 'Count in bins, not in hertz. At 32 samples, how far is 1,125 Hz from the bins on each side, measured in bins? And at 16 samples?' },
-          explain: 'About the same: 61% and 66% now, against 60% and 68% at 16 samples. Halfway is half a bin at any length, and the leftover arrow again makes half a turn. The lab is at 32 samples; press 16 to compare. The slider, the block length and the chains are yours now.',
+          explain: 'About the same: 61% and 66% now, against 60% and 68% at 16 samples. Halfway is half a bin at any length, and the leftover arrow again makes half a turn. The lab is at 32 samples. For the same half bin at 16 samples, press 16 and set the tone to 1,250 Hz. The slider, the block length and the chains are yours now.',
           reveal: 'Skip: show me', solved: st.revealed ? 'right' : null,
           onSolved: () => { if (!st.revealed) { st.N = 32; st.f = 1125; st.bin = 4; } st.revealed = true; render(); askDial(); }, focusAfter: () => $('tone'),
         });

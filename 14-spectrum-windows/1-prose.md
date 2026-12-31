@@ -57,7 +57,7 @@ You can see that last part if you watch the two dots. In eight samples, the 1,00
 
 [[diagram:mid-turn]]
 
-That’s a strange thing for a list of numbers to care about, so let’s find out what a bin does with a tone that isn’t finished.
+But why should it matter to a bin where a tone happens to stop? Let’s look at what a bin does with a tone that isn’t finished.
 
 ## The arrow that’s left over
 
@@ -111,7 +111,7 @@ As you drag the tone from one bin to the next, the matches don’t jump around a
 
 There’s a reason for the zeros. A bin that’s d bins away from the tone sees a leftover arrow that makes d turns in the block. So one bin away it makes one turn, two bins away two turns, and the curve has to touch zero at each of them.
 
-In the middle, around the tone, is a shape you’ve met. In lesson 10 it was the response of a plain cut through a filter’s list, and your block is a plain cut through the sound, adding up the same turning arrows. Its usual name is the **main lobe**: the hump of matches around a tone, out to the first zero on each side. With no window it reaches one bin each way, which in a 256-sample block is 31.25 Hz.
+In the middle, around the tone, is a shape you’ve met. In lesson 10 it was the response of a plain cut through a filter’s list, and your block is a plain cut through the sound, adding up the same turning arrows. Its usual name is the **main lobe**: the hump of matches around a tone, out to the first zero on each side. With the block as it is, cut off plainly at both ends, it reaches one bin each way, which in a 256-sample block is 31.25 Hz.
 
 [[diagram:main-lobe]]
 
@@ -286,7 +286,7 @@ A colleague likes this a lot. “The leaks are tiny now,” she says, “so let�
 You keep the Hann window and halve the block. What happens to the leaks?
 - They stay tiny: The window still softens the edges, so it sounds safe. But count how far apart the bins are now.
 - The far ones grow: The far side lobes are as low as ever. Look closer to home.
-+ The near ones explode: Yes, and by a lot.
++ The near ones explode: Yes, to more than half of the tone itself.
 ---
 A loud 1, at 697 Hz, reads **61%** in the bin you use for 770 Hz. That’s no side lobe. The next row’s tone is now standing inside the main lobe.
 :::
@@ -323,7 +323,7 @@ Bin 20 is at 20 × 35.7 = 714.3 Hz. That’s 55.7 Hz from 770 Hz, or **1.56 bins
 ::::
 :::
 
-The detector never sees the curve, only the bins. So what counts is how far a neighboring tone is from the bin you actually read, wherever that bin fell. Near its edge the Hann main lobe is already low, so a neighbor doesn’t have to be all the way outside. **With loud keys about ten times as strong as the faint ones, every neighboring tone has to land at least about 1.75 bins from the bin you read.** A hotter line makes taller leaks and needs more room.
+The detector never sees the curve, only the bins. So what counts is how far a neighboring tone is from the bin you actually read, wherever that bin fell. Near its edge the Hann main lobe is already low, so a neighbor doesn’t have to be all the way outside. **With loud keys about ten times as strong as the faint ones, the tone of every neighboring row or column has to be at least about 1.75 bins away from the bin you read.** A hotter line makes taller leaks and needs more room.
 
 There’s a ceiling as well. A key press can be as short as about 40 ms, which is 320 samples, and a block has to be able to fit inside one. Your 256 samples can, and their closest neighbor lands 2.26 bins away.
 
@@ -378,7 +378,7 @@ Time to set your detector yourself. A call center has joined the line, with head
 1. Get all 32 presses to decode.
 2. Keep the block inside one 40 ms press.
 
-In the lab every block begins with its press. On your line, a new block every 64 samples makes sure that one holds it. The lab marks the worst leak of any loud key and the weakest own bin of any rural key on one scale. You’re done when the leak is on the left, the rural key on the right, and your bar between them.
+In the lab every block begins with its press. On your line, blocks that start often enough make sure that one holds it. The lab marks the worst leak of any loud key and the weakest own bin of any rural key on one scale. You’re done when the leak is on the left, the rural key on the right, and your bar between them.
 
 [[lab-act2]]
 
@@ -447,7 +447,7 @@ It prints 0.5, and it should print 1. She still divides by N ÷ 2, the full matc
 
 **The file.** It’s `WINDOW = "hann"`, and a `BAR` above the worst leak and below the weakest faint key, such as 0.05. The 256 samples can stay.
 
-Without a window you’d need `N = 299` and a `BAR` of 0.088, with nothing to spare. Try it, then try 298.
+Without a window you’d need `N = 299` and a `BAR` of 0.09, with nothing to spare. Try it, then try 298.
 :::
 
 ::: fold Build it: your own windowed match

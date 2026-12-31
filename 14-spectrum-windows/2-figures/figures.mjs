@@ -706,7 +706,7 @@ export default k => {
   const blocksPic = (L, step64) => {
     const x0 = L.phone ? 20 : 60, w = L.phone ? 320 : 600, X = n => x0 + w * n / 768;
     const pressA = 160, pressB = pressA + 320;
-    const block = (s, y, inside) => g({}, rect(X(s) + 1, y, X(s + 256) - X(s) - 2, 20, { cls: inside ? 'l-tint' : 'l-in-bar' }), rect(X(s) + 1, y, X(s + 256) - X(s) - 2, 20, { cls: 'l-in-bar', style: 'fill:none' }), lab((X(s) + X(s + 256)) / 2, y + 15, inside ? 'wholly inside' : 'a part', 'k-tick'));
+    const block = (s, y, inside) => g({}, rect(X(s) + 1, y, X(s + 256) - X(s) - 2, 20, { cls: inside ? 'l-tint' : 'l-in-bar' }), rect(X(s) + 1, y, X(s + 256) - X(s) - 2, 20, { cls: 'l-in-bar', style: 'fill:none' }), lab((X(s) + X(s + 256)) / 2, y + 15, inside ? 'wholly inside' : s < 480 && s + 256 > 160 ? 'a part' : 'nothing', 'k-tick'));
     const starts = step64 ? [0, 64, 128, 192, 256, 320, 384] : [0, 256, 512];
     return [
       lab(x0, 24, step64 ? 'a new block every 64 samples' : 'a new block every 256 samples', 'k-name', 'start'),
@@ -739,13 +739,13 @@ export default k => {
       "The hatched bars are leakage: bins beyond the two nearest the tone."]),
     fig('mid-turn', [430, 640], 'Whole turn, half a turn',
       'The 8 samples of 1,000 Hz and 1,500 Hz with each tone\'s dot on a wheel: 1,000 Hz ends back at the start after one turn; 1,500 Hz stops halfway round after one and a half.',
-      'The 1,000 Hz dot ends the block back where it started. The 1,500 Hz dot stops half a turn short, so the next sample (the hollow dot) jumps from 1.00 to −1.00.', midTurn, [
+      'The 1,000 Hz dot ends the block back where it started. The 1,500 Hz dot is half a turn off: its next sample (the hollow dot) is −1.00, and the block began at 1.00.', midTurn, [
       "1,000 Hz: the eight samples of the block, and where a ninth would fall.",
       "Its dot turns 45° a sample.",
       "After eight samples it’s back where it started.",
       "1,500 Hz: eight samples of its own.",
       "Its dot turns 67.5° a sample, one and a half turns in all.",
-      "It stops halfway round, so the next block would start with a jump."]),
+      "It stops halfway round: the ninth sample is −1.00, not the 1.00 it began with."]),
     fig('two-arrows', [360, 560], 'Two arrows make one tone',
       'A 1,500 Hz tone as two half-size arrows, one turning counter-clockwise and its mirror clockwise; their left-right parts add to the samples 1.00, 0.38 and −0.71.',
       'Each arrow is half size. The mirror arrow is always the counter-clockwise arrow reflected across the horizontal line, so the up-down parts cancel and the left-right parts add to the sample.', twoArrows, [

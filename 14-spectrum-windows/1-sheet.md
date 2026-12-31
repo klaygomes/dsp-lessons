@@ -16,7 +16,7 @@ Terms (exact wording in the prose): leakage; main lobe; side lobe; zero padding,
 | A loud 4, thrown out | The problem, agreeing with lesson 13's last section. Spectrum screen | none |
 | Four samples you can walk yourself | 2,000 Hz is clean; 1,000 Hz reads 50, 87 and 50% | guess, pencil (with the four-walks figure) |
 | The same thing with eight samples | 0, 100, 0, 0, 0 against 25, 60, 70, 30, 25%; leakage; mid-turn | none |
-| The arrow that's left over | Mirror arrow, chains, full pile, leftover arrow, the rule | pencil |
+| The arrow that's left over | Mirror arrow, chain and mirror chain, leftover arrow, the rule | pencil |
 | The mirror chain | 64% and 15%, 60% and 70%, the end bins where both chains are equal; lab, act 1 | lab |
 | One curve behind every bin | Main lobe, side lobes, formula block (0.64), proof in a fold | formula |
 | Back to the loud 4 | 81% and 13%, 8.9% to 14.6%, 204 of 256, no bar fits | folds for the table and the chains |
@@ -45,13 +45,13 @@ Overlapping blocks (320-sample press, Hann 256, bar 5%, random starts and offset
 Numbers (computed with python3 and cmath; numpy not installed; exact DFT sums on cosine tones at 8,000 samples/s; match = |X[k]| ÷ (sum of window ÷ 2); Hann periodic; whole keys = row tone + column tone, independent starts on a 16 × 16 grid unless stated):
 - 8,000 ÷ 256 = 31.25 Hz, 256 samples = 32 ms, 320 = 40 ms, 8,000 ÷ 8 = 1,000 Hz, 8,000 ÷ 2,048 = 3.906 Hz, 2,048 − 256 = 1,792. Tone gaps 73, 82, 89 Hz (rows), 127, 141, 156 Hz (columns).
 - Napkin chains: long 0.641 (bins 1 and 2), 0.225 (bin 3); mirror 0.150 (bin 1), 0.127 (bins 2 and 3). Start-phase ranges over 72 starts: bin 1 49.1% to 79.1%, bin 2 51.3% to 76.8%, bin 3 9.8% to 35.2%; at the start 1.00: 60%, 70%, 30%. Mirror leftover angles: −112.5°, −157.5°, −202.5° per sample.
-- 770 Hz at N = 256: 24.64 bins; bin 27 is 2.36 bins away, bin 22 2.64. Into bin 27: long chain 0.1221, mirror 0.0060 (about 52 bins away: (−770 − 843.75) ÷ 31.25 = −51.6); alone 11.61% to 12.80%. Into bin 22: 10.3% to 11.6%. 1,209 Hz into bin 27: 0.0227 and 0.0045.
+- 770 Hz at N = 256: 24.64 bins; bin 27 is 2.36 bins away, bin 22 2.64. Into bin 27: chain 0.1221, mirror 0.0060 (about 52 bins away: (−770 − 843.75) ÷ 31.25 = −51.6); alone 11.61% to 12.80%. Into bin 22: 10.3% to 11.6%. 1,209 Hz into bin 27: 0.0227 and 0.0045.
 - Plain 256 tone-alone rows (zero start): 697 [85.6, 9.5, 5.4, 3.3]; 770 [10.3, 80.6, 12.8, 5.9]; 852 [4.8, 10.6, 89.2, 8.3]; 941 [1.6, 2.4, 3.7, 98.1] %.
 - Whole key 4 (770 + 1,209 Hz), 72 × 72 starts: 852 bin 8.89% to 14.62%; 697 bin 9.15% to 13.60%. At a 12% bar over 256 start pairs: 52 decoded, 144 thrown out by the 852 bin, 60 by the 697 bin. Row 770 keys thrown out 204, 198, 200, 206 of 256; row 852 keys 46, 20, 14, 4; rows 697 and 941 none. Faint keys (strength 0.1), all 16: own bins 7.70% to 10.16%, all missed at 12%, all decoded at 6%. At a 6% bar loud keys in rows 697, 770, 852 are thrown out 256 of 256; row 941: 140, 170, 88, 0.
 - Hann 256 tone-alone rows: 697 [94.2, 1.5, 0.3, 0.1]; 770 [1.8, 91.9, 2.7, 0.2]; 852 [0.2, 2.5, 95.6, 1.3]; 941 [0.0, 0.1, 0.4, 99.2] %. Whole keys: worst leak 2.69%, weakest own 91.9%; faint 9.19%; bar 5% decodes 4,096 of 4,096 loud and 4,096 of 4,096 faint.
 - Hamming 256 (0.54 − 0.46 cos(2πn/N)), whole keys: worst leak 1.07%, weakest own 89.7%; first side lobe 0.74%; at 10.5 bins Hamming 0.43%, Hann 0.028%.
-- Chain angles at the napkin, start 1.00: short vs long chain 112.5° (1,000 Hz bin), 67.5° (2,000 and 3,000 Hz bins); totals 0.5995, 0.6995, 0.2980. 8 arrows at 22.5° span 157.5°.
-- 1,209 Hz into bin 27: 1.82% to 2.72% (long chain 2.27%, mirror 0.45%). Hann arrow response 0.5, 0.170, 0, 0.024, 0, 0 at 1, 1.5, 2, 2.5, 3, 4 bins.
+- Chain angles at the napkin, start 1.00: mirror chain vs chain 112.5° (1,000 Hz bin), 67.5° (2,000 and 3,000 Hz bins); totals 0.5995, 0.6995, 0.2980. 8 arrows at 22.5° span 157.5°.
+- 1,209 Hz into bin 27: 1.82% to 2.72% (chain 2.27%, mirror 0.45%). Hann arrow response 0.5, 0.170, 0, 0.024, 0, 0 at 1, 1.5, 2, 2.5, 3, 4 bins.
 - Hann 128 tone-alone rows (bins 11, 12, 14, 15 at 687.5, 750, 875, 937.5 Hz): 697 [98.5, 61.4, 0.7, 0.3]; 770 [27.4, 93.6, 8.8, 1.6]; 852 [1.9, 10.7, 91.6, 24.4]; 941 [0.1, 0.2, 45.8, 99.8] %. Hann above 1/2 for 32 < n < 96 (cos(2πn/N) < 0).
 - Plain 320 whole keys: worst leak 10.72%, weakest own 68.5% (faint 6.85%, quoted as 6.85%, quoted as 6.8%).
 - First side lobe: plain 0.217 at 1.43 bins; 1 ÷ (π × 1.43) = 0.223; 1 ÷ (π × 10.5) = 0.0303; plain match at exactly 10 bins = 0. Hann first side lobe 0.0267.
