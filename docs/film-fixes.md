@@ -28,3 +28,5 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 8 | `4-video/vo.txt`, line 6 | one burst at 1,800 Hz comes out 3.24 samples late | true for long, smooth bursts (80 samples and up) |
 | 8 | `4-video/vo.txt`, line 8 | group delay is the arrival time | the same condition |
 | 8 | whole film | coral and teal marks | amber and blue |
+| 10 | `4-video/storyboard.md`, “Departures” | quotes the old text and its line numbers | rewritten text, the “What people get wrong” heading is gone |
+| 10 | `4-video/vo.txt`, the longer rectangle | “the share stays” | very nearly stays |
