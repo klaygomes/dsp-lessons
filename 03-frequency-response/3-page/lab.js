@@ -135,7 +135,7 @@
       const f = state.lastTone, wheelsW = narrow ? w : w * 0.38, R = narrow ? Math.min(44, w * 0.13) : Math.min(46, wheelsW * 0.17), cy = 86;
       if (f === null) { pen.text('Send a test tone to see', wheelsW / 2, cy - 4, { color: c.soft, size: 12 }); pen.text('it go through the route.', wheelsW / 2, cy + 14, { color: c.soft, size: 12 }); }
       else { const { G, phi } = response(h2, f); drawWheels(s, { cx1: wheelsW * 0.27, cx2: wheelsW * 0.73, cy, R, angle: turnOf(f) * state.n, G, phi, small: true }); pen.text(`test tone ${hz(f)} Hz`, wheelsW / 2, cy + R + 52, { color: c.ink, size: 12 }); }
-      const A = narrow ? { x: 46, y: 216, w: w - 60, h: h - 266 } : { x: wheelsW + 40, y: 46, w: w - wheelsW - 54, h: h - 96 };
+      const A = narrow ? { x: 46, y: 240, w: w - 60, h: h - 290 } : { x: wheelsW + 40, y: 46, w: w - wheelsW - 54, h: h - 96 };
       const top = Math.max(1.5, ...(state.checked || []), ...state.measured.filter(m => m !== null)), vmax = Math.ceil(top * 1.15 * 2) / 2, tickStep = vmax > 3 ? 1 : 0.5, X = fq => A.x + fq / 4000 * A.w, Y = v => A.y + A.h - v / vmax * A.h;
       pen.text('each band: route alone, then route and boost', A.x, A.y - 26, { align: 'left', color: c.ink, size: 12, font: 'body', weight: 600 });
       pen.line([[A.x, Y(0)], [A.x + A.w, Y(0)]], c.soft, 1);
@@ -180,11 +180,14 @@
       const bad = BANDS.map((b, i) => i).filter(i => r[i] < 95 || r[i] > 105);
       if (!bad.length) return null;
       const volOff = Math.abs(state.volume - 1) > 0.05, ratio = t[0] / t[t.length - 1], allSame = state.knobs.every(k => Math.abs(k - state.knobs[0]) < 1e-9);
-      const flat = Math.max(...t) - Math.min(...t) < 0.03;
       if (volOff) {
-        if (flat) return `Start with the volume knob: it is at ×${state.volume.toFixed(1)} and lifts every band at once, so every band reads about ${r[3]}%. The boosts are right: the recipe is flat. Set the volume back to ×1.0.`;
-        if (allSame) return `Start with the volume knob: at ×${state.volume.toFixed(1)} it lifts every band by the same amount, so 500 Hz is at ${r[0]}% and 3,400 Hz at ${r[6]}%, and 3,400 Hz is still only ${pct(1 / ratio)} as strong as 500 Hz. It changes the loudness, not the recipe. Set it back to ×1.0 and use the band knobs.`;
-        return `Start with the volume knob: it is at ×${state.volume.toFixed(1)} and scales every band at once, so the band readings are off for a reason that is not the boosts. Set it back to ×1.0, then check again.`;
+        const v = state.volume, set = `×${v.toFixed(1)}`, moves = v > 1 ? 'lifts' : 'lowers';
+        const alone = t.map(x => Math.round(x / v * 100));
+        const off = alone.findIndex(x => x < 95 || x > 105);
+        const start = `Start with the volume knob: at ${set} it ${moves} every band by the same factor, so 500 Hz reads ${r[0]}% and 3,400 Hz ${r[6]}%.`;
+        if (off < 0) return `${start} Your boosts are on target by themselves. Set the volume back to ×1.0.`;
+        if (allSame) return `${start} It changes the loudness, not the recipe: 3,400 Hz is still only ${pct(1 / ratio)} as strong as 500 Hz. Set it back to ×1.0 and use the band knobs.`;
+        return `${start} Your boosts need work too: without the volume knob, ${hz(BANDS[off])} Hz would be at ${alone[off]}%. Set it back to ×1.0, then check again.`;
       }
       if (allSame && Math.abs(state.knobs[0] - 1) > 0.005) return `One boost for every band is just another volume knob: 500 Hz comes out at ${r[0]}% and 3,400 Hz at ${r[6]}%. Each band lost a different amount, so each needs its own boost.`;
       const lines = bad.slice(0, 3).map(i => {
@@ -321,7 +324,7 @@
       render();
       const worst = state.checked.reduce((b, t, i) => (Math.abs(t - 1) > Math.abs(state.checked[b] - 1) ? i : b), 0);
       const wr = Math.round(state.checked[worst] * 100);
-      $('why').textContent = `Fixed. Every band comes out between 95% and 105% (${wr === 100 ? 'all at 100%' : `furthest off: ${hz(BANDS[worst])} Hz at ${wr}%`}). Press Play the caller: they sound like they have stepped out from behind the wall, about as loud as they spoke and only a few thousandths of a second late.${state.caseIx === 0 ? '' : ' Same method, different route.'}`;
+      $('why').textContent = `Fixed. Every band comes out between 95% and 105% (${wr === 100 ? 'all at 100%' : `furthest off: ${hz(BANDS[worst])} Hz at ${wr}%`}). Press Play the caller: they sound like they have stepped out from behind the wall, about as loud as they spoke. They arrive about four thousandths of a second late: one sample for the route, and 32 more while the boost box does its sums.${state.caseIx === 0 ? '' : ' Same method, different route.'}`;
       if (first) document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }));
       $('another').focus();
     }
@@ -329,10 +332,10 @@
     function buildAsk() {
       if (explore) {
         K.ask($('ask'), {
-          question: 'At 4,000 Hz the dot flips every sample. Will the route keep more of it than of 2,000 Hz (70%), the same, or less?',
-          options: [['more', 'More than 70%'], ['same', 'The same, 70%'], ['less', 'Less than 70%']], right: 'less',
-          hints: { more: 'At 4,000 Hz the samples go 1, −1, 1, −1. Do the two 0.15 neighbors help the 0.70 in the middle, or fight it?', same: 'At 0 Hz the route keeps 100%, at 2,000 Hz 70%. Does that look like something that stays flat?' },
-          explain: 'Only 40%. Each neighbor has the opposite sign, so they fight: 0.70 − 0.15 − 0.15 = 0.40. The slider is yours now.',
+          question: 'Lesson 1’s smoother turns 1, −1, 1, −1 into nothing at all, and this route is a smoother of sorts. At 4,000 Hz, how much does it keep?',
+          options: [['none', 'Nothing at all'], ['tenth', 'About a tenth'], ['four', 'About four tenths']], right: 'four',
+          hints: { none: 'The smoother gives its two samples equal weight, so a flip cancels exactly. Are the weights here equal?', tenth: 'Put 1, −1, 1, −1 through the click rule. The middle sample counts 0.70, each neighbor 0.15.' },
+          explain: '40%. Both neighbors have the opposite sign from the middle, so they fight it and lose: 0.70 − 0.15 − 0.15 = 0.40. The slider is yours now.',
           solved: state.revealed ? 'right' : null, onSolved: () => { state.revealed = true; render(); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); }, focusAfter: () => $('tone'),
         });
         return;

@@ -11,15 +11,18 @@ Every point of the first version, and where it went.
 | The click test | 0.15, 0.70, 0.15, table, figure, smeared | kept | One click down the east route. The table is carried by the figure and the sentence |
 | The click test | Click rule as code, sliding-window figure | kept | Same section. The figure is now stepped, in a fold |
 | The click test | Nowhere do the three numbers say “muffled” | kept | Same section |
+| Worked example 2 | Size 0.5 for each of the two tones keeps the voice inside the range | kept | “Can’t you just turn it up?” |
 | Worked example 1 | 2,000 Hz, the samples before n = 0, table, three sums, figure | kept | Feed it one tone, behind a guess. The table is carried by the figure |
 | Worked example 1 | 0 Hz keeps 100%; gain defined | kept | Same section |
 | Every tone turns a wheel | Dot on a wheel, counter-clockwise as a choice, turns per tone, definition, 45° per 1,000 Hz | kept | Put the tone on a wheel. Added: size is the radius, the start angle, the sine |
 | Every tone turns a wheel | Five-wheel figure, turn table, 3,000 Hz prediction | kept | Same section. The table is carried by the figure; the prediction is a guess in the text |
 | Every tone turns a wheel | Why a wheel; phase; phase figure | kept | How far behind, in degrees. Added: a phase is only known up to whole turns, and an output can be ahead |
 | Every tone turns a wheel | Copies turn together, arrows figure, no new tones | moved | You had the answer all along, after the fix. Early on, lesson 1’s proof is used instead |
-| Every tone turns a wheel | Act 1 lab and its prediction | kept | Every tone, one at a time |
+| Every tone turns a wheel | Act 1 lab and its prediction | changed | Every tone, one at a time. The question asks how much of 4,000 Hz is kept: more or less than 2,000 Hz was settled by the 3,000 Hz number further down |
 | The frequency response | Definition, book’s word frequency, table, 180° behind, response figure | kept | Every tone, one at a time, with “a system that settles” |
-| The frequency response | Wall, music through a wall, phone band, consonants, S at 3,000 Hz | kept | Same section, with sources |
+| The frequency response | Wall, music through a wall, phone band, consonants | kept | Same section, with sources |
+| The frequency response | The S left around 3,000 Hz is what tells sixty from fifty | changed | Only the scraps of the S remain and the route halves them. The claim that they tell the two apart is dropped: no source |
+| The frequency response | Why 3,400 and not 4,000 is next lesson’s story | kept | Same section, as “a story for later on” |
 | The frequency response | One-sample delay from the symmetric click; same-delay figure | kept | Figure in How far behind; the reason in You had the answer all along. Added: needs the middle weight to win |
 | The frequency response | Lesson 8 delays tones unequally | changed | “Would be another story”: no later lesson is named |
 | Worked example 2 | Two-tone voice, two tables, hand check, parts-sum figure | moved | Into the fold “Check the two tones the long way” |
@@ -36,7 +39,7 @@ Every point of the first version, and where it went.
 | What people get wrong | Nothing was blurred in; single-tone test; tone-bars figure; clipping adds tones | kept | Nothing was added, with “once it has settled” and gain 0 |
 | Recap | Five points | kept | Recap, four points |
 | Next | Hearing clinic, 5,000 Hz heard at 3,000 Hz | kept | Next on the line |
-| new | Three guesses in the text, the crank lab, the 0.70 + 0.30 cos shortcut, the arrows’ talk, a 500 Hz pencil step, two newcomer questions, three end guesses, spot the bug, three exercises, start and finished files | added | Through the lesson |
+| new | Two guesses in the text, the crank lab, the 0.70 + 0.30 cos shortcut, the arrows’ talk, a pencil step at 1,500 Hz, how to get the sum’s length by hand (right, down, Pythagoras), how the boost box fills in between knobs, two newcomer questions, three end guesses, spot the bug, three exercises, start and finished files | added | Through the lesson |
 
 ## Where a newcomer got lost in the first version
 

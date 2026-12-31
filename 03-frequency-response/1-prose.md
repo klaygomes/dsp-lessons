@@ -4,7 +4,7 @@
 
 A baker on your line takes an order over the phone. “Sixty rolls for Saturday,” says the voice. She writes down fifty. Saturday is not a good day for either of them.
 
-That ticket is only the first. Your company has just opened a new route to the east, through old cable and a little smoothing circuit, fitted years ago to hide the crackle of an exchange that has since retired. Calls on the east route work. Nothing drops, nothing buzzes, nothing echoes. And the complaints keep coming: “My mother sounds like she’s calling from inside a cupboard.” “It’s like talking through a wall.”
+That ticket is only the first. The echo is gone, and you’ve barely had time to enjoy it: your company has just opened a new route to the east, through old cable and a little smoothing circuit, fitted years ago to hide the crackle of an exchange that has since retired. Calls on the east route work. Nothing drops, nothing buzzes, nothing echoes. And the complaints keep coming: “My mother sounds like she’s calling from inside a cupboard.” “It’s like talking through a wall.”
 
 You play a recording, and you wince. Every word is there. But the edges are gone, as if somebody had wrapped each voice in a blanket. (Telephones are [already bad at telling an S from an F](https://en.wikipedia.org/wiki/Spelling_alphabet), because they drop the highest sounds. This route is taking more.)
 
@@ -38,7 +38,7 @@ A voice is a mess. So let’s send the simplest sound there is, one steady tone,
 
 ::: guess
 You send 1, 0, −1, 0, 1, 0, −1, 0, on and on, through the click rule above. Once it has settled, what comes out?
-- Silence: the neighbors +1 and −1 cancel: They do cancel, but only the two small shares. The 0.70 in the middle is still standing.
+- Silence: For that, every share would have to cancel. The neighbors’ +1 and −1 do cancel each other, but the 0.70 in the middle is still standing.
 + The same pattern, smaller and a step later: Yes. Lesson 1 said no new pitch, and here you can watch it keep its word.
 - A mushy new pattern, a blend of everything: That’s what “smearing” sounds like. But lesson 1 says an LTI system that settles can’t hand you a new tone.
 ---
@@ -55,11 +55,11 @@ The same 1, 0, −1, 0, shrunk to 70% and running one sample behind. No mush.
 
 ::: /guess
 
-Now the dullest tone of all: 0 Hz, a tone that never wiggles. It’s 1, 1, 1, 1, so every output is 0.15 + 0.70 + 0.15 = 1. It gets through untouched, while 2,000 Hz loses 30%. You can feel the wall going up already.
+Now the dullest tone of all: 0 Hz, a tone that never wiggles. It’s 1, 1, 1, 1, so every output is 0.15 + 0.70 + 0.15 = 1. It gets through untouched.
 
-These two readings deserve names. How much a system scales one tone is its **gain**: the output’s size divided by the input’s size. The route’s gain is 1 at 0 Hz and 0.70, or 70%, at 2,000 Hz.
+How much a system scales one tone is its **gain**: the output’s size divided by the input’s size. At 0 Hz the route’s gain is 1, or 100%.
 
-The other reading is that “one sample behind”. But what does *behind* mean for a thing that only repeats? Behind by one sample is also ahead by three, since the pattern is four long. To talk about this properly, we need a better picture of a tone.
+Size isn’t all there is to measure, though. There’s also *when* the output shows up. For a click, “late” is easy to see. But what does *behind* mean for a thing that only repeats? If a pattern is four samples long, one sample behind looks exactly like three ahead. To talk about this properly, we need a better picture of a tone.
 
 ## Put the tone on a wheel
 
@@ -117,7 +117,7 @@ We have a gain and a phase for 2,000 Hz, and for 0 Hz. A voice has lots of other
 
 [[lab]]
 
-What you were reading off, tone after tone, is the most useful thing there is to know about an LTI system. Textbooks call a tone’s pitch in Hz its *frequency*, and that’s where the name comes from.
+A gain and a phase, for every tone you care to send: that pair is the most useful thing there is to know about an LTI system. Textbooks call a tone’s pitch in Hz its *frequency*, and that’s where the name comes from.
 
 **Definition.** For a linear, time-invariant system that settles, the **frequency response** is, for every tone, how much the system scales it (the gain) and how far it delays it (the phase).
 
@@ -136,17 +136,17 @@ Here’s the east route’s, at a few tones:
 
 [[diagram:response]]
 
-And there’s your wall! Low tones stroll through almost untouched. High tones lose half their strength, or more. A real wall behaves much the same way: [low sounds get through more easily than high ones](https://commercial-acoustics.com/sound-advice/why-bass-is-hard-to-block/), which is why you hear the neighbor’s bass and not the words.
+And there’s your wall! Low tones stroll through almost untouched. The higher the tone, the more it loses: 30% at 2,000 Hz, about half at 3,000, and 60% at 4,000. A real wall behaves much the same way: [low sounds get through more easily than high ones](https://commercial-acoustics.com/sound-advice/why-bass-is-hard-to-block/), which is why you hear the neighbor’s bass and not the words.
 
-Now put a voice on that curve. A phone line carries it from about [300 to 3,400 Hz](https://en.wikipedia.org/wiki/Voice_frequency). The body of a vowel is down at the low end. The crisp edges of consonants are up at the top, exactly where the route takes the most. And an S is [mostly higher still](https://en.wikipedia.org/wiki/Sibilant), so your line only ever carried the scraps of it. The route is now halving the scraps.
+Now, where does a voice live? A phone line carries it from about [300 to 3,400 Hz](https://en.wikipedia.org/wiki/Voice_frequency). (Why it stops short of 4,000 is a story for later on.) The body of a vowel is down at the low end. The crisp edges of consonants are up at the top, exactly where the route takes the most. And an S is [mostly higher still](https://en.wikipedia.org/wiki/Sibilant), so your line only ever carried the scraps of it. The route is now halving the scraps.
 
-The phase climbs in a straight line, 45° for every 1,000 Hz. That’s one sample’s turn, at every tone: the whole call arrives one sample late, which is an eighth of a thousandth of a second. Nobody will ever notice. (A route that delayed some tones more than others would be another story.) So the delay can stay. The gain is the problem.
+As for the phase, it’s 45° for every 1,000 Hz. That’s one sample’s turn, at every tone: the whole call arrives one sample late, which is an eighth of a thousandth of a second. Nobody will ever notice. (A route that delayed some tones more than others would be another story.) So the delay can stay. The gain is the problem.
 
 ## “Can’t you just turn it up?”
 
 Your manager is in the door. “It’s quiet and muddy? Make it louder. There’s a knob for that.”
 
-Before you answer, let’s see what the knob would be turning. A voice is many tones at once, and since the route is linear, each goes through as if it were alone. So we’ll make a crude voice of two: a 500 Hz tone for the body of a vowel, and a 3,000 Hz tone for the edge of a consonant, each of size 0.5. The east route keeps 0.977 of the first and 0.488 of the second, and makes both a sample late. So the output is simply this:
+Before you answer, let’s see what the knob would be turning. A voice is many tones at once, and since the route is linear, each goes through as if it were alone. So we’ll make a crude voice of two: a 500 Hz tone for the body of a vowel, and a 3,000 Hz tone for the edge of a consonant, each of size 0.5, so that even where they pile up, the voice stays inside −1 to +1. The east route keeps 0.977 of the first and 0.488 of the second, and makes both a sample late. So the output is simply this:
 
 ```
 out[n] = (0.977 * vowel[n - 1]
@@ -203,7 +203,9 @@ So the answer to your manager is no. One knob treats every tone alike, and the t
 
 ## Give back what the wall took
 
-What you want is a knob for every tone. That’s a lot of knobs, so you’ll settle for one per **band**: a stretch of neighboring tones that share one boost, named by the tone at its middle. Your new boost box sits after the route and has seven of them, at 500, 1,000, 1,500, 2,000, 2,500, 3,000 and 3,400 Hz.
+What you want is a knob for every tone. That’s a lot of knobs, so you’ll settle for one per **band**: a stretch of neighboring tones looked after by one knob, named by the tone at its middle. Your new boost box sits after the route and has seven knobs, at 500, 1,000, 1,500, 2,000, 2,500, 3,000 and 3,400 Hz.
+
+Each knob sets the boost right at its middle tone, and between two middles the box slides evenly from one knob’s value to the next. (Past the first and last, the end knob’s value simply holds.) Inside, it’s only another click rule, a long one: 65 weights worked out from your seven knobs.
 
 There’s a catch, and it’s a good one. The *west* route, opened last month, has started sending the very same tickets, and its smoothing circuit is one that nobody documented. That’s the one you’re fixing first. Its click is hidden from you, and the east route’s numbers are no use there. You’ll have to measure it.
 
@@ -218,7 +220,7 @@ You’re done when all seven are between 95% and 105%, and the caller has steppe
 A band that won’t come right? Look at the volume knob first: it belongs at ×1.0. Then ask what number, *times* what the route keeps, makes 100%.
 :::
 
-You’ve just undone a wall. In one line: **boost each band by 1 ÷ its gain.** The east route keeps 70% of 2,000 Hz, so its boost there is 1 ÷ 0.70 = 1.43, and 0.70 × 1.43 is 100% again. Two systems in a row multiply their gains, because the second one scales what the first one already scaled. (Their phases add.) Sound engineers have a name for a row of knobs like yours: an [equalizer](https://en.wikipedia.org/wiki/Equalization_%28audio%29).
+Here’s the rule your knobs follow, in one line: **boost each band by 1 ÷ its gain.** The east route keeps 70% of 2,000 Hz, so its boost there is 1 ÷ 0.70 = 1.43, and 0.70 × 1.43 is 100% again. Two systems in a row multiply their gains, because the second one scales what the first one already scaled. (Their phases add.) Sound engineers have a name for a row of knobs like yours: an [equalizer](https://en.wikipedia.org/wiki/Equalization_%28audio%29).
 
 [[diagram:cascade]]
 
@@ -234,7 +236,7 @@ You’ve just undone a wall. In one line: **boost each band by 1 ÷ its gain.** 
 
 Hang on. The east route’s top band needs × 2.31, more than the × 2 that your manager wanted. Why doesn’t *that* clip? Because it doesn’t make anything bigger than the caller made it. It only puts back what the route took. With a perfect undo, the call would come out as the caller said it, only late.
 
-Yours isn’t perfect. There are seven knobs and a tolerance, so here and there a tone may come out a few percent bigger than it went in. A real boost box also needs a little time of its own (the one in the lab is about four thousandths of a second), and building it from samples is a craft for later on. A few percent is what headroom is for. Doubling everything doesn’t fit in it.
+Yours isn’t perfect. There are seven knobs and a tolerance, so here and there a tone may come out a few percent bigger than it went in. A real boost box also needs a little time of its own: the one in the lab looks at 65 samples and answers 32 samples late, about four thousandths of a second. Building one well is a craft for later on. A few percent is what headroom is for. Doubling everything doesn’t fit in it.
 
 And there’s one honest cost. The boost puts back *everything* at those tones, crackle and hiss included. Your crackling exchange has retired, so you’re fine. On a noisy cable you’d be trading crisp consonants for crisp noise.
 
@@ -242,7 +244,7 @@ And there’s one honest cost. The boost puts back *everything* at those tones, 
 
 You measured the west route one tone at a time. But lesson 2 said that the click knows everything about an LTI system. So all those gains must be hiding in three numbers, somehow. Where?
 
-Look at what the route does. It adds three copies of the input: a fresh one, one that’s a sample old, and one that’s two samples old. On the wheel, a copy of a tone is the same dot at the same speed, set back a bit. Dots turn counter-clockwise, so **older is clockwise**. At 1,000 Hz the one-old dot sits 45° clockwise behind the fresh one, and the two-old dot 90°.
+Look at what the route does. It adds three copies of the input: a fresh one, one that’s a sample old, and one that’s two samples old. On the wheel, a copy of a tone is the same dot at the same speed, set back a bit. Dots turn counter-clockwise, so **older is clockwise**. At 1,000 Hz the dot that’s one sample old sits 45° clockwise behind the fresh one, and the dot that’s two samples old sits 90° behind it.
 
 Now draw each copy as an arrow from the center, shrunk to its weight, 0.15, 0.70 or 0.15, and add the arrows tip to tail.
 
@@ -250,13 +252,34 @@ Now draw each copy as an arrow from the center, shrunk to its weight, 0.15, 0.70
 
 All three arrows turn together, so their sum turns with them, at the same speed. A sum can come out longer or shorter, and it can trail. It can’t turn at a different speed, and a different speed would be a different tone. That’s lesson 1’s promise again, and this time you can see it. You can also *read* it: the length of the sum is the gain, and how far clockwise it sits is the phase.
 
-And the arrows come straight from the click. So **one click gives you the gain and phase of every tone**, with no test tones at all.
+So how long is the sum? No ruler needed. Split every arrow into two moves: how far it goes right, and how far it goes down. It’s the dot’s left-right and up-down again. An arrow of length 0.70 pointing 45° clockwise goes 0.70 × cos 45° = 0.495 to the right, and 0.70 × sin 45° = 0.495 down.
+
+| arrow | right | down |
+|---|---|---|
+| 0.15 at 0° | 0.150 | 0.000 |
+| 0.70 at 45° | 0.495 | 0.495 |
+| 0.15 at 90° | 0.000 | 0.150 |
+| the sum | 0.645 | 0.645 |
+
+Add up each column, and Pythagoras does the rest: the length is √(0.645² + 0.645²) = 0.912. That’s the gain at 1,000 Hz. The end point is as far down as it is right, so it sits 45° clockwise: that’s the phase. (When the two differ, `atan2(down, right)` in Python gives you the angle, clockwise.)
+
+Past a quarter turn, the cosine or the sine turns negative all by itself, and that means left or up. And a weight below zero flips its arrow right around, so both of its moves change sign. Had the last weight been −0.15, that arrow would point up, and the sum would go only 0.495 − 0.150 = 0.345 down.
+
+And every number you needed came from the click. So **one click gives you the gain and phase of every tone**, with no test tones at all (as long as the click’s answer dies out, as this one does).
 
 For the east route you hardly even need to draw them. The two small arrows sit at the same angle on either side of the big one: one a turn ahead of it, one a turn behind. Their sideways parts cancel. What’s left points along the big arrow, and each gives 0.15 × cos of the turn. So for every tone,
 
 \[ \text{gain} = 0.70 + 0.30 \cos(\text{turn}), \qquad \text{phase} = \text{turn}. \]
 
 The turn is the tone’s turn per sample. The big arrow always wins, 0.70 against at most 0.30, so the sum never flips over, and the phase is exactly one sample at every tone.
+
+::: pencil
+What’s the gain at 1,500 Hz? You need one cosine.
+
+:::: answer Check your answer
+1,500 Hz turns 67.5° per sample, and cos 67.5° is 0.383. So the gain is 0.70 + 0.30 × 0.383 = 0.815. You got it without sending a test tone. (Go on, send one in the lab, and compare.)
+::::
+:::
 
 ::: talk
 **Big arrow:** I’m 0.70. Frankly, I’m the whole show.
@@ -276,14 +299,6 @@ The turn is the tone’s turn per sample. The big arrow always wins, 0.70 agains
 **Small arrows:** Then we both point back at you. 0.70 − 0.30. Sorry.
 :::
 
-::: pencil
-Before you look back at the table, work out the gain at 500 Hz. You need one cosine.
-
-:::: answer Check your answer
-500 Hz turns 22.5° per sample, and cos 22.5° is 0.924. So the gain is 0.70 + 0.30 × 0.924 = 0.977, the number you’d measure with a test tone. You got it without sending one.
-::::
-:::
-
 Here are the three arrows at five tones. Watch the chain curl up as the tone rises.
 
 [[diagram:arrows]]
@@ -291,7 +306,7 @@ Here are the three arrows at five tones. Watch the chain curl up as the tone ris
 The shortcut needs a click that reads the same forwards and backwards, as this one does. The arrows work for any click.
 
 ::: cauliflower
-The proof is behind the next line, with the general recipe in it. You’ve already done it with arrows, so it can wait for a day when a cosine sounds like fun.
+You already have the recipe: split, add, Pythagoras. The next line proves that it works for any click that dies out, and it can wait for a day when a cosine sounds like fun.
 :::
 
 ::: fold The full recipe, for any short impulse response, in six steps
@@ -353,7 +368,7 @@ Its size is the gain. Its angle is minus the phase, because that angle is counte
 
 Ask anybody what happened to a muffled voice, and they’ll say it got blurred: the route mixed something into it. It’s a fair guess, since the click really does come out smeared over three samples. But smeared in *time* isn’t the same as new *sound*.
 
-Send the east route a single tone and hunt for any other tone in what comes back. There is none, once it has settled. Every tone that comes out went in. Here, every tone that went in also comes out, only weaker and later. (Another route might lose a tone altogether, at gain 0.) Here’s a voice drawn as one bar per tone, before and after.
+Send the east route a single tone and hunt for any other tone in what comes back. There is none, once it has settled. Every tone that comes out went in. And nothing comes out stronger than it went in: 0 Hz keeps all of itself, and the rest keep less and arrive a sample late. Here’s a voice drawn as one bar per tone, before and after.
 
 [[diagram:tone-bars]]
 
@@ -418,11 +433,11 @@ Compare sizes, never two samples at the same n. The output is usually late.
 3. Lesson 1’s other little box was `out[n] = x[n] - x[n - 1]`. What are its gain and phase at 1,000 Hz?
 
 ::: fold Check your answers
-**The smoother.** One arrow of 0.5 points right, the other 45° clockwise. Equal arrows add up along the middle of the two, so the sum points 22.5° clockwise, half of one sample’s 45°. Its length is 2 × 0.5 × cos 22.5° = 0.92.
+**The smoother.** One arrow of 0.5 goes 0.5 right. The other points 45° clockwise: 0.354 right and 0.354 down. Together that’s 0.854 right and 0.354 down, so the length is √(0.854² + 0.354²) = 0.92. The two arrows are equal, so the sum points halfway between them, 22.5° clockwise: half of one sample’s 45°.
 
 **The file.** Compare yours with the finished one. It sends each band’s tone, measures the size that comes back, and sets the knob to 1 ÷ that.
 
-**The other box.** A weight of −1 is an arrow of length 1 that points the opposite way from its copy. So: one arrow of 1 to the right, and one of 1 pointing 45° clockwise, turned right around. The sum has length 0.77, as lesson 1 said, and points 67.5° *counter*-clockwise. The output’s dot is ahead.
+**The other box.** A weight of 1 goes 1 to the right. The weight of −1 is an arrow at 45° clockwise, turned right around: 0.707 *left* and 0.707 *up*. The sum goes 1 − 0.707 = 0.293 right and 0.707 up. Its length is √(0.293² + 0.707²) = 0.77, as lesson 1 said, and `atan2(-0.707, 0.293)` is −67.5°: minus clockwise, so *counter*-clockwise. The output’s dot is ahead.
 :::
 
 ## Next on the line

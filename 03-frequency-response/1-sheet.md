@@ -12,7 +12,7 @@ Terms (new here):
 - gain: how much a system scales one tone: output size divided by input size.
 - phase: how many degrees the output's dot trails the input's.
 - frequency response: for every tone, how much the system scales it and how far it delays it.
-- band (small extra term, not in the table): a stretch of neighboring tones that share one boost, named by the tone at its middle.
+- band (small extra term, not in the table): a stretch of neighboring tones looked after by one boost knob, named by the tone at its middle. Between two middles the boost box blends linearly from one knob to the next, and past the end knobs it holds.
 
 Reused: sample (lesson 1), signal, system, linear, time-invariant, clipping of the gain stage (lesson 1), impulse, impulse response, convolution (lesson 2).
 
@@ -28,7 +28,7 @@ Figures (stills, or stepped with a note per step; nothing moves by itself; `2-fi
 
 Labs (`3-page/lab.js`):
 - [[crank-lab]]: the wheel turned by hand. Tone 0 to 4,000 Hz in steps of 250, sample n 0 to 32 by button, slider or dragging the dot, with `x[n] = cos(n × turn)` beside it. Every tone in the steps gets home within 32 samples.
-- [[lab]] act 1, explore: a tone slider 0 to 4,000 Hz, two wheels (into the east route, out of it) stepped by hand, gain and phase readout, play the tone or a caller, through the route or straight. Predict first: gain at 4,000 Hz against 2,000 Hz (below: 40% against 70%).
+- [[lab]] act 1, explore: a tone slider 0 to 4,000 Hz, two wheels (into the east route, out of it) stepped by hand, gain and phase readout, play the tone or a caller, through the route or straight. Predict first: how much of 4,000 Hz is kept (about four tenths, not nothing as lesson 1’s smoother would).
 - [[lab-act2]] act 2, fix: the west route, hidden (h = 0.10, 0.80, 0.10), seven bands. Predict what one boost of 1.30 everywhere does; send each test tone; set each knob; pass at 95% to 105% in every band. Two more routes follow: north (0.125, 0.75, 0.125) and harbour (0.05, 0.90, 0.05). A volume knob is there to fail with: it keeps the band ratios and, near × 3, clips the recorded caller (who peaks at 0.45).
 - The lab's boost box is a 65-weight filter: about 33 samples (4 ms) of delay with the route's one. With exact knobs it stays within 102% everywhere; with every knob at the top of the tolerance it can reach about 107% at 0 Hz.
 

@@ -18,6 +18,7 @@ import blocks
 import chrome
 import course
 import highlight
+import markup
 import moments
 import terms
 
@@ -66,9 +67,23 @@ def block_range(body, sid, first, last):
     return a, body.index("\n", b)
 
 
+def balanced(fragment, where):
+    depth = []
+    for _, token, is_text, _ in markup.walk(fragment):
+        name, kind = (None, None) if is_text else markup.tag_of(token)
+        if kind == "open":
+            depth.append(name)
+        elif kind == "close" and (not depth or depth.pop() != name):
+            depth.append(name)
+            break
+    if depth:
+        raise SystemExit(f"{where}: the range cuts a block in half (<{depth[-1]}>). End it at the last line of the block")
+
+
 def wrap_more(body, more):
     for m in more or []:
         a, b = block_range(body, m["section"], m["from"], m["through"])
+        balanced(body[a:b], f"build.py, section {m['section']}, from “{m['from'][:40]}”")
         label = html.escape(m.get("button", "Show more"))
         box = (f'<details class="k-more"><summary>{label}</summary>'
                f'<div class="k-more-body">\n{body[a:b]}\n</div></details>')
@@ -79,6 +94,7 @@ def wrap_more(body, more):
 def wrap_working(body, working):
     for w in working or []:
         a, b = block_range(body, w["section"], w["from"], w["through"])
+        balanced(body[a:b], f"build.py, section {w['section']}, from “{w['from'][:40]}”")
         note = w.get("note", "This part works out the answer to the lab's questions. It opens once you have solved them.")
         label = html.escape(w.get("button", "Show the working (opens after the lab)"))
         opened = f' data-opened="{html.escape(w["opened"], quote=True)}"' if w.get("opened") else ''

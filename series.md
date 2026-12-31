@@ -59,7 +59,7 @@ The course follows the book in order. Each lesson assumes only the lessons befor
 - phase: how many degrees the output's dot trails the input's (lesson 3)
 - tone as a wheel: a dot turning counter-clockwise 360° × tone ÷ 8,000 per sample, whose left-right position is the sample; 45° for every 1,000 Hz (lesson 3)
 - frequency response: for every tone, how much the system scales it and how far it delays it (lesson 3)
-- band: a stretch of neighboring tones that share one boost, named by the tone at its middle (lesson 3)
+- band: a stretch of neighboring tones looked after by one boost knob, named by the tone at its middle; between two middles the boost slides from one knob's value to the next (lesson 3)
 - the true tone: the sound that went into the phone, before sampling (lesson 4)
 - sampling rate: the number of samples in one second, here 8,000 (lesson 4)
 - stores: what the phone keeps after sampling, the list of samples; nothing else survives sampling (lesson 4)

@@ -147,12 +147,13 @@ export default k => {
   const phaseFig = (L) => {
     const ph = L.phone;
     const R = ph ? 92 : 108, r = R * 0.7;
+    const frameAt = (n, cx, cy) => g({},
+      text(cx, cy - R - 30, `n = ${n}`, { cls: 'k-name' }),
+      line(cx - R - 14, cy, cx + R + 14, cy, { cls: 'k-axis' }), line(cx, cy - R - 14, cx, cy + R + 14, { cls: 'k-axis' }),
+      circle(cx, cy, R, { cls: 'k-wheel-soft', fill: 'none' }), circle(cx, cy, r, { cls: 'k-wheel', fill: 'none' }));
     const panel = (n, cx, cy) => {
       const inAt = 90 * n, outAt = inAt - 90;
       return g({},
-        text(cx, cy - R - 30, `n = ${n}`, { cls: 'k-name' }),
-        line(cx - R - 14, cy, cx + R + 14, cy, { cls: 'k-axis' }), line(cx, cy - R - 14, cx, cy + R + 14, { cls: 'k-axis' }),
-        circle(cx, cy, R, { cls: 'k-wheel-soft', fill: 'none' }), circle(cx, cy, r, { cls: 'k-wheel', fill: 'none' }),
         wedge(cx, cy, r - 6, outAt, inAt),
         line(cx, cy, ...pt(cx, cy, R, inAt), { cls: 'k-spoke-line' }), circle(...pt(cx, cy, R, inAt), 6.5, { cls: 'k-dot-in' }),
         line(cx, cy, ...pt(cx, cy, r, outAt), { cls: 'k-spoke-ink' }), circle(...pt(cx, cy, r, outAt), 6, { cls: 'k-dot-out' }),
@@ -163,6 +164,7 @@ export default k => {
     const at = ph ? [[180, 150], [180, 420]] : [[180, 170], [540, 170]];
     const ky = ph ? 560 : 330;
     return [
+      frameAt(0, ...at[0]), frameAt(1, ...at[1]),
       step(1, 'n = 0: the input dot is at the right, the output dot at the bottom', panel(0, ...at[0])),
       step(2, 'n = 1: both have turned 90 degrees, and the gap is still 90 degrees', panel(1, ...at[1])),
       text(L.W / 2, ky, ph ? 'dashed wheel: in, size 1' : 'dashed wheel: the input, size 1. Solid wheel: the output, size 0.70.', { cls: 'k-note' }),
@@ -174,7 +176,8 @@ export default k => {
   const arrowsTurning = (L) => {
     const ph = L.phone, slug = L.slug;
     const cx = ph ? 180 : 170, cy = ph ? 160 : 200, R = ph ? 92 : 108;
-    const ox = ph ? 150 : 520, oy = ph ? 448 : 190, s = ph ? 110 : 132, w = 45;
+    const ox = ph ? 214 : 576, oy = ph ? 420 : 160, s = ph ? 110 : 132, w = 45;
+    const hx = ph ? 62 : 420, hy = oy, heart = [0, 1, 2].map(i => pt(hx, hy, s * H[i], -i * w));
     const frame = rot => {
       const dots = [0, -w, -2 * w].map(a => pt(cx, cy, R, a + rot));
       const pts = chainPts(ox, oy, s, w).map(([x, y]) => { const dx = x - ox, dy = y - oy, c = cosd(rot), sn = sind(rot); return [ox + dx * c + dy * sn, oy - dx * sn + dy * c]; });
@@ -184,18 +187,23 @@ export default k => {
     const mid = (a, b, off) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [mx + (b[1] - a[1]) / d * off, my - (b[0] - a[0]) / d * off + 4]; };
     return [
       text(ph ? 20 : 40, 24, 'three copies of the 1,000 Hz dot', { anchor: 'start', cls: 'k-name' }),
-      text(ph ? 20 : 400, ph ? 304 : 24, ph ? 'the same copies as arrows' : 'the same three as arrows, tip to tail', { anchor: 'start', cls: 'k-name' }),
+      text(ph ? 20 : 400, ph ? 304 : 24, 'the same three as arrows', { anchor: 'start', cls: 'k-name' }),
       line(cx - R - 12, cy, cx + R + 12, cy, { cls: 'k-axis' }), circle(cx, cy, R, { cls: 'k-wheel', fill: 'none' }),
       step(1, 'the fresh, one-old and two-old dots, 45 degrees apart', g({},
         line(cx, cy, ...now.dots[0], { cls: 'k-spoke-line' }), line(cx, cy, ...now.dots[1], { cls: 'k-spoke-line' }), line(cx, cy, ...now.dots[2], { cls: 'k-spoke-line' }),
         path(arcD(cx, cy, 34, -w, 0), { cls: 'k-arc-soft' }),
         circle(...now.dots[0], 6.5, { cls: 'k-dot-out' }), circle(...now.dots[1], 6, { cls: 'k-dot-old1' }), circle(...now.dots[2], 6, { cls: 'k-dot-old2' }),
         text(...pt(cx, cy, R + 34, 8), 'fresh', { cls: 'k-label' }), text(...pt(cx, cy, R + 32, -w), '1 old', { cls: 'k-label' }), text(...pt(cx, cy, R + 24, -2 * w), '2 old', { cls: 'k-label' }),
-        text(...pt(cx, cy, 52, -w / 2), '45°', { cls: 'k-tick' }))),
-      step(2, 'the arrows 0.15, 0.70 and 0.15 and their sum', g({},
+        text(...pt(cx, cy, 52, -w / 2), '45°', { cls: 'k-tick' })),
+        g({}, heart.map(([x, y]) => vec(slug, hx, hy, x, y)),
+          text(heart[0][0] + 4, hy - 8, '0.15', { cls: 'k-num', anchor: 'start' }), text(heart[1][0] + 4, heart[1][1] + 14, '0.70', { cls: 'k-num', anchor: 'start' }),
+          text(hx - 6, heart[2][1] + 4, '0.15', { cls: 'k-num', anchor: 'end' }),
+          text(hx, hy - 34, 'shrunk', { cls: 'k-tick' }))),
+      step(2, 'the same arrows tip to tail, and their sum', g({},
         [0, 1, 2].map(i => vec(slug, ...P[i], ...P[i + 1])), vec(slug, ...P[0], ...P[3], true),
         text(...mid(P[0], P[1], 16), '0.15', { cls: 'k-num' }), text(...mid(P[1], P[2], 24), '0.70', { cls: 'k-num' }), text(...mid(P[2], P[3], 24), '0.15', { cls: 'k-num' }),
-        text(...mid(P[0], P[3], -40), 'sum 0.912', { cls: 'k-num-accent' }))),
+        text(...mid(P[0], P[3], -40), 'sum 0.912', { cls: 'k-num-accent' }),
+        text(ox + s * 0.32, oy - 34, 'tip to tail', { cls: 'k-tick' }))),
       step(3, 'one sample later: everything has turned 45 degrees',
         g({ cls: 'k-faint' }, next.dots.map(d => circle(...d, 10, { cls: 'k-halo' })), vec(slug, ...next.pts[0], ...next.pts[3], true)),
         g({}, path(arcD(ox, oy, s * 0.912 + 20, -39, -5), { cls: 'k-arc-accent' }), path(arcD(cx, cy, R + 14, 14, 40), { cls: 'k-arc-accent' }),
@@ -221,7 +229,7 @@ export default k => {
       axes(P, { xTicks: xt, yTicks: [[1, '100%'], [0.5, '50%'], [0, '0%']], zero: false }),
       text(P.x0, P.y0 - 54, ph ? 'gain: how much the route keeps' : 'gain: how much of each tone the route keeps', { anchor: 'start', cls: 'k-name' }),
       k.gainCurve(P, gain),
-      mark(2000, '70%', 'start', -10), mark(3000, '“s”: 49%', 'start', -12, 'k-num-accent'), mark(4000, '40%', 'end', 22),
+      mark(2000, '70%', 'start', -10), mark(3000, '“s” scraps: 49%', ph ? 'end' : 'start', ph ? 20 : -12, 'k-num-accent'), mark(4000, '40%', 'end', 22),
       axes(Q, { xTicks: xt, yTicks: [[180, '180°'], [90, '90°'], [0, '0°']], zero: false }),
       text(Q.x0, Q.y0 - 12, 'phase: how far behind, 45° per 1,000 Hz', { anchor: 'start', cls: 'k-name' }),
       k.curve(Q, f => turnOf(f), { cls: 'k-curve' }),
@@ -365,12 +373,12 @@ export default k => {
     };
     if (ph) return [panel(1000, 70, 70), panel(3000, 220, 330),
       text(20, 500, 'older copies point clockwise.', { anchor: 'start', cls: 'k-tick' }),
-      text(20, 530, '3,000 Hz: x = y, both negative,', { anchor: 'start', cls: 'k-tick' }),
-      text(20, 548, 'so the point is lower left: 135°, not 45°.', { anchor: 'start', cls: 'k-tick' })];
+      text(20, 530, '3,000 Hz: B ÷ A = −1, button: −45°.', { anchor: 'start', cls: 'k-tick' }),
+      text(20, 548, 'The point is lower left: 135°.', { anchor: 'start', cls: 'k-tick' })];
     return [panel(1000, 90, 80), panel(3000, 560, 80),
       text(60, 300, 'older copies point clockwise', { anchor: 'start', cls: 'k-tick' }),
-      text(360, 296, '3,000 Hz: x and y are equal and both negative,', { anchor: 'start', cls: 'k-tick' }),
-      text(360, 314, 'so the point is lower left: 135°, not 45°.', { anchor: 'start', cls: 'k-tick' })];
+      text(360, 296, '3,000 Hz: B ÷ A = −1, so the button says −45°.', { anchor: 'start', cls: 'k-tick' }),
+      text(360, 314, 'The point is lower left: 135° clockwise.', { anchor: 'start', cls: 'k-tick' })];
   };
 
   const arrowsStrip = (L) => {
@@ -441,7 +449,7 @@ export default k => {
     const R0 = mk(ph ? 52 : 235, 50, ph ? 286 : 260), B1 = mk(xl, 50 + row, W2), V1 = mk(xr, 50 + row, W2), B2 = mk(xl, 50 + 2 * row, W2), V2 = mk(xr, 50 + 2 * row, W2);
     return [
       text(ph ? 20 : 40, 22, ph ? 'the route, then one of two fixes' : 'the route, followed by one of two fixes', { anchor: 'start', cls: 'k-name' }),
-      panel(R0, 'the route: 100% down to 40%', gain, 'k-curve'),
+      panel(R0, 'the route: falling', gain, 'k-curve'),
       panel(B1, ph ? '× boost, 1 ÷ gain' : '× the boost: 1 ÷ the route’s gain', f => 1 / gain(f), 'k-curve-input'),
       panel(V1, ph ? '× volume, 2' : '× the volume knob: 2 for every tone', () => 2, 'k-curve-input'),
       panel(B2, '', () => 1, 'k-curve'), k.check(B2.x0 + 10, B2.y0 - 12),
@@ -513,7 +521,7 @@ export default k => {
     fig('arrows-turning', [400, 660], 'Copies of a turning wheel turn together',
       'At 1,000 Hz the fresh dot, the one-sample-old dot 45 degrees clockwise behind and the two-sample-old dot 90 degrees behind; drawn as arrows 0.15, 0.70 and 0.15 tip to tail, their sum has length 0.912 and turns with them.',
       'Left: the three copies the route blends. Right: the same copies as arrows, scaled by their weights.', arrowsTurning,
-      ['Three dots: fresh, one sample old, two samples old. Older sits clockwise.', 'Shrink each to its weight and add them tip to tail. The amber arrow is the output.', 'One sample later everything has turned 45°, the sum too. Same speed, same tone.']),
+      ['Three dots, older ones clockwise, and an arrow to each, shrunk to its weight.', 'The same three arrows, tip to tail. The amber arrow is their sum: the output.', 'One sample later everything has turned 45°, the sum too. Same speed, same tone.']),
     fig('response', [460, 520], 'The east route’s frequency response',
       'The route keeps 100% at 0 Hz, 70% at 2,000 Hz, 49% at 3,000 Hz and 40% at 4,000 Hz, falling smoothly; the phone band runs 300 to 3,400 Hz, with vowels low and consonant edges from 2,000 to 3,400 Hz where the gain is lowest; the phase climbs in a straight line from 0 to 180 degrees.',
       'Top: the gain at every tone. Bottom: the phase.', response),
@@ -533,7 +541,7 @@ export default k => {
       'Arrow chains for 0, 1,000, 2,000, 3,000 and 4,000 Hz; as the tone rises the chain curls clockwise and the end point shrinks from 1.000 to 0.912, 0.700, 0.488 and 0.400 while its angle swings from 0 to 180 degrees; at 2,000 Hz the 0.70 arrow points straight down.',
       'The same three arrows at five tones. The sum’s length is the gain, its clockwise angle the phase.', arrowsStrip),
     fig('point', [340, 590], 'Read the angle off the end point',
-      'At 1,000 Hz the clockwise arrow chain ends at (0.645, −0.645): distance 0.912, 45 degrees clockwise. At 3,000 Hz it ends at (−0.345, −0.345) in the lower left: distance 0.488, 135 degrees clockwise, though the ratio alone matches the upper right at 45 degrees.',
+      'At 1,000 Hz the clockwise arrow chain ends at (0.645, −0.645): distance 0.912, 45 degrees clockwise. At 3,000 Hz it ends at (−0.345, −0.345) in the lower left: distance 0.488, 135 degrees clockwise, though a calculator given B ÷ A = −1 answers −45 degrees, which is the upper right.',
       'The distance to the end point is G. How far clockwise it sits is φ.', point),
     fig('tone-bars', [330, 580], 'Every tone out went in',
       'A voice drawn as one bar per tone from 250 to 3,500 Hz, before and after the route; after, the same bars stand in the same places, each shrunk by the route’s gain, the high ones most.',
