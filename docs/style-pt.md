@@ -72,6 +72,20 @@ Abra com o problema de quem lê, em frases ligadas umas às outras. O modelo em 
 - Quando a coisa ganha um apelido, o nome que se procura na internet aparece uma vez, em itálico.
 - Se uma busca em português pelo termo traduzido não acha nada, fica o termo em inglês.
 
+## Regra: diga o que sai, não quem fala
+
+O inglês deixa a pessoa "sair limpa" da linha. Em português, quem sai limpo é o áudio. Antes de entregar, procure cada "sai", "saem", "cabe", "chega a", "é cortado" e "zumbe", e pergunte: quem faz isso? Se a resposta for a voz, o áudio, o som, o sinal ou o tom, escreva essa palavra.
+
+| Evite | Escreva |
+|---|---|
+| "Quem fala baixo sai limpo." | "Para quem fala baixo, o áudio sai limpo." |
+| "Quem fala alto sai com um zumbido." | "A voz de quem fala alto sai com um zumbido." |
+| "Todos saem mais baixo agora, mas saem limpos." | "O áudio de todo mundo fica mais baixo, mas fica limpo." |
+
+E ligue o contraste. Duas frases curtas em paralelo ("Quem fala baixo... Quem fala alto...") viram uma conversa com "já", "mas" ou "enquanto": "Para quem fala baixo, o áudio sai limpo. Já quem fala alto fica parecendo uma vuvuzela."
+
+A regra vale para o texto, as figuras, os laboratórios, as dicas e a página inicial.
+
 ## O que não muda
 
 - Fatos, contas, fórmulas, ordem das seções, figuras, laboratórios, exercícios e links. Nada se perde.
