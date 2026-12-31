@@ -139,8 +139,8 @@ export default k => {
           range(0, 3).map(n => g({}, circle(P.X(n), P.Y(w81(n)), 4, { cls: 'l-m-soft' }), circle(P.X(n), P.Y(wOut(n)), 4, { cls: 'l-m-ink' }))),
           path(`M${r2(P.X(0))} ${by + 5}V${by}H${r2(P.X(0.562))}V${by + 5}`, { cls: 'l-bracket' }),
           text(P.X(0.562) + 8, by + 2, 'crest 0.56 samples later', { anchor: 'start', cls: 'k-num-accent' }),
-          key(P.x0 - 30, P.y1 + 52, [['l-ref', 'circle', 'l-m-soft', 'input'], ['k-line', 'circle', 'l-m-ink', 'output']], { dx: 130 }))),
-      text(ph1 ? 180 : 540, L.H - 14, '45.5° ÷ 81° per sample = 0.56 samples late', { cls: 'k-note' }),
+          key(P.x0 - 30, P.y1 + 52, [['l-ref', 'circle', 'l-m-soft', 'input'], ['k-line', 'circle', 'l-m-ink', 'output']], { dx: 130 }),
+          text(ph1 ? 180 : 540, L.H - 14, '45.5° ÷ 81° per sample = 0.56 samples late', { cls: 'k-note' }))),
     ];
   };
 
@@ -176,15 +176,15 @@ export default k => {
       text(sx, sy + 24, `zero lines:  ${M}22.5° + 67.5° = 45.0°`, { anchor: 'start', cls: 'k-num' }),
       text(sx, sy + 56, 'phase = 54.2° − 45.0° = 9.2°', { anchor: 'start', cls: 'k-num-accent' }),
       text(sx, sy + 80, 'the short rays point right: 0°', { anchor: 'start', cls: 'k-tick' }),
-      text(sx, sy + 96, 'angles turn counter-clockwise from them', { anchor: 'start', cls: 'k-tick' }),
-      text(sx, sy + 112, 'coral arcs: each line’s direction', { anchor: 'start', cls: 'k-tick' }),
+      text(sx, sy + 96, 'angles go counter-clockwise', { anchor: 'start', cls: 'k-tick' }),
+      text(sx, sy + 112, 'amber arcs: each line’s direction', { anchor: 'start', cls: 'k-tick' }),
       key(sx, sy + 144, [['l-pole', null, null, '× pole: its line counts plus'], ['l-zero', null, null, '○ zero: its line counts minus']], { cols: 1 }),
     ];
   };
 
   const linearPhase = L => {
     const ph1 = L.phone;
-    const P = ph1 ? plot({ x: 50, y: 40, w: 290, h: 300, xs: [0, 2000], ys: [0, 290] }) : plot({ x: 70, y: 40, w: 500, h: 260, xs: [0, 2000], ys: [0, 290] });
+    const P = ph1 ? plot({ x: 50, y: 40, w: 290, h: 300, xs: [0, 2000], ys: [0, 290] }) : plot({ x: 62, y: 40, w: 455, h: 260, xs: [0, 2000], ys: [0, 290] });
     const dl = f => 3 * turnHz(f), av = f => 0.5 * turnHz(f);
     return [
       axes(P, { xTicks: [[0, '0'], [500, '500'], [1000, '1,000'], [1500, '1,500'], [2000, '2,000']], yTicks: [[0, '0°'], [90, '90°'], [180, '180°'], [270, '270°']], xTitle: 'tone, Hz', yTitle: 'phase, degrees', zero: false }),
@@ -232,7 +232,7 @@ export default k => {
         g({}, Bq.ttl, Bq.clusterTitle),
         g({}, g({ anim: { k: 'scale', sx: 2, d: 1.2, len: 2 }, style: origin(Bq.B) }, Bq.burstG), g({ anim: { k: 'scale', sx: 0.5, d: 1.2, len: 2 }, style: originC(Bq.C) }, Bq.clusterG))),
       text(ph1 ? 20 : 360, L.H - 12, ph1 ? 'shorter burst: wider cluster' : 'a shorter burst spreads over more neighboring tones', { anchor: ph1 ? 'start' : 'middle', cls: 'k-note' }),
-      text(ph1 ? 20 : 360, L.H - 36, 'coral bar: 1,800 Hz, the burst’s own tone', { anchor: ph1 ? 'start' : 'middle', cls: 'k-tick' }),
+      text(ph1 ? 20 : 360, L.H - 36, 'amber bar: 1,800 Hz, the burst’s own tone', { anchor: ph1 ? 'start' : 'middle', cls: 'k-tick' }),
     ];
   };
 
@@ -278,8 +278,8 @@ export default k => {
           text(Pout.x0, Pout.y1 + 36, ph1 ? 'wiggles move about 0.5 samples' : 'the wiggles inside move only about 0.5 samples', { anchor: 'start', cls: 'k-label' })),
         g({ anim: { k: 'in', d: 5.4 } }, g({ anim: { k: 'move', dx: -2.583 * px, d: 6, len: 2 } },
           line(Pout.X(outPeak), Pout.y0 - 2, Pout.X(outPeak), Pout.y1 - 4, { cls: 'l-total' }), mark('diamond', Pout.X(outPeak), Pout.Y(outTop), 'l-m-total', 5),
-          text(Pout.X(outPeak) + 8, Pout.y0 + 2, ph1 ? '2.58 samples late' : 'swell top: 2.58 samples late', { anchor: 'start', cls: 'k-num-accent' })))),
-      text(ph1 ? 20 : 230, L.H - 30, '11.6° ÷ 4.5° per sample = 2.58 samples', { anchor: 'start', cls: 'k-note' }),
+          text(Pout.X(outPeak) + 8, Pout.y0 + 2, ph1 ? '2.58 samples late' : 'swell top: 2.58 samples late', { anchor: 'start', cls: 'k-num-accent' }),
+          text(ph1 ? 20 : 230, L.H - 30, '11.6° ÷ 4.5° per sample = 2.58 samples', { anchor: 'start', cls: 'k-note' })))),
       text(ph1 ? 20 : 230, L.H - 10, ph1 ? 'dashed: swell top before, 1,600' : 'dashed line: the swell top before the notch, at 1,600', { anchor: 'start', cls: 'k-tick' }),
       key(ph1 ? 20 : 30, ph1 ? 214 : 456, [[null, 'circle', 'l-m-hollow', '1,700 Hz'], [null, 'circle', 'l-m-ink', '1,800 Hz']], { dx: ph1 ? 110 : 96, cols: 2 }),
     ];
@@ -295,12 +295,11 @@ export default k => {
       axes(P, { xTicks: [[1000, '1,000'], [1300, '1,300'], [1600, '1,600'], [1900, '1,900 Hz']], yTicks: [[0, '0°'], [20, '20°'], [40, '40°'], [60, '60°']], yTitle: 'phase through the notch', zero: false }),
       step(1, 'the notch phase curve from 1,000 to 1,900 Hz', fn(P, ph, 1000, 1900, 'l-ink', 300)),
       step(2, 'a straight line through the points at 1,700 and 1,800 Hz: 11.6 degrees over 4.5 degrees is 2.58 samples',
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 1, len: 1 } }, sec(1700, 1800)),
-        g({ anim: { k: 'in', d: 1 } },
+        g({ anim: { k: 'in', d: 1 } }, sec(1700, 1800),
           mark('circle', P.X(1700), P.Y(ph(1700)), 'l-m-hollow'), mark('circle', P.X(1800), P.Y(ph(1800)), 'l-m-hollow'),
           masked(P.X(ph1 ? 1680 : 1690), P.Y(ph1 ? 44 : 38), '11.6° ÷ 4.5° = 2.58 samples', { anchor: 'end', cls: 'k-label' }))),
       step(3, 'the two tones slide together and the line tilts',
-        [[1720, 1780], [1735, 1765], [1745, 1755]].map(([a, b], i) => g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 2 + i * 0.7, len: 0.8 } }, sec(a, b)))),
+        g({ anim: { k: 'in', d: 2 } }, [[1720, 1780], [1735, 1765]].map(([a, b]) => g({}, sec(a, b), mark('circle', P.X(a), P.Y(ph(a)), 'l-m-hollow', 3), mark('circle', P.X(b), P.Y(ph(b)), 'l-m-hollow', 3))))),
       step(4, 'it settles onto the curve at 1,750 Hz: steepness 2.56 samples, the group delay',
         g({ anim: { k: 'in', d: 4.2 } }, lineThrough(1750, ph(1750), t1750, 1590, 1900, 'l-total'), mark('diamond', P.X(1750), P.Y(ph(1750)), 'l-m-total'),
           masked(P.X(ph1 ? 1890 : 1640), P.Y(ph1 ? 12 : 16), ph1 ? '2.56 samples at 1,750' : '2.56 samples at 1,750 Hz', { anchor: ph1 ? 'end' : 'start', cls: 'k-num-accent' }))),
@@ -403,14 +402,13 @@ export default k => {
       const ang = (o, t) => Math.atan2(-(t[1] - o[1]), t[0] - o[0]) * 180 / Math.PI;
       const ta = T(a), tb = T(b);
       const rimPts = range(30, 100, 1).map(d => T(d)).filter(([x, y]) => x >= x0 - 2 && y >= y0 - 2);
-      const flashes = range(1, 4).map(j => { const d = a + (b - a) * j / 5, t = T(d); return g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 0.8 + i * 3 + j * 0.35, len: 0.5 } }, line(P[0], P[1], t[0], t[1], { cls: 'l-pole' }), line(Z[0], Z[1], t[0], t[1], { cls: 'l-zero' })); });
       const apA = ang(P, ta), apB = ang(P, tb), azA = ang(Z, ta), azB = ang(Z, tb);
       return {
         base: g({}, text(x0, y0 - 14, title, { anchor: 'start', cls: 'k-name' }), poly(rimPts, 'k-wheel'), xmark(...P), omark(...Z),
           text(P[0] + 12, P[1] + 4, 'pole', { anchor: 'start', cls: 'k-tick' }), text(Z[0] + 12, Z[1] + 4, 'zero', { anchor: 'start', cls: 'k-tick' }),
           (() => { const d = i ? 50 : 40, rx = X(1.06 * cosd(d)), ry = Y(1.06 * sind(d)); return text(rx + 4, ry + 4, 'unit circle', { anchor: 'start', cls: 'k-tick' }); })()),
         moving: g({}, path(`M${r2(P[0])} ${r2(P[1])}L${r2(ta[0])} ${r2(ta[1])}L${r2(tb[0])} ${r2(tb[1])}Z`, { cls: 'l-wedge' }),
-          path(`M${r2(Z[0])} ${r2(Z[1])}L${r2(ta[0])} ${r2(ta[1])}L${r2(tb[0])} ${r2(tb[1])}Z`, { cls: 'l-wedge' }), flashes,
+          path(`M${r2(Z[0])} ${r2(Z[1])}L${r2(ta[0])} ${r2(ta[1])}L${r2(tb[0])} ${r2(tb[1])}Z`, { cls: 'l-wedge' }),
           line(P[0], P[1], ta[0], ta[1], { cls: 'l-pole' }), line(P[0], P[1], tb[0], tb[1], { cls: 'l-pole' }),
           line(Z[0], Z[1], ta[0], ta[1], { cls: 'l-zero' }), line(Z[0], Z[1], tb[0], tb[1], { cls: 'l-zero' }),
           circle(ta[0], ta[1], 4.5, { cls: 'l-m-hollow' }), circle(tb[0], tb[1], 4.5, { cls: 'l-m-total' }),
@@ -495,15 +493,15 @@ export default k => {
     ];
   };
 
-  const fig = (name, h, ph, title, desc, caption, body, steps = 0) => ({ name, w: 720, h, phone: { w: 360, h: ph }, title, desc, caption, steps, css: CSS, eyebrow: 'Lesson 8 · phase and delay', body: (kk, L) => body(L) });
+  const fig = (name, h, ph, title, desc, caption, body, steps = 0, notes) => ({ name, w: 720, h, phone: { w: 360, h: ph }, title, desc, caption, steps, ...(notes && { notes }), css: CSS, eyebrow: 'Lesson 8 · phase and delay', body: (kk, L) => body(L) });
 
   return [
     fig('smear', 410, 470, 'The bursts arrive shuffled in time',
       'Fax bursts alternating 1,000 Hz and 1,800 Hz, as sent and as received. The 1,000 Hz bursts arrive 0.31 samples late; the 1,800 Hz bursts 3.24 samples late, past the fax window of 1.5 samples, and run into the next burst. Gains 98.7% and 70.1%.',
-      'Every burst is loud enough. The 1,800 Hz bursts arrive 3.24 samples late, more than twice the fax’s 1.5-sample window, and slide into the next burst.', smear, 4),
+      'A sketch with very short bursts, so the delays show. The delays drawn are the group delays, which a long, smooth burst gets. The fax’s window is 1.5 samples.', smear, 4, ['These are the bursts as they leave the notary’s fax.', 'The 1,000 Hz bursts arrive 0.31 samples late, hardly at all.', 'The 1,800 Hz bursts arrive 3.24 samples late. The dashed outlines show where on time would be.', 'Now the late tail lies across the next burst. That overlap is the smear.']),
     fig('wheel-phase', 370, 610, 'Phase: the output’s dot trails the input’s',
       'A 1,800 Hz tone on the wheel, turning 81 degrees per sample. The output dot, on a wheel shrunk to 70.1%, sits 45.5 degrees clockwise behind the input dot. Below, the output wave crests 0.56 samples after the input wave.',
-      'At 1,800 Hz the notch shrinks the wheel to 70.1% (the gain) and sets the dot back 45.5° (the phase): 45.5° ÷ 81° = 0.56 samples late.', wheelPhase, 2),
+      'At 1,800 Hz the notch shrinks the wheel to 70.1% (the gain) and sets the dot back 45.5° (the phase): 45.5° ÷ 81° = 0.56 samples late.', wheelPhase, 2, ['Both dots turn 81° per sample. The output’s wheel is smaller, and its dot is behind.', 'The gap is 45.5°, so the wave runs 45.5 ÷ 81 = 0.56 samples late.']),
     fig('phase-lines', 410, 680, 'Phase from the lines',
       'The unit circle with the notch poles at 0.85 straight up and down and zeros at the top and bottom of the circle. Lines run from each to the 1,000 Hz point at 45 degrees. Pole lines point at minus 11.4 and plus 65.6 degrees and count plus; zero lines at minus 22.5 and plus 67.5 and count minus. The phase is 9.2 degrees.',
       'Phase = the pole lines’ directions added up, minus the zero lines’ directions added up: 54.2° − 45.0° = 9.2° at 1,000 Hz.', phaseLines),
@@ -512,22 +510,22 @@ export default k => {
       'A straight phase line through zero is linear phase: every tone delayed the same. The notch is not straight.', linearPhase),
     fig('burst-tones', 450, 720, 'A burst is many neighboring tones',
       'Left: a fax burst at 1,800 Hz, 60 samples long and then 30 samples long, rising and dying away. Right: the tones each is made of, as bars tallest at 1,800 Hz; the 60-sample burst is 270 Hz wide at half height, the 30-sample burst 530 Hz.',
-      'Switching a tone on and off adds its neighbors. The shorter the burst, the wider its cluster of tones.', burstTones, 2),
+      'Switching a tone on and off adds its neighbors. The shorter the burst, the wider its cluster of tones.', burstTones, 2, ['A burst 60 samples long is a narrow crowd of tones around 1,800 Hz.', 'Cut the burst to half the length, and the crowd spreads about twice as wide.']),
     fig('catch-up', 530, 760, 'Two tones, one swell, and the notch',
       'Two dots on one wheel, 1,700 and 1,800 Hz, line up at sample 1,600, where their sum swells to its top. After the notch the 1,800 Hz dot sits 11.6 degrees further back; it gains 4.5 degrees per sample, so the swell top arrives 2.58 samples late while the wiggles inside move only about half a sample.',
-      'Before and after the notch: the wiggles move about half a sample, but the swell moves 11.6° ÷ 4.5° = 2.58 samples.', catchUp, 4),
+      'Before and after the notch: the wiggles move about half a sample, but the swell moves 11.6° ÷ 4.5° = 2.58 samples.', catchUp, 4, ['At sample 1,600 the 1,700 and 1,800 Hz dots point the same way.', 'So that is where the sum swells to its top.', 'The notch sets the 1,800 Hz dot back 11.6° more than the other.', 'The faster dot has to catch up first: the top of the swell comes 2.58 samples late.']),
     fig('group-delay', 360, 450, 'Group delay is the steepness of the phase',
       'The notch phase from 1,000 to 1,900 Hz. A straight line through 1,700 and 1,800 Hz has steepness 11.6 over 4.5, 2.58 samples. As the tones close in it settles onto the curve at 1,750 Hz, 2.56 samples. A line through 1,000 and 1,100 Hz is nearly flat, 0.34 samples.',
-      'The steeper the phase climbs, the later a burst arrives there. That steepness is the group delay.', groupDelay, 5),
+      'The steeper the phase climbs, the later a burst arrives there. That steepness is the group delay.', groupDelay, 5, ['Here is the notch’s phase from 1,000 to 1,900 Hz.', 'The line through 1,700 and 1,800 Hz climbs 11.6° over 4.5° of turn: 2.58 samples.', 'Bring the two tones closer, and the line tilts a little.', 'At one tone it only touches the curve: 2.56 samples at 1,750 Hz.', 'Near 1,000 Hz the line is almost flat: 0.34 samples.']),
     fig('symmetry', 360, 590, 'Symmetric coefficients balance on the middle',
       'The coefficients 1/2, 0, 1/2 as three stems with arrows pairing each outside one with the middle. On a 1,000 Hz wheel, the newest sample sits 45 degrees ahead of the middle dot and the oldest 45 degrees behind; their halves added tip to tail point exactly at the middle dot, size 0.71.',
       'Pairs balance on the middle sample: one sample late for every tone.', symmetry),
     fig('all-pass', 440, 640, 'An all-pass keeps one ratio everywhere',
       'Unit circle with a pole at radius 0.65 and a zero at 1.54 on the 54 degree line, and the mirror pair at minus 54 degrees. At 1,000, 2,000 and 3,000 Hz, the distance to the zero divided by the distance to the pole is 1.54. Two shaded triangles, center pole tone and center tone zero, have the same shape.',
-      'Wherever the tone sits, its zero distance is 1.54 times its pole distance, so the all-pass passes every tone at 100%.', allPass, 4),
+      'Wherever the tone sits, its zero distance is 1.54 times its pole distance, so the all-pass passes every tone at 100%.', allPass, 4, ['At 1,000 Hz, zero distance divided by pole distance is 1.54.', 'At 2,000 Hz both distances are different, and the ratio is still 1.54.', 'At 3,000 Hz, 1.54 again.', 'The two triangles have the same shape, which is why.']),
     fig('swing', 420, 760, 'Lines swing fastest near the pole',
       'Two close-ups of the upper all-pass pole and zero. As the tone moves 100 Hz near 1,200 Hz, the pole line swings 12.8 degrees and the zero line 8.3 degrees the other way. Near 1,800 Hz the same move swings them 7.2 and 2.7 degrees.',
-      'Like your head as a car drives past: the lines whip round when the tone passes near the pole, and barely turn when it is far away.', swing, 2),
+      'Like your head as a car drives past: the lines whip round when the tone passes near the pole, and barely turn when it is far away.', swing, 2, ['Near the pole, 100 Hz of tone swings its line 12.8°, and the zero’s line 8.3° the other way.', 'Far from the pole, the same 100 Hz swings them only 7.2° and 2.7°.']),
     fig('delay-fix', 400, 500, 'The all-pass fills in where the notch is early',
       'Group delay from 1,000 to 1,800 Hz. The notch rises from 0.31 to 3.24 samples. The all-pass is a bump peaking at 5.03 near 1,200 Hz and falling to 2.43. Together they run from 4.72 to 5.67 samples, inside a 1.5-sample window.',
       'The all-pass holds back the bottom of the band, so the whole line fits the fax’s 1.5-sample window: 4.72 to 5.67 samples.', delayFix),

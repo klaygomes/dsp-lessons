@@ -612,3 +612,128 @@ bandwidth:
   lesson: 7
   only: ["7"]
   tip: "Asks how far from the whine a tone climbs back to 90%."
+linear phase:
+  kind: idea
+  lesson: 8
+  tip: "A phase that grows in proportion to the tone, which is the same as delaying every tone by the same number of samples."
+group delay:
+  kind: idea
+  lesson: 8
+  tip: "How many samples late a burst made of tones near one tone arrives: how steeply the phase climbs there. Exact for long, smooth bursts."
+all-pass:
+  also: [all-passes]
+  kind: idea
+  lesson: 8
+  tip: "A filter that passes every tone at 100% and changes only its phase: each pole inside the circle has a zero on the same line, at one over the pole’s radius."
+minimum phase:
+  also: [minimum-phase]
+  kind: idea
+  lesson: 8
+  tip: "Poles and zeros all inside the unit circle. Of the filters with the same gains, this one delays the least."
+burst:
+  kind: line
+  lesson: 8
+  only: ["8"]
+  tip: "A tone switched on and off again: the fax’s unit of sound."
+swell:
+  also: [swells]
+  kind: idea
+  lesson: 8
+  only: ["8"]
+  tip: "The slow rise and fall you get by adding two tones that are close in pitch."
+"formula 170":
+  tex: H(z) = 0.861 \cdot \frac{(z - j)(z + j)}{(z - 0.85j)(z + 0.85j)}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Your notch: zeros at the top and bottom of the circle, poles beside them at radius 0.85."
+"formula 171":
+  tex: 11.6° \div 4.5° \text{ per sample} = 2.58 \text{ samples}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "The head start to make up, divided by what the faster dot gains each sample."
+"formula 172":
+  tex: \omega_2 n - \varphi_2 = \omega_1 n - \varphi_1
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Asks when the two output dots point the same way."
+"formula 173":
+  tex: \tau = \frac{\varphi_2 - \varphi_1}{\omega_2 - \omega_1}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "How late the swell is: the difference in phase over the difference in turn."
+"formula 174":
+  tex: \tau_g(\omega) = \frac{d\varphi}{d\omega}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Group delay: how steeply the phase climbs at the tone ω."
+"formula 175":
+  tex: \varphi = D\omega
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "The phase of a plain wait of D samples: D turns’ worth."
+"formula 176":
+  tex: \tau_g = D
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "For a plain wait, every tone’s group delay is the wait itself."
+"formula 177":
+  tex: y[n] = \sum_k h[k]\,x[n-k]
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Each output is a weighted sum of the newest input and the M before it."
+"formula 178":
+  tex: h[k] = h[M-k]
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Symmetric weights: the same list read forwards and backwards."
+"formula 179":
+  tex: 1 - 2r\cos\theta\, z^{-1} + r^2 z^{-2}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "A pair of points at radius r and angles θ and −θ."
+"formula 180":
+  tex: d^2 = 1 - 2r\cos\delta + r^2
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "The squared distance from the pole to the tone’s point."
+"formula 181":
+  tex: 1 - q z^{-1}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "The factor that puts a zero at q."
+"formula 182":
+  tex: (1 - q z^{-1}) = (z^{-1} - \bar q) \cdot \frac{1 - q z^{-1}}{z^{-1} - \bar q}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Multiply and divide by the same thing: one part keeps a zero inside, the other only turns."
+"formula 183":
+  tex: (1 - r^2) / (1 - 2r\cos\delta + r^2)
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "The delay one all-pass pole adds to a tone whose turn differs by δ from the pole’s angle."
+"formula 184":
+  tex: \varphi(\omega)
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "The phase of the tone that turns ω per sample."
+"formula 185":
+  tex: A(\omega)
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "The plain number the middle sample is multiplied by, for the tone ω."

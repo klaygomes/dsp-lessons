@@ -1,15 +1,25 @@
 {
   "smear": {
     "title": "The bursts arrive shuffled in time",
-    "caption": "Every burst is loud enough. The 1,800 Hz bursts arrive 3.24 samples late, more than twice the fax’s 1.5-sample window, and slide into the next burst.",
+    "caption": "A sketch with very short bursts, so the delays show. The delays drawn are the group delays, which a long, smooth burst gets. The fax’s window is 1.5 samples.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "These are the bursts as they leave the notary’s fax.",
+      "The 1,000 Hz bursts arrive 0.31 samples late, hardly at all.",
+      "The 1,800 Hz bursts arrive 3.24 samples late. The dashed outlines show where on time would be.",
+      "Now the late tail lies across the next burst. That overlap is the smear."
+    ]
   },
   "wheel-phase": {
     "title": "Phase: the output’s dot trails the input’s",
     "caption": "At 1,800 Hz the notch shrinks the wheel to 70.1% (the gain) and sets the dot back 45.5° (the phase): 45.5° ÷ 81° = 0.56 samples late.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Both dots turn 81° per sample. The output’s wheel is smaller, and its dot is behind.",
+      "The gap is 45.5°, so the wave runs 45.5 ÷ 81 = 0.56 samples late."
+    ]
   },
   "phase-lines": {
     "title": "Phase from the lines",
@@ -27,19 +37,36 @@
     "title": "A burst is many neighboring tones",
     "caption": "Switching a tone on and off adds its neighbors. The shorter the burst, the wider its cluster of tones.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "A burst 60 samples long is a narrow crowd of tones around 1,800 Hz.",
+      "Cut the burst to half the length, and the crowd spreads about twice as wide."
+    ]
   },
   "catch-up": {
     "title": "Two tones, one swell, and the notch",
     "caption": "Before and after the notch: the wiggles move about half a sample, but the swell moves 11.6° ÷ 4.5° = 2.58 samples.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "At sample 1,600 the 1,700 and 1,800 Hz dots point the same way.",
+      "So that is where the sum swells to its top.",
+      "The notch sets the 1,800 Hz dot back 11.6° more than the other.",
+      "The faster dot has to catch up first: the top of the swell comes 2.58 samples late."
+    ]
   },
   "group-delay": {
     "title": "Group delay is the steepness of the phase",
     "caption": "The steeper the phase climbs, the later a burst arrives there. That steepness is the group delay.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Here is the notch’s phase from 1,000 to 1,900 Hz.",
+      "The line through 1,700 and 1,800 Hz climbs 11.6° over 4.5° of turn: 2.58 samples.",
+      "Bring the two tones closer, and the line tilts a little.",
+      "At one tone it only touches the curve: 2.56 samples at 1,750 Hz.",
+      "Near 1,000 Hz the line is almost flat: 0.34 samples."
+    ]
   },
   "symmetry": {
     "title": "Symmetric coefficients balance on the middle",
@@ -51,13 +78,23 @@
     "title": "An all-pass keeps one ratio everywhere",
     "caption": "Wherever the tone sits, its zero distance is 1.54 times its pole distance, so the all-pass passes every tone at 100%.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "At 1,000 Hz, zero distance divided by pole distance is 1.54.",
+      "At 2,000 Hz both distances are different, and the ratio is still 1.54.",
+      "At 3,000 Hz, 1.54 again.",
+      "The two triangles have the same shape, which is why."
+    ]
   },
   "swing": {
     "title": "Lines swing fastest near the pole",
     "caption": "Like your head as a car drives past: the lines whip round when the tone passes near the pole, and barely turn when it is far away.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Near the pole, 100 Hz of tone swings its line 12.8°, and the zero’s line 8.3° the other way.",
+      "Far from the pole, the same 100 Hz swings them only 7.2° and 2.7°."
+    ]
   },
   "delay-fix": {
     "title": "The all-pass fills in where the notch is early",

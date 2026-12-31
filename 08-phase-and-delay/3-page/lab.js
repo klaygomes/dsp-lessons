@@ -135,12 +135,12 @@
 
     function whyText(B) {
       const f = B.f, d1000 = burstAt(1000).late, gap = B.late - d1000;
-      if (B.off) return `Notch off: the line passes the ${hz(f)} Hz burst untouched. Shape and wave arrive on time, 0.00 samples late. Turn the notch back on to see the burst fall behind its wave.`;
-      if (f <= 1000) return `The bottom of the fax band. The phase climbs slowly here, so the burst is only ${fmt(B.late)} samples late, barely more than its wave (${fmt(B.wave)}).`;
+      if (B.off) return `Notch off, so the ${hz(f)} Hz burst strolls through untouched: shape and wave both 0.00 samples late. Switch the notch back on and watch the shape fall behind.`;
+      if (f <= 1000) return `The bottom of the fax band, the quiet neighborhood. The phase climbs gently here, so the burst is only ${fmt(B.late)} samples late, hardly more than its wave (${fmt(B.wave)}).`;
       if (f < 1150) return `Near the bottom of the fax band: the burst is ${fmt(B.late)} samples late, its wave ${fmt(B.wave)}. A 1,000 Hz burst arrives ${gap < 0.005 ? 'at the same moment' : `only ${fmt(gap)} samples earlier`}.`;
       if (f < 1500) return `Still far from the notch: the burst is ${fmt(B.late)} samples late, ${fmt(gap)} after a 1,000 Hz burst. Its wave is ${fmt(B.wave)} late, so the shape has begun to fall behind the wave.`;
-      if (f < 1800) return `Nearer the notch the burst falls behind its wave: ${fmt(B.late)} against ${fmt(B.wave)}. A 1,000 Hz burst would be ${fmt(gap)} samples ahead of it${gap > 1.5 ? ', already past the fax’s 1.5-sample window' : ', still inside the fax’s 1.5-sample window'}.`;
-      if (f === 1800) return `The top of the fax band: ${fmt(B.late)} samples late, ${fmt(gap)} after a 1,000 Hz burst, about twice the fax’s 1.5-sample window. The wave inside is only ${fmt(B.wave)} late, and the gain is ${pct1(B.gain)}: loud enough.`;
+      if (f < 1800) return `Now you’re getting close to the notch, and the burst leaves its wave behind: ${fmt(B.late)} against ${fmt(B.wave)}. A 1,000 Hz burst would be ${fmt(gap)} samples ahead of it${gap > 1.5 ? ', already past the fax’s 1.5-sample window' : ', still inside the fax’s 1.5-sample window'}.`;
+      if (f === 1800) return `The top of the fax band, and the notary’s trouble: ${fmt(B.late)} samples late, ${fmt(gap)} after a 1,000 Hz burst, about twice the 1.5-sample window. The wave inside is only ${fmt(B.wave)} late, and the gain is ${pct1(B.gain)}: plenty loud.`;
       return `Above the fax band, right below the notch: the gain falls to ${pct1(B.gain)} and the burst is ${fmt(B.late)} samples late, while its wave is still under a sample (${fmt(B.wave)}).`;
     }
 
@@ -152,7 +152,7 @@
       const res = $('a1-result');
       res.textContent = `${hz(B.f)} Hz${B.off ? ', notch off' : ''} · gain ${pct1(B.gain)} · phase ${B.phase.toFixed(1)}° · phase ÷ turn ${fmt(B.wave)} samples · burst late by `;
       const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = shown ? `${fmt(B.late)} samples` : '?'; res.append(sp);
-      $('a1-why').textContent = shown ? whyText(B) : 'The table gave the wave’s delay. Predict the burst’s, then it goes through.';
+      $('a1-why').textContent = shown ? whyText(B) : 'The table told you about the wave. Say what you expect of the burst, and off it goes.';
       $('a1-key-pin').hidden = !state.pinned;
       $('a1-compare').hidden = !state.pinned;
       if (state.pinned) {
@@ -180,7 +180,7 @@
     }
     function nowText() {
       if (!audio.playing) return 'Not playing. Play loops bursts at the slider’s tone.';
-      return `Playing ${hz(state.tone)} Hz bursts ${state.notch ? 'through the notch' : 'with the notch off'}. A few samples is under a millisecond: your ear cannot hear it, the fax can.`;
+      return `Playing ${hz(state.tone)} Hz bursts ${state.notch ? 'through the notch' : 'with the notch off'}. A few samples is well under a millisecond: your ear shrugs, the fax doesn’t.`;
     }
     const audio = K.player({ rate: FS, gain: 0.3, onChange: on => { $('a1-play').textContent = on ? 'Stop' : 'Play'; $('a1-now').textContent = nowText(); } });
 
@@ -189,11 +189,11 @@
         question: 'The table says a steady 1,650 Hz tone is 0.40 samples late. How late will a 1,650 Hz burst be?',
         options: [['wave', '0.40 samples, like its wave'], ['mid', 'About 1.6 samples'], ['two', 'About 2.5 samples'], ['top', 'About 3.2 samples, like 1,800 Hz']], right: 'mid',
         hints: {
-          wave: 'That is phase ÷ turn: how late the wiggles inside are. The opening said the 1,800 Hz bursts arrive about three samples late, while the table says their wave is only 0.56.',
-          top: 'That is what the bursts right next to the notch do. 1,650 Hz is 150 Hz further away.',
-          two: 'Too late for 1,650 Hz. The phase climbs more gently 100 Hz further from the notch: about 2.5 is where 1,750 Hz bursts land.',
+          wave: 'That’s phase ÷ turn, which times the wiggles. At 1,800 Hz the wiggles are 0.56 late, yet the notary’s bursts there come about three samples late.',
+          top: 'That’s what happens up at 1,800 Hz. You’re 150 Hz further from the notch than that.',
+          two: 'A bit too gloomy. That’s about what 1,750 Hz bursts get, 100 Hz closer to the notch.',
         },
-        explain: 'The burst arrives 1.65 samples late, four times its wave’s 0.40. Its shape travels much later than the wiggles inside it. One more question.',
+        explain: 'The burst arrives 1.65 samples late, four times its wave’s 0.40. The shape and the wiggles are on different timetables. One more.',
         solved: state.step >= 1 ? 'right' : null,
         onSolved: () => { state.step = Math.max(state.step, 1); send(true); asks2(); },
         focusAfter: () => $('a1-ask2').querySelector('button'),
@@ -205,10 +205,10 @@
         question: 'Now 1,900 Hz, closer to the notch. Its wave is 0.75 samples late. How late will its burst be?',
         options: [['less', 'Less than at 1,800 Hz: the notch eats it'], ['same', 'About 3.24, like 1,800 Hz'], ['more', 'Later than 1,800 Hz, about 5']], right: 'more',
         hints: {
-          less: 'The notch does shrink it, to 43.9%, but lateness is not about size. Look at the trend: 1.65 at 1,650 Hz, 3.24 at 1,800 Hz.',
-          same: 'From 1,650 Hz to 1,800 Hz the burst went from 1.65 to 3.24. Does that stop at 1,800 Hz?',
+          less: 'It does get small, 43.9% of its size. Small isn’t early, though. Look at the trend: 1.65 at 1,650 Hz, 3.24 at 1,800.',
+          same: 'From 1,650 to 1,800 Hz the delay went from 1.65 to 3.24. Why would it stop climbing at 1,800?',
         },
-        explain: 'It arrives 4.99 samples late, while its wave is still under a sample late. The closer to the notch, the later the burst. The slider is yours now: try 1,000 Hz, the bottom of the fax band.',
+        explain: 'It arrives 4.99 samples late, while its wave is still not one sample behind. The nearer the notch, the later the burst. The slider is yours now: try 1,000 Hz, the bottom of the fax band.',
         solved: state.step >= 2 ? 'right' : null,
         onSolved: () => { state.step = 2; state.tone = 1900; send(true); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); },
         focusAfter: () => $('a1-tone'),
@@ -231,9 +231,9 @@
   }
 
   const CASES = [
-    { lo: 800, hi: 1800, win: 1.5, ask: true, text: 'The fax from the opening now prints. A second customer, a print shop, has an older fax: it talks from 800 to 1,800 Hz and needs the same 1.5-sample window. Turn on the all-pass and move its pole until this fax prints clean.' },
-    { lo: 1200, hi: 1850, win: 1.5, text: 'A newer fax talks from 1,200 to 1,850 Hz, closer to the notch, with a 1.5-sample window. Find the all-pass that makes it print clean.' },
-    { lo: 800, hi: 1850, win: 2.0, text: 'A slow fax for long documents talks from 800 to 1,850 Hz. It is more forgiving: its window is 2.0 samples. Find the all-pass that makes it print clean.' },
+    { lo: 800, hi: 1800, win: 1.5, ask: true, text: 'The print shop’s fax talks from 800 to 1,800 Hz and needs a 1.5-sample window. Turn on the all-pass and move its pole until their test page prints clean.' },
+    { lo: 1200, hi: 1850, win: 1.5, text: 'Word gets around. A dentist has a newer fax, 1,200 to 1,850 Hz, right up near the notch, with a 1.5-sample window. Make it print.' },
+    { lo: 800, hi: 1850, win: 2.0, text: 'The town library’s fax is slow and patient: 800 to 1,850 Hz, and a window of 2.0 samples. Make it print.' },
   ];
   const START = { r: 0.4, a: 400 };
 
@@ -351,12 +351,12 @@
       const C = caseNow(), A = analyze(C, state.on, state.r, state.a);
       const nums = `The latest tone is ${hz(A.fmax)} Hz at ${fmt(A.max)} samples, the earliest ${hz(A.fmin)} Hz at ${fmt(A.min)}: a spread of ${fmt(A.spread)}, past the ${fmt(C.win, 1)}-sample window.`;
       state.solved = false;
-      if (!state.unlocked) return 'Answer the question above to unlock the all-pass.';
-      if (!state.on) return `The notch alone. ${nums} Turn on the all-pass.`;
+      if (!state.unlocked) return 'Answer the question above, and the all-pass is yours.';
+      if (!state.on) return `Just the notch so far. ${nums} Turn on the all-pass.`;
       if (A.spread <= C.win) {
         state.solved = true;
         const before = C.notch[0], after = C.notch[0] + apGd(state.r, state.a, C.lo);
-        return `Fixed. Every tone from ${hz(C.lo)} to ${hz(C.hi)} Hz arrives between ${fmt(A.min)} and ${fmt(A.max)} samples late: a spread of ${fmt(A.spread)}, inside the ${fmt(C.win, 1)}-sample window. The lowest gain in the band is still ${pct1(C.minGain)}, and the test page prints clean. The price: ${hz(C.lo)} Hz now arrives ${fmt(after)} samples late instead of ${fmt(before)}.`;
+        return `Fixed, and out it prints. Every tone from ${hz(C.lo)} to ${hz(C.hi)} Hz arrives between ${fmt(A.min)} and ${fmt(A.max)} samples late: a spread of ${fmt(A.spread)}, inside the ${fmt(C.win, 1)}-sample window. The lowest gain in the band is still ${pct1(C.minGain)}, and the test page prints clean. The price: ${hz(C.lo)} Hz now arrives ${fmt(after)} samples late instead of ${fmt(before)}.`;
       }
       const angles = C.solutions.map(([, x]) => x), amin = Math.min(...angles), amax = Math.max(...angles);
       if (state.a < amin || state.a > amax) {
@@ -422,13 +422,13 @@
       $('a2-ask').replaceChildren();
       if (!CASES[state.ix].ask) { state.unlocked = true; return; }
       K.ask($('a2-ask'), {
-        question: 'Before you touch the controls: put the lesson’s own all-pass, pole 0.65 at 1,200 Hz, on this fax. Will it print clean?',
+        question: 'Before you touch anything: you copy the notary’s all-pass, pole 0.65 at 1,200 Hz, onto this line. Does the print shop’s page come out clean?',
         options: [['yes', 'Yes: the spread drops under 1.5'], ['no', 'No: its 800 Hz tones end up too early'], ['worse', 'No: the spread grows past the notch alone’s 2.99']], right: 'no',
         hints: {
-          yes: 'That all-pass was tuned for a band that starts at 1,000 Hz. It holds back tones near 1,200 Hz most. How much does it give 800 Hz, 400 Hz below its pole?',
-          worse: 'Its bump sits inside this band, below the late top, so it still evens out part of the notch’s spread instead of adding to it.',
+          yes: 'Copy, paste, lunch? That all-pass was tuned for a band starting at 1,000 Hz. How much waiting does it give 800 Hz, 400 Hz below its pole?',
+          worse: 'Not that bad. Its bump still sits inside the band, well below the late top, so it evens out part of the notch’s spread.',
         },
-        explain: 'No. With that pole, 800 Hz arrives 3.75 samples late and 1,800 Hz 5.67: a spread of 1.92, past the 1.5-sample window. This fax’s band reaches lower, so the bump has to move. Find where: the all-pass is yours.',
+        explain: 'With that pole, 800 Hz arrives 3.75 samples late and 1,800 Hz 5.67: a spread of 1.92, past the 1.5-sample window. This fax’s band reaches lower, so the bump has to move. Find where: the all-pass is yours.',
         onSolved: () => { state.unlocked = true; render(); }, focusAfter: () => $('a2-on'),
       });
     }
