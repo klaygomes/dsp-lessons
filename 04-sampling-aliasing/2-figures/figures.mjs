@@ -34,7 +34,7 @@ export default k => {
     const v = tone(1000), ns = range(0, 8);
     const listY = P.y1 + (ph ? 62 : 46);
     return [
-      text(L.W / 2, 24, ph ? 'a 1,000 Hz true tone; shaded: the phone looks away' : 'a 1,000 Hz true tone; shaded: between samples, the phone looks away', { cls: 'k-note', style: ph ? 'font-size:14px' : undefined }),
+      text(L.W / 2, 24, ph ? 'a 1,000 Hz true tone, and what the phone sees' : 'a 1,000 Hz true tone, and what the phone gets to see of it', { cls: 'k-note', style: ph ? 'font-size:14px' : undefined }),
       step(2, 'a sample every 125 microseconds; in between, the phone looks away',
         g({},
           range(0, 7).map(n => rect(P.X(n) + 5, P.y0, P.X(n + 1) - P.X(n) - 10, P.h, { style: 'fill:var(--rule);opacity:0.5' })),

@@ -59,6 +59,9 @@ def append_blocks(body, here, append):
 
 def block_range(body, sid, first, last):
     start, end = section_bounds(body, sid)
+    for text in (first, last):
+        if text not in body[start:end]:
+            raise SystemExit(f"build.py, section {sid}: “{text}” isn't in the lesson's text any more")
     a = body.index(first, start, end)
     a = body.rindex("\n", start, a) + 1
     b = body.index(last, a, end)

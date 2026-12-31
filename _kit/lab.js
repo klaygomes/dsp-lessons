@@ -85,15 +85,42 @@ window.Kit = (() => {
   }
 
   const players = new Set();
+  const SPEAKER = 48000, REACH = 32;
+  const branches = new Map();
+
+  function branchesFor(up) {
+    if (!branches.has(up)) {
+      const bessel = x => { let sum = 1, term = 1; for (let k = 1; k < 40; k++) { term *= (x / (2 * k)) ** 2; sum += term; } return sum; };
+      const weight = t => (Math.abs(t) >= REACH ? 0 : (t === 0 ? 1 : Math.sin(Math.PI * t) / (Math.PI * t)) * bessel(8 * Math.sqrt(1 - (t / REACH) ** 2)) / bessel(8));
+      branches.set(up, Array.from({ length: up }, (_, phase) => Float32Array.from({ length: 2 * REACH }, (_, i) => weight(phase / up + REACH - 1 - i))));
+    }
+    return branches.get(up);
+  }
+
+  function forSpeaker(data, rate) {
+    const up = SPEAKER / rate, n = data.length;
+    if (up === 1 || !Number.isInteger(up) || !n) return { samples: data, rate };
+    const looped = Float32Array.from({ length: n + 2 * REACH }, (_, i) => data[(((i - REACH + 1) % n) + n) % n]);
+    const samples = new Float32Array(n * up);
+    branchesFor(up).forEach((weights, phase) => {
+      for (let at = 0; at < n; at++) {
+        let sum = 0;
+        for (let i = 0; i < 2 * REACH; i++) sum += weights[i] * looped[at + i];
+        samples[at * up + phase] = sum;
+      }
+    });
+    return { samples, rate: SPEAKER };
+  }
+
   function player({ rate = 8000, gain = 0.3, onChange = () => {} } = {}) {
     const p = { ctx: null, source: null, out: null, startedAt: 0, duration: 0, render: null };
     players.add(p);
     p.play = (render, offset = 0) => {
       players.forEach(q => { if (q !== p && q.playing) q.stop(); });
       p.render = render;
-      p.ctx = p.ctx || new AudioContext();
-      const data = render(), buffer = p.ctx.createBuffer(1, data.length, rate);
-      buffer.copyToChannel(data, 0);
+      p.ctx = p.ctx || new AudioContext({ sampleRate: SPEAKER });
+      const sound = forSpeaker(render(), rate), buffer = p.ctx.createBuffer(1, sound.samples.length, sound.rate);
+      buffer.copyToChannel(sound.samples, 0);
       if (!p.out) { p.out = p.ctx.createGain(); p.out.gain.value = Math.min(gain, 0.3); p.out.connect(p.ctx.destination); }
       const src = p.ctx.createBufferSource(); src.buffer = buffer; src.loop = true; src.connect(p.out);
       p.duration = buffer.duration; const at = offset % p.duration;
@@ -178,5 +205,5 @@ window.Kit = (() => {
     return name => held.filter(node => node.dataset.after === name).forEach(node => { node.hidden = false; });
   }
 
-  return { fmt, hz, pct, MINUS, reduced, colors, pen, stage, loop, wav, player, tones, ask, meter, code, hold };
+  return { fmt, hz, pct, MINUS, reduced, colors, pen, stage, loop, wav, player, tones, ask, meter, code, hold, forSpeaker };
 })();

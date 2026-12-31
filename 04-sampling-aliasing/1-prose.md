@@ -62,7 +62,7 @@ Two tones, 2,000 Hz apart, and the phone can’t tell which one it heard. Drawn 
 
 There’s your bug. A tone like that 3,000 Hz one is called an **alias**: a lower, false tone that gives the same samples as a higher, true one.
 
-And why do the patients get the false one, and not the true one? At the far end, the line turns the list back into sound. It gets only the list, so it needs a rule for choosing, and the rule is this: of the tones that could have made these samples, play the low one, no higher than 4,000 Hz. For your callers’ voices that’s always the right choice. For the whistle it’s the wrong one.
+And why do the patients get the false one, and not the true one? At the far end, the line turns the list back into sound. It gets only the list, so it needs a rule for choosing, and the rule is this: of the tones that could have made these samples, play the low one, no higher than 4,000 Hz. For any tone that really was below 4,000 Hz, that’s the right choice. For the whistle it’s the wrong one.
 
 ## More than half a turn
 
@@ -70,7 +70,7 @@ But why do those two lists match at all? Are 5,000 and 3,000 a lucky pair? The w
 
 Lesson 3’s wheels stopped at 4,000 Hz, where the dot jumps 180° straight across with every sample. Nobody said a tone has to stop there.
 
-Here’s what each of these turns the dot between two samples:
+Here’s how far a few tones turn the dot between two samples:
 
 - 1,000 Hz: 45°
 - 3,000 Hz: 135°
@@ -189,13 +189,13 @@ So the fix has to happen while 5,000 Hz is still 5,000 Hz. You have two ways to 
 
 **Filter first.** Put the filter between the microphone and the sampler. There are no numbers there yet, so this one can’t be a program. It’s a small electronic circuit that works on the sound’s voltage. The frequency response still applies to it: it scales and delays each tone, as the east route did. People call it an [anti-aliasing filter](https://en.wikipedia.org/wiki/Anti-aliasing_filter).
 
-It also answers a question that lesson 3 left open: why does a phone line stop short of 4,000 Hz? Because no filter drops off a cliff. It needs a stretch of tones above the voice to fall in, before the limit. That’s why phone lines carry the voice only up to about 3,400 Hz, and it keeps the voice well away from the knife edge, too.
+It also answers a question that lesson 3 left open: why does a phone line stop short of 4,000 Hz? Because no filter drops off a cliff. It needs a stretch of tones to fall in, and that stretch must not hold any voice. That’s why phone lines carry the voice only up to about 3,400 Hz, and it keeps the voice well away from the knife edge, too. (Whoever built your line kept to the 3,400 and forgot the filter it was for.)
 
 [[diagram:filter-first]]
 
-The cutoff that does the job sits at 4,000 Hz, or a touch under: 3,900 to 4,000 on your slider. Why so narrow a choice? Below 3,900, the slope starts taking more than a tenth of the voice’s highest tone. Above 4,000, a little of what leaks through folds back *below* 3,400, into the voice.
+The cutoff that does the job sits at 4,000 Hz, or a touch under: 3,900 to 4,000 on your slider. Why so narrow a choice? Much below 3,900, the slope starts taking more than a tenth of the voice’s highest tone. Above 4,000, a little of what leaks through folds back *below* 3,400, into the voice.
 
-At 4,000, the slope runs from 3,400 to 4,600. So a true tone between 4,000 and 4,600 does leak through, weakened, and folds to somewhere between 3,400 and 4,000, above the voice, where it can’t disturb a word. That stretch between the voice and the limit isn’t wasted. It’s the room the filter needs to fall.
+At 4,000, the slope runs from 3,400 to 4,600. So a true tone between 4,000 and 4,600 does leak through, weakened, and folds to somewhere between 3,400 and 4,000, above the voice, where it can’t cover a word. So the stretch between the voice and the limit does double duty: the filter falls through it on the way up, and the leaks land in it on the way back. (It isn’t perfect. A loud 4,200 Hz tone would still come through as a weak, false 3,800. A steeper filter leaks less.)
 
 With the filter in place, the clinic plays 5,000 Hz and the patients hear nothing. That’s the honest answer: your line can’t carry that pitch, and now it says so.
 
@@ -238,7 +238,7 @@ Now for the knife edge. A true tone at exactly 4,000 Hz turns half a turn per sa
 
 That’s strange behavior for a tone. Same pitch, same loudness, and how much of it reaches the list depends on when the phone happened to look. Half a turn forwards and half a turn backwards are the same jump, so the tone lands on top of its own mirror image, and the two can add up or cancel out.
 
-Above 0 Hz and below the limit, a tone can’t hide like this. Its dot may miss the far ends, and may even keep revisiting the same few spots. But sample 0 says how far left or right it started, and sample 1 then says whether it started above or below, so the size can always be worked out. Only a jump of exactly half a turn (or none, or a whole one) leaves that second question open.
+Above 0 Hz and below the limit, a tone can’t hide like this. Its dot may miss the far ends, and may even keep revisiting the same few spots. But you know how far it turns. So sample 0 gives you the left-right part of its start, and sample 1 then gives you the up-down part. Pythagoras does the rest, as in lesson 3, and there’s its size. Only a jump of exactly half a turn (or none, or a whole one) leaves that second question open.
 
 ## All the way up
 
@@ -394,8 +394,8 @@ It prints `3000 -5000`. The second answer should be 3,000. The helper folds once
 
 ## Next on the line
 
-The filter goes in. The clinic plays 5,000 Hz, and this time nobody hears it, Mr. Duarte included. The audiologist crosses that whistle off her telephone check-up and asks him to come in and be tested face to face. No answer beats a wrong one, and your line has stopped making things up.
+The filter goes in. The clinic plays 5,000 Hz, and this time nobody hears it, Mr. Duarte included. The audiologist crosses that whistle off her telephone check-up and asks him to come in and be tested face to face. No answer beats a wrong one, and this time your line had the decency to say nothing.
 
-Then the company connects your line to a new wideband line, one that runs at 16,000 samples per second and carries voices with tones up to nearly 8,000 Hz. To join the two, you have to change the sampling rate. And on the first test call, every voice that crosses over brings a ghost: a faint second voice above 4,000 Hz, where nobody was speaking.
+Then the company connects your line to a new wideband line, one that runs at 16,000 samples per second and carries voices with tones up to nearly 8,000 Hz. To join the two, you have to change the sampling rate. And on the first test call, every voice that crosses over brings a ghost: a second voice above 4,000 Hz, where nobody was speaking.
 
 Nobody said that. So who did?
