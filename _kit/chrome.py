@@ -7,8 +7,8 @@ import course
 
 
 SOURCE = "https://github.com/klaygomes/dsp-lessons"
-LICENSE = ('<span>Text, figures, pages, and films: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. '
-           f'Code: MIT. See <a href="{SOURCE}/blob/main/NOTICE">NOTICE</a>, or the <a href="{SOURCE}">source on GitHub</a>.</span>')
+LICENSE = (f'<span>Text, figures, labs, films, and code: <a href="{SOURCE}/blob/main/LICENSE">MIT + No Capture License</a> (MITNC-1.1), '
+           f'except the generated voices and other people’s work, listed in <a href="{SOURCE}/blob/main/NOTICE">NOTICE</a>. <a href="{SOURCE}">Source on GitHub</a>.</span>')
 
 
 def relative_root(folder):

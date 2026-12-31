@@ -1,7 +1,9 @@
 """The boss on your phone line, without the kazoo. Run it, then listen to boss.wav.
 
 Lesson 1 of The Phone Line, https://www.estacouveflor.com/dsp-lessons/
-MIT License, Copyright (c) 2026 Cleiton Loiola
+Copyright (c) 2026 Cleiton Loiola
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+MIT + No Capture License: https://github.com/klaygomes/dsp-lessons/blob/main/LICENSE
 """
 import math
 import wave

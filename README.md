@@ -23,4 +23,4 @@ With the `klay-learning-ladder` skill for Claude Code: [diagram-design](https://
 
 ## License
 
-Lesson text, figures, pages and videos: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Code (labs, build scripts, figure builders): MIT. The narration and the caller's voice were generated with OmniVoice, whose weights are non-commercial only. See [NOTICE](NOTICE).
+Our own text, figures, labs, pages, films, and code are under the [MIT + No Capture License](LICENSE) (MITNC-1.1, source-available). The narration and the caller's voice aren't part of it: they were generated with OmniVoice, whose weights are for non-commercial use only. Code from other projects, KaTeX, the fonts, and the vegetable characters aren't either. [NOTICE](NOTICE) says whose they are.
