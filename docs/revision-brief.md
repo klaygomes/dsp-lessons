@@ -5,7 +5,7 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 1. Read `docs/style.md`, `docs/terms.instructions.md`, `series.md`, the text of every retold lesson before yours, and your lesson's `1-prose.md`, `1-sheet.md`, `3-page/` and `2-figures/figures.mjs`. For the voice, read `book/chapters/15-buzzer.qmd` and `38-rs485.qmd` in `/Users/cleiton/translation-project` (read only). Take the voice and the ideas, never the sentences.
 2. List every point of the old text in `1-coverage.md` (format as in lesson 1), and list where a newcomer gets lost. Recompute every number with your own Python.
 3. Tell the lesson again from the start. Don't patch the old text. Keep its subject, its bug, its fix, every definition, condition, proof step and number. A step that was "on trust" gets a proof in a fold, if one fits what the reader knows.
-4. Figures: replace every animation with `notes`, one short sentence per step. The first step must already show something, and the last must read as a still. Nothing moves by itself.
+4. Figures: replace every animation with `notes`, one short sentence per step. For guesses in the text, use `::: guess` (`_kit/README.md`). The first step of a figure must already show something, and the last must read as a still. Nothing moves by itself.
 5. Labs keep their behavior and get the new voice. A control that stands for a value in a program changes a line of code (`Kit.code`). One new small lab is welcome where the reader can discover something by hand.
 6. `3-page/shell.html` and `build.py` follow lesson 1. Lock with `working` whatever gives away a lab's or a bet's answer, but never lock the only definition of a term.
 7. `5-files/NAME-start.py` and `NAME-finished.py`, standard library only.
@@ -21,7 +21,12 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 - Lab messages that are true for the default setting only. Try the ends and equal values.
 - Three hard ideas and two tables in a row. Spread them, and show the reason for each.
 - Tables wider than about 340 px on a phone, and code lines longer than about 45 characters.
-- Exercises without answers.
+- Exercises without answers, or with the answer in a table further up.
+- A lab question about something that only the next section teaches.
+- A reason that sounds right for a true number. Check the reason as well, not only the number.
+- "Ever", "any", "the more, the more": try a long input, a second step, the far end.
+- Text that leans on a table or figure that may still be locked.
+- Moving the focus in a lab so that its instructions scroll off the screen.
 
 ## Checks
 
