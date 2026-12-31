@@ -344,7 +344,7 @@
       const onCircle = filled.filter(i => cz.cas.chips[i].a[2] >= RIM);
       if (onCircle.length) {
         const i = onCircle[0], r = st.secs[i].r, ch = cz.cas.chips[i], head = `Section ${i + 1}: at radius ${fmt(r, 3)}, r² = ${fmt(r * r, 4)} rounds to 64/64 = 1 at step 1/64, so its poles sit exactly on the circle.`;
-        if (ch.a[1] === ch.b[1]) return { ok: false, msg: `${head} The chip rounds its zeros to the very same spot, so pole and zero cancel: the strip stays flat, but this notch is gone and its whine passes. On a real chip, one speck of rounding noise in the loop would ring there forever. Bring that radius in.` };
+        if (ch.a[1] === ch.b[1]) return { ok: false, msg: `${head} The chip rounds its zeros to the very same spot, so pole and zero cancel: the strip stays flat, but this notch is gone, and nothing is removed there. On a real chip, one speck of rounding noise in the loop would ring there forever. Bring that radius in.` };
         return { ok: false, msg: `${head} Its zeros land just beside them, so nothing cancels: the output strip shows the ring that never dies. Bring that radius in.` };
       }
       const out = filled.find(i => quad(cz.cas.chips[i].a[1], cz.cas.chips[i].a[2]).some(onRim));

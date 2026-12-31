@@ -63,9 +63,9 @@ export default k => {
   const trace = (P, ys, o = {}) => path(ys.map((v, n) => `${n ? 'L' : 'M'}${r2(P.X(n))} ${r2(P.Y(v))}`).join(''), { pathLength: 1, ...o });
 
   const threeNotches = L => {
-    const ph = L.phone, xs = ph ? [1700, 2300] : [1500, 2500];
+    const ph = L.phone, xs = [1500, 2500];
     const P = plot({ x: ph ? 46 : 80, y: 74, w: ph ? 290 : 590, h: 170, xs, ys: [0, 1.1] });
-    const ticks = ph ? [[1700, '1,700'], [1900, '1,900'], [2000, '2,000'], [2100, '2,100'], [2300, '2,300']]
+    const ticks = ph ? [[1500, '1,500'], [1900, '1,900'], [2100, '2,100'], [2500, '2,500']]
       : [[1500, '1,500'], [1700, '1,700'], [1900, '1,900'], [2000, '2,000'], [2100, '2,100'], [2300, '2,300'], [2500, '2,500']];
     const tri = f => path(`M${r2(P.X(f) - 6)} ${P.y0 - 18}L${r2(P.X(f) + 6)} ${P.y0 - 18}L${r2(P.X(f))} ${P.y0 - 8}Z`, { cls: 'k-bar-soft', fill: undefined });
     return [

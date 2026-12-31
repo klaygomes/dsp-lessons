@@ -6,7 +6,7 @@ Your filters now run on ten thousand cheap 8-bit chips, one in every exchange, a
 
 The new filter is there because the whine is back, and it no longer stays at 2,000 Hz. It moves between 1,900, 2,000 and 2,100 Hz, depending on how warm the clock chip gets. A notch narrow enough to spare the voices can’t cover all three, so your team built three notches, one for each pitch.
 
-You know the recipe from lesson 6. A tone lives on the unit circle at the angle 360° × tone ÷ 8,000, so 2,000 Hz is straight up. A zero pair on the circle removes it, and a pole pair just inside, at the same angle, keeps the gap narrow. Your team used a pole radius of 0.98 in all three, so that voice tones well away from the whine, such as 1,500 Hz, get through almost untouched.
+You know the recipe from lesson 6. A tone lives on the unit circle at the angle 360° × tone ÷ 8,000, so 2,000 Hz is straight up. A zero pair on the circle removes it, and a pole pair just inside, at the same angle, keeps the gap narrow. Your team used a pole radius of 0.98 in all three, so that voice tones well away from the whine, such as 1,500 Hz, get through almost untouched. (That rings longer than lesson 7’s 0.85. But three notches as wide as that one, side by side, would take a big bite out of the voice.)
 
 [[diagram:three-notches]]
 
@@ -83,7 +83,7 @@ The figure shows both rulers, with a coefficient snapping to the nearest mark on
 [[diagram:chip-steps]]
 
 ::: cauliflower
-The samples have to be stored too, and you can skip this the first time. In this lesson the chip keeps samples and sums with 16 bits, like the chip in lesson 1, and every number here rounds **only the coefficients**, plus lesson 1’s clipping at −1 and +1. Rounding samples as well adds a faint noise. It can even keep a tiny leftover ringing after the input has stopped, known as a [limit cycle](https://ccrma.stanford.edu/~dattorro/EffectDesignPart1.pdf). In a simulation with samples rounded to the nearest 16-bit value, the fix you’ll build today leaves a ring after a click that stays below 0.04% of the largest value the chip can hold.
+The samples have to be stored too, and you can skip this the first time. In this lesson the chip keeps samples and sums with 16 bits, like the chip in lesson 1, and every number here rounds **only the coefficients**, plus lesson 1’s clipping at −1 and +1. Rounding samples as well adds a faint noise. It can even keep a tiny leftover ringing after the input has stopped, known as a [limit cycle](https://ccrma.stanford.edu/~dattorro/EffectDesignPart1.pdf). In a simulation with samples rounded to the nearest 16-bit value, the fix you’ll build today leaves a ring after a click that stays below 0.05% of the largest value the chip can hold.
 :::
 
 ## One notch on the chip, no harm done
@@ -148,9 +148,9 @@ Each feedback coefficient is off by about a hundredth. The poles sit at radius 0
 - About 0.01: That’s the size of the errors, and lesson 6’s notch moved even less than its errors. These poles go much further.
 - About 0.03: That would just carry a pole over the circle. They go further than that.
 + About 0.1: Yes, ten times the errors. Look where they land.
-- About 0.3: A quick estimate, coming up further down, does say that. The real moves are smaller.
+- About 0.3: That would be thirty times the errors. The real moves are smaller.
 ---
-The computer finds the points where the stored bottom is zero:
+The computer finds the points where the bottom of the chip’s H(z), with its rounded numbers, is zero:
 
 | pole pair | laptop | chip |
 |---|---|---|
@@ -199,7 +199,7 @@ You’re back to 1, −1, 0.05, so it goes round forever: 1, 0, −1, 0, 0.05, 0
 
 So the chip is running a rule that’s only close to yours, and the close one isn’t stable.
 
-But that’s only *what* happened. Lesson 6’s notch had errors too, and these are only about five times bigger. Yet these poles moved 0.10 to 0.14, some seventy to a hundred times as far. Something in this rule is amplifying tiny errors, and it even gives each pole its own direction.
+But that’s only *what* happened. Lesson 6’s notch had errors too, and these are only about five times bigger. Yet these poles moved 0.10 to 0.14, some seventy to a hundred times as far. So something in this rule makes tiny errors bigger, and the poles don’t even all move the same way.
 
 ::: /guess
 
@@ -279,7 +279,7 @@ That holds for small moves. One over the product is the pole’s **multiplier**,
 
 [[diagram:crowd]]
 
-The pole at 2,000 Hz has neighbors 0.077 away on each side, and its three mirrors are about 1.96 away:
+The pole at 2,000 Hz has neighbors 0.077 away on each side, and three more across the circle, its own mirror pole and those of its two neighbors, about 1.96 away:
 
 ::: formula
 \[ \text{multiplier} = \part{over}{\frac{1}{\part{product}{\part{near}{0.077 \times 0.077} \times \part{far}{1.96 \times 1.96 \times 1.96}}}} \]
@@ -340,7 +340,7 @@ And 0.02158 ÷ 0.152 = 0.142, which is the computer’s move.
 This isn’t special to filters. There’s a well-known example, [Wilkinson’s polynomial](https://en.wikipedia.org/wiki/Wilkinson%27s_polynomial), where a change in the seventh decimal place of one coefficient moves several roots a long way.
 
 ::: fold Where the rule comes from, step by step
-**Claim.** Let P have six different roots \(p_1\) to \(p_6\), and let rounding add a small polynomial E to it. If \(q\) is the new root near \(p_1\), then
+**Claim.** Let P be a polynomial that starts with \(z^6\) and has six different roots \(p_1\) to \(p_6\), and let rounding add a small polynomial E to it. If \(q\) is the new root near \(p_1\), then
 
 \[ (q - p_1)(q - p_2)\cdots(q - p_6) = -E(q) \]
 
@@ -457,16 +457,16 @@ In a section you can read the poles straight off the stored numbers. For a pair 
 | 2,000 Hz | 0.98 | 0.9763, at 2,000 Hz |
 | 2,100 Hz | 0.98 | 0.9763, at 2,102 Hz |
 
-Every pole moved by less than 0.004, and inward. The rule agrees: 0.9604 was rounded down by 0.0073, a lone pair’s multiplier is 1 ÷ 1.96, and 0.0073 ÷ 1.96 = 0.0037.
+Every pole’s radius shrank by less than 0.004, so they all moved inward. The rule agrees: 0.9604 was rounded down by 0.0073, a lone pair’s multiplier is 1 ÷ 1.96, and 0.0073 ÷ 1.96 = 0.0037.
 
 The zeros barely budge: 1,900.4, 2,000 and 2,099.6 Hz. The three volume factors of the rounded sections combine into one number, 0.931, stored by itself as 119/128. All told, the whine keeps 0% at 2,000 Hz and 1.3% at the other two pitches, the voice keeps 99.5% at 1,500 Hz and 95.3% at 1,800 Hz, and 0 Hz comes out at 99.85%.
 
 ::: questions
 **Tiny errors can only cause tiny trouble, can’t they?** For a lonely pair well away from 0 and 4,000 Hz, yes: at 2,000 Hz the multiplier is 0.5. For your crowded poles it’s 11 to 22. And a pole at 0.98 and one at 1.0567 don’t make slightly different filters, because the first one rings and dies while the second never stops, and only the first is any use. A small push can carry a pole across the circle.
 
-**Why not tuck each volume factor into its section?** You can, and it stays stable, with poles at 0.9803 and a step of 1/128. But then the input numbers are rounded after scaling, which moves the zeros of the outer sections to 1,898 and 2,102 Hz, off the whine. So 1,900 and 2,100 Hz come out at about 7.4%, far over the 2% you’re after. That’s why the factor stays apart.
+**Why not tuck each volume factor into its section?** You can, and it stays stable, with poles at 0.9803 and a step of 1/128. But then the input numbers are rounded after scaling, which moves the zeros of the outer sections to 1,898 and 2,102 Hz, off the whine. So 1,900 and 2,100 Hz come out at about 7.4%, far too much. That’s why the factor stays apart.
 
-**Does the order of the sections matter?** Not on paper, but on a chip it can.
+**Does the order of the sections matter?** Not on paper. On a chip it can, because the sections pass their loudest tones on slightly boosted, and a sample that gets too big is clipped. The fold below shows how to stay clear of that.
 :::
 
 ::: fold Order, and room at the top
@@ -501,7 +501,7 @@ Extra bits cost chip area and power in every multiplier, and a sharper filter, w
 Your turn at the controls. The coast exchange runs its clock chip hot, so its whine moves between three pitches of its own, and you’ll have to find them.
 
 1. Load the multiplied-out rule onto the chip and listen to the hum.
-2. Switch to the cascade. Read the whine’s pitches off the chart of the call, and give each section one.
+2. Switch to the cascade, once you’ve answered the lab’s question about it. Read the whine’s pitches off the chart of the call, and give each section one.
 3. You’re done when every chip pole is inside the circle, the whine is under 2% at all three pitches, and the voice at 1,500 Hz is above 95%.
 
 [[lab-act2]]
@@ -530,7 +530,7 @@ No. Rounding can move its zeros a long way, so it may stop removing what it shou
 :::
 
 ::: fold You drop the 2,000 Hz notch and multiply just the other two. Is the 1,900 Hz pole still touchy?
-Much less. Its distances are now 0.154, 1.95 and 1.96, a product of 0.59, so its multiplier is about 1.7 instead of 11. Its close company went from two poles to one, and that one is twice as far as the nearest was. Rounded at step 1/64, both pairs stay at 0.980.
+Much less. Its distances are now 0.154, 1.95 and 1.96, a product of 0.59, so its multiplier is about 1.7 instead of 11. Its close company went from two poles to one, and that one is twice as far as the nearest was. Rounded at step 1/64, both pairs stay at radius 0.980.
 :::
 
 ## Can you spot the bug?
@@ -560,7 +560,7 @@ It prints reasonable-looking values like 2.859375, but the chip can’t store th
 
 **The file.** Compare yours with the finished one. It hands the chip three short rules and a volume factor where the start file hands it one long rule.
 
-**The third one.** The 1 would be 128 steps, one more than the chip has. So it takes 1/64. Folding the volume factor in would bring every number below 1, but then the rounded zeros miss the outer whines, which come out at 7.4%.
+**The third one.** This chip stores every number of a rule, the 1s too, and at 1/128 a 1 would be 128 steps, one more than it has. So it takes 1/64. Folding the volume factor in would bring every number below 1, but then the rounded zeros miss the outer whines, which come out at 7.4%.
 :::
 
 ::: fold Build it: a chip of your own
@@ -578,7 +578,7 @@ for rule in cascade:
     signal = run(chip(rule), signal)
 ```
 
-The 1s need no multiplying, so that’s 1 multiplication for the input side and 2 for the feedback, per section and sample, plus 1 for the volume. The challenge: write `run` with a clip at −1 and +1, then give all three sections the same radius and find the lowest one that keeps the voice at 1,500 Hz above 95%.
+The 1s are stored, but nobody has to multiply by them, so that’s 1 multiplication for the input side and 2 for the feedback, per section and sample, plus 1 for the volume. The challenge: write `run` with a clip at −1 and +1, then give all three sections the same radius and find the lowest one that keeps the voice at 1,500 Hz above 95%.
 
 The answer: what counts is the stored r². At 55/64 the voice keeps a little under 95%, and at 56/64 it keeps 96%, so a chip radius of 0.935.
 :::
@@ -587,4 +587,4 @@ The answer: what counts is the stored r². At 55/64 the voice keeps a little und
 
 The chips go back out with the cascade on them, and this time they remove the whine without humming.
 
-Then the wideband line from lesson 5 starts misbehaving. Its anti-aliasing filter is meant to stop everything above 4,000 Hz before the rate drops. A test engineer plays a sweep from 4,000 up to 8,000 Hz and expects silence. Instead she hears a faint ghost of it gliding *down* through the voice band, and the top of every wideband voice arrives a little too loud. You can’t just ask for a stricter filter, because its numbers already come from the recipe for a perfect cliff. So what’s wrong with perfect?
+Then the wideband line from lesson 5 starts misbehaving. Its anti-aliasing filter is meant to stop everything above 4,000 Hz before the rate drops. A test engineer plays a sweep from 4,000 up to 8,000 Hz and expects silence. Instead she hears a faint ghost of it gliding *down* through the voice band, and the top of every wideband voice arrives a little too loud. You can’t just ask for a stricter filter, because its numbers already come from the recipe for a perfect cliff. So where does the ghost come from?
