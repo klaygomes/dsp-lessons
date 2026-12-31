@@ -1,12 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sampling and Aliasing</title>
+<title>The Whistle That Changed Its Mind</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="lesson.css">
-<link rel="stylesheet" href="../../_kit/theme.css">
 <style>
 <!--KIT:fig.css-->
 <!--KIT:page.css-->
@@ -21,31 +18,26 @@
 .key .k-ring { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); }
 .key .k-n { font-style: normal; font-family: var(--font-mono); font-size: 12px; }
 .key .k-gone { width: 11px; height: 11px; border-radius: 50%; border: 1.5px dashed var(--ink-soft); }
-.lab.mini { gap: 10px; }
 .lab .readout { min-height: 7em; }
 .act2 { display: grid; }
 .lab [data-k="meter2"] .fill { background: var(--input); }
-table.alt.worked { width: auto; }
-table.alt.worked td, table.alt.worked th { min-width: 3.6em; padding: 6px 12px 6px 0; text-align: right; }
-table.alt.worked td:first-child, table.alt.worked th:first-child { min-width: 6em; text-align: left; }
-.scroll-hint { font-size: 14px; color: var(--ink-soft); margin-top: -10px; }
-@media (max-width: 520px) { .display-math math { font-size: 0.85em; } }
+table.alt td:first-child { white-space: nowrap; }
+canvas.stage { border-block: 1px solid var(--rule); }
 </style>
 
 <div class="wrap">
   <header>
-    <p class="topic">Discrete-Time Signal Processing · lesson 4 · chapter 3</p>
     <h1>The Whistle That Changed Its Mind</h1>
-    <p class="question">A hearing clinic plays a 5,000 Hz test whistle down your line. Every patient hears a clean, steady 3,000 Hz. Nothing is broken, nothing is noisy. So where did the whistle go?</p>
+    <p class="question">A hearing clinic plays a 5,000 Hz test whistle down your line, and every patient hears a clear, steady 3,000 Hz. Nothing is broken, nothing is noisy. So where did the whistle go?</p>
   </header>
 
 <!--BODY-->
 
   <footer>
-    <span>Source: Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989, chapter 3.</span>
-    <span>Next lesson: changing the sampling rate, where every voice brings a ghost above 4,000 Hz.</span>
+    <span>Follows chapter 3 of Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989, in our own words.</span>
+    <span>The recorded caller isn’t a real person. The voice was generated with OmniVoice (k2-fsa), whose weights are CC-BY-NC: non-commercial use only. Built with Higgs Materials licensed from Boson AI USA, Inc., and Meta Llama 3, licensed under the Meta Llama 3 Community License.</span>
     <span>Lab drawing adapted from the Sample Hold Ladder study in the <a href="https://github.com/kaganin/iwrzwr-visual-archive">iwrzwr visual archive</a> (MIT).</span>
-    <span>The recorded caller was generated with OmniVoice (k2-fsa), whose weights are CC-BY-NC: non-commercial use only. Built with Higgs Materials licensed from Boson AI USA, Inc., and Meta Llama 3, licensed under the Meta Llama 3 Community License.</span>
+    <span>Text, figures, labs, films, and code: <a href="https://github.com/klaygomes/dsp-lessons/blob/main/LICENSE">MIT + No Capture License</a> (MITNC-1.1), except the generated voices and other people’s work, listed in <a href="https://github.com/klaygomes/dsp-lessons/blob/main/NOTICE">NOTICE</a>. <a href="https://github.com/klaygomes/dsp-lessons">Source on GitHub</a>.</span>
   </footer>
 </div>
 

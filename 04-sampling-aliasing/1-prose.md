@@ -1,218 +1,389 @@
 # The Whistle That Changed Its Mind
 
-## A clean, wrong tone
+## Good news from the clinic
 
-The east route sounds crisp again. Last lesson its old smoothing circuit muffled every voice, you boosted each band back to full strength, and the callers stepped out from behind the wall. For a couple of weeks, nobody complains about anything.
+A hearing clinic runs check-ups over your line. The patient sits at home with headphones on, the clinic plays pure test whistles, one pitch at a time, and the patient says “yes, I hear it” or “no”. This week the audiologist calls you herself, and she sounds delighted.
 
-Then a hearing clinic calls. They run check-ups over the phone: the patient puts on headphones at home, and the clinic plays a series of pure test whistles, one pitch at a time. The patient says "yes, I hear it" or "no". It's cheap, it's quick, and it works fine at low pitches. But at 5,000 Hz something strange happens. Patients report a clear, steady whistle. When the clinic asks them to match its pitch with a tone generator, they all land on the same pitch: 3,000 Hz.
+“Wonderful results,” she says. “Every patient hears the 5,000 Hz whistle.”
 
-Not a fuzzy 5,000 Hz. Not a quiet 5,000 Hz with some crackle. A clean, confident, wrong 3,000 Hz.
+“Every one?”
 
-And that's dangerous, because it means a patient who can't hear 5,000 Hz at all will still say "yes, I hear it". The line isn't failing quietly. It's lying, fluently.
+“All of them! Even Mr. Duarte, who hasn’t heard his own doorbell in years.”
 
-You check the obvious things first. The clinic's whistle generator really does play 5,000 Hz; you put a meter on it. The east route's boost only multiplies tones, and you know from lesson 3 that a linear, time-invariant system can't turn one tone into another. So whatever is going on happens before any of your systems even sees the sound. It happens at the very first step, where the sound becomes numbers.
+That’s the trouble with good news. You ask her to check it, and this time she hands each patient a tone generator: turn the knob until it matches what you heard. Every one of them stops at the same place. Not 5,000. **3,000 Hz.**
 
-Time to look hard at that step.
+It isn’t a fuzzy 5,000, or a faint 5,000 with some crackle on it. It’s a clear, steady, completely confident 3,000. So Mr. Duarte, who may not be able to hear 5,000 Hz at all, has just passed a test on it. Your line isn’t failing quietly. It’s lying, fluently.
 
-## What the phone stores
+Who did it? The clinic’s whistle really is 5,000 Hz, and a meter on the generator says so. Your boost box from lesson 3 is linear and time-invariant, so once it settles it can’t turn one pitch into another. Neither can anything else on the line that keeps those two promises.
 
-Sound in the air is a smooth, continuous wobble of pressure. The clinic's speaker makes one, the patient's ear would happily hear it, and the phone's microphone picks it up. That wobble, the sound that went into the phone before sampling, is what we'll call **the true tone**. It's the thing we actually care about.
+But look at where the promises start. They’re about systems that take in a list of numbers and give one back. Before any of them gets a turn, something takes a *sound* and makes the list. Nobody has looked at that step yet.
 
-The phone can't keep a smooth wobble. It's a computer, so it keeps numbers. You met those numbers in lesson 1: each **sample** is one measurement of the sound at one moment. At regular moments, the phone measures the true tone and writes down what it got.
+## Between two samples, nobody’s watching
 
-How often? The number of samples in one second is the **sampling rate**, and on your line it's 8,000. That's one sample every 1 ÷ 8,000 of a second, which is 125 microseconds. Between two samples, the phone looks away. Whatever the sound does in those 125 microseconds, the phone never sees it.
+Sound in the air is a smooth wobble of pressure. The clinic’s speaker makes one, and the phone’s microphone picks it up. That sound, the one that went into the phone before sampling, we’ll call **the true tone**. It’s what the patient is supposed to get.
 
-The picture below shows it: a smooth wave, a tick every 125 microseconds, and a dot where each tick meets the wave. The dots are all the phone keeps.
+The phone doesn’t hold on to a wobble. You know what it holds from lesson 1: each sample is one measurement of the sound at one moment. The number of samples in one second is the **sampling rate**, and on your line it’s 8,000. So there’s 1 ÷ 8,000 of a second from one look to the next, which is 125 microseconds. What does the sound do in between? The phone has no idea. It isn’t looking.
 
 [[diagram:sampler]]
 
-So the phone ends up with a list of numbers. That list is what the phone **stores**, and nothing else survives sampling. Every system from lessons 1 to 3 works on numbers, so it only ever sees what the phone stores. So does any program you will write for this line. None of them sees the true tone.
+What’s left at the end is a list of numbers. That list is what the phone **stores**, and nothing else survives sampling. Every box you’ve built works on the list. So does every program you’ll ever write for this line. None of them has met the true tone.
 
-Which raises the real question. Does the list always pin down the true tone? Could two different true tones ever hand the phone the same list?
+::: guess
+Could two different true tones ever hand the phone the very same list, sample for sample?
+- No, never: It sounds like it should be impossible! But the phone sees nothing between samples. Could two waves disagree only in the gaps?
+- Only at different volumes: A louder tone gives bigger numbers, so its list differs. Think about pitch instead.
++ Yes, they can: You have a suspicious mind, and that’s the right one to bring to this job.
+---
+Two waves that agree at every sample and differ only in the gaps give the same list, and the phone never sees the gaps. The two can be far apart in pitch, too. Let’s go looking.
+:::
 
-Make a guess before reading on.
+## Round up the suspects
 
-## Worked example 1: three tones
+You have everything you need from lesson 3. A tone is a dot turning counter-clockwise on a wheel, 360° × tone ÷ 8,000 per sample, and the sample is the dot’s left-right position, far right +1, far left −1. That’s 45° for every 1,000 Hz.
 
-You already have a way to get a tone's samples: lesson 3's wheel. A tone is a dot on the rim of a wheel with radius 1. A tone's pitch is simply how far it turns the wheel between two samples: 360° × tone ÷ 8,000, which is 45° for every 1,000 Hz. Each sample is the dot's left-right position, far right +1, far left −1. (That left-right reading is what mathematicians call the cosine of the dot's angle, which is why cosines keep turning up.)
+So let’s take the suspect, the 5,000 Hz whistle, and put beside it a 3,000 Hz tone like the one the patients matched. Both dots start at the right.
 
-So let's sample three true tones. First 1,000 Hz, which turns 45° per sample. Then the clinic's whistle, 5,000 Hz, which turns 225°. And a 3,000 Hz tone, the pitch the patients heard, which turns 135°.
+::: pencil
+Write down samples 0 to 4 of each tone. The whistle turns 225° per sample, the 3,000 Hz tone 135°, and the only awkward number you need is cos 45° = 0.71.
 
-| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|---|
-| 1,000 Hz | 1 | 0.71 | 0 | −0.71 | −1 | −0.71 | 0 | 0.71 | 1 |
-| 5,000 Hz | 1 | −0.71 | 0 | 0.71 | −1 | 0.71 | 0 | −0.71 | 1 |
-| 3,000 Hz | 1 | −0.71 | 0 | 0.71 | −1 | 0.71 | 0 | −0.71 | 1 |
+:::: answer Check your answer
+| n | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| 5,000 Hz | 1 | −0.71 | 0 | 0.71 | −1 |
+| 3,000 Hz | 1 | −0.71 | 0 | 0.71 | −1 |
 
-Look at the last two rows. They're identical. Not close: identical, sample for sample, forever. (Run it for ten thousand samples and the biggest difference is a rounding error in the eleventh decimal place.)
+The same list. Carry on as long as you like: they never part. (A computer finds a difference somewhere around the eleventh decimal place, and that’s its own rounding.)
+::::
+:::
+
+Two tones, 2,000 Hz apart, and the phone can’t tell which one it heard. Drawn as waves they look nothing alike, which is what makes this next picture so rude.
 
 [[diagram:same-dots]]
 
-There's the bug, sitting in a table. Draw the 5,000 Hz wave and the 3,000 Hz wave on the same axes and they look nothing alike, yet they pass through exactly the same dots at every sample. The phone stores those dots. At the other end, the line turns the list back into sound, and it has no way of knowing which true tone made it. It plays the 3,000 Hz one, for a reason we'll reach once we have the rule. First, why do the lists match at all? The wheel knows.
+There’s your bug. A tone like that 3,000 Hz one is called an **alias**: a lower, false tone that gives the same samples as a higher, true one.
 
-## When a wheel turns too far
+And why do the patients get the false one, and not the true one? At the far end, the line turns the list back into sound. It gets only the list, so it needs a rule for choosing, and the rule is this: of the tones that could have made these samples, play the low one, no higher than 4,000 Hz. For your callers’ voices that’s always the right choice. For the whistle it’s the wrong one.
 
-Lesson 3's wheel table stopped at 4,000 Hz, the flip, where the dot jumps 180° straight across every sample. Let's go past it.
+## More than half a turn
+
+But why do those two lists match at all? Are 5,000 and 3,000 a lucky pair? The wheel knows.
+
+Lesson 3’s wheels stopped at 4,000 Hz, where the dot jumps 180° straight across with every sample. Nobody said a tone has to stop there.
 
 | tone | turn per sample |
 |---|---|
-| 1,000 Hz | 45° |
 | 3,000 Hz | 135° |
 | 4,000 Hz | 180°, a flip |
 | 5,000 Hz | 225° |
-| 7,000 Hz | 315° |
 | 8,000 Hz | 360°, a full turn |
 
-The clinic's whistle turns the dot 225° between two samples. That's more than half a turn. Start at the right, turn 225° counter-clockwise, and the dot lands at the lower left. The 3,000 Hz tone turns 135° and lands at the upper left. Now draw a horizontal line through the center of the wheel. Those two are mirror spots across it: one above the line, one below, equally far to the left. A sample only reads how far left or right the dot is, so both give the same sample.
+The whistle’s dot turns 225° between two looks. Start at the right, go 225° counter-clockwise, and you land at the lower left. The 3,000 Hz dot turns 135° and lands at the upper left. Draw a horizontal line through the center of the wheel, and the two spots are mirror images across it: one above, one below, exactly as far to the left. A sample only reads left-right. It can’t tell them apart.
 
-The next figure shows both wheels side by side, with the horizontal line dashed and a drop line from each dot to its left-right reading.
-
-[[diagram:wheel]]
-
-Why do they land on mirror spots? Because 225° is exactly 135° short of a full turn (360° − 225° = 135°). So the whistle's dot ends up 135° *below* the starting point, while the 3,000 Hz dot ends up 135° *above* it. The same holds at every later sample. After n samples, the whistle's dot sits n × 135° below the right, and the 3,000 Hz dot sits n × 135° above it. Mirror spots, every time, so the two lists match sample for sample.
-
-The picture below steps both dots together for eight samples and writes their readings side by side. They match at every step.
+And that’s no coincidence, because 360° − 225° = 135°. The whistle’s dot stops 135° *short* of a full turn, so it sits 135° below the start, while the other sits 135° above it. After n samples it’s n × 135° below against n × 135° above. Step through it and watch the two stay partners.
 
 [[diagram:mirror]]
 
-There's another way to say the same thing. Ending 135° below the start is what a dot turning 135° *clockwise* would do. So a dot turning 225° per sample, seen once per sample, looks exactly like a 3,000 Hz dot turning backwards. And a sample can't tell backwards from forwards, because the mirror spots read the same.
+Now look at the whistle’s dot with the phone’s eyes. It shows up 135° clockwise from the start, then 135° clockwise again, and again. **A dot that turns more than half a turn per sample, but less than a full one, looks like a slower dot turning backwards.** And backwards gives the same samples as forwards, because the mirror spots read the same. Lesson 3 chose counter-clockwise because samples couldn’t tell the difference, and said that the choice would come back to bite. Here are the teeth.
 
-Here's the whole idea. A wheel that turns more than half a turn per sample looks like a slower wheel turning backwards, and the samples can't tell backwards from forwards.
+So the trouble starts where a dot turns more than half a turn. **The limit** is half the sampling rate, here 4,000 Hz; tones safely below it are stored truthfully. The limit itself is a knife edge, and before the day’s over we’ll go and stand on it.
 
-You've seen this trick at the cinema. A film camera takes 24 pictures a second. A car wheel turning 23 times a second turns 23 ÷ 24 of a full turn between pictures: 345°, which is 15° short of a full turn. On screen, the wheel seems to creep backwards by 15° per picture, one slow turn backwards per second, while the car speeds forwards. The camera didn't blur anything. It just looked too rarely. The figure shows film frames in a row, the spoke stepping back 15° each time.
+You’ve probably seen all this at the cinema. Film takes [24 pictures a second](https://en.wikipedia.org/wiki/Frame_rate). Say a car wheel turns 23 times a second. Between two pictures it gets through 23 ÷ 24 of a turn, 345°, which is 15° short of the full circle. On screen it [creeps backwards](https://en.wikipedia.org/wiki/Wagon-wheel_effect) by 15° a picture, one lazy turn per second, while the car roars forwards.
 
 [[diagram:cinema]]
 
-Now go and play with it. In the lab, drag the true tone from 0 Hz upwards, past 4,000, all the way to 8,000. The wheel shows the dot's stop after every sample, and a meter shows the tone the phone stores. Before you start, predict three things. What does a 4,500 Hz tone get stored as? What about 7,000 Hz? And 7,800 Hz, just short of a full turn?
+The camera didn’t blur anything. It just didn’t look often enough.
+
+## Your hand on the true tone
+
+Now you turn the knob. The lab has a true tone you can drag from 0 to 8,000 Hz, a wheel that shows where the dot is caught at each sample, and a meter for the tone the phone stores. It starts at our whistle.
+
+Before the slider unlocks, call three shots. You have a wheel and a mirror line, which is plenty.
 
 [[lab]]
 
-## The limit, and the alias
+## Up, then down again
 
-Here's what the lab shows. The stored tone climbs with the true tone, right up to 4,000 Hz. Then it turns round. Past 4,000, every step up in the true tone is a step *down* in the stored one: 4,500 comes out as 3,500, and 7,000 as 1,000. At 8,000 the stored tone reaches 0 Hz, a dot that never moves. Plotted as stored tone against true tone, that's a tent: a straight climb to 4,000, then a straight fall back to 0.
+Here’s what the lab shows. The stored tone climbs faithfully with the true one, right up to 4,000 Hz. Then it turns round, and every step *up* in the true tone is a step *down* in the stored one: 4,500 comes out as 3,500, 7,000 as 1,000, and 7,800 as a low hum of 200. At 8,000 Hz the dot makes exactly one turn per look, so it seems not to move at all, and the stored tone has sunk to 0.
 
 [[diagram:turn-round]]
 
-The tone where the stored tone turns round has a name. **The limit** is half the sampling rate, here 4,000 Hz; tones safely below it are stored truthfully. The limit itself is a knife edge, as you'll see in worked example 2. It's the tone that turns the dot exactly half a turn per sample. Below it, every tone turns the dot less than half a turn, the short way round is the real way round, and what's stored is what went in. Above it, the short way round is the wrong way round, and the phone stores a tone that never went in.
+There’s a way to carry that whole tent in your head. Lay the true tones along a strip of paper, and fold the strip at the limit, so that the part above 4,000 comes back underneath. **Every true tone between 4,000 and 8,000 Hz is stored as far below the limit as it really was above it.** The whistle is 1,000 above, so it lands 1,000 below: 3,000.
 
-That false tone is an **alias**: a lower, false tone that gives the same samples as a higher, true one. The patients heard the alias of the clinic's whistle. 3,000 Hz is the alias of 5,000 Hz.
+::: guess
+Try it before you see the paper. Where does a 6,000 Hz true tone land?
+- 6,000 Hz: Nothing above the limit is stored as itself. Which lower dot lands on the mirror spots?
+- 4,000 Hz: The limit is where the paper creases, not where things pile up. How far past the crease is 6,000?
++ 2,000 Hz: Yes: 2,000 above, so 2,000 below. On the wheel, 270° forwards looks like 90° backwards.
+---
+Here’s the strip, folded.
+:::
 
 [[diagram:fold]]
 
-The picture is a strip of paper folded at the limit. Lay the true tones along it, 0 to 8,000 Hz, and fold the part above 4,000 back under. Every true tone above the limit lands on top of its alias. 5,000 sits 1,000 above the limit, so it lands 1,000 below: 4,000 − 1,000 = 3,000.
+::: /guess
 
-Notice what the fold doesn't do: it doesn't blur the tone. It moves it.
+Notice what the fold doesn’t do. It doesn’t smear a tone or weaken it. It picks it up, whole, and puts it down somewhere else.
 
-## Worked example 2: an awkward tone, and the fold's far side
+## Catch the whistle
 
-The whistle's numbers were suspiciously tidy, all 0.71s and 1s. Does the fold still hold for a tone that doesn't land on neat angles? Take one you'll meet again in the lab: a faint, steady squeal at 4,600 Hz, from a worn fan bearing in a caller's room. It sits 600 above the limit, so the fold says it should land 600 below: 3,400 Hz. On the wheel, 4,600 Hz turns 207° per sample, and 360° − 207° = 153°, which is 3,400 Hz. Let's check with the samples.
+Time to fix something. What you’d like is a box that lets the voice through and takes the whistle out. That’s called a filter, and you can already describe one: it’s lesson 3’s frequency response, a gain for every tone. Near 100% for the tones you want, near 0% for the ones you don’t. The tone where a filter switches from keeping to removing is its **cutoff**.
 
-| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|---|
-| 4,600 Hz | 1 | −0.89 | 0.59 | −0.16 | −0.31 | 0.71 | −0.95 | 0.99 | −0.81 |
-| 3,400 Hz | 1 | −0.89 | 0.59 | −0.16 | −0.31 | 0.71 | −0.95 | 0.99 | −0.81 |
+No real filter can drop from 100% to 0% between one hertz and the next. It slopes. Yours keeps everything up to 600 Hz below the cutoff, lets half through at the cutoff itself, and lets nothing through from 600 Hz above it.
 
-Messy numbers, same list. The rule doesn't care whether the angles are pretty.
+And the clinic’s call has company. There’s a caller’s voice, which on a phone line goes up to about [3,400 Hz](https://en.wikipedia.org/wiki/Voice_frequency). There’s the 5,000 Hz whistle. And a worn fan in the room adds a thin squeal at 4,600 Hz. The squeal is in the whistle’s kind of trouble, and the trouble has a name: a tone between 4,000 and 8,000 Hz **folds**. It’s stored as far below the limit as it really was above it. So 4,600, which is 600 above, is stored at 3,400.
 
-Now push the other way, to 8,000 Hz, the full turn. The dot turns 360° per sample and lands back on the right every single time, so every sample reads 1: 1, 1, 1, 1, 1. The phone stores a constant, 0 Hz. A loud, piercing true tone becomes no tone at all. It's the cinema wheel that looks perfectly still because it turns exactly once between pictures.
+Does that still work when the numbers are ugly? 4,600 Hz turns 207° per sample, and 360° − 207° = 153°, the turn of 3,400 Hz. No tidy 0.71s this time:
 
-And past 8,000? A full turn per sample is invisible, so you can always take a whole turn off and get the same samples. 9,000 Hz turns 405°, which looks like 45°: stored as 1,000 Hz. 13,000 Hz turns 585°, which is 225° once a full turn comes off, so it does whatever 5,000 Hz does: stored as 3,000 Hz. The fold is really a zigzag, the climb and fall repeated. Up to 4,000, down to 0 at 8,000, up again to 4,000 at 12,000, and so on forever. Every true tone, however high, is stored somewhere between 0 and 4,000 Hz. The figure plots stored tone against true tone out to 16,000 Hz, with 5,000, 9,000 and 13,000 marked.
+| n | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| 4,600 Hz | 1 | −0.89 | 0.59 | −0.16 | −0.31 | 0.71 |
+| 3,400 Hz | 1 | −0.89 | 0.59 | −0.16 | −0.31 | 0.71 |
 
-[[diagram:zigzag]]
+Messy, and still the same list. The wheel doesn’t care whether the angles are pretty.
 
-Here's where the rule gets uncomfortable: a true tone at exactly 4,000 Hz, sitting on the fold itself. Start its dot at the right, as usual, and it flips between far right and far left: 1, −1, 1, −1. Now start the very same tone a quarter of a cycle later. On the wheel, its dot now starts at the bottom, a quarter turn clockwise behind, because older is clockwise (a phase of 90°, in lesson 3's words). Each half turn takes it from the bottom to the top and back. Both spots sit dead center left-right, so every sample reads 0. Start the dot anywhere in between and you get a flip of some size between full and nothing. Same true tone, same pitch, and how much of it the phone stores depends only on timing. That's the knife edge. Tones safely below the limit don't have this problem, which is why real lines keep their tones a little below 4,000 Hz.
-
-The figure shows one 4,000 Hz wave three times: sampled at its peaks, sampled at its middle crossings, and sampled in between, with the stored samples written under each.
-
-[[diagram:knife-edge]]
-
-## Why the fold is exact
-
-This course follows Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), and what you've just worked out is the heart of its chapter 3. Here it is in the book's notation, in five steps.
-
-**Step one: sampling is reading at moments.** Write \(T\) for the time between samples, \(T = 1/8000\) of a second. The book writes the true tone as \(x_c(t)\), with \(c\) for continuous and round brackets because \(t\) can be any moment. The samples get square brackets, \(x[n]\), because \(n\) only counts whole samples. Sampling is reading the true tone at \(t = nT\):
-
-\[ x[n] = x_c(nT) \]
-
-**Step two: sample a tone.** A true tone at \(f\) Hz turns \(f\) full turns every second, so by time \(t\) its dot has turned \(f t\) full turns. The book writes that as \(2\pi f t\), counting one full turn as \(2\pi\). Its left-right reading is \(x_c(t) = \cos(2\pi f t)\), so
-
-\[ x[n] = \cos(2\pi f n T) = \cos(\omega n), \qquad \omega = 2\pi f T = 2\pi \times \frac{f}{8000} \]
-
-That \(\omega\) is lesson 3's turn per sample, measured in radians, where a full turn is \(2\pi\) instead of 360°. For 5,000 Hz, \(\omega = 2\pi \times 5/8 = 5\pi/4\), which is 225°.
-
-**Step three: a full turn is invisible.** Take one whole turn off \(\omega\) and look at the samples:
-
-\[ \cos\big((\omega - 2\pi)\, n\big) = \cos(\omega n - 2\pi n) = \cos(\omega n) \]
-
-Because \(n\) is a whole number, \(2\pi n\) is a whole number of full turns, and full turns change nothing. On the wheel, the extra lap per sample is a ghost loop the dot runs between looks. It ends exactly where the dot would have been anyway.
-
-[[diagram:full-lap]]
-
-Taking a turn off means taking 8,000 Hz off the tone, so \(f\) and \(f - 8000\) give the same samples. For the whistle: \(5\pi/4 - 2\pi = -3\pi/4\). That's minus 135°, the backwards wheel.
-
-**Step four: backwards is invisible too.** The cosine reads only left-right, and that doesn't care which way you turned:
-
-\[ \cos(-\omega n) = \cos(\omega n) \]
-
-So \(-3\pi/4\) gives the same samples as \(3\pi/4\). That's 135° per sample, and turning that back into a tone gives \(f = (3\pi/4) \div 2\pi \times 8000 = 3000\) Hz. The alias, derived.
-
-**Step five: the general rule.** Put steps three and four together. A true tone is stored as its distance to the nearest whole multiple of 8,000 Hz. That distance can never be more than half of 8,000, so every stored tone lands between 0 and the limit. The book turns this into the sampling theorem. Keep every tone of the true sound below half the sampling rate, and the samples pin the sound down exactly.
-
-## Why you can't fix it afterwards
-
-So now you know what happened at the clinic. Could you write a program that spots the alias and moves it back to 5,000?
-
-No. And this isn't a "nobody has found the trick yet" no. Look at worked example 1 again. The list the phone stores for the 5,000 Hz whistle is exactly, number for number, the list it would store for a genuine 3,000 Hz tone. Any program, however clever, only gets the list. Same list in, same answer out. A real 3,000 Hz test and the clinic's 5,000 Hz test are the same numbers, so no software anywhere can tell them apart.
-
-The far end has the same problem when it turns the list back into sound. So it follows a rule: of all the true tones that could have made these samples, play the one below the limit. For every tone below 4,000 Hz that's the right choice. For the whistle it's the wrong one, which is why the patients hear 3,000 Hz.
-
-So the fix has to happen before sampling, while the sound is still a smooth wobble and 5,000 Hz is still 5,000 Hz. There are two ways.
-
-**Sample faster.** At 16,000 samples per second the limit moves up to 8,000 Hz, and the whistle turns only 112.5° per sample. It would be stored correctly. But your line runs at 8,000 samples per second, and every phone and switching center on it was built that way. You can't change the rate this month.
-
-**Filter first.** Put a filter in front of the sampler. This one isn't a program. It's a small electronic circuit between the microphone and the sampler, so it works on the smooth sound before any numbers exist. That's the one place on the line where the true tone can still be touched. Its job is to keep the tones the line can store and remove the ones it can't. Lesson 3's frequency response still applies: it's a statement about tones, and the smooth sound is made of tones too. A circuit like this scales and delays each tone, just as the east route did.
-
-What should its frequency response be? Gain near 100% for the voice, and gain falling to nearly 0% by 4,600 Hz. The tone where a filter switches from keeping to removing is its **cutoff**. This one's cutoff is 4,000 Hz, where it lets half through. No real filter can drop from 100% to 0% in an instant. It needs some room to do it, and that's why phone lines carry the voice only up to about 3,400 Hz. The stretch from 3,400 to 4,600 Hz is the room the filter uses to go from keeping to removing. It also keeps the voice away from the knife edge. (There's a bonus, too. A true tone between 4,000 and 4,600 Hz still leaks through the slope a little, and that little folds into 3,400 to 4,000, above the voice.)
-
-The figure shows the chain: microphone, then filter, then sampler. Above it sits the filter's gain curve, flat at 100% up to 3,400 Hz and sloping down to about 0 at 4,600. The voice is shaded, and the whistle and the squeal are marked beyond the cutoff.
-
-[[diagram:filter-first]]
-
-With the filter in place, the whistle never reaches the sampler, so it can't be folded. The clinic gets silence at 5,000 Hz instead of a lie. And silence is the honest answer: your line can't carry that pitch, and now it says so.
-
-## Your turn
-
-In the lab, a call is coming in. It carries three things:
-
-- a caller's voice, with tones up to 3,400 Hz,
-- the clinic's 5,000 Hz whistle,
-- the 4,600 Hz squeal from the fan.
-
-Before you touch anything, recall where each one gets stored. The whistle lands at 3,000 Hz, and the squeal lands at 3,400 Hz. The strip below shows what that means: the voice, up to 3,400 Hz, with the two aliases drawn as spikes inside it, among the voice's own tones.
-
-[[diagram:voice-aliases]]
-
-1. Put the filter after the sampler first, and look for a cutoff that removes both aliases but keeps the voice.
-2. Then try the filter in the other place.
-
-You're done when every alias is out of the voice band and the voice keeps at least 90% of every tone up to 3,400 Hz.
+Now you have a choice to make that no formula will make for you. The filter can sit **before** the sampler, working on the sound, or **after** it, working on the list. Try it in both places and slide the cutoff. You’re done when every alias is out of the voice band, and the voice keeps at least 90% of every tone up to 3,400 Hz.
 
 [[lab-act2]]
 
-If you tried the filter after the sampler, you met the wall. By then the whistle is a 3,000 Hz tone and the squeal a 3,400 Hz tone, sitting among the voice's own tones. With this filter's slope, removing the whistle's alias takes a cutoff of 2,400 Hz or lower, and that eats the voice from 1,800 Hz up. A cutoff near the top of the voice lets both aliases through. Anywhere in between costs you voice and still keeps part of the whistle's alias. Before the sampler, the same filter wins easily, because there the whistle and the squeal are still above the voice, where a cutoff can reach them.
+::: broccoli
+Stuck? Check where the filter is before you touch the cutoff. Then read the two meters one at a time: what’s left of the loudest alias, and what’s left of the voice’s top tone. If no cutoff can please both, the cutoff isn’t your problem.
+:::
 
-## What people get wrong
+## Why you can’t fix it afterwards
 
-Most people picture sampling too slowly the way they picture a low-resolution photo. Too few samples, so you lose detail: the whistle comes through blurry, or rough, or a bit quieter. It doesn't work like that at all. Too few samples don't make a worse version of the true tone. They make a different tone, and that tone is perfectly clean, as clean as any real one, because its samples *are* the samples of a real one. That's what made the clinic's bug so nasty. A blurry whistle would have sounded broken, and someone would have reported it. A clean, wrong whistle sounded fine.
+Surely a clever enough program could look at the list, spot the false 3,000, and move it back to 5,000? Let’s ask the two of them.
+
+::: talk
+**A real 3,000 Hz tone:** For the record, I’m genuine.
+
+**The whistle, after sampling:** So am I. Ask anybody.
+
+**A program:** One of you is really at 5,000. I only need to know which. Show me your samples.
+
+**Real 3,000:** 1, −0.71, 0, 0.71, −1.
+
+**The whistle:** 1, −0.71, 0, 0.71, −1.
+
+**The program:** Could one of you at least *look* guilty?
+
+**The whistle:** With what? I left my other 2,000 hertz between the samples.
+:::
+
+That’s the end of the software idea, and it isn’t that nobody has found the trick yet. A program gets the list and nothing else. Same list in, same answer out. Unless somebody tells it from outside which tone was really there, **the samples alone can never undo an alias.**
+
+::: romanesco
+Whatever must not fold has to be gone *before* you sample. Afterwards it’s going by somebody else’s name.
+:::
+
+Here’s what was in the list at the clinic, with no filter anywhere.
+
+[[diagram:voice-aliases]]
+
+That’s why the filter after the sampler couldn’t win. It only meets the aliases, at 3,000 and 3,400 Hz, sitting among the voice’s own tones. To remove the whistle’s alias with your slope, the cutoff has to be 2,400 Hz or lower, and that eats the voice from 1,800 Hz up. Cut near the top of the voice instead, and both aliases stroll through. Anywhere in between costs you some voice and still keeps part of the whistle’s alias.
+
+So the fix has to happen while 5,000 Hz is still 5,000 Hz. You have two ways to do that.
+
+**Sample faster.** At 16,000 samples per second the limit moves up to 8,000 Hz, and the whistle turns only 112.5° per sample, well under half a turn. It would be stored as itself. But every phone and switching center on your line runs at 8,000. That isn’t a change you make this week.
+
+**Filter first.** Put the filter between the microphone and the sampler. There are no numbers there yet, so this one can’t be a program. It’s a small electronic circuit that works on the sound’s voltage. The frequency response still applies to it: it scales and delays each tone, as the east route did. People call it an [anti-aliasing filter](https://en.wikipedia.org/wiki/Anti-aliasing_filter).
+
+[[diagram:filter-first]]
+
+The cutoff that does the job sits at 4,000 Hz, or a touch under: 3,900 to 4,000 on your slider. Why so narrow a choice? Below 3,900, the slope starts taking more than a tenth of the voice’s top tone. Above 4,000, a little of what leaks through folds back *below* 3,400, into the voice.
+
+At 4,000, the slope runs from 3,400 to 4,600. So a true tone between 4,000 and 4,600 does leak through, weakened, and folds to somewhere between 3,400 and 4,000, above the voice, where it can’t disturb a word. That stretch between the voice and the limit isn’t wasted. It’s the room the filter needs to fall.
+
+With the filter in place, the clinic plays 5,000 Hz and the patients hear nothing. That’s the honest answer: your line can’t carry that pitch, and now it says so.
+
+## The fold flips the start
+
+So far every dot has started at the right. A real whistle doesn’t wait for a convenient moment. Let’s start both dots somewhere else.
+
+::: guess
+The 5,000 Hz dot and the 3,000 Hz dot both start at the *top* of the wheel. Do their lists still match?
+- Yes, they match: It’s the natural thing to expect. Try sample 1, though. Where are 90° + 225° and 90° + 135°?
++ No, opposite signs: That’s it. The two spots are no longer mirror images of each other. They face each other, left and right.
+- No, different pitches: Each list still swings at the same rate, so the pitch hasn’t changed. Look at the sign of sample 1.
+---
+At n = 1 the whistle’s dot is at 315°, lower right, and the 3,000 Hz dot at 225°, lower left. So one reads 0.71 and the other −0.71.
+:::
+
+The mirror reflects the *whole* wheel, starting point included. The whistle started at the top gives the samples of a 3,000 Hz tone started at the **bottom**:
+
+| n | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| 5,000, top | 0 | 0.71 | −1 | 0.71 | 0 |
+| 3,000, bottom | 0 | 0.71 | −1 | 0.71 | 0 |
+
+So here’s the rule with nothing left out. **A tone between 4,000 and 8,000 Hz is stored as 8,000 minus its pitch, at the same size, with its start angle flipped top to bottom.** A start 30° counter-clockwise from the right becomes 30° clockwise from it. A dot that starts far right or far left is its own reflection, which is why you didn’t notice.
+
+::: /guess
+
+## Standing on the limit
+
+Now for the knife edge. A true tone at exactly 4,000 Hz turns half a turn per sample. Start it at the right and it stores 1, −1, 1, −1, a clean, full-size flip. Start the very same tone at another moment, and what then? Find out.
+
+[[knife-lab]]
+
+That’s strange behavior for a tone. Same pitch, same loudness, and how much of it reaches the list depends on when the phone happened to look. Half a turn forwards and half a turn backwards are the same jump, so the tone lands on top of its own mirror image, and the two can add up or cancel out.
+
+A tone below the limit never does this. Its dot keeps landing on new spots, so it can’t hide its size by arriving at an awkward time. (Very close to 4,000 it takes many samples to show itself, which is one more reason to stay a comfortable step under.)
+
+## All the way up
+
+Why stop at 8,000? A full turn between two looks is invisible, so you can always take whole turns off without changing a single sample.
+
+At 8,000 Hz exactly, the dot turns 360° and every sample reads the same as the first. Start at the right and it’s 1, 1, 1, 1: a piercing true tone has become a constant, a 0 Hz that nobody can hear.
+
+9,000 Hz turns 405°. Take off a turn and it’s 45°, so it’s stored as 1,000 Hz. 13,000 Hz turns 585°, which is 225° after the lap comes off, so it does just what the clinic’s whistle does: stored as 3,000.
+
+[[diagram:zigzag]]
+
+The climb and the fall repeat forever. However high the true tone, the list looks like something between 0 and 4,000 Hz. To find which, ask how far the tone is from the nearest multiple of 8,000. That distance is your answer. For 13,000 the nearest is 16,000, and the distance is 3,000. (16,000 lies above 13,000, so the start angle flips. For 9,000, the multiple lies below, and it doesn’t.)
+
+## Why the fold is exact
+
+You’ve seen the fold work on a handful of tones. It works on every one, and the proof is short, because it’s only the wheel written down.
+
+::: cauliflower
+Two proofs live behind the next two lines. The first is the fold itself. The second shows that below the limit there’s nothing to confuse. Both can wait, if the whistle has worn you out.
+:::
+
+::: fold The fold rule, step by step, in the textbook’s letters
+**Theorem.** Sample the tone \(A\cos(2\pi f t + \theta)\), with \(f \ge 0\), 8,000 times per second. Let \(8000k\) be a whole multiple of 8,000 nearest to f, and \(r = f - 8000k\). Then, at every n, the samples are those of a tone at \(|r|\) Hz of the same size A, with start angle \(\theta\) if \(r \ge 0\) and \(-\theta\) if \(r < 0\).
+
+The letters follow Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), chapter 3. One full turn is written \(2\pi\) instead of 360°, and t is time in seconds.
+
+*Proof.*
+
+::: steps
+Sampling reads the true tone at the moments \(t = nT\), with \(T = 1/8000\) of a second:
+\[ x[n] = x_c(nT). \]
+Why: that’s what a sample is. The book writes \(x_c\) for the continuous sound, with round brackets, and \(x\) for the list, with square ones.
+
+For our tone this is
+\[ x[n] = A\cos(\omega n + \theta), \qquad \omega = 2\pi \times \frac{f}{8000}. \]
+Why: put \(t = n/8000\) into \(2\pi f t\). That \(\omega\) is lesson 3’s turn per sample.
+
+Take k whole turns off the turn per sample:
+\[ x[n] = A\cos\Big(2\pi \frac{r}{8000}\, n + \theta\Big). \]
+Why: what you removed is \(2\pi k n\), and since k and n are whole numbers, that’s a whole number of turns.
+
+If \(r \ge 0\), stop. This is a tone at r Hz with start angle \(\theta\).
+Why: it’s already in that shape.
+
+If \(r < 0\), then
+\[ x[n] = A\cos\Big(2\pi \frac{|r|}{8000}\, n - \theta\Big). \]
+Why: \(\cos(-a) = \cos a\). A wheel turning backwards reads the same as one turning forwards from the reflected start.
+:::
+
+A nearest multiple is never more than 4,000 away, so \(|r| \le 4000\): every tone lands between 0 and the limit. (Halfway between two multiples, either one gives the same samples.) \(\blacksquare\)
+
+For the whistle, \(\omega = 5\pi/4\). Taking one turn off gives \(-3\pi/4\), and \(\tfrac{3\pi}{4} \div 2\pi \times 8000 = 3000\) Hz. Here’s the lap you take off, drawn for a 9,000 Hz tone.
+
+[[diagram:full-lap]]
+:::
+
+::: fold Why, below the limit, a list belongs to only one sound
+The fold says which tones *share* a list. Could two sounds that both stay below the limit share one too? If so, even the filter wouldn’t save you.
+
+**Theorem.** Take two sounds, each a sum of finitely many steady tones with pitches from 0 up to, but not including, 4,000 Hz. If their samples agree at every n, they are the same sound.
+
+*Proof.* The trick is lesson 1’s neighbor rule, used as a sieve.
+
+::: steps
+Subtract one sound from the other, and call the difference D.
+Why: tones of equal pitch add up to one tone of that pitch (lesson 3’s arrows), so D is a sum of tones with all pitches different, and every sample of D is 0. We have to show that each of those tones is silent.
+
+Pick a tone j in D, with neighbor number \(c_j = 2\cos\omega_j\), and make a new list:
+\[ w[n] = D[n+1] + D[n-1] - c_j\, D[n]. \]
+Why: D is all zeros, so w is all zeros too.
+
+In w, tone j is gone, and every other tone k is still there, multiplied by \(c_k - c_j\).
+Why: by the neighbor rule, a tone’s two neighbors add up to \(c_k\) times its middle sample.
+
+No multiplier \(c_k - c_j\) is 0.
+Why: from 0° to 180° the cosine only falls, so different pitches in that range have different neighbor numbers.
+
+Sieve out every tone but one, call it m. What’s left is tone m times a number that isn’t 0, and it’s all zeros. So tone m has nothing but zero samples.
+Why: each sieve removes one tone and only rescales the rest.
+
+Then tone m is silent.
+Why: above 0 Hz, its samples 0 and 1 say \(A\cos\theta = 0\) and \(A\cos(\omega_m + \theta) = 0\), which leaves \(A\sin\omega_m\sin\theta = 0\). Since \(\sin\omega_m\) isn’t 0, both \(A\cos\theta\) and \(A\sin\theta\) are 0, so \(A = 0\). At 0 Hz the tone is the constant \(A\cos\theta\), and that’s 0.
+:::
+
+So D is silence. \(\blacksquare\)
+
+The last step is where 4,000 Hz drops out. There \(\sin\omega\) is 0, and \(A\cos\theta = 0\) says nothing about A: that’s the dot starting at the top.
+:::
+
+The idea reaches much further than sums of a few tones. **Keep everything in a sound below half the sampling rate, and its samples, all of them, pin it down.** That’s the [sampling theorem](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem). You have the proof for sums of tones. For sounds in general, take it on trust for now.
+
+## Not blurry. Wrong.
+
+Most people picture sampling too slowly the way they picture a photo with too few pixels: you lose detail, so the whistle should come through rough, or muddy, or quiet. It’s a sensible guess, and it’s completely wrong. A lone tone above the limit doesn’t turn into a worse version of itself. It turns into a different tone, perfectly clean, because its samples *are* the samples of a clean one. (At exactly 4,000 Hz, or 12,000 and so on, the size can change, as you saw, but it still never turns rough.)
+
+That’s what made this bug so nasty. A broken-sounding whistle would have been reported the first morning. A beautiful wrong one went straight past everybody.
 
 ## Recap
 
-- **The true tone** is the sound that went into the phone. The phone measures it at the **sampling rate**, here 8,000 samples per second, and the list of samples is what it **stores**.
-- On the wheel, a tone turns 360° × tone ÷ 8,000 per sample. More than half a turn looks like a slower wheel turning backwards, and the samples can't tell backwards from forwards.
-- **The limit** is half the sampling rate, here 4,000 Hz. Tones safely below it are stored truthfully.
-- A true tone above the limit is stored as an **alias**, a lower, false tone with the same samples. Fold at the limit: 5,000 Hz is stored as 3,000 Hz, and 4,600 Hz as 3,400 Hz.
-- After sampling, an alias can't be undone. Filter out tones above the limit before sampling.
+::: recap
+- The **true tone** is the sound before sampling. The phone looks at it 8,000 times a second, the **sampling rate**, and **stores** the list of samples.
+- **The limit** is half the sampling rate, 4,000 Hz. Tones safely below it are stored truthfully.
+- A tone above the limit is stored as an **alias**, at its distance to the nearest multiple of 8,000: 5,000 becomes 3,000.
+- Between half a turn and a full turn per sample looks like a slower dot going backwards, so a fold can flip the start angle too.
+- The samples alone can’t undo an alias. Filter before you sample.
+:::
+
+## Before you go on, take a guess
+
+::: fold Can a true tone ever be stored higher than it really is?
+No. The stored pitch is the distance to the *nearest* multiple of 8,000, and 0 is a multiple too. So it’s never more than the distance to 0, which is the true pitch itself.
+:::
+
+::: fold A line samples 16,000 times per second. What does it store for an 11,000 Hz tone?
+5,000 Hz. The limit is now 8,000, and the tone is 3,000 above it, so it lands 3,000 below. The same fold, on a longer strip.
+:::
+
+::: fold A 1,000 Hz and a 7,000 Hz tone, equally loud, both start at the top. The phone stores silence. How?
+7,000 Hz is 1,000 short of 8,000, so it’s stored at 1,000 Hz with its start flipped: a 1,000 Hz tone started at the bottom. Every one of its samples is the exact opposite of the real 1,000 Hz tone’s, and they add up to zeros.
+:::
+
+## Can you spot the bug?
+
+A friend writes a helper that says where any tone will be stored. It’s right about the whistle. What did they miss?
+
+```python
+def stored(hz):
+    if hz > 4000:
+        return 8000 - hz
+    return hz
+
+print(stored(5000), stored(13000))
+```
+
+::: fold Show me
+It prints `3000 -5000`. The second answer should be 3,000. The helper folds once and never takes off whole turns first. Start with `m = hz % 8000`, and then return `min(m, 8000 - m)`.
+:::
+
+## Your turn
+
+1. A 6,600 Hz tone starts with its dot at the top. What’s stored: which pitch, and started where?
+2. Take the file you start with, from the top of this page, and run it. A whistle and a squeal land in the voice. Get them out, and keep the voice’s 3,400 Hz tone at 90% or more.
+3. The car at the cinema speeds up, and its wheel now turns 25 times a second. What does the screen show?
+
+::: fold Check your answers
+**The first one.** 1,400 Hz, because 8,000 − 6,600 = 1,400, and the start flips to the bottom.
+
+**The file.** Compare yours with the finished one. It runs the sound through the filter before the sampler, with a cutoff of 3,950 Hz.
+
+**The wheel.** Between two pictures it now makes 25 ÷ 24 of a turn: one whole turn, which is invisible, and 15° more. It creeps *forwards*, one turn a second.
+:::
 
 ## Next on the line
 
-The filter goes in, the clinic hears honest silence at 5,000 Hz, and the line is clean. Then the company connects your line to a new wideband line, one that runs at 16,000 samples per second and carries voices with tones up to just below 8,000 Hz. To join them, you have to change the sampling rate. And on the first test call, every voice that crosses over brings a ghost: a faint mirrored copy of itself, sitting above 4,000 Hz, where nobody was speaking. Where do the ghosts come from? That's the next bug.
+The filter goes in. The clinic plays 5,000 Hz, Mr. Duarte says whatever is true, and for once that’s the best news all week.
+
+Then the company connects your line to a new wideband line, one that runs at 16,000 samples per second and carries voices with tones up to nearly 8,000 Hz. To join the two, you have to change the sampling rate. And on the first test call, every voice that crosses over brings a ghost: a faint second voice above 4,000 Hz, where nobody was speaking.
+
+Nobody said that. So who did?

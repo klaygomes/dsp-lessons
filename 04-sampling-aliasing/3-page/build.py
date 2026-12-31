@@ -4,26 +4,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_kit"))
 import page
 
-HERE = Path(__file__).resolve().parent
-kit_figure = page.figure
-
-
-def figure(fig_dir, name, meta):
-    extra = HERE / f"after-{name}.html"
-    html = kit_figure(fig_dir, name, meta)
-    return html + "\n" + extra.read_text(encoding="utf-8") if extra.exists() else html
-
-
-page.figure = figure
+ONE = {"unlock": "act1", "button": "Show this part (opens after the lab’s questions)",
+       "opened": "You’ve called all three shots, so this part is open to read."}
+TWO = {"unlock": "act2", "button": "Show the working (opens after the lab)",
+       "opened": "You’ve fixed the line, so this part is open to read."}
 
 ok = page.build(
-    HERE.parent,
-    append={"what-the-phone-stores": "ask-list"},
-    working=[{"section": "the-limit-and-the-alias", "from": "Here's what the lab shows", "through": 'id="figure-turn-round"', "unlock": "act1",
-              "note": "The next paragraph and figure sum up what the lab shows. They open once you have answered the lab's three questions."},
-             {"section": "why-you-can-t-fix-it-afterwards", "from": "So the fix has to happen before sampling", "through": "With the filter in place", "unlock": "act2",
-              "note": "The rest of this section works out the fix you will find yourself in the lab at the end of the lesson. It opens once you have fixed the line."},
-             {"section": "your-turn", "from": "If you tried the filter after the sampler", "through": "the same filter wins easily", "unlock": "act2",
-              "note": "The next paragraph says how the fix works. It opens once you have fixed the line in the lab above."}],
+    Path(__file__).resolve().parents[1],
+    working=[
+        {"section": "up-then-down-again", "from": "Here’s what the lab shows", "through": "puts it down somewhere else",
+         "note": "This part sums up what the lab shows. Call your three shots in the lab above first.", **ONE},
+        {"section": "why-you-can-t-fix-it-afterwards", "from": "Here’s what was in the list at the clinic", "through": "and now it says so",
+         "note": "This part works out what you’ll find in the lab. Fix the line there first.", **TWO},
+    ],
 )
 sys.exit(0 if ok else 1)

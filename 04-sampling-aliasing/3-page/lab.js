@@ -47,9 +47,9 @@
   const voiceAt = c => { if (!voiceCache.has(c)) voiceCache.set(c, shape(VOICE, f => gainAt(c, f))); return voiceCache.get(c); };
 
   const CASES = [
-    { text: 'The call carries a caller’s voice up to 3,400 Hz, the clinic’s 5,000 Hz whistle and the fan’s 4,600 Hz squeal. Place the filter, then slide its cutoff. Real filters slope, and this one does too: it keeps every tone up to 600 Hz below the cutoff, lets half through at the cutoff itself, and removes everything from 600 Hz above it. You are done when every alias is out of the voice band and the voice keeps at least 90% of every tone up to 3,400 Hz.',
+    { text: 'On the line: a voice up to 3,400 Hz, the clinic’s 5,000 Hz whistle, and the fan’s 4,600 Hz squeal. Place the filter, then slide its cutoff. You’re done when every alias is out of the voice band and the voice keeps at least 90% of every tone up to 3,400 Hz.',
       extra: [{ name: 'whistle', f: 5000, size: 0.25 }, { name: 'squeal', f: 4600, size: 0.12 }] },
-    { text: 'A new call: the voice, a 6,500 Hz beep from a pager on the caller’s desk, and a 4,700 Hz squeal from a worn fan. Same filter, same test: every alias out of the voice band, and every voice tone up to 3,400 Hz kept at 90% or more.',
+    { text: 'A new call: the voice, a 6,500 Hz beep from a pager on the caller’s desk, and a 4,700 Hz squeal from another tired fan. Same filter, same test: every alias out of the voice band, and every voice tone up to 3,400 Hz kept at 90% or more.',
       extra: [{ name: 'pager beep', f: 6500, size: 0.2 }, { name: 'fan squeal', f: 4700, size: 0.12 }] },
     { text: 'Another line: the voice, a 7,000 Hz whine from an old television in the room, and a 5,400 Hz chirp from a smoke alarm. Same filter, same test: every alias out of the voice band, and every voice tone up to 3,400 Hz kept at 90% or more.',
       extra: [{ name: 'television whine', f: 7000, size: 0.2 }, { name: 'alarm chirp', f: 5400, size: 0.15 }] },
@@ -232,18 +232,18 @@
 
     function exploreWhy() {
       const f = st.tone, turn = turnOf(f), sf = stored(f);
-      if (f === 0) return '0 Hz: the dot never moves, so every sample reads 1. The phone stores a constant, 0 Hz.';
-      if (f < LIMIT) return `${hz(f)} Hz turns ${degText(turn)} per sample, less than half a turn. The short way round is the real way round, so the phone stores ${hz(f)} Hz, the true tone itself.`;
-      if (f === LIMIT) return `4,000 Hz turns exactly 180° per sample: a flip, 1, ${MINUS}1, 1, ${MINUS}1. Half a turn forwards and half a turn backwards land on the same spot. This is where the stored tone stops climbing. It is also a knife edge: started at another moment, the same tone would store a smaller flip, or nothing at all (worked example 2).`;
-      if (f < FS) return `${hz(f)} Hz turns ${degText(turn)} per sample, more than half a turn. Seen once per sample, that looks like ${degText(360 - turn)} backwards, which is just what ${hz(sf)} Hz turns. The phone stores ${hz(sf)} Hz, a tone that never went in.`;
-      return '8,000 Hz turns 360°, a full turn: the dot lands back on the right every time, so every sample reads 1. The phone stores a constant, 0 Hz. A piercing true tone becomes no tone at all.';
+      if (f === 0) return '0 Hz: the dot never leaves the right, so every sample reads 1. The phone stores a constant, 0 Hz. Restful.';
+      if (f < LIMIT) return `${hz(f)} Hz turns ${degText(turn)} per sample, less than half a turn. The short way round is the real way round, so what’s stored is ${hz(f)} Hz, the true tone itself.`;
+      if (f === LIMIT) return `4,000 Hz turns exactly 180° per sample. Started at the right, it flips: 1, ${MINUS}1, 1, ${MINUS}1. This is the crease. Start it at another moment and you’d store a smaller flip, or nothing at all.`;
+      if (f < FS) return `${hz(f)} Hz turns ${degText(turn)} per sample, more than half a turn. Seen once per sample, that looks like ${degText(360 - turn)} backwards, which is just what ${hz(sf)} Hz turns. So the phone stores ${hz(sf)} Hz, a tone that never went in.`;
+      return '8,000 Hz turns 360°, a full turn: the dot is back at the right every time anybody looks, so every sample reads 1. A piercing true tone, stored as a constant.';
     }
     function pinCompare() {
       const p = st.pinned, sf = stored(st.tone);
-      if (p.f === st.tone) return `Pinned ${hz(p.f)} Hz, stored as ${hz(p.stored)} Hz. Move the slider to compare.`;
+      if (p.f === st.tone) return `Pinned ${hz(p.f)} Hz, stored as ${hz(p.stored)} Hz. Now move the slider and compare.`;
       const head = `Pinned ${hz(p.f)} Hz, stored as ${hz(p.stored)} Hz. Now ${hz(st.tone)} Hz, stored as ${hz(sf)} Hz.`;
-      if (p.stored === sf) return `${head} Same stored tone, so the very same samples: every dot sits inside a teal ring, and nothing in the list can tell the two true tones apart.`;
-      return `${head} Different stored tones, so different samples: the dots leave the teal rings.`;
+      if (p.stored === sf) return `${head} Same stored tone, so the very same samples: every dot sits inside a blue ring, and nothing in the list can tell the two true tones apart.`;
+      return `${head} Different stored tones, so different samples: the dots leave the blue rings.`;
     }
 
     function fixMessage(v) {
@@ -251,26 +251,31 @@
       const aliasList = joinList(ex.map(e => `${hz(e.alias)} Hz`));
       const keptOnes = ex.filter(e => e.kept > 0.01);
       st.solved = false;
-      if (st.place === 'none') return `No filter. The phone stores ${joinList(ex.map(e => `the ${e.name} at ${hz(e.alias)} Hz`))}, both at 100%, among the voice’s own tones. Put a filter in the chain.`;
+      if (st.place === 'none') return `No filter. The phone stores ${joinList(ex.map(e => `the ${e.name} at ${hz(e.alias)} Hz`))}, both at full strength, right among the voice’s own tones. Put a filter in the chain.`;
       if (st.place === 'after') {
         const keptTxt = joinList(keptOnes.map(e => `the ${e.name}’s alias at ${hz(e.alias)} Hz (${pctText(e.kept)})`));
-        if (v.voiceKept >= 0.9) return `The voice keeps ${voicePct} of its top tone, but ${keptTxt} ${keptOnes.length > 1 ? 'are' : 'is'} still stored. After the sampler the aliases sit at ${aliasList}, among the voice’s own tones, where the filter has to keep everything.`;
+        if (v.voiceKept >= 0.9) return `The voice keeps ${voicePct} of its top tone, but ${keptTxt} ${keptOnes.length > 1 ? 'are' : 'is'} still stored. After the sampler the aliases sit at ${aliasList}, among the voice’s own tones, where your filter has promised to keep everything.`;
         if (!keptOnes.length) return `After the sampler, this cutoff removes both aliases, but the voice’s 3,400 Hz tone keeps only ${voicePct}. By now the aliases sit at ${aliasList}, inside the voice, so a cutoff low enough to reach them cuts the voice too.`;
-        return `After the sampler, this cutoff still keeps ${keptTxt}, and the voice’s 3,400 Hz tone keeps only ${voicePct}. The aliases are inside the voice: anywhere you cut, you lose voice, alias, or both.`;
+        return `After the sampler, this cutoff still keeps ${keptTxt}, and the voice’s 3,400 Hz tone keeps only ${voicePct}. The aliases are living inside the voice. Wherever you cut, you lose voice, keep alias, or both.`;
       }
-      if (v.voiceKept < 0.9) return `Before the sampler, nothing from this call folds into the voice, but your filter is already falling inside the voice: its 3,400 Hz tone keeps only ${voicePct}. Slide the cutoff up.`;
+      if (v.voiceKept < 0.9) return `Before the sampler, nothing from this call folds into the voice, but your filter starts falling too early and takes the voice with it: the 3,400 Hz tone keeps only ${voicePct}. Slide the cutoff up.`;
       if (keptOnes.length) return `${keptOnes.map(e => `The ${e.name} at ${hz(e.f)} Hz still gets through at ${pctText(e.kept)} and is stored at ${hz(e.alias)} Hz, inside the voice.`).join(' ')} Slide the cutoff down.`;
       if (v.leaksIntoVoice) return `Nothing in this call gets through, but the slope of your filter still lets true tones through up to ${hz(v.passesTo)} Hz, and anything between 4,600 and ${hz(v.passesTo)} Hz would fold into the voice band, below 3,400 Hz. Slide the cutoff down a little.`;
       st.solved = true;
       const tail = `the voice keeps ${voicePct} of its top tone, and whatever the slope lets through above 4,000 Hz folds above 3,400 Hz, out of the voice band.`;
-      if (st.caseIx === 0) return `Fixed. The whistle and the squeal are removed before the sampler, while they are still 5,000 and 4,600 Hz, so neither alias is stored; ${tail} The clinic gets honest silence at 5,000 Hz instead of a lie.`;
+      if (st.caseIx === 0) return `Fixed. The whistle and the squeal are removed before the sampler, while they are still 5,000 and 4,600 Hz, so neither alias is stored; ${tail} The clinic hears nothing at 5,000 Hz, which is the truth.`;
       return `Fixed. ${names[0].toUpperCase()}${names.slice(1)} are removed before they can fold; ${tail}`;
     }
+
+    const code = K.code($('code'), explore
+      ? 'stored = [cos(2*pi*{f}*n/8000)\n          for n in range(9)]'
+      : '{first}\n{second}');
 
     function render() {
       if (explore) {
         const f = st.tone, sf = stored(f);
         $('tone').value = f; $('tone-out').textContent = `${hz(f)} Hz`;
+        code({ f });
         $('tone').disabled = !st.unlocked; $('pin').disabled = !st.unlocked;
         $('result').textContent = `True tone ${hz(f)} Hz · ${degText(turnOf(f))} per sample · stored as `;
         const sp = document.createElement('span'); sp.className = sf !== f ? 'changed' : ''; sp.textContent = `${hz(sf)} Hz`;
@@ -284,6 +289,10 @@
       } else {
         const v = fixView();
         $('task-text').textContent = CASES[st.caseIx].text;
+        const call = `filter(${st.place === 'before' ? 'sound' : 'stored'}, cutoff=${st.cut})`;
+        code(st.place === 'before' ? { first: `sound = ${call}`, second: 'stored = sample(sound)' }
+          : st.place === 'after' ? { first: 'stored = sample(sound)', second: `stored = ${call}` }
+          : { first: 'stored = sample(sound)', second: '# no filter' });
         host.querySelectorAll('[data-place]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.place === st.place)); b.disabled = !st.unlocked; });
         $('cut').value = st.cut; $('cut-out').textContent = `${hz(st.cut)} Hz`;
         $('cut').disabled = !st.unlocked || st.place === 'none';
@@ -386,25 +395,56 @@
     host.querySelector('.k-ask button').focus();
   });
 
-  K.ask(document.getElementById('ask-list'), {
-    question: 'Your guess: could two different true tones ever hand the phone the same list?',
-    options: [['never', 'No, a list pins down one tone'], ['loud', 'Only if one is much louder'], ['yes', 'Yes, they can']], right: 'yes',
-    hints: { never: 'The phone sees nothing between samples. Could two waves disagree only in the gaps?', loud: 'A louder tone gives bigger samples, so its list differs. Think about pitch instead: could two pitches meet at every sample?' },
-    explain: 'Two tones that agree at every sample and differ only in the gaps give the same list, and the phone never sees the gaps. The next table shows a pair.',
-  });
-  K.ask(document.getElementById('ask-fold'), {
-    question: 'Where would a 6,000 Hz true tone be stored?',
-    options: [['6000', '6,000 Hz'], ['4000', '4,000 Hz'], ['2000', '2,000 Hz']], right: '2000',
-    hints: { 6000: 'Nothing above 4,000 Hz is stored as itself. Which slower dot lands on the same spots?', 4000: 'The limit is where the fold turns, not where the tones above it pile up. How far past the limit is 6,000 Hz?' },
-    explain: '6,000 Hz turns 270° per sample, which lands where 90° turned the other way lands: the turn of 2,000 Hz. It sits as far above 4,000 as 2,000 sits below.',
-  });
-
-  const hints = [...document.querySelectorAll('.table, .display-math')].map(box => {
-    const p = document.createElement('p'); p.className = 'scroll-hint'; p.textContent = 'Swipe or scroll sideways to see all of it.'; p.hidden = true;
-    box.after(p);
-    return () => { p.hidden = box.scrollWidth <= box.clientWidth + 1; };
-  });
-  const syncHints = () => hints.forEach(f => f());
-  addEventListener('resize', syncHints);
-  syncHints();
+  (() => {
+    const host = document.getElementById('knife'), $ = k => host.querySelector(`[data-k="${k}"]`);
+    const st = { deg: 0, found: new Set() };
+    const value = n => cosd(180 * n + st.deg);
+    const code = K.code($('code'), 'samples = [cos(pi*n + radians({deg}))\n           for n in range(4)]');
+    const stage = K.stage($('stage'), s => {
+      const { pen, c, w, h } = s, wide = w >= 560;
+      const R = 56, cx = wide ? 126 : w / 2, cy = wide ? h / 2 : 92;
+      const A = wide ? { x: 250, y: 30, w: w - 264, h: h - 70 } : { x: 28, y: 204, w: w - 40, h: h - 240 };
+      pen.line(arcPts(cx, cy, R, R, 0, 360), c.ink, 1.5);
+      pen.line([[cx - R - 10, cy], [cx + R + 10, cy]], c.soft, 1, [3, 4]);
+      [['n = 0, 2', st.deg], ['n = 1, 3', st.deg + 180]].forEach(([label, a]) => {
+        const x = cx + R * cosd(a), y = cy - R * sind(a);
+        pen.line([[cx, cy], [x, y]], c.soft, 1, [3, 3]);
+        pen.line([[x, y], [x, cy]], c.input, 1.5);
+        pen.dot(x, y, 5, c.ink);
+        pen.text(label, cx + (R + 12) * cosd(a), cy - (R + 16) * sind(a) + 4, { color: c.soft, size: 11, align: cosd(a) > 0.3 ? 'left' : cosd(a) < -0.3 ? 'right' : 'center' });
+      });
+      const X = n => A.x + (n + 0.3) / 3.6 * A.w, Y = v => A.y + A.h / 2 - v / 1.2 * A.h / 2;
+      pen.line([[A.x, Y(0)], [A.x + A.w, Y(0)]], c.soft, 1);
+      pen.text('1', A.x - 6, Y(1) + 4, { align: 'right', color: c.soft });
+      pen.text(`${MINUS}1`, A.x - 6, Y(-1) + 4, { align: 'right', color: c.soft });
+      const pts = [];
+      for (let t = -0.3; t <= 3.3; t += 0.03) pts.push([X(t), Y(cosd(180 * t + st.deg))]);
+      pen.line(pts, c.soft, 1.3, [5, 4]);
+      for (let n = 0; n <= 3; n++) {
+        pen.line([[X(n), Y(0)], [X(n), Y(value(n))]], c.ink, 1.8);
+        pen.dot(X(n), Y(value(n)), 5, c.accent);
+        pen.text(n === 0 ? 'n = 0' : String(n), X(n), A.y + A.h + 18, { color: c.soft, size: 11 });
+      }
+    }, { height: w => (w < 560 ? 380 : 230) });
+    function render() {
+      const size = Math.abs(cosd(st.deg)), list = [0, 1, 2, 3].map(n => num(value(n))).join(', ');
+      const off = st.deg === 90 || st.deg === 270;
+      if (off) st.found.add(st.deg);
+      $('start').value = st.deg; $('start-out').textContent = `${st.deg}°`;
+      code({ deg: st.deg });
+      K.meter($('meter'), size, { max: 1, text: num(size) });
+      const other = num(Math.max(...Array.from({ length: 8 }, (_, n) => Math.abs(cosd(135 * n + st.deg)))));
+      let why;
+      if (off) why = `Nothing. A 4,000 Hz tone as loud as ever, and the list is all zeros: every look caught the dot halfway across.${st.found.size === 2 ? ' That’s both of the blind spots.' : ' There’s one more start that does this.'}`;
+      else if (size > 0.995) why = 'A full-size flip. This time every look caught the dot at an end of its swing.';
+      else why = `A flip of size ${num(size)}. The tone hasn’t changed, only the moment the phone first looked. Can you get it down to nothing?`;
+      $('result').textContent = `Stored: ${list}`;
+      $('why').textContent = why;
+      $('other').textContent = `For comparison, a 3,000 Hz tone started at the same angle still reaches ${other} within 8 samples.`;
+      $('stage').setAttribute('aria-label', `A 4,000 Hz tone whose dot starts at ${st.deg} degrees. Its samples are ${list}.`);
+      stage.redraw();
+    }
+    $('start').addEventListener('input', () => { st.deg = Number($('start').value); render(); });
+    render();
+  })();
 })();

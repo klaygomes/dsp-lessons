@@ -10,3 +10,7 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 3 | `4-video/vo.txt` | every tone gets out at full strength | the seven bands read 95% to 105% |
 | 3 | whole film | explains the arrows before the frequency response | the page explains them after the fix |
 | 3 | whole film | coral and teal marks | amber and blue, like every page now |
+| 4 | `4-video/vo.txt`, line 2 | the boost can't turn one tone into another | not once it settles |
+| 4 | `4-video/vo.txt`, line 8 | no program can move it back | not from the samples alone |
+| 4 | `4-video/vo.txt`, line 8 | the wrong tone is a perfectly clean one | except at exactly 4,000 Hz and its repeats, where its size depends on the timing |
+| 4 | whole film | coral and teal marks | amber and blue |

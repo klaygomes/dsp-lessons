@@ -36,19 +36,17 @@ export default k => {
     return [
       text(L.W / 2, 24, ph ? 'a 1,000 Hz true tone; shaded: the phone looks away' : 'a 1,000 Hz true tone; shaded: between samples, the phone looks away', { cls: 'k-note', style: ph ? 'font-size:14px' : undefined }),
       step(2, 'a sample every 125 microseconds; in between, the phone looks away',
-        g({ anim: { k: 'in', d: 2, len: 0.8 } },
+        g({},
           range(0, 7).map(n => rect(P.X(n) + 5, P.y0, P.X(n + 1) - P.X(n) - 10, P.h, { style: 'fill:var(--rule);opacity:0.5' })),
           line(P.X(0), P.y0 - 12, P.X(1), P.y0 - 12, { cls: 'k-axis' }), line(P.X(0), P.y0 - 17, P.X(0), P.y0 - 7, { cls: 'k-axis' }), line(P.X(1), P.y0 - 17, P.X(1), P.y0 - 7, { cls: 'k-axis' }),
           text(P.X(1) + 8, P.y0 - 8, '125 µs', { anchor: 'start', cls: 'k-tick' }))),
       axes(P, { yTicks: pm, xTicks: ns.map(n => [n, n ? String(n) : 'n = 0']) }),
-      step(1, 'the true tone, a smooth 1,000 Hz wave', g({}, curve(P, v, { cls: 'k-curve-soft', n: 320, anim: { k: 'in', d: 0, len: 1.6 } }))),
-      step(3, 'a playhead sweeps along and drops one dot per sample',
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 3, len: 4.4 } },
-          g({ anim: { k: 'move', dx: P.X(0) - P.X(8), d: 3, len: 4 }, style: 'animation-timing-function:linear' }, line(P.X(8), P.y0 - 4, P.X(8), P.y1 + 4, { cls: 'k-line', style: 'stroke-width:1' }))),
-        ns.map(n => g({ anim: { k: 'in', d: 3 + n / 2, len: 0.4 } }, stems(P, [[n, v(n)]], { dot: 5 })))),
+      step(1, 'the true tone, a smooth 1,000 Hz wave', g({}, curve(P, v, { cls: 'k-curve-soft', n: 320 }))),
+      step(3, 'one dot per sample',
+        ns.map(n => stems(P, [[n, v(n)]], { dot: 5 }))),
       step(4, `the list the phone stores: 1, 0.71, 0, ${M}0.71, ${M}1, ${M}0.71, 0, 0.71, 1`,
         ph ? text(P.x0, listY - 20, 'what the phone stores:', { anchor: 'start', cls: 'k-label' }) : text(P.x0 - 10, listY, 'stores', { anchor: 'end', cls: 'k-label' }),
-        ns.map(n => g({ anim: { k: 'in', d: 3.2 + n / 2, len: 0.4 } }, text(P.X(n), listY, num(v(n)), { cls: ph ? 'k-tick' : 'k-num' })))),
+        ns.map(n => text(P.X(n), listY, num(v(n)), { cls: ph ? 'k-tick' : 'k-num' }))),
     ];
   };
 
@@ -60,62 +58,50 @@ export default k => {
     const key = (x, y, cls, style, label) => g({}, line(x, y - 1, x + 24, y - 1, { cls: `${cls} k-legend-line`, style }), text(x + 32, y + 3, label, { anchor: 'start', cls: 'k-label' }));
     return [
       axes(P, { yTicks: pm, xTicks: ns.map(n => [n, n || ph ? String(n) : 'n = 0']) }),
-      step(1, 'the 3,000 Hz wave', g({ anim: { k: 'in', d: 0.5, len: 2 } }, curve(P, w3, { cls: 'k-curve-accent', n: 480, style: 'stroke-dasharray:none' }))),
-      step(2, 'the 5,000 Hz wave', g({}, curve(P, w5, { cls: 'k-curve-soft', n: 640, anim: { k: 'in', d: 3.2, len: 2 } }))),
-      step(3, 'both waves pass through the same nine samples',
+      step(1, 'the 5,000 Hz whistle and its nine samples',
+        curve(P, w5, { cls: 'k-curve-soft', n: 640 }),
         ns.map(n => circle(P.X(n), P.Y(w5(n)), 5.5, { cls: 'k-stem-dot' })),
-        g({ 'aria-hidden': 'true' }, ns.map(n => g({ cls: 'k-ghost', anim: { k: 'flash', d: 3.2 + 3.2 * n / 8, len: 0.7 } }, circle(P.X(n), P.Y(w5(n)), 11, { cls: 'k-ring-missing' }))))),
-      ph ? '' : text(P.x0 - 10, listY, 'both', { anchor: 'end', cls: 'k-label' }),
-      ns.map(n => text(P.X(n), listY, num(w5(n)), { cls: ph ? 'k-tick' : 'k-num' })),
-      key(ph ? 24 : 70, ly, 'k-curve-soft', undefined, 'dashed grey: the whistle, 5,000 Hz'),
-      key(ph ? 24 : 360, ph ? ly + 22 : ly, 'k-curve-accent', 'stroke-dasharray:none', 'solid coral: 3,000 Hz, what patients heard'),
+        key(ph ? 24 : 70, ly, 'k-curve-soft', undefined, 'dashed grey: the whistle, 5,000 Hz')),
+      step(2, 'a 3,000 Hz wave through the same nine dots',
+        curve(P, w3, { cls: 'k-curve-accent', n: 480, style: 'stroke-dasharray:none' }),
+        ns.map(n => circle(P.X(n), P.Y(w3(n)), 11, { cls: 'k-ring-missing' })),
+        ph ? '' : text(P.x0 - 10, listY, 'both', { anchor: 'end', cls: 'k-label' }),
+        ns.map(n => text(P.X(n), listY, num(w5(n)), { cls: ph ? 'k-tick' : 'k-num' })),
+        key(ph ? 24 : 360, ph ? ly + 22 : ly, 'k-curve-accent', 'stroke-dasharray:none', 'solid amber: 3,000 Hz')),
     ];
   };
 
-  const wheelFig = L => {
-    const ph = L.phone, R = ph ? 76 : 84;
-    const spots = ph ? [[180, 140], [180, 494]] : [[190, 140], [530, 140]];
-    const specs = [
-      { name: 'the whistle, 5,000 Hz', sub: 'turns 225° counter-clockwise per sample', a: 225, label: '225°' },
-      { name: '3,000 Hz', sub: 'turns 135° counter-clockwise per sample', a: 135, label: '135°' },
-    ];
-    const one = (i) => {
-      const [cx, cy] = spots[i], s = specs[i], [dx, dy] = at(cx, cy, R, s.a), sy = cy + R + 30;
-      const [lx, ly] = at(cx, cy, 44, s.a / 2);
-      const [rx, ry] = at(cx, cy, R, 135);
-      return {
-        frame: g({},
-          text(cx, cy - R - 34, s.name, { cls: 'k-name' }), text(cx, cy - R - 16, s.sub, { cls: 'k-tick' }),
-          line(cx - R - 22, cy, cx + R + 22, cy, { cls: 'k-guide' }),
-          circle(cx, cy, R, { cls: 'k-wheel', fill: 'none' }),
-          circle(cx + R, cy, 3.5, { cls: 'k-stop' }), text(cx + R + 8, cy - 8, 'start', { anchor: 'start', cls: 'k-tick' }),
-          line(cx - R, sy, cx + R, sy, { cls: 'k-axis' }),
-          [[-1, `${M}1`], [0, '0'], [1, '+1']].map(([v, t]) => g({}, line(cx + v * R, sy - 4, cx + v * R, sy + 4, { cls: 'k-axis' }), text(cx + v * R, sy + 18, t, { cls: 'k-tick' })))),
-        turn: g({},
-          arc(cx, cy, 26, 0, s.a, { draw: { k: 'draw', d: 0.5, len: 2.5 } }),
-          g({ anim: { k: 'in', d: 3, len: 0.4 } }, text(lx, ly + 4, s.label, { cls: 'k-num' })),
-          g({ anim: { k: 'turn', r0: `${s.a}deg`, steps: 60, d: 0.5, len: 2.5 }, style: `transform-origin:${cx}px ${cy}px` },
-            line(cx, cy, dx, dy, { cls: 'k-spoke-line spoke' }), circle(dx, dy, 6.5, { cls: i ? 'k-stem-dot k-hollow' : 'k-stem-dot' }))),
-        read: g({ anim: { k: 'in', d: 3.2, len: 0.8 } },
-          i ? '' : g({}, circle(rx, ry, 7, { cls: 'k-stem-dot k-hollow' }), line(dx, ry + 9, dx, dy - 9, { cls: 'k-guide' })),
-          line(dx, dy + 8, dx, sy - 6, { cls: 'k-guide' }),
-          circle(dx, sy, 5, { cls: 'k-stem-dot' }),
-          text(dx, sy + 40, `reads ${M}0.71`, { cls: 'k-num' })),
-        cx, cy, sy,
-      };
+  const mirror = L => {
+    const ph = L.phone, cx = ph ? 180 : 200, cy = ph ? 156 : 176, R = ph ? 100 : 118;
+    const tab = ph ? { n: 50, a: 156, b: 280, y: 368, dy: 27 } : { n: 440, a: 540, b: 650, y: 112, dy: 32 };
+    const a5 = n => (225 * n) % 360, a3 = n => (135 * n) % 360;
+    const lab = (n, a) => {
+      const [x, y] = at(cx, cy, R + 17, a), c = cosd(a);
+      return text(x, y + 4, `n = ${n}`, { anchor: c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle', cls: 'k-tick' });
     };
-    const A = one(0), B = one(1);
-    const back = g({ anim: { k: 'in', d: 4.2, len: 0.8 } },
-      arc(A.cx, A.cy, 40, 0, -135, { cls: 'k-curve-accent', headCls: 'k-head-accent' }),
-      (ph ? ['coral dotted arc: 135° clockwise,', `as 360° ${M} 225° = 135°`, 'hollow circle: where 3,000 Hz lands']
-        : [`coral dotted arc: 135° clockwise, as 360° ${M} 225° = 135°`, 'hollow circle: where 3,000 Hz lands, straight above']).map((t, i) =>
-        text(ph ? L.W / 2 : 20, A.sy + 62 + i * 18, t, { anchor: ph ? 'middle' : 'start', cls: 'k-label' })));
+    const row = n => g({},
+      text(tab.n, tab.y + n * tab.dy, String(n), { cls: 'k-tick' }),
+      text(tab.a, tab.y + n * tab.dy, num(cosd(225 * n)), { cls: 'k-num' }),
+      text(tab.b, tab.y + n * tab.dy, num(cosd(135 * n)), { cls: 'k-num' }));
+    const five = a => circle(...at(cx, cy, R, a), 5, { cls: 'k-stem-dot' });
+    const three = a => circle(...at(cx, cy, R, a), 9, { cls: 'k-stem-dot k-hollow', style: 'fill:none' });
+    const pair = n => g({},
+      a3(n) === a5(n) ? '' : line(at(cx, cy, R, a3(n))[0], at(cx, cy, R, a3(n))[1], at(cx, cy, R, a5(n))[0], at(cx, cy, R, a5(n))[1], { cls: 'k-guide' }),
+      three(a3(n)), five(a5(n)), lab(n, a5(n)), a3(n) === a5(n) ? '' : lab(n, a3(n)), row(n));
+    const ky = cy + R + 40, kx = ph ? 40 : 82;
     return [
-      step(1, 'two wheels, each dot starting at the right; the horizontal line through the centre is dashed', A.frame, B.frame),
-      step(2, 'the whistle’s dot turns 225 degrees, past half a turn, to the lower left', A.turn),
-      step(2, 'the 3,000 Hz dot turns 135 degrees to the upper left, the mirror spot', B.turn),
-      step(3, `both drop to the same left-right reading, ${M}0.71`, A.read, B.read),
-      step(4, 'the whistle’s spot is also 135 degrees clockwise from the start', back),
+      step(1, 'both dots start at the right and read 1',
+        line(cx - R - 14, cy, cx + R + 14, cy, { cls: 'k-guide' }),
+        circle(cx, cy, R, { cls: 'k-wheel', fill: 'none' }),
+        text(tab.n, tab.y - 34, 'n', { cls: 'k-name' }), text(tab.a, tab.y - 34, '5,000 Hz', { cls: 'k-name' }), text(tab.b, tab.y - 34, '3,000 Hz', { cls: 'k-name' }),
+        line(tab.n - 20, tab.y - 20, tab.b + 40, tab.y - 20, { cls: 'k-grid' }),
+        three(0), five(0), text(cx + R + 12, cy - 9, 'n = 0', { anchor: 'start', cls: 'k-tick' }), row(0),
+        g({}, circle(kx, ky - 4, 5, { cls: 'k-stem-dot' }), text(kx + 16, ky, 'filled: 5,000 Hz, the whistle', { anchor: 'start', cls: 'k-tick' }),
+          circle(kx, ky + 16, 8, { cls: 'k-stem-dot k-hollow', style: 'fill:none' }), text(kx + 16, ky + 20, 'ring: 3,000 Hz', { anchor: 'start', cls: 'k-tick' }))),
+      step(2, 'sample 1', pair(1)),
+      step(3, 'sample 2', pair(2)),
+      step(4, 'sample 3', pair(3)),
+      step(5, 'sample 4', pair(4)),
     ];
   };
 
@@ -139,56 +125,13 @@ export default k => {
           : g({}, text(cx, y + fh - 22, 'true turn: 345°', { cls: 'k-tick', style: 'font-size:10px' }), text(cx, y + fh - 9, 'counter-clockwise', { cls: 'k-tick', style: 'font-size:10px' }))) };
     };
     const frames = range(0, count - 1).map(frame);
-    const end = 2.6 + 1.3 * (count - 2) + 0.6;
     return [
       ph ? g({}, text(L.W / 2, 22, '23 turns a second, 24 pictures a second:', { cls: 'k-label' }), text(L.W / 2, 42, '345° counter-clockwise between pictures', { cls: 'k-label' }))
         : text(L.W / 2, 30, '23 turns a second, filmed 24 times a second: 345° counter-clockwise between pictures', { cls: 'k-label' }),
-      step(1, 'a strip of film pictures of a one-spoke wheel', g({}, rect(...strip, { cls: 'k-fill', rx: 4 }), holes(strip))),
-      step(2, 'between two pictures the wheel really turns 345 degrees counter-clockwise',
-        g({ 'aria-hidden': 'true' }, frames.slice(1).map((f, j) => g({ cls: 'k-ghost', anim: { k: 'flash', d: 1.6 + 1.3 * j, len: 1.1 } },
-          circle(f.cx, f.cy, r, { cls: 'k-wheel', fill: 'none', style: 'opacity:0.5' }),
-          g({ anim: { k: 'turn', r0: '345deg', steps: 40, d: 1.6 + 1.3 * j, len: 1 }, style: `transform-origin:${f.cx}px ${f.cy}px` },
-            line(f.cx, f.cy, ...at(f.cx, f.cy, r, angle(j + 1)), { cls: 'k-line', style: 'stroke-width:2.5;opacity:0.5' })))))),
-      step(3, 'on screen, each picture shows the spoke 15 degrees further clockwise, backwards',
-        frames.map((f, i) => g({ anim: { k: 'in', d: i ? 2.6 + 1.3 * (i - 1) : 1, len: 0.4 } }, f.el)),
-        g({ anim: { k: 'in', d: end, len: 0.6 } }, text(L.W / 2, L.H - 14, ph ? 'on screen: 15° backwards per picture' : 'on screen: the spoke creeps 15° backwards, clockwise, per picture, one turn backwards a second', { cls: 'k-note-accent' }))),
-    ];
-  };
-
-  const mirror = L => {
-    const ph = L.phone, cx = ph ? 180 : 190, cy = ph ? 150 : 170, R = ph ? 96 : 110;
-    const a3 = n => (135 * n) % 360, a5 = n => (225 * n) % 360, ns = range(0, 7);
-    const tab = ph ? { n: 50, a: 160, b: 280, y: 400, dy: 28 } : { n: 420, a: 530, b: 650, y: 98, dy: 30 };
-    const val = n => num(cosd(135 * n));
-    const pair = n => {
-      const [x, y3] = at(cx, cy, R, a3(n)), [, y5] = at(cx, cy, R, a5(n));
-      return g({}, line(x, y3 + 9, x, y5 - 9, { cls: 'k-line', style: 'stroke-width:1.2' }),
-        circle(x, y3, 7, { cls: 'k-stem-dot k-hollow' }), circle(x, y5, 6, { cls: 'k-stem-dot' }),
-        text(x + (x < cx ? -14 : 14), y3 - 4, `n = ${n}`, { anchor: x < cx ? 'end' : 'start', cls: 'k-num' }),
-        text(x + (x < cx ? -14 : 14), y5 + 12, `n = ${n}`, { anchor: x < cx ? 'end' : 'start', cls: 'k-num' }));
-    };
-    const ly = cy + R + 34;
-    return [
-      step(1, 'a wheel with its eight stops and the dashed horizontal line through the centre',
-        line(cx - R, cy, cx + R, cy, { cls: 'k-guide' }),
-        circle(cx, cy, R, { cls: 'k-wheel', fill: 'none' }),
-        range(0, 7).map(j => circle(...at(cx, cy, R, j * 45), 3, { cls: 'k-stop' })),
-        g({}, circle(ph ? 28 : cx - R, ly - 4, 7, { cls: 'k-stem-dot k-hollow' }), text((ph ? 28 : cx - R) + 14, ly, '3,000 Hz: n × 135° counter-clockwise', { anchor: 'start', cls: 'k-tick' }),
-          circle(ph ? 28 : cx - R, ly + 16, 6, { cls: 'k-stem-dot' }), text((ph ? 28 : cx - R) + 14, ly + 20, '5,000 Hz: n × 135° clockwise', { anchor: 'start', cls: 'k-tick' }),
-          line((ph ? 28 : cx - R) - 1, ly + 30, (ph ? 28 : cx - R) - 1, ly + 44, { cls: 'k-line', style: 'stroke-width:1.2' }), text((ph ? 28 : cx - R) + 14, ly + 40, 'tie: a mirror pair; two of the eight are drawn', { anchor: 'start', cls: 'k-tick' })),
-        text(tab.n, tab.y - 38, 'n', { cls: 'k-name' }), text(tab.a, tab.y - 38, '3,000 Hz', { cls: 'k-name' }), text(tab.b, tab.y - 38, '5,000 Hz', { cls: 'k-name' }),
-        text((tab.a + tab.b) / 2, tab.y - 18, 'the readings, all eight samples', { cls: 'k-tick' }),
-        line(tab.n - 20, tab.y - 10, tab.b + 40, tab.y - 10, { cls: 'k-grid' })),
-      step(2, 'both dots step together: 3,000 Hz 135 degrees counter-clockwise each sample, 5,000 Hz 225 degrees, which lands 135 degrees clockwise; two samples, n = 1 and n = 3, are tied as mirror pairs',
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 0.6, len: 7 } },
-          g({ anim: { k: 'turn', r0: `${135 * 7}deg`, steps: 8, d: 1, len: 6.4 }, style: `transform-origin:${cx}px ${cy}px` }, circle(...at(cx, cy, R, a3(7)), 7, { cls: 'k-stem-dot k-hollow' })),
-          g({ anim: { k: 'turn', r0: `${225 * 7}deg`, steps: 8, d: 1, len: 6.4 }, style: `transform-origin:${cx}px ${cy}px` }, circle(...at(cx, cy, R, a5(7)), 6, { cls: 'k-stem-dot' })))),
-      step(3, `the two readings match at every sample: 1, ${M}0.71, 0, 0.71, ${M}1, 0.71, 0, ${M}0.71`,
-        g({ anim: { k: 'in', d: 7.6, len: 0.6 } }, pair(1), pair(3)),
-        ns.map(n => g({ anim: { k: 'in', d: 1 + 0.8 * n, len: 0.3 } },
-          text(tab.n, tab.y + 14 + n * tab.dy, String(n), { cls: 'k-tick' }),
-          text(tab.a, tab.y + 14 + n * tab.dy, val(n), { cls: 'k-num' }),
-          text(tab.b, tab.y + 14 + n * tab.dy, val(n), { cls: 'k-num' })))),
+      step(1, 'the first picture of a one-spoke wheel', rect(...strip, { cls: 'k-fill', rx: 4 }), holes(strip), frames[0].el),
+      step(2, 'the second picture: the spoke appears 15 degrees further clockwise', frames[1].el),
+      step(3, 'every further picture: 15 degrees further clockwise', frames.slice(2).map(f => f.el),
+        text(L.W / 2, L.H - 14, ph ? 'on screen: 15° backwards per picture' : 'on screen: the spoke creeps 15° backwards, clockwise, per picture, one turn backwards a second', { cls: 'k-note-accent' })),
     ];
   };
 
@@ -233,23 +176,23 @@ export default k => {
       step(1, 'a strip of true tones, 0 to 4,000 Hz on top',
         rect(X(0), top, len, hgt, { cls: 'k-bg' }), rect(X(0), top, len, hgt, { cls: 'k-frame', fill: 'none', style: 'stroke:var(--ink);stroke-width:1.5' }),
         upTicks.map(f => g({}, line(X(f), top, X(f), top + 8, { cls: 'k-line', style: 'stroke-width:1' }),
-          upLabel(f) ? text(X(f), top - (row2(f) ? 24 : 8), hz(f), { cls: f === 3000 ? 'k-num-accent' : 'k-tick' }) : ''))),
+          upLabel(f) ? text(X(f), top - (row2(f) ? 24 : 8), hz(f), { anchor: ph && f === 4000 ? 'start' : 'middle', cls: f === 3000 ? 'k-num-accent' : 'k-tick' }) : ''))),
       step(2, 'the part above 4,000 Hz folds back under, so each tone lands under another',
-        g({ anim: { k: 'move', dy: top - low, d: 0.8, len: 2.4 } },
-          g({ anim: { k: 'scale', sx: -1, d: 0.8, len: 2.4 }, style: `transform-origin:${r2(piv)}px ${low}px` },
+        g({},
+          g({},
             rect(X(0), low, len, hgt, { cls: 'k-fill' }), rect(X(0), low, len, hgt, { cls: 'k-frame', fill: 'none', style: 'stroke:var(--ink-soft);stroke-width:1.5;stroke-dasharray:5 3' }),
             lowTicks.map(f => line(lowX(f), low + hgt - 8, lowX(f), low + hgt, { cls: 'k-line', style: 'stroke-width:1' })))),
-        g({ anim: { k: 'in', d: 3, len: 0.6 } },
+        g({},
           path(`M${r2(piv)} ${top + hgt / 2}A${(low - top) / 2} ${(low - top) / 2} 0 0 1 ${r2(piv)} ${low + hgt / 2}`, { cls: 'k-line', style: 'stroke-width:1.2' }),
           lowTicks.filter(lowLabel).map(f => text(lowX(f), low + hgt + (row2low(f) ? 34 : 18), hz(f), { cls: f === 5000 ? 'k-num-accent' : 'k-tick' })),
           text(X(4000) - 8, low + hgt / 2 + 4, ph ? '← to 8,000' : '← runs back to 8,000 Hz', { anchor: 'end', cls: 'k-tick' }))),
       step(3, 'arrows from each tone above 4,000 Hz up to the tone it lands on',
-        g({ anim: { k: 'in', d: 3.6, len: 0.8 } }, maps.map(([f, s, hot]) => arrow(L.slug, [[lowX(f) + (s === 0 ? 4 : 0), low - 2], [X(s) + (s === 0 ? 4 : 0), top + hgt + 6]], { tone: hot ? 'accent' : '' }))),
-        ph ? g({ anim: { k: 'in', d: 3.6, len: 0.8 } },
+        g({}, maps.map(([f, s, hot]) => arrow(L.slug, [[lowX(f) + (s === 0 ? 4 : 0), low - 2], [X(s) + (s === 0 ? 4 : 0), top + hgt + 6]], { tone: hot ? 'accent' : '' }))),
+        ph ? g({},
           text(90, 264, 'true tone', { anchor: 'start', cls: 'k-label' }), text(230, 264, 'stored', { anchor: 'start', cls: 'k-label' }),
           maps.map(([f, s, hot], i) => g({}, text(90, 288 + i * 22, `${hz(f)} Hz${hot ? ' *' : ''}`, { anchor: 'start', cls: hot ? 'k-num-accent' : 'k-num' }),
             text(230, 288 + i * 22, `${hz(s)} Hz`, { anchor: 'start', cls: hot ? 'k-num-accent' : 'k-num' }))))
-          : g({ anim: { k: 'in', d: 3.6, len: 0.8 } },
+          : g({},
             text(460, top + 4, 'true tone', { anchor: 'start', cls: 'k-label' }), text(600, top + 4, 'stored', { anchor: 'start', cls: 'k-label' }),
             line(460, top + 14, 680, top + 14, { cls: 'k-grid' }),
             maps.map(([f, s, hot], i) => g({}, text(460, top + 36 + i * 22, `${hz(f)} Hz${hot ? ' *' : ''}`, { anchor: 'start', cls: hot ? 'k-num-accent' : 'k-num' }),
@@ -276,33 +219,6 @@ export default k => {
     ];
   };
 
-  const knife = L => {
-    const ph = L.phone;
-    const cases = [[0, 'at its peaks', 'starts on a peak'], [60, 'in between', 'starts 60° later'], [90, 'at its middle crossings', 'starts 90° later']];
-    const panel = ([phi, title, sub], i) => {
-      const P = ph ? plot({ x: 40, y: 84 + i * 210, w: 300, h: 100, xs: [-0.4, 3.4], ys: [-1.3, 1.3] })
-        : plot({ x: 40 + i * 240, y: 74, w: 190, h: 130, xs: [-0.4, 3.4], ys: [-1.3, 1.3] });
-      const wave = t => cosd(180 * t - phi), ns = range(0, 3), size = Math.abs(cosd(phi));
-      const vals = ns.map(n => num(wave(n)));
-      const shift = (P.X(1) - P.X(0)) * phi / 180;
-      const stemsEl = size > 1e-9 ? stems(P, ns.map(n => [n, wave(n)]), { dot: 5 }) : g({}, ns.map(n => circle(P.X(n), P.Y(0), 5, { cls: 'k-stem-dot' })));
-      return { P, frame: g({},
-        text(P.x0, P.y0 - 30, title, { anchor: 'start', cls: 'k-name' }), text(P.x0, P.y0 - 12, sub, { anchor: 'start', cls: 'k-tick' }),
-        axes(P, { xTicks: ns.map(n => [n, n ? String(n) : 'n = 0']) }),
-        ns.map(n => line(P.X(n), P.y0, P.X(n), P.y1, { cls: 'k-grid' }))),
-        wave: g({ anim: i ? { k: 'move', dx: -shift, d: 1 + 1.4 * (i - 1), len: 1.2 } : undefined }, curve(P, wave, { cls: 'k-curve-soft', n: 200 })),
-        dots: g({ anim: i ? { k: 'in', d: 2.2 + 1.4 * (i - 1), len: 0.4 } : undefined }, stemsEl,
-          text(P.x0 + P.w / 2, P.y1 + 40, `stores ${vals.join(', ')}, ...`, { cls: size < 1e-9 ? 'k-num-accent' : 'k-num' })) };
-    };
-    const ps = cases.map(panel);
-    return [
-      text(L.W / 2, 22, ph ? 'one 4,000 Hz tone: 180° per sample' : 'one 4,000 Hz tone, 180° per sample, started at three moments', { cls: 'k-note' }),
-      step(1, 'one 4,000 Hz wave sampled at its peaks stores a full flip: 1, −1, 1, −1', ps[0].frame, g({}, ps[0].wave, ps[0].dots)),
-      step(2, 'the same wave started 60 degrees later stores a flip of size 0.5', ps[1].frame, g({}, ps[1].wave, ps[1].dots)),
-      step(3, 'started a quarter cycle later, every sample lands on a middle crossing and reads 0', ps[2].frame, g({}, ps[2].wave, ps[2].dots)),
-    ];
-  };
-
   const fullLap = L => {
     const ph = L.phone, cx = ph ? 180 : 200, cy = ph ? 170 : 170, R = ph ? 88 : 104;
     const rs = a => R + 10 + 22 * a / 405;
@@ -319,15 +235,15 @@ export default k => {
         lines.map(([s, cls], i) => text(tx, ty + i * dy, s, { anchor: 'start', cls })),
         text(tx, ty + 2 * dy + 22, `405° ${M} 360° = 45°`, { anchor: 'start', cls: 'k-math' })),
       step(2, 'the 1,000 Hz dot turns 45 degrees counter-clockwise',
-        arc(cx, cy, R - 16, 0, 40, { draw: { k: 'draw', d: 0.4, len: 1 } }),
+        arc(cx, cy, R - 16, 0, 40),
         text(...at(cx, cy, R - 34, 22).map((v, i) => v + (i ? 4 : 0)), '45°', { cls: 'k-num' }),
-        g({ anim: { k: 'turn', r0: '45deg', steps: 30, d: 0.4, len: 1 }, style: `transform-origin:${cx}px ${cy}px` }, circle(ex, ey, 10, { cls: 'k-stem-dot k-hollow' }))),
+        g({}, circle(ex, ey, 10, { cls: 'k-stem-dot k-hollow' }))),
       step(3, 'the 9,000 Hz dot runs one extra ghost lap between two looks, 405 degrees in all',
-        g({ anim: { k: 'in', d: 1.8, len: 3.2 } }, path(sd, { cls: 'k-curve-soft' }), head(cx, cy, rs(400), 400, 1, 'k-head'),
+        g({}, path(sd, { cls: 'k-curve-soft' }), head(cx, cy, rs(400), 400, 1, 'k-head'),
           text(...at(cx, cy, R + 46, 18), '405°', { anchor: 'start', cls: 'k-num' })),
-        g({ anim: { k: 'turn', r0: '405deg', steps: 90, d: 1.8, len: 3.2 }, style: `transform-origin:${cx}px ${cy}px` }, circle(ex, ey, 5.5, { cls: 'k-stem-dot' }))),
+        g({}, circle(ex, ey, 5.5, { cls: 'k-stem-dot' }))),
       step(4, 'both end on the same spot, 45 degrees counter-clockwise from the start',
-        g({ anim: { k: 'in', d: 5.2, len: 0.6 } }, line(ex + 8, ey - 8, sx - 4, sy + 4, { cls: 'k-line', style: 'stroke-width:1' }), text(sx, sy, 'same spot', { anchor: 'start', cls: 'k-note-accent' }))),
+        g({}, line(ex + 8, ey - 8, sx - 4, sy + 4, { cls: 'k-line', style: 'stroke-width:1' }), text(sx, sy, 'same spot', { anchor: 'start', cls: 'k-note-accent' }))),
       g({}, circle(lgx + 10, lgy - 3, 7, { cls: 'k-stem-dot k-hollow' }), text(lgx + 32, lgy + 1, 'hollow circle: 1,000 Hz', { anchor: 'start', cls: 'k-label' }),
         circle(lgx + 10, lgy + 19, 4.5, { cls: 'k-stem-dot' }), text(lgx + 32, lgy + 23, 'filled dot inside it: 9,000 Hz', { anchor: 'start', cls: 'k-label' }),
         line(lgx, lgy + 43, lgx + 24, lgy + 43, { cls: 'k-curve-soft' }), text(lgx + 32, lgy + 47, 'dashed: the extra lap 9,000 Hz turns', { anchor: 'start', cls: 'k-label' })),
@@ -396,44 +312,44 @@ export default k => {
     ];
   };
 
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, eyebrow: 'Lesson 4 · sampling and aliasing', body: (kk, L) => body(L) });
+  const fig = (name, size, title, desc, caption, body, notes = null) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, ...(notes && { steps: notes.length, notes }), eyebrow: 'Lesson 4 · sampling and aliasing', body: (kk, L) => body(L) });
 
   return [
     fig('sampler', [300, 290], 'What the phone stores',
       `A smooth 1,000 Hz true tone is sampled every 125 microseconds; between samples the phone looks away, and the list it stores is 1, 0.71, 0, ${M}0.71, ${M}1, ${M}0.71, 0, 0.71, 1.`,
-      'The dashed wave is the true tone. Every 125 µs the phone takes one sample, a dot; in the shaded gaps it sees nothing. The numbers underneath are all it keeps.', sampler, 4),
+      'Dashed: the true tone. Dots: the samples. The row of numbers underneath is all that survives.', sampler,
+      ['This is the true tone, a smooth 1,000 Hz wave.', 'The phone looks once every 125 µs. In the shaded gaps it sees nothing.', 'Each look gives one dot: a sample.', 'Only the numbers are kept. The wave itself is gone.']),
     fig('same-dots', [330, 330], 'Two waves, the same nine dots',
       `The 5,000 Hz whistle and a 3,000 Hz tone look nothing alike, yet both pass through the same nine samples: 1, ${M}0.71, 0, 0.71, ${M}1, 0.71, 0, ${M}0.71, 1.`,
-      'The solid coral wave is 3,000 Hz, the dashed grey wave the 5,000 Hz whistle. Both go through exactly the same dots (each rings briefly as the whistle passes it), and the phone stores only the dots.', sameDots, 3),
-    fig('wheel', [350, 674], 'Mirror spots on the wheel',
-      `The whistle turns 225 degrees counter-clockwise per sample and lands at the lower left; 3,000 Hz turns 135 degrees and lands at the upper left; the two spots mirror each other across the horizontal line and give the same reading, ${M}0.71.`,
-      'Two wheels after one sample. On the whistle’s wheel, the ring marks where 3,000 Hz lands: the mirror spot across the dashed line, straight above, so the left-right readings, the samples, are equal.', wheelFig, 4),
+      'Two waves, both starting at the top of their swing. Press Next for the second one.', sameDots,
+      ['The whistle, and the nine samples the phone takes of it.', 'Now a 3,000 Hz wave. It threads every one of the same dots, so both store the same list.']),
+    fig('mirror', [400, 520], 'Mirror spots, sample after sample',
+      `On one wheel, the 5,000 Hz dot turns 225 degrees per sample and the 3,000 Hz dot 135 degrees; at every sample they sit on mirror spots across the horizontal line, so their left-right readings match: 1, ${M}0.71, 0, 0.71, ${M}1.`,
+      'A filled dot and a ring on one wheel. A dashed tie joins the two spots of one sample: straight up and down, so the same left-right reading.', mirror,
+      ['n = 0: both dots at the right. Both read 1.', 'n = 1: the whistle turns 225°, to the lower left. 3,000 Hz turns 135°, to the upper left.', 'n = 2: top and bottom. Both read 0.', 'n = 3: lower right and upper right. Both read 0.71.', 'n = 4: both far left. Both read −1.']),
     fig('cinema', [262, 262], 'The cinema wheel',
-      'A car wheel turning 23 times a second is filmed 24 times a second: it really turns 345 degrees counter-clockwise, forwards, between pictures, but each picture shows the spoke 15 degrees further clockwise, backwards.',
-      'Film pictures in a row. Between pictures the wheel spins 345° forwards, counter-clockwise; on screen the spoke creeps 15° backwards, clockwise, each time.', cinema, 3),
-    fig('mirror', [380, 650], 'Every sample stays mirrored',
-      `Stepping both dots together for eight samples, 3,000 Hz goes n times 135 degrees counter-clockwise and 5,000 Hz n times 135 degrees clockwise; at every sample they sit on mirror spots and their readings match: 1, ${M}0.71, 0, 0.71, ${M}1, 0.71, 0, ${M}0.71.`,
-      'Two samples are tied: at n = 1 and n = 3, the 3,000 Hz dot (hollow) and the 5,000 Hz dot (filled) sit on mirror spots across the dashed line. The table checks all eight readings.', mirror, 3),
+      'A car wheel turning 23 times a second is filmed 24 times a second: it really turns 345 degrees counter-clockwise between pictures, but each picture shows the spoke 15 degrees further clockwise.',
+      'Film pictures of a one-spoke wheel. It races forwards; on screen it creeps backwards.', cinema,
+      ['Picture 1. The wheel is spinning fast, counter-clockwise.', 'Picture 2: it went 345° round, so the spoke sits 15° clockwise of where it was.', 'The same again, every picture. Your eye takes the short way: backwards.']),
     fig('turn-round', [340, 390], 'The stored tone turns round',
       'Stored tone against true tone from 0 to 8,000 Hz is a tent: it climbs to 4,000 Hz, then falls back to 0; 4,600 Hz is stored as 3,400, 5,000 as 3,000, 7,000 as 1,000 and 8,000 as 0.',
-      'What the lab shows, in one picture: the stored tone climbs with the true tone up to 4,000 Hz, then turns round and falls.', turnRound),
+      'The tent: up with the true tone as far as 4,000 Hz, then back down.', turnRound),
     fig('fold', [270, 400], 'Fold the strip at the limit',
       'A strip of true tones from 0 to 8,000 Hz folds at 4,000 Hz, so each tone above the limit lands on top of its alias: 5,000 on 3,000, 4,600 on 3,400, 7,000 on 1,000 and 8,000 on 0.',
-      'The part of the strip above the limit folds back under, running back to 8,000 Hz. Each tone above 4,000 Hz ends up directly beneath the tone it is stored as.', fold, 3),
+      'The part above the limit is folded under. Each tone on it lies right beneath its alias.', fold,
+      ['A strip of paper with the true tones on it, 0 to 4,000 Hz so far.', 'The rest of the strip, up to 8,000 Hz, folds back underneath, running right to left.', 'Each tone above the limit now lies beneath the tone the phone stores.']),
     fig('zigzag', [310, 370], 'Past the fold: a zigzag',
       'Stored tone against true tone from 0 to 16,000 Hz zigzags between 0 and the limit, 4,000 Hz; 5,000 Hz and 13,000 Hz are stored as 3,000 Hz, and 9,000 Hz as 1,000 Hz.',
-      'The tent repeats forever. However high the true tone, the stored tone lands between 0 and 4,000 Hz.', zigzag),
-    fig('knife-edge', [290, 700], 'A tone right at the limit',
-      `One 4,000 Hz wave sampled at its peaks stores a full flip, 1, ${M}1, 1, ${M}1; started 60 degrees later it stores a flip of size 0.5; started a quarter cycle later every sample reads 0.`,
-      'The same 4,000 Hz tone three times, started at different moments. How much of it the phone stores depends only on timing.', knife, 3),
+      'Up, down, up, down. The stored tone never leaves the strip between 0 and 4,000 Hz.', zigzag),
     fig('full-lap', [330, 510], 'A full turn is invisible',
-      'A 9,000 Hz dot turns 405 degrees per sample, one ghost lap plus 45 degrees, and stops on the same spot as a 1,000 Hz dot that turns 45 degrees, so the two give the same samples.',
-      'Between two looks the faster dot runs one extra lap, drawn dashed. It ends exactly where the slower dot ends.', fullLap, 4),
+      'A 9,000 Hz dot turns 405 degrees per sample, one extra lap plus 45 degrees, and stops on the same spot as a 1,000 Hz dot that turns 45 degrees.',
+      'Between two samples the faster dot runs one extra lap, drawn dashed, and nobody sees it.', fullLap,
+      ['Two dots, both at the right.', 'The 1,000 Hz dot turns 45° between two samples.', 'The 9,000 Hz dot turns 405°: a whole lap, and then 45° more.', 'Same spot. The samples can’t know about the lap.']),
     fig('voice-aliases', [310, 356], 'The aliases land inside the voice',
-      'The voice fills 0 to 3,400 Hz; the whistle at 5,000 Hz folds to 3,000 Hz and the squeal at 4,600 Hz folds to 3,400 Hz, both among the voice’s own tones.',
-      'What the phone stores for the incoming call: the voice up to 3,400 Hz, with the two aliases, hatched, inside it.', voiceAliases),
+      'The voice fills 0 to 3,400 Hz; the whistle at 5,000 Hz is stored at 3,000 Hz and the squeal at 4,600 Hz at 3,400 Hz, both among the voice’s own tones.',
+      'What is in the list: the voice, and two aliases (hatched) sitting right in the middle of its tones.', voiceAliases),
     { ...fig('filter-first', [444, 510], 'Filter first',
-      'A filter between the microphone and the sampler keeps the voice at 100% up to 3,400 Hz, falls in a straight line across 3,400 to 4,600 Hz with the cutoff, the half-gain point, at 4,000 Hz, and removes the squeal and the whistle; a filter placed after the sampler is too late, because the aliases are already inside the voice.',
-      'Top: the filter’s gain, flat to 3,400 Hz, then falling to about 0 by 4,600 Hz. The squeal and the whistle, crossed out, never reach the sampler. Below: the same filter after the sampler, too late.', filterFirst), css: '.k-fig .k-box-good { fill: var(--input-soft); stroke: var(--input); stroke-width: 2.5; }' },
+      'A filter between the microphone and the sampler keeps the voice at 100% up to 3,400 Hz, falls in a straight line from 3,400 to 4,600 Hz with the cutoff at 4,000 Hz, and removes the squeal and the whistle; a filter after the sampler is too late.',
+      'Top: the filter’s gain. The squeal and the whistle, crossed out, never reach the sampler. Bottom: the same filter in the wrong place.', filterFirst), css: '.k-fig .k-box-good { fill: var(--input-soft); stroke: var(--input); stroke-width: 2.5; }' },
   ];
 };

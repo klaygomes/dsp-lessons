@@ -1,73 +1,94 @@
 {
   "sampler": {
     "title": "What the phone stores",
-    "caption": "The dashed wave is the true tone. Every 125 µs the phone takes one sample, a dot; in the shaded gaps it sees nothing. The numbers underneath are all it keeps.",
+    "caption": "Dashed: the true tone. Dots: the samples. The row of numbers underneath is all that survives.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "This is the true tone, a smooth 1,000 Hz wave.",
+      "The phone looks once every 125 µs. In the shaded gaps it sees nothing.",
+      "Each look gives one dot: a sample.",
+      "Only the numbers are kept. The wave itself is gone."
+    ]
   },
   "same-dots": {
     "title": "Two waves, the same nine dots",
-    "caption": "The solid coral wave is 3,000 Hz, the dashed grey wave the 5,000 Hz whistle. Both go through exactly the same dots (each rings briefly as the whistle passes it), and the phone stores only the dots.",
+    "caption": "Two waves, both starting at the top of their swing. Press Next for the second one.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The whistle, and the nine samples the phone takes of it.",
+      "Now a 3,000 Hz wave. It threads every one of the same dots, so both store the same list."
+    ]
   },
-  "wheel": {
-    "title": "Mirror spots on the wheel",
-    "caption": "Two wheels after one sample. On the whistle’s wheel, the ring marks where 3,000 Hz lands: the mirror spot across the dashed line, straight above, so the left-right readings, the samples, are equal.",
+  "mirror": {
+    "title": "Mirror spots, sample after sample",
+    "caption": "A filled dot and a ring on one wheel. A dashed tie joins the two spots of one sample: straight up and down, so the same left-right reading.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "n = 0: both dots at the right. Both read 1.",
+      "n = 1: the whistle turns 225°, to the lower left. 3,000 Hz turns 135°, to the upper left.",
+      "n = 2: top and bottom. Both read 0.",
+      "n = 3: lower right and upper right. Both read 0.71.",
+      "n = 4: both far left. Both read −1."
+    ]
   },
   "cinema": {
     "title": "The cinema wheel",
-    "caption": "Film pictures in a row. Between pictures the wheel spins 345° forwards, counter-clockwise; on screen the spoke creeps 15° backwards, clockwise, each time.",
+    "caption": "Film pictures of a one-spoke wheel. It races forwards; on screen it creeps backwards.",
     "animated": true,
-    "phone": true
-  },
-  "mirror": {
-    "title": "Every sample stays mirrored",
-    "caption": "Two samples are tied: at n = 1 and n = 3, the 3,000 Hz dot (hollow) and the 5,000 Hz dot (filled) sit on mirror spots across the dashed line. The table checks all eight readings.",
-    "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Picture 1. The wheel is spinning fast, counter-clockwise.",
+      "Picture 2: it went 345° round, so the spoke sits 15° clockwise of where it was.",
+      "The same again, every picture. Your eye takes the short way: backwards."
+    ]
   },
   "turn-round": {
     "title": "The stored tone turns round",
-    "caption": "What the lab shows, in one picture: the stored tone climbs with the true tone up to 4,000 Hz, then turns round and falls.",
+    "caption": "The tent: up with the true tone as far as 4,000 Hz, then back down.",
     "animated": false,
     "phone": true
   },
   "fold": {
     "title": "Fold the strip at the limit",
-    "caption": "The part of the strip above the limit folds back under, running back to 8,000 Hz. Each tone above 4,000 Hz ends up directly beneath the tone it is stored as.",
+    "caption": "The part above the limit is folded under. Each tone on it lies right beneath its alias.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "A strip of paper with the true tones on it, 0 to 4,000 Hz so far.",
+      "The rest of the strip, up to 8,000 Hz, folds back underneath, running right to left.",
+      "Each tone above the limit now lies beneath the tone the phone stores."
+    ]
   },
   "zigzag": {
     "title": "Past the fold: a zigzag",
-    "caption": "The tent repeats forever. However high the true tone, the stored tone lands between 0 and 4,000 Hz.",
+    "caption": "Up, down, up, down. The stored tone never leaves the strip between 0 and 4,000 Hz.",
     "animated": false,
-    "phone": true
-  },
-  "knife-edge": {
-    "title": "A tone right at the limit",
-    "caption": "The same 4,000 Hz tone three times, started at different moments. How much of it the phone stores depends only on timing.",
-    "animated": true,
     "phone": true
   },
   "full-lap": {
     "title": "A full turn is invisible",
-    "caption": "Between two looks the faster dot runs one extra lap, drawn dashed. It ends exactly where the slower dot ends.",
+    "caption": "Between two samples the faster dot runs one extra lap, drawn dashed, and nobody sees it.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Two dots, both at the right.",
+      "The 1,000 Hz dot turns 45° between two samples.",
+      "The 9,000 Hz dot turns 405°: a whole lap, and then 45° more.",
+      "Same spot. The samples can’t know about the lap."
+    ]
   },
   "voice-aliases": {
     "title": "The aliases land inside the voice",
-    "caption": "What the phone stores for the incoming call: the voice up to 3,400 Hz, with the two aliases, hatched, inside it.",
+    "caption": "What is in the list: the voice, and two aliases (hatched) sitting right in the middle of its tones.",
     "animated": false,
     "phone": true
   },
   "filter-first": {
     "title": "Filter first",
-    "caption": "Top: the filter’s gain, flat to 3,400 Hz, then falling to about 0 by 4,600 Hz. The squeal and the whistle, crossed out, never reach the sampler. Below: the same filter after the sampler, too late.",
+    "caption": "Top: the filter’s gain. The squeal and the whistle, crossed out, never reach the sampler. Bottom: the same filter in the wrong place.",
     "animated": false,
     "phone": true
   }

@@ -25,23 +25,31 @@ Worked examples:
 
 Derivation: x[n] = x_c(nT), T = 1/8000; cos(2π f n T) = cos(ωn), ω = 2π f / 8000; take a whole turn off: cos((ω − 2π)n) = cos(ωn), so f and f − 8,000 match; cos(−ωn) = cos(ωn); 5π/4 → −3π/4 → 3π/4 → 3,000 Hz. Stored tone = distance from f to the nearest multiple of 8,000. Sampling theorem stated in words only (Ω symbols and the spectrum-copies picture removed; copies belong to lesson 5's images).
 
-Figures (every new idea gets its own slot where the prose first needs it; each animation has a final frame that reads alone as a still under reduced motion):
-- [[diagram:sampler]] (the true tone, sampling rate, stores; recalls sample): a smooth 1,000 Hz wave with sample dots every 125 µs, the gaps between samples greyed as "the phone looks away", and the stored list written beneath. Animates: a playhead sweeps and drops one dot per sample, the number appearing in the list. Still: all dots and the full list.
-- [[diagram:same-dots]] (worked example 1): the 5,000 Hz and 3,000 Hz waves drawn on the same axes, both threading the same nine dots. Animates: the 3,000 Hz wave draws first, then the 5,000 Hz wave draws through the same dots, which pulse when hit. Still: both waves, dots marked. Learner predicts: which wave the far end will play.
-- [[diagram:wheel]] (one-hop mirror argument): two wheels side by side, 5,000 Hz landing at 225° (lower left) and 3,000 Hz at 135° (upper left), the horizontal line through the center dashed, a drop line from each dot to the same left-right reading. Animates: the whistle's dot overshoots half a turn while the 3,000 Hz dot turns its 135°, both landing on mirror spots. Still: both dots, the dashed line, matching readings. Optional second panel, the backwards view: lesson 3's wheel (same drawing as 06-zeros-and-poles/2-diagram-wheel.html). A 225° counter-clockwise arc and a 135° clockwise arc both ending on the same lower-left spot. Animates: the dot overshoots half a turn on the 225° arc; then, shown one stop per sample, the same stops replay as a dot creeping 135° backwards. Still: both arcs with a shared end point and the label 360° − 225° = 135°.
-- [[diagram:cinema]] (the cinema wheel): a one-spoke car wheel in successive film frames, 345° per frame. Animates: true motion (fast forwards) faded, the sampled frames (15° backwards each). Still: a row of five frames with the spoke stepping back 15°.
-- [[diagram:mirror]] (every sample stays mirrored): the 5,000 Hz dot (n × 225°, which is n × 135° below the right) and the 3,000 Hz dot (n × 135° above) stepping together for 8 samples, mirror spots across the dashed horizontal line, the two readings written side by side and matching. Animates the stepping. Still: all eight stop pairs and the matching list.
-- [[diagram:turn-round]] (the limit): stored tone against true tone, 0 to 8,000 Hz: a tent rising to 4,000 and falling to 0 at 8,000, with the lab's points (4,500 → 3,500, 7,000 → 1,000, 8,000 → 0). Static. Placed right after the lab so readers who skip it see the turn.
-- [[diagram:fold]] (the limit, alias): a strip of true tones 0 to 8,000 Hz folded at 4,000 Hz; 5,000 lands on 3,000, 4,600 on 3,400, 7,000 on 1,000, 8,000 on 0. Animates: the paper folds. Still: folded strip with arrows. Learner predicts: where 6,000 Hz lands (2,000).
-- [[diagram:zigzag]] (past the fold): stored tone against true tone from 0 to 16,000 Hz, a zigzag between 0 and 4,000 with 5,000, 9,000 and 13,000 marked. Static.
-- [[diagram:knife-edge]] (a tone right at the limit): a 4,000 Hz wave sampled at its peaks (1, −1, ...) beside the same wave sampled at its middle crossings (0, 0, ...), plus one in-between case. Animates: the sample times slide by a quarter cycle and the stored flip shrinks to nothing. Still: the three panels.
-- [[diagram:full-lap]] (derivation step three): a wheel with the extra full turn per sample drawn as a ghost loop, the dot ending where it would have without it. Animates: the dot runs the ghost lap between two looks. Still: the loop and both end positions coinciding.
-- [[diagram:voice-aliases]] (Your turn): a strip from 0 to 4,000 Hz with the voice, up to 3,400 Hz, shaded and the two aliases drawn as spikes inside it at 3,000 (whistle) and 3,400 (squeal), faint arrows folding down from 5,000 and 4,600. Static. The key picture for why filtering after sampling fails.
-- [[diagram:filter-first]] (filter first, cutoff): the chain microphone, filter, sampler, stores, with the filter's gain curve above it: 100% to 3,400 Hz, falling across 3,400 to 4,600 (labelled "room to fall"), about 0% from 4,600 Hz on, the cutoff marked on the slope; the whistle and squeal marked as removed. A ghosted second chain with the filter after the sampler shows the aliases already inside the voice. Static.
+Figures (stepped ones have one sentence per step; nothing moves by itself):
+- sampler: a 1,000 Hz true tone, the gaps between samples, the samples, the stored list.
+- same-dots: the 5,000 Hz whistle and its nine samples, then a 3,000 Hz wave through the same dots.
+- mirror: one wheel, both dots stepping n = 0 to 4 on mirror spots, readings side by side.
+- cinema: one-spoke wheel in film pictures, 345° forwards shown as 15° backwards.
+- turn-round: the tent, stored against true tone, 0 to 8,000 Hz.
+- fold: the strip folded at the limit, after a guess about 6,000 Hz.
+- voice-aliases: the two aliases inside the voice.
+- filter-first: the gain curve and both chain orders.
+- zigzag: stored against true tone, 0 to 16,000 Hz.
+- full-lap: inside the proof fold, 9,000 Hz against 1,000 Hz.
 
-Lab:
-- [[lab]] act 1, explore: true tone slider 0 to 8,000 Hz; a wheel showing the dot's stop after each sample (with a faint trail of the true dot between samples), the sample dots under the true wave, a meter for the stored tone, and play buttons for the true tone and the stored tone. Predict first: 4,500 Hz (stores 3,500), 7,000 Hz (stores 1,000), 7,800 Hz (stores 200, a low hum; 8,000 Hz would be given away by the turn table above the lab). The learner should see the stored tone rise to 4,000 then fall.
-- [[lab-act2]] act 2, fix: an incoming call of voice (tones up to 3,400 Hz) plus the 5,000 Hz whistle plus a 4,600 Hz squeal. The learner first predicts where a 4,900 Hz squeal, a number the prose never computes, would be stored (3,100 Hz); the call to fix keeps the 4,600 Hz squeal. A filter block can be dropped after or before the sampler, with a cutoff slider. The prose no longer announces that "after" fails; it states the result after the lab slot. After the sampler: the aliases sit at 3,000 and 3,400 Hz, inside the voice, so no cutoff removes them without cutting the voice. Before the sampler: pass when the voice keeps at least 90% of every tone up to 3,400 Hz and every tone that leaks through folds above 3,400 Hz, so every alias is out of the voice band; with the sloped filter that means a cutoff from about 3,880 to 4,010 Hz, 3,900 to 4,000 Hz on the 50 Hz slider (range 1,000 to 6,000 Hz).
+Labs:
+- [[lab]]: true tone slider 0 to 8,000 Hz after three predictions (4,500, 7,000, 7,800 Hz).
+- [[lab-act2]]: a filter before or after the sampler, cutoff 1,000 to 6,000 Hz in steps of 50. Prediction first: a 4,900 Hz squeal is stored at 3,100 Hz. The filter keeps everything up to 600 Hz below the cutoff, falls in a straight line to 0 at 600 Hz above it. It passes before the sampler from 3,900 to 4,000 Hz. Above 4,000 Hz, something that leaks through folds below 3,400 Hz; below 3,880 Hz the voice's 3,400 Hz tone keeps less than 90%.
+- [[knife-lab]]: where the 4,000 Hz dot starts, 0° to 355°. The stored flip has size |cos(start)|, zero at 90° and 270°.
+
+Start angle: a tone between 4,000 and 8,000 Hz at start angle θ is stored as 8,000 minus its pitch at start angle −θ. In general, with 8000k the nearest multiple and r = f − 8000k, the samples are those of |r| Hz with start θ if r ≥ 0 and −θ if r < 0.
+
+Outside sources, each opened:
+- 300 to 3,400 Hz telephone band: https://en.wikipedia.org/wiki/Voice_frequency
+- 24 pictures a second: https://en.wikipedia.org/wiki/Frame_rate
+- backwards wheels on film: https://en.wikipedia.org/wiki/Wagon-wheel_effect
+- the filter's name: https://en.wikipedia.org/wiki/Anti-aliasing_filter
+- the sampling theorem, with its strict inequality: https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem
 
 Numbers (computed with python3, math module):
 - 1 ÷ 8,000 s = 125 µs between samples; a 5,000 Hz tone completes 0.625 of a cycle between samples (225°).

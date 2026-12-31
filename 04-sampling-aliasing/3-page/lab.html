@@ -8,7 +8,7 @@
     <span><i class="k-stored"></i>the tone the phone stores</span>
     <span><i class="k-ring"></i>the true dot, turning between samples</span>
     <span><i class="k-n">0</i>round the wheel: sample number n</span>
-    <span data-k="key-pin" hidden><i class="k-pin"></i>teal rings and dashed wave: pinned</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>blue rings and dashed wave: pinned</span>
   </div>
   <div class="key" data-k="key-fix" hidden>
     <span><i class="k-voice"></i>the voice</span>
@@ -23,7 +23,7 @@
     <div class="scale" aria-hidden="true"><span data-k="meter-lo">0 Hz</span><span data-k="meter-hi">4,000 Hz</span></div>
   </div>
   <div class="k-meter" data-k="meter2" hidden>
-    <span>Voice kept, weakest tone</span>
+    <span>Voice kept at 3,400 Hz</span>
     <div class="bar" aria-hidden="true"><div class="fill"></div></div>
     <output aria-live="polite">?</output>
     <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
@@ -33,6 +33,7 @@
     <p data-k="why"></p>
     <p class="compare" data-k="compare" hidden></p>
   </div>
+  <pre data-k="code"></pre>
   <div class="control" data-k="tone-control">
     <label data-for="tone">True tone: <output data-k="tone-out">5,000 Hz</output></label>
     <input data-k="tone" type="range" min="0" max="8000" step="100" value="5000" disabled>

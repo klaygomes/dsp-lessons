@@ -1,0 +1,20 @@
+<div class="lab" id="knife">
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="control">
+    <label for="knife-start">Where the dot starts, counter-clockwise from the right: <output data-k="start-out">0°</output></label>
+    <input id="knife-start" data-k="start" type="range" min="0" max="355" step="5" value="0">
+  </div>
+  <pre data-k="code"></pre>
+  <div class="k-meter" data-k="meter">
+    <span>Size of the stored flip</span>
+    <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+    <output aria-live="polite">1</output>
+    <div class="scale" aria-hidden="true"><span>0</span><span>1, full size</span></div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p data-k="other"></p>
+  </div>
+  <noscript><p>Started at the right, the tone stores 1, −1, 1, −1. Started at 60°, it stores 0.5, −0.5, 0.5, −0.5. Started at the top, every sample is 0.</p></noscript>
+</div>
