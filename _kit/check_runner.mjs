@@ -100,14 +100,13 @@ async function run() {
 }
 
 const profile = mkdtempSync(join(tmpdir(), 'run-'));
-const port = 9300 + (process.pid % 600);
-const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--hide-scrollbars', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--hide-scrollbars', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', 'about:blank'], { stdio: 'ignore' });
 const problems = [];
 try {
   let socket;
   for (let i = 0; i < 200 && !socket; i++) {
     try {
-      const { webSocketDebuggerUrl } = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
+      const { webSocketDebuggerUrl } = await (await fetch(`http://127.0.0.1:${readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]}/json/version`)).json();
       socket = new WebSocket(webSocketDebuggerUrl);
       await new Promise(done => { socket.onopen = done; });
     } catch { socket = undefined; await new Promise(done => setTimeout(done, 100)); }

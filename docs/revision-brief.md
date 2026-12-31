@@ -51,6 +51,8 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 
 Set `LADDER_SKILL` and `LEARNING_LADDER_HOME` first (`_kit/README.md`, "Building"). Then: `python3 {FOLDER}/3-page/build.py`, `python3 _kit/check_terms.py`, and `node _kit/check_look.mjs {FOLDER}/3-page/3-page.html`. Step through every figure and play every lab to its end in a real browser, with wrong answers too. No em dashes.
 
+If you start a Chrome of your own, use `--remote-debugging-port=0` and read the port from `DevToolsActivePort` in its profile folder. Other agents run browsers on this computer, and a fixed port may be theirs.
+
 Write scratch files only to a folder you made with `mktemp -d`, by its full path, and stop when a `cd` fails.
 
 Don't commit, and don't edit `terms.yml`, `goals.yml`, `series.md`, `_kit/`, or another lesson: put what you need there in your report, ready to paste. Report also what you changed in the structure, every mistake you found in the old text, and what you're unsure about.
