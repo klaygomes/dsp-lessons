@@ -63,12 +63,12 @@
   }
 
   const CASES = [
-    { P: 3700, tol: 0.1, budget: 31, start: ['hamming', 15], band: 'Carried band', text: 'First in line is the loading-dock intercom. Its handsets carry tones up to 3,700 Hz, so its carried band, the tones it must deliver, runs from 0 to 3,700 Hz. All they carry is shouted announcements, which only need to be understood, so it forgives a lot: every tone up to 3,700 Hz may stray from whole by up to 10%, and every tone above 4,300 Hz, which would land below 3,700 Hz, may leak up to 10% (−20 dB). Its chip is tiny, 31 coefficients at most, as many as lesson 5’s. Somebody has already loaded a Hamming filter of 15.' },
-    { P: 3400, tol: 0.01, budget: 47, start: ['rect', 31], band: 'Voice band', text: 'Now your own line. Pass the voice band, 0 to 3,400 Hz, within 1%, and remove every tone above 4,600 Hz to below 1%, with at most 47 coefficients. Right now the sweep goes through lesson 5’s plain cut of 31.' },
-    { P: 3500, tol: 0.01, budget: 63, start: ['rect', 31], band: 'Carried band', text: 'A second wideband bridge joins. Its phones carry tones up to 3,500 Hz, so its job is: pass 0 to 3,500 Hz within 1%, and remove every tone above 4,500 Hz, which would land below 3,500 Hz, to below 1%. Its chip affords 63 coefficients.' },
-    { P: 3600, tol: 0.1, budget: 33, start: ['hamming', 13], band: 'Carried band', text: 'The warehouse walkie-talkie gateway joins. Its radios carry up to 3,600 Hz, and it forgives strays and leaks up to 10%: the band may stray by 10%, and every tone above 4,400 Hz must stay below 10%. Its chip affords 33 coefficients.' },
-    { P: 3000, tol: 0.01, budget: 27, start: ['rect', 21], band: 'Carried band', text: 'An old radio link joins. Its handsets carry only up to 3,000 Hz, so everything above 5,000 Hz must go, to below 1%, and the band must stay within 1%. Its chip is tiny: 27 coefficients at most.' },
-    { P: 3200, tol: 0.01, budget: 39, start: ['rect', 31], band: 'Carried band', text: 'A hotel exchange joins. Its band reaches 3,200 Hz and must stay within 1%, so everything above 4,800 Hz must go, to below 1%. Its chip affords 39 coefficients.' },
+    { P: 3700, tol: 0.1, budget: 31, start: ['hamming', 15], band: 'Kept tones', text: 'First in line is the loading-dock intercom. All it carries is shouted announcements, so it forgives a lot.\n\nKeep 0 to 3,700 Hz within 10%. Every tone above 4,300 Hz would land down there, so it must stay under 10% (−20 dB).\n\nIts chip is tiny, 31 coefficients at most. Somebody has already loaded a Hamming filter of 15.' },
+    { P: 3400, tol: 0.01, budget: 47, start: ['rect', 31], band: 'Voice band', text: 'Now your own line.\n\nPass the voice band, 0 to 3,400 Hz, within 1%, and remove every tone above 4,600 Hz to below 1%, with at most 47 coefficients.\n\nRight now the sweep goes through lesson 5’s plain cut of 31.' },
+    { P: 3500, tol: 0.01, budget: 63, start: ['rect', 31], band: 'Kept tones', again: 'the second wideband bridge', text: 'A second wideband bridge joins. Its phones carry tones up to 3,500 Hz, so its job is: pass 0 to 3,500 Hz within 1%, and remove every tone above 4,500 Hz, which would land below 3,500 Hz, to below 1%. Its chip affords 63 coefficients.' },
+    { P: 3600, tol: 0.1, budget: 33, start: ['hamming', 13], band: 'Kept tones', again: 'the walkie-talkie gateway', text: 'The warehouse walkie-talkie gateway joins. Its radios carry up to 3,600 Hz, and it forgives strays and leaks up to 10%: the band may stray by 10%, and every tone above 4,400 Hz must stay below 10%. Its chip affords 33 coefficients.' },
+    { P: 3000, tol: 0.01, budget: 27, start: ['rect', 21], band: 'Kept tones', again: 'the old radio link', text: 'An old radio link joins. Its handsets carry only up to 3,000 Hz, so everything above 5,000 Hz must go, to below 1%, and the band must stay within 1%. Its chip is tiny: 27 coefficients at most.' },
+    { P: 3200, tol: 0.01, budget: 39, start: ['rect', 31], band: 'Kept tones', again: 'the hotel exchange', text: 'A hotel exchange joins. Its band reaches 3,200 Hz and must stay within 1%, so everything above 4,800 Hz must go, to below 1%. Its chip affords 39 coefficients.' },
   ];
 
   function mount(host, mode) {
@@ -180,7 +180,7 @@
     function nowText() {
       const J = job(), loops = 'The 10-second sweep loops until you press Stop.';
       $('now').textContent = !audio.playing ? 'Not playing. Play the sweep to hear what reaches your side; it loops until you press Stop.'
-        : st.on ? `Playing the 4,000 to 8,000 Hz sweep through the ${NAME[st.kind]}, ${st.N} coefficients, then the downsampler: ${!explore && clean(now()) ? (J.tol > 0.01 ? `every leak stays within this line’s ${lim()}, so the ghost that remains is one it forgives.` : `every leak stays below 1%, so the sweep leaves no ghost in the ${J.band.toLowerCase()}.`) : 'what you hear is the ghost.'} ${loops}`
+        : st.on ? `Playing the 4,000 to 8,000 Hz sweep through the ${NAME[st.kind]}, ${st.N} coefficients, then the downsampler: ${!explore && clean(now()) ? (J.tol > 0.01 ? `every leak stays within this line’s ${lim()}, so the ghost that remains is one it forgives.` : `every leak stays below 1%, so no ghost louder than that reaches the ${J.band.toLowerCase()}.`) : 'what you hear is the ghost.'} ${loops}`
           : `Playing the sweep with the filter off, only the downsampler: every tone folds straight into your line at full strength. ${loops}`;
     }
 
@@ -192,7 +192,7 @@
       if (st.N < 31) return `Shorter than lesson 5’s filter: a gentler cliff, and the bump further from the cutoff, ${pk}. ${leak}`;
       if (st.N === 31) return `Lesson 5’s filter, the bug. The bump is ${pk}: the top of a wideband voice comes out 9% louder, which is what you hear on real calls. ${leak}`;
       const strip = `On the strip, the dip’s ghost is still ${pct1(-a.dip)} of the sweep; it only comes sooner and shorter, heard at ${hz(8000 - a.dipF)} Hz, above the 3,400 Hz where voices end. But inside the range where voices live, 0 to 3,400 Hz, the ripples still reach ${pct(a.gh)}${a.gh < 0.015 ? ' (too thin to stand out on the strip)' : ''}: the plain cut only gets under 1% there at 271 coefficients, more than five times the 47 your chip can afford.`;
-      if (st.N === 255) return `The longest the slider goes, more than eight times lesson 5’s filter. The bump sits at ${hz(a.peakF)} Hz, only ${hz(4000 - a.peakF)} Hz below the cutoff, and it is still ${f3(a.peak)}. ${leak} ${strip}`;
+      if (st.N === 255) return `The longest the slider goes, more than eight times lesson 5’s filter. The bump sits at ${hz(a.peakF)} Hz, only ${hz(4000 - a.peakF)} Hz below the cutoff, and it is still ${f3(a.peak)}. Look at the very top left of the strip for its ghost, a short blip. ${leak} ${strip}`;
       return `Longer than lesson 5’s filter: the bump has moved to ${hz(a.peakF)} Hz, ${hz(4000 - a.peakF)} Hz below the cutoff, and got narrower. Its height: ${f3(a.peak)}. ${leak}${st.N >= 127 ? ` ${strip}` : ''}`;
     }
     function pinCompare(a) {
@@ -212,12 +212,20 @@
         return pass ? `${Name(st.kind)} ${st.N} would do the job (band ${pct(a.vb)}, ghost ${pct(a.gh)}), but this chip affords only ${J.budget} coefficients.`
           : `${st.N} coefficients is more than this chip’s ${J.budget}, and it still fails: ${where}. This line allows ${lim()}.`;
       }
-      if (!pass && st.kind === 'rect' && J.tol < 0.09) return `Plain cut ${st.N}: its 9% bump sits at ${hz(a.peakF)} Hz${a.peakF > J.P ? `, past the band’s ${hz(J.P)} Hz edge, but its ripples still reach ${pct(a.vb)} inside the band, at ${hz(a.fb)} Hz, and the ghost leaks ${pct(a.gh)} at ${hz(a.fg)} Hz, heard at ${hz(8000 - a.fg)} Hz` : `, inside the band, and ${where}`}. This line allows ${lim()}.${same}`;
+      if (!pass && st.kind === 'rect' && J.tol < 0.09) {
+        const top = `${pct1(a.peak - 1)}`;
+        const fault = a.peakF < J.P && a.at(J.P) < 1 - J.tol
+          ? `its slope is too wide. At ${hz(J.P)} Hz, the band’s edge, the gain has already fallen to ${f3(a.at(J.P))}. Its tallest ripple, ${top}, is over the limit too`
+          : a.peakF <= J.P
+            ? `its ripple is too tall. The tallest, ${top}, sits at ${hz(a.peakF)} Hz, inside the band`
+            : `its ripple is too tall. The tallest, ${top}, is past the band’s edge, at ${hz(a.peakF)} Hz, but the smaller ones still reach ${pct(a.vb)} inside`;
+        return `Plain cut ${st.N}: ${fault}. So ${where}. This line allows ${lim()}.${same}`;
+      }
       if (!pass) return `${Name(st.kind)} ${st.N}: its slope is wider than the ${slope} this line leaves for it, from ${hz(J.P)} to ${hz(S)} Hz. So ${where}. This line allows ${lim()}.${same}`;
       st.solved = true;
       const tail = `${Name(st.kind)} ${st.N}: band within ${pct(a.vb)}, ghost at most ${pct(a.gh)}, ${st.N} of ${J.budget} coefficients.${same}`;
       if (st.caseIx === 1) {
-        return `Fixed. ${tail} The engineer runs her sweep again. The first moment still leaks, fading below 1% by ${hz(a.edgeHi)} Hz, but it all lands in the empty margin. After that: nothing. No ghost in the voice band, and a wideband voice at 3,500 Hz now comes out at ${f3(a.at(3500))} instead of 1.090.`;
+        return `Fixed. ${tail} The engineer runs her sweep again. The first moment still leaks, fading below 1% by ${hz(a.edgeHi)} Hz, but it all lands in the empty margin. After that, nothing above 1% reaches the voice band, and a wideband voice at 3,500 Hz now comes out at ${f3(a.at(3500))} instead of 1.090.`;
       }
       if (st.caseIx === 0) return `Fixed for the intercom. ${tail} The intercom forgives ${lim()}, so a ripple near 9% is allowed, and then the narrow slope is what counts. Next, your own line, which forgives only 1%.`;
       return `Fixed. ${tail} What still reaches this line’s band stays within the ${lim()} it allows.`;
@@ -258,7 +266,7 @@
         $('key-pin').hidden = !st.pinned;
         $('stage').setAttribute('aria-label', `Gain of the plain cut with ${st.N} coefficients at every input tone: the bump reaches ${f3(a.peak)} at ${hz(a.peakF)} Hz. Below it, the ghost of the sweep on your side.`);
       } else {
-        $('task-text').textContent = J.text;
+        $('task-text').textContent = st.again ? `Once more, ${J.again}. ${J.text.replace(/^[^.]*\. /, '')}` : J.text;
         $('result').textContent = st.on ? `${Name(st.kind)}, ${st.N} coefficients` : `Filter off · ${Name(st.kind)}, ${st.N} coefficients, switched out`;
         $('why').textContent = locked ? 'Answer the question above to unlock the window and the length.' : fixMessage(a);
         setMeter($('m-band'), locked ? 0 : a.vb, `${J.band}, 0 to ${hz(J.P)} Hz: largest stray from whole (line at ${lim()})`);
@@ -283,7 +291,7 @@
             much: 'The 0 Hz staircase settled toward 1 as pairs were added. But every new pair is a faster wiggle. Does a faster wiggle flatten the cliff’s edge, or just crowd closer to it?',
             little: 'Think about where each new, faster wiggle does its work: near 0 Hz, or right at the cliff?',
           },
-          explain: 'It stays about the same height. Drag to 255 and see what changes instead. The slider is yours now: try every length.',
+          explain: 'It stays about the same height. The slider is yours now. Drag to 255 and look at the top left corner of the strip: the loudest ghost gets shorter, not weaker.',
           reveal: 'Skip: show me', solved: st.unlocked ? 'right' : null,
           onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => slider,
         });
@@ -297,7 +305,7 @@
         question: 'The intercom forgives 10%, but its slope must fit between 3,700 and 4,300 Hz, only 600 Hz wide, and its chip affords 31 coefficients. Which window can do this job?',
         options: [['rect', 'Only the plain cut'], ['hamming', 'Only Hamming'], ['both', 'Both'], ['neither', 'Neither']], right: 'rect',
         hints: {
-          hamming: 'Hamming’s soft edges buy a tiny ripple, far below 10%. What do they cost the slope? Look back at 4,300 Hz: at 31 coefficients Hamming passed 22% there, the plain cut under 1%.',
+          hamming: 'Hamming’s soft edges buy a tiny ripple, far below 10%. What do they cost the slope? Think of the two responses you saw: whose hump was wider?',
           both: 'Both keep their ripple under 10%. So what else does this job ask for, and do both windows have it at 31 coefficients?',
           neither: 'The plain cut’s ripple stays near 9% at any length, under this line’s 10%. What else could stop it?',
         },
@@ -322,6 +330,7 @@
     $('pin').addEventListener('click', () => { st.pinned = { kind: st.kind, N: st.N }; render(); });
     $('another').addEventListener('click', () => {
       audio.stop();
+      if (st.caseIx + 1 === CASES.length) st.again = true;
       st.caseIx = st.caseIx + 1 < CASES.length ? st.caseIx + 1 : 2;
       Object.assign(st, { kind: job().start[0], N: job().start[1], solved: false });
       buildAsk(); render(); host.querySelector('[data-window="rect"]').focus();

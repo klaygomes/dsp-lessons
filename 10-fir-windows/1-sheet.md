@@ -20,7 +20,7 @@ Terms:
 - window: the list of weights you multiply the ideal coefficients by to keep a finite piece of them.
 - taper (named with the first Hamming picture, in "The cut has sharp edges"): a window whose weights fade smoothly from 1 in the middle to almost 0 at the ends, instead of stopping dead.
 - side lobes (named inline): the smaller humps on either side of a window response's central hump.
-- transition band: the stretch of tones between the last tone a filter passes within 1% and the first tone it removes to below 1%.
+- transition band: from where the gain first strays more than 1% from whole to where it drops below 1% and stays there. Introduced as the exact name for the slope.
 - voice band (named, phone convention): 0 to 3,400 Hz, what a phone line promises to carry; 3,400 to 4,000 Hz is a margin left empty.
 
 Reused terms: wheel (lesson 3, canonical wording with 16,000 in place of 8,000), unit circle (lesson 6, the same picture), filter, passes / removes, the arrow and its mirror (lesson 6, recapped in one sentence at the wheel: a real tone is two half-size arrows turning opposite ways, the mirror in the bottom half); impulse response, convolution (lesson 2, here applied to curves over the tones, stated as the book's result); frequency response, gain (lesson 3); alias (lesson 4); downsample (lesson 5); linear phase (lesson 8); coefficient (lesson 9).
@@ -72,6 +72,8 @@ Lab:
 - Locked prose (unlocked by fixing your own line): in "A window with soft edges", one block from "For a fair fight" (plain 45 against Hamming 45, why 45, the first moment and 3,500 Hz); in "Build a filter with no ghost", the done figure. The 0 Hz table and staircase open with the first prediction. No ungated text names a passing Hamming length inside the budget.
 - Folds in the prose (closed by default): the averaging proof with the pencil check, the exact sum for any number of tones, and the wiggle, average and building figures; why multiplying lists slides the curves; the Hamming pencil table; why the two meters agree; concept checks, spot the bug, exercise answers, build it.
 - Two added proofs. Exact ideal coefficients: with N slices of the half turn, the sum of cos(m(k + ½)d) over the passing half telescopes to sin(mπ/2) / (2 sin(md/2)), so the average is sin(mπ/2) / (2N sin(mπ/(2N))), which tends to sin(mπ/2)/(mπ). Smearing: the cut gain is the sum of w[m] h[m] cos(mθ0) for m from −M to M, put h[m] as an average, use the product of cosines, and it is the average over the whole wheel of G(θ) W(θ0 − θ).
+- Ripple is defined after act 1 and wiggle after the gain formula. The smearing section starts with a toy by hand: a six-number response (−0.1, 0.1, 0.5, 0.5, 0.1, −0.1) at three places against a cliff gives 1, 1.1 (the reader’s guess) and 0.5. The averaging section has a four-tone, two-wiggle case and a pencil question (amounts 4 and 2).
+- Shape sets the ripple; length and shape together set the slope.
 - Blackman (build it) passes the job from 55 coefficients (53 gives 1.29%, 55 gives 0.98%).
 
 Numbers (computed in python3 with math, no numpy available; fs = 16,000, ω_c = π/2, response H(f) = Σ h[k] cos(ω (k − M)); window convention cos(2πn/(N − 1)) for Hamming and Hann):

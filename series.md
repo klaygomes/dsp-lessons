@@ -101,7 +101,7 @@ The course follows the book in order. Each lesson assumes only the lessons befor
 - decibels (dB): 20 × log10 of a gain; 10% is −20 dB, 1% is −40 dB, 0.1% is −60 dB (lesson 10)
 - window: the list of weights you multiply the ideal coefficients by to keep a finite piece of them (lesson 10)
 - side lobe: one of the smaller humps on each side of a window response's tall central hump (lesson 10); lesson 14 restates it as a smaller hump beyond the main lobe, carrying leakage to bins far from the tone
-- transition band: the stretch of tones between the last tone a filter passes within 1% and the first tone it removes to below 1% (lesson 10)
+- transition band: from where a filter's gain first strays more than 1% from whole to where it drops below 1% and stays there (lesson 10)
 - voice band: 0 to 3,400 Hz, what a phone line promises to carry; 3,400 to 4,000 Hz is a margin left empty (lesson 10)
 - analog filter: a filter that works on the smooth voltage itself, with no samples; it has a response at every frequency in Hz, from 0 to infinity (lesson 11)
 - analog prototype: the analog filter you start from, the one whose response you want to copy into a digital filter (lesson 11)

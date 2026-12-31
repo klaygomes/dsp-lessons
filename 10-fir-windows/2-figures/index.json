@@ -54,8 +54,9 @@
     "animated": true,
     "phone": true,
     "notes": [
-      "One arrow turns forward and its partner turns back, by the same angle.",
-      "Together they lie flat."
+      "A 2,000 Hz tone turns 45° per sample. For the pair h[1] and h[−1], one arrow turns forward and the other back.",
+      "Together they lie flat.",
+      "At 4,000 Hz the turn is 90°: the arrows point straight up and down, and add up to nothing."
     ]
   },
   "pair-bars": {
@@ -128,13 +129,13 @@
     "phone": true
   },
   "smear": {
-    "title": "Sliding the hump along the cliff",
-    "caption": "The cut filter’s gain at each tone is the share of the hump’s area still on the pass side. The rectangle’s left-out side lobes are worth −9%, so 109% remains.",
+    "title": "Sliding the response along the cliff",
+    "caption": "The cut filter’s gain at each tone is the share of the window response’s area still on the pass side. The rectangle’s left-out side lobes are worth −9%, so 109% remains.",
     "animated": true,
     "phone": true,
     "notes": [
-      "The rectangle’s hump draws a curve with a 9% bump.",
-      "The Hamming hump draws a gentle slope with no bump to see."
+      "The rectangle’s response draws a curve with a 9% bump.",
+      "The Hamming response draws a gentle slope with no bump to see."
     ]
   },
   "spec": {
@@ -155,13 +156,13 @@
   },
   "transition-band": {
     "title": "The transition band of the Hamming filter",
-    "caption": "Between 3,191 and 4,809 Hz the Hamming filter of 31 is neither within 1% of whole nor below 1%: that stretch is its transition band.",
+    "caption": "The Hamming filter of 31 first strays more than 1% from whole at 3,191 Hz, and stays below 1% from 4,809 Hz. Between the two lies its transition band.",
     "animated": false,
     "phone": true
   },
   "trade": {
     "title": "The window trade: shape sets the ripple",
-    "caption": "Same length, different shape: the rectangle’s ripple sits near −21 dB, Hamming’s below −51 dB.",
+    "caption": "Same length, different shape: next to the cliff the rectangle’s ripple reaches −21 dB, and its later ones are lower. Hamming’s stays below −51 dB from 5,000 Hz up.",
     "animated": false,
     "phone": true
   },

@@ -2,39 +2,37 @@
 
 ## A ghost on the wideband line
 
-Remember lesson 5’s wideband line, with its phones that take 16,000 samples per second? Before one of its calls can reach yours, you have to throw away every second sample, and before you do that, a filter is supposed to remove everything above 4,000 Hz. A test engineer has just checked it by playing a tone that climbs from 4,000 all the way up to 8,000 Hz. You should hear nothing at all on your side, and instead there’s a faint ghost of her tone, sliding *down* through the voices.
+Remember lesson 5’s wideband line? Before one of its calls can reach yours, you have to throw away every second sample, and before you do that, a filter is supposed to remove everything above 4,000 Hz. A test engineer has just checked it by playing a tone that climbs from there all the way up to 8,000 Hz. You should hear nothing at all on your side, and instead there’s a faint ghost of her tone, sliding *down* through the voices.
 
-A filter like that, which passes the low tones and removes the high ones, is called a **low-pass** filter, and a tone that glides steadily from one pitch to another is a **sweep**. Hers takes ten seconds. It begins with a short chirp at the very top of your line, at half the sweep’s strength, which you could shrug off as something happening right at the edge. But then the ghost keeps coming. On its way down it swells, fades to nothing and swells again, a little more than a second apart. The biggest of these swells has 9% of the sweep’s strength and sits at 3,500 Hz, but they don’t stop there: it’s still 5% at 3,000 Hz, where voices live, and 2% even down at 1,000 Hz.
-
-And there’s something odder. On real calls, the top of a wideband voice, around 3,500 Hz, arrives on your side 9% *louder* than it left.
+A filter like that, which passes the low tones and removes the high ones, is called a **low-pass** filter, and a tone that glides steadily from one pitch to another is a **sweep**. Hers takes ten seconds. It starts with a short chirp at the very top of your line, which you could shrug off as something happening right at the edge. The ghost doesn’t stop there, though. On its way down it swells, fades to nothing and swells again, and at its biggest it has 9% of the strength of her tone. Real calls show a second symptom: the top of a wideband voice arrives on your side 9% *louder* than it left.
 
 You can already explain why the ghost slides downward. Lesson 5 showed that dropping every second sample turns a tone between 4,000 and 8,000 Hz into an alias at 8,000 minus that pitch, so a rising sweep comes out falling. But why does anything get through the filter at all? Why does it come in waves? And how can a filter that only multiplies and adds make a tone louder than it was?
 
-The filter is the 31-number one from the bridge team’s shelf. Lesson 5 told you where its numbers came from, a recipe for a perfect cliff at 4,000 Hz, cut off after that many, and it said the recipe could wait. It can’t wait any longer, so let’s build that filter again from scratch.
+The filter is one from the bridge team’s shelf. Lesson 5 told you where its numbers came from, a recipe for a perfect cliff, cut off after a while, and it said the recipe could wait. It can’t wait any longer, so let’s build that filter again from scratch.
 
 ## The wheel, twice as fast
 
-In lesson 3 a tone became a dot going round a wheel, 360° × tone ÷ 8,000 per sample, and lesson 6 put every tone on that wheel at once and called it the unit circle. On the wideband line only one number changes. There are 16,000 samples per second, so the dot turns half as far between two of them, 360° × tone ÷ 16,000. That makes 4,000 Hz a quarter turn, 90°, at the top of the wheel, and 8,000 Hz, as high as this line can carry, a half turn, at the far left.
+On the wideband line, lesson 6’s unit circle changes by one number. There are 16,000 samples per second, so a tone’s dot turns 360° × tone ÷ 16,000 between two of them. That puts 4,000 Hz a quarter turn round, at the top, and 8,000 Hz, as high as this line can carry, a half turn, at the far left.
 
 So our filter has an easy wish to put into words: keep the top-right quarter of the wheel, and remove the top-left one. The bottom half you can ignore, because it only holds lesson 6’s mirror arrows. (A real tone is two half-size arrows turning opposite ways, and the one in the bottom half tells you nothing new.)
 
 [[diagram:wheel16k]]
 
-It helps to draw the same wish as a curve, lesson 3’s frequency response. Tones run along the bottom from 0 to 8,000 Hz, and the height is the gain, so 1 means a tone gets through whole and 0 means it’s gone. What we want is a step: flat at 1 up to 4,000 Hz, a sheer cliff, and then flat at 0. Lesson 4 called the tone where a filter switches from keeping to removing its **cutoff**. In this lesson we’ll measure it where the gain is one half, halfway down the cliff, so ours is at 4,000 Hz.
+Drawn as lesson 3’s frequency response, with the gain at every tone from 0 to 8,000 Hz, the same wish is a step: flat at 1 up to 4,000 Hz, a sheer cliff, and then flat at 0. Lesson 4 called the tone where a filter switches from keeping to removing its **cutoff**. In this lesson we’ll measure it where the gain is one half, halfway down the cliff, so ours is at 4,000 Hz.
 
 [[diagram:cutoff]]
 
 ## The perfect filter
 
-A low-pass that did exactly that, with a gain of exactly 1 for every tone below the cutoff and exactly 0 for every tone above it, is called the **ideal low-pass**. It’s exactly what lesson 5’s bridge needed. What would it look like as a program?
+A low-pass with a gain of exactly 1 for every tone below the cutoff and exactly 0 for every tone above it is called the **ideal low-pass**. What would it look like as a program?
 
 A filter without feedback is just a list of numbers. You multiply the newest sample by the first one, the sample before it by the second, and so on, and add it all up. Lesson 9 called those fixed numbers coefficients (lesson 5 had called them weights), and we’ll write them h[0], h[1], h[2], where h[n] multiplies the sample from n samples ago. The letter h is no accident. Send in a single click, and what comes out, one sample at a time, is the list itself, so these coefficients are lesson 2’s impulse response.
 
-A filter like that is an **FIR filter**. The letters stand for finite impulse response, because without feedback there’s nothing to keep an echo going: the list comes out, and then it stops.
+That makes it an **FIR filter**, for finite impulse response: with no feedback, the list comes out and then it stops.
 
 [[diagram:fir]]
 
-The figure counts from the first coefficient, with the middle one at h[2]. From here on it’s handier to count from the middle instead, so the middle coefficient is h[0], the ones after it are h[1] and h[2], and the ones before it are h[−1] and h[−2]. It’s the same list with new labels.
+From here on it’s handier to count from the middle instead: the middle coefficient is h[0], its neighbors are h[1] and h[−1], and so on outward.
 
 Now, which numbers make the perfect cliff? Here’s the recipe for a cutoff of 4,000 Hz at 16,000 samples per second, on trust for a little while (we’ll derive it further down). It measures angles in lesson 6’s radians, where a full turn is 2π, so π/2 is a quarter turn. The sin in it is the sine: the height of the dot on the wheel after it has turned that far.
 
@@ -73,22 +71,23 @@ h[1] is 1 ÷ π, or 0.3183. h[2] is 0, because after two quarter turns the dot h
 ::::
 :::
 
-Here’s the whole list, as far out as it fits on the screen.
-
 [[diagram:ideal]]
 
-Every even coefficient apart from the middle one is zero, which saves work. Two other things are trouble. The list runs both ways, so the filter wants to know samples that haven’t arrived yet. And the list never ends. The odd coefficients shrink like 1 ÷ n, which is slowly: at n = 15 one is still 0.0212, at n = 101 it’s 0.0032, and at n = 1,001 it’s 0.0003. Your perfect filter needs infinitely many multiplications for every single sample.
+Every even coefficient apart from the middle one is zero, which saves work. The trouble is that the list runs both ways, so it wants samples that haven’t arrived yet, and it never ends. The odd coefficients shrink like 1 ÷ n, which is slowly: at n = 101 one is still 0.0032, and at n = 1,001 it’s 0.0003. Your perfect filter needs infinitely many multiplications for every sample.
 
 ## Cutting it short
 
 So you do what the bridge team did. You keep the 31 coefficients in the middle, from n = −15 to 15, and throw the rest away. Keeping only part of a filter’s list and setting the rest to zero is called **truncation**.
 
-What about hearing the future? That part has an easy way out. You delay the whole thing by 15 samples, so the output arrives about 0.94 milliseconds late. And because the list reads the same from both ends, every tone is late by those same 15 samples, which is lesson 8’s linear phase, free of charge.
+Hearing the future is easy to fix. Delay the whole thing by 15 samples, about 0.94 milliseconds, and since the list reads the same from both ends, every tone is late by the same amount, which is lesson 8’s linear phase.
 
-The question is how much damage the cut does. The easiest tone to check is 0 Hz, a constant. Feed in 1, 1, 1, 1 and every output is simply the coefficients added up, and for the ideal list that sum is exactly 1. Ours has only the ones we kept. So start with the middle one, add h[1] and h[−1], then h[3] and h[−3], and watch the total. Before you look, what do you expect?
+The easiest tone to check for damage is 0 Hz. Feed in 1, 1, 1, 1 and every output is the coefficients added up, which for the ideal list makes exactly 1. Ours has only the ones we kept.
 
 [[predict-zero]]
 
+The very first pair shoots past 1, to 114%. The next one drags the total back under, to 92%, and so it goes on, swinging from one side to the other, each swing smaller than the last. With all 31 in, 0 Hz comes out at 98%.
+
+::: fold The nine totals as a table
 | coefficients kept | pair added | running total = gain at 0 Hz |
 |---|---|---|
 | 1 (n = 0) | | 0.5000 |
@@ -101,11 +100,12 @@ The question is how much damage the cut does. The easiest tone to check is 0 Hz,
 | 27 (up to ±13) | +0.0490 | 1.0226 |
 | 31 (up to ±15) | −0.0424 | 0.9802 |
 
-The very first pair shoots past 1, to 114%. The next one drags the total back under, to 92%, and so it goes on, swinging from one side to the other, each swing smaller than the last. With all 31 in, 0 Hz comes out at 98%. (The totals were added up before rounding, so a printed line can be off by one in its last digit.)
+The totals were added up before rounding, so a line can be off by one in its last digit.
+:::
 
 [[diagram:truncation]]
 
-That was one tone. To get all of them, we need to see what one pair of coefficients does to a tone, and lesson 6 has already done most of the work. A tone is a spinning arrow that turns by the same angle every sample. Let’s call that angle its **turn**: 90° for 4,000 Hz on this wheel, 45° for 2,000 Hz. Now h[m] works on the input from m samples ago, which is the arrow turned back by m steps. Its partner h[−m] works on the input from m samples ahead, the arrow turned forward. The two coefficients are equal, so together they add an arrow and its mirror. The up-and-down parts cancel, and what’s left lies flat.
+For every other tone we need to see what one pair of coefficients does, and lesson 6 has done most of the work. A tone is a spinning arrow, and we’ll call the angle it turns every sample its **turn**: 45° for 2,000 Hz on this wheel. h[m] works on the input from m samples ago, which is the arrow turned back by m steps. Its partner h[−m] works on the input from m samples ahead, the arrow turned forward. The two coefficients are equal, so together they add an arrow and its mirror. The up-and-down parts cancel, and what’s left lies flat.
 
 [[diagram:pair-cosine]]
 
@@ -120,11 +120,13 @@ import math
 def h(m):
     if m == 0:
         return 0.5
-    return math.sin(math.pi * m / 2) / (math.pi * m)
+    top = math.sin(math.pi * m / 2)
+    return top / (math.pi * m)
 
 turn = <<turn|2 * math.pi * 3500 / 16000>>
-gain = <<middle|h(0)>> + <<sum|sum(<<pair|2 * h(m) * <<flat|math.cos(m * turn)>>>>
-                  for m in range(1, 16))>>
+gain = <<middle|h(0)>>
+<<sum|for m in range(1, 16):>>
+    <<sum|gain += <<pair|2 * h(m) * <<flat|math.cos(m * turn)>>>>>>
 print(round(gain, 3))
 ```
 
@@ -140,43 +142,52 @@ print(round(gain, 3))
   Here: 2 × 0.3183 × 0.195 is 0.124.
 - sum: Do that for every pair you kept, and add them up.
   Here: m runs from 1 to 15.
-- middle: The middle coefficient has no partner and no delay to speak of, so it counts once, as it is.
+- middle: The middle coefficient has no partner. It works on the sample in the middle, so there’s nothing to turn, and it counts once, as it is.
   Here: 0.5.
 - all: The gain at any tone is the middle coefficient plus one cosine for every pair.
 :::
 
 So there’s your voice that came out too loud: at 3,500 Hz the gain is 1.09.
 
+Each of those cosines, followed across all the tones, is a curve that goes up and down. We’ll call each one a **wiggle**.
+
 One tone is special. At the cutoff, 4,000 Hz, the turn is 90°, and cos(m × 90°) is zero for every odd m. The even coefficients were zero anyway, so only the middle one survives, and the gain is exactly 0.5 at any length. Every filter cut this way lets half of the cutoff tone through, and that’s the chirp at the very start of the sweep.
 
-Now try lengths for yourself. The lab has one slider, the number of coefficients, from 7 to 255. It moves in steps of four, because that’s what it takes to add one new pair that isn’t zero. The curve is the gain at every tone. Under it, a strip draws the engineer’s sweep as it comes out on your side, thicker where it’s louder. You can also play it, through the filter and then the downsampler, over and over until you stop it, and you can switch the filter off to hear what the downsampler does on its own.
+Now try lengths for yourself. The lab wants a guess from you first, and then its slider and its sweep come alive. The curve is the gain at every tone, and the strip under it draws the engineer’s sweep as it comes out on your side, thicker where it’s louder. You can play it too, with the filter on or off.
 
 [[lab]]
 
 ## Above one and below zero
 
-You saw the curve rise above 1 just before the cliff, and dip below 0 just after it. A gain below zero sounds like nonsense until you remember that it’s a sum of cosines, and cosines can be negative. A gain of −0.09 means that 9% of the tone gets out, flipped upside down. Here’s the 31-coefficient filter near its cutoff, with the pitch you hear on your side:
+You saw the curve rise above 1 just before the cliff, and dip below 0 just after it. This wobbling around the step is called **ripple**, and each bump or dip of it is one ripple. A gain below zero sounds like nonsense until you remember that it’s a sum of cosines, and cosines can be negative. A gain of −0.09 means that 9% of the tone gets out, flipped upside down.
 
-| tone in | 3,500 | 4,000 | 4,500 | 5,000 | 7,000 |
-|---|---|---|---|---|---|
-| gain | 1.090 | 0.500 | −0.090 | 0.050 | 0.021 |
-| heard at | 3,500 | 4,000 | 3,500 | 3,000 | 1,000 |
+Now you can check the engineer’s notes against your filter. She wrote down where each thing was heard and how loud it was, and lesson 5 tells you which input tone lands there:
 
-Those are the engineer’s numbers, all of them. Look at 4,500 Hz, which turns 101.25° per sample. The middle coefficient gives 0.5, and then every single pair pulls the other way, −0.124, −0.118, −0.106 and on down to −0.008, until they’ve used up the 0.5 and gone a little further.
+| heard at | how loud | tone in | gain |
+|---|---|---|---|
+| 4,000, the chirp | 50% | 4,000 | 0.500 |
+| 3,500, top swell | 9% | 4,500 | −0.090 |
+| 3,000 | 5% | 5,000 | 0.050 |
+| 1,000 | 2% | 7,000 | 0.021 |
+| 3,500, voices | 109% | 3,500 | 1.090 |
+
+In every row, the loudness is the size of the gain.
+
+Look at 4,500 Hz, which turns 101.25° per sample. The middle coefficient gives 0.5, and then every single pair pulls the other way, −0.124, −0.118, −0.106 and on down to −0.008, until they’ve used up the 0.5 and gone a little further.
 
 [[diagram:pair-bars]]
 
-And the waves? Between one swell and the next, the gain has to cross zero on its way from positive to negative or back. It does that near 4,306, 4,778 and 5,267 Hz, and so on about every 500 Hz. The sweep climbs 400 Hz each second, so it takes a little over a second to get from one silent spot to the next.
+And the waves, a little more than a second apart? Between one swell and the next, the gain has to cross zero on its way from positive to negative or back. It does that near 4,306, 4,778 and 5,267 Hz, and so on about every 500 Hz. The sweep climbs 400 Hz each second, so it takes a little over a second to get from one silent spot to the next.
 
 [[diagram:sweep-ghost]]
 
-That’s all three questions answered. The cut left a filter whose curve wobbles around the step: above 1 on one side, which makes voices louder, and around 0 on the other, which makes the ghost.
+That’s all three questions answered. The cut left ripple on the step: above 1 on one side, which makes voices louder, and around 0 on the other, which makes the ghost.
 
 ## More coefficients, then?
 
-The natural cure is to cut less off. It seemed to work at 0 Hz, where every pair brought the total closer to 1. But you’ve had the slider in your hands, and you saw what happens near the cliff. The bump moves closer to the cutoff and gets narrower, while its height stays put at about 9%. The dip on the other side does the same, upside down.
+Cutting less off seemed to work at 0 Hz. Near the cliff, though, you saw the bump move toward the cutoff and get narrower while its height stayed at about 9%.
 
-This stubborn overshoot is the **Gibbs phenomenon**: when you add up only some of the wiggles that make a cliff, the sum overshoots it by about 9% of its height, however many you keep. (By *wiggle* we mean one of those cosine terms, seen as a curve across all the tones.) The exact figure is 8.95%. It’s named after Josiah Willard Gibbs, who described it in 1899, although [Henry Wilbraham had worked it out in 1848](https://en.wikipedia.org/wiki/Gibbs_phenomenon) and nobody much noticed.
+This stubborn overshoot is the **Gibbs phenomenon**: when you add up only some of the wiggles that make a cliff, the sum overshoots it by about 9% of its height, however many you keep. The exact figure is 8.95%. It’s named after Josiah Willard Gibbs, who described it in 1899, although [Henry Wilbraham had worked it out in 1848](https://en.wikipedia.org/wiki/Gibbs_phenomenon) and nobody much noticed.
 
 [[diagram:gibbs]]
 
@@ -187,25 +198,40 @@ People who design filters don’t usually talk about a 9% leak, though. They cou
 [[diagram:decibels]]
 
 ::: questions
-**So a longer filter isn’t a better copy of the ideal one?** In some ways it is. It’s right at more tones, because the ripples crowd in toward the cliff and die away sooner. What it can’t do is make the tallest ripple any shorter. Right next to the cliff there’s always a tone that’s off by about 9%.
-
-**Would a chip that could afford a million coefficients be fine, then?** For your ghost, very nearly, since the bad tones would be squeezed into a sliver beside 4,000 Hz. But you’d pay a million multiplications for something you’re about to get for a few dozen.
+**So a longer filter isn’t a better copy of the ideal one?** It’s right at more tones, because the ripples crowd in toward the cliff and die away sooner. What it can’t do is make the tallest one any shorter.
 :::
 
 So what decides the height, if the length doesn’t? To answer that we need to know where the recipe comes from.
 
 ## Where the coefficients come from
 
-The idea fits in one sentence: **each coefficient is the average, over all the tones, of the gain you want times that coefficient’s own wiggle.** In symbols:
+This part is good for one thing: it turns any gain curve you wish for into the (endless) list of coefficients that makes it, so you aren’t stuck with shapes somebody else worked out. The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), covers this method in chapter 7. The rule is short: **each coefficient is the average, over all the tones, of the gain you want times that coefficient’s own wiggle.**
 
 \[ h[m] = \text{average of } \big(\text{gain} \times \cos(m \times \text{turn})\big) \]
 
-So you write down the curve you wish for, multiply it by the wiggle that belongs to h[m], average, and there’s your coefficient. The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), starts its chapter 7 on filter design from here.
+Try it small, with two wiggles, cos(turn) and cos(3 × turn), and only four tones:
 
-Why would that work? Because two different wiggles, multiplied together, average to nothing, while a wiggle multiplied by itself doesn’t. So when you multiply the whole curve by one wiggle, everything else averages away and leaves you the one size you were after.
+| turn | 22.5° | 67.5° | 112.5° | 157.5° |
+|---|---|---|---|---|
+| wiggle 1 | 0.92 | 0.38 | −0.38 | −0.92 |
+| wiggle 3 | 0.38 | −0.92 | 0.92 | −0.38 |
+| 1 × 3 | 0.35 | −0.35 | −0.35 | 0.35 |
+| 1 × 1 | 0.85 | 0.15 | 0.15 | 0.85 |
+
+Average the last two rows. Two different wiggles multiplied come to 0, and a wiggle multiplied by itself comes to one half.
+
+::: pencil
+A curve is made of some amount A of wiggle 1 and some amount of wiggle 3. At the four tones it reads 4.46, −0.32, 0.32 and −4.46. Multiply it by wiggle 1 and average. What’s A?
+
+:::: answer Check your answer
+The products are about 4.10, −0.12, −0.12 and 4.10, and they average to 2. Wiggle 3 averaged away, and wiggle 1 times itself left half of A, so A is 4.
+::::
+:::
+
+In a filter’s curve the amount of wiggle m is 2 h[m], so the average, which is half the amount, is h[m] itself.
 
 ::: cauliflower
-The proof is in the fold, with a little trigonometry and no calculus. You can skip it today and lose nothing you need for the labs.
+The proof for any number of wiggles and all the tones is in the fold. You can skip it today and lose nothing you need for the labs.
 :::
 
 ::: fold The proof, step by step, with a pencil check
@@ -268,17 +294,40 @@ This also shows what truncation does: it keeps the slow wiggles and drops all th
 
 ## The cut has sharp edges
 
-There’s another way to describe the cut, and it’s the one that cracks the problem. Keeping 31 coefficients is the same as multiplying the ideal list, number by number, by a second list that says 1 where you keep and 0 where you throw away. A list of weights like that, which you multiply the ideal coefficients by to keep a finite piece of them, is called a **window**. The plain cut uses the bluntest one there is, a rectangle: full weight, full weight, full weight, nothing.
+There’s another way to describe the cut. Keeping 31 coefficients is the same as multiplying the ideal list, number by number, by a second list that says 1 where you keep and 0 where you throw away. A list of weights like that, which you multiply the ideal coefficients by to keep a finite piece of them, is called a **window**. The plain cut uses the bluntest one there is, a rectangle: every weight is 1 out to the ends, and 0 beyond them.
 
 [[diagram:window]]
 
-A window is a list of numbers, so it has a frequency response of its own. The rectangle’s is a tall hump in the middle with smaller humps on each side of it, which are called **side lobes**. The first one on each side is negative and about 22% as tall as the main hump, and after that they alternate, shrinking slowly. They come from the rectangle’s sharp edges.
+A window is a list of numbers, so it has a frequency response of its own. Here’s what that response does. To get the cut filter’s gain at a tone, you center the window’s response on the tone and add up whatever part of it lands where the wished-for step is 1. (It’s lesson 2’s convolution, across tones instead of samples.)
 
-Compare that with a window of the same length whose weights fade smoothly from 1 in the middle to almost nothing at the ends. A window that fades like that is called a **taper**. Its hump is about twice as wide, and its side lobes are too small to see.
+Try it on a toy before the real curves. Say a window’s response is just six numbers, with a negative one at each end: −0.1, 0.1, 0.5, 0.5, 0.1, −0.1. Together they make exactly 1. In the lines below, ‖ marks the cliff, and only what’s left of it counts.
+
+**Well clear of the cliff:** −0.1, 0.1, 0.5, 0.5, 0.1, −0.1 ‖
+
+All six count, so the gain is 1.
+
+::: guess
+Slide one step, so that the last number hangs over the cliff: −0.1, 0.1, 0.5, 0.5, 0.1 ‖ −0.1. What’s the gain now?
+- 0.9: That takes 0.1 away. But look at the sign of the number that fell over.
++ 1.1: Yes. You lost a negative number, so the sum went up.
+- Still 1: It would be, if the number you lost were a zero.
+---
+−0.1 + 0.1 + 0.5 + 0.5 + 0.1 is 1.1. A step closer to the cliff, and the gain went above 1.
+:::
+
+**Halfway across:** −0.1, 0.1, 0.5 ‖ 0.5, 0.1, −0.1
+
+Three numbers count, and they make 0.5, the half gain you found at the cutoff.
+
+Now the real thing. The rectangle’s response has a tall **hump** in the middle and smaller bumps and dips on each side, which are called **side lobes**. The first one on each side is negative, about 22% as deep as the hump is tall, and after that they alternate, shrinking slowly. They come from the rectangle’s sharp edges. A window of the same length whose weights fade smoothly from 1 in the middle to almost nothing at the ends is called a **taper**. Its hump is about twice as wide, and its side lobes are too small to see.
 
 [[diagram:rect-response]]
 
-What has the window’s response got to do with your filter? When you multiply the two lists, the two curves combine by lesson 2’s convolution, this time across tones instead of samples. You take the window’s hump, slide it so its center sits on the tone you’re asking about, multiply it by the ideal step, and average. The cliff gets **smeared** into the shape of the hump.
+And there’s your 9%. Center the rectangle’s response well clear of the cliff, and nearly all of it counts, so the gain is close to 1. Slide it until the hump just touches the cliff. Past the cliff now lie the first negative lobe and everything after it, and together they’re worth about −9% of the whole area. Leave out a part worth *minus* 9%, and what you keep is 109%.
+
+Length doesn’t help because a longer rectangle’s response is very nearly the same shape, only squeezed, so the part you leave out is still about −9%.
+
+[[diagram:smear]]
 
 ::: fold Why multiplying the lists slides the curves
 Call the turn you’re asking about \(\theta_0\), the ideal step G(θ), and the window’s own response \(W(\varphi)\), the sum of \(w[m]\cos(m\varphi)\) for m from −M to M.
@@ -302,33 +351,29 @@ The two halves are one average of \(G(\theta)\,W(\theta_0 - \theta)\) over the w
 Why: the step is the same for a turn and its mirror, so the second half is the bottom of the wheel.
 :::
 
-So the gain is the step times the window’s response, slid to \(\theta_0\), averaged over the wheel. \(\blacksquare\) And since W itself averages to w[0] = 1, the result is the share of the hump’s area that lands where the step is 1.
+So the gain is the step times the window’s response, slid to \(\theta_0\), averaged over the wheel. \(\blacksquare\) And since W itself averages to w[0] = 1, the result is the share of the response’s area that lands where the step is 1.
 :::
-
-Now you can see where the 9% comes from. The gain at a tone is the share of the hump’s area that’s still on the pass side of the cliff, counting the negative lobes as negative area. Far from the cliff, nearly all of it counts, and the gain is close to 1. Slide the hump toward the cliff until the main hump just touches it. Past the cliff now lie the first negative lobe and everything after it, and they’re worth about −9% of the total. Leave out a part that’s worth *minus* 9%, and what you keep is 109%. That’s your bump.
-
-It also explains why length didn’t help. A longer rectangle has a narrower hump, but it’s very nearly the same shape, only squeezed. Every lobe gets thinner by the same factor, so each one keeps its share of the area, and the part you leave out is still about −9%.
-
-[[diagram:smear]]
 
 So the cure isn’t a longer window. It’s a window without sharp edges.
 
 ## Where the slope is allowed to live
 
-A taper isn’t free. Its hump is wider, so the cliff turns into a slope, and some tones a little above 4,000 Hz will get through. Can you live with that? It depends on where they end up.
+A taper isn’t free. Its hump is wider, so the cliff turns into a slope, and some tones a little above 4,000 Hz will get through. Whether you can live with that depends on who hears them. A phone line promises to carry voices up to 3,400 Hz, and we’ll call 0 to 3,400 Hz the **voice band**. (Lesson 3 started the phone range at 300 Hz. Here we hold everything below 3,400 to the same standard, right down to 0.)
 
 ::: guess
-Say a bit of a 4,300 Hz tone gets through the filter. After you drop every second sample, where is it?
-- Still at 4,300 Hz: Your side can’t hold anything above 4,000 Hz, so it has to turn up somewhere lower.
-- At 300 Hz: That’s 4,300 minus 4,000. An alias folds back from 4,000, it doesn’t start again at zero.
-+ At 3,700 Hz: Yes, 8,000 minus 4,300. Remember that number.
+Say a bit of a 4,300 Hz tone gets through, and after you drop every second sample it sits at 3,700 Hz. Is that a problem for the voices?
+- Yes, it’s a ghost: It got through, all right. But look at where the voices stop.
++ No, it’s above them: Yes. There are no voices up there to disturb.
+- Only if it’s loud: Loud or faint, it lands at 3,700 Hz, and ask what else lives there.
 ---
-It folds back to 8,000 − 4,300, which is 3,700 Hz.
+Phone systems leave the stretch from 3,400 to 4,000 Hz empty on purpose. It’s a margin, with exactly this kind of slope in mind.
 :::
 
-A phone line promises to carry voices up to 3,400 Hz. The stretch from there to 4,000 Hz, at the top of your line, is a margin that phone systems leave empty on purpose, with exactly this kind of slope in mind. We’ll call 0 to 3,400 Hz the **voice band**. (Lesson 3 started the phone range at 300 Hz. Here we hold everything below 3,400 to the same standard, right down to 0.)
+That means an input between 4,000 and 4,600 Hz lands in the margin, where it bothers nobody, while an input above 4,600 Hz lands among the voices.
 
-So an input between 4,000 and 4,600 Hz lands in the margin, where it bothers nobody, and an input above 4,600 Hz lands in the voice band. That turns “perfect cliff” into a job you can finish:
+::: /guess
+
+So here’s the job:
 
 1. Pass every tone from 0 to 3,400 Hz within 1%.
 2. Remove every tone above 4,600 Hz to below 1%, which is −40 dB.
@@ -336,13 +381,13 @@ So an input between 4,000 and 4,600 Hz lands in the margin, where it bothers nob
 
 [[diagram:spec]]
 
-The plain cut can do this job, by brute force. The 9% bump never goes away, but you can push it up past 3,400 Hz and into the margin with everything else. Trying one length after another, the shortest rectangle that works has 271 coefficients. It holds the voice band within 0.93%, and its slope runs from 3,408 to 4,592 Hz.
+The plain cut can do this by brute force, by pushing its tallest ripple past 3,400 Hz into the margin. The shortest one that works has 271 coefficients, with its slope running from 3,408 to 4,592 Hz.
 
 Your chip can afford 47. (The bridge has moved to a faster chip than the one in lesson 5, which could manage 31.)
 
 ## A window with soft edges
 
-So let’s fade the list out instead of chopping it off. The best-known taper for this is the Hamming window, named after [Richard Hamming](https://en.wikipedia.org/wiki/Window_function), and it’s a cosine lifted off the floor. For a list of N coefficients, you keep n from the middle out to half of N − 1 on each side, and multiply each ideal coefficient by a weight:
+The best-known taper for this is the Hamming window, named after [Richard Hamming](https://en.wikipedia.org/wiki/Window_function), and its weights are a cosine, shrunk and shifted upward. For a list of N coefficients, you multiply each ideal one by a weight:
 
 ::: formula
 \[ \text{new}[n] = \part{ideal}{h[n]} \times \part{weight}{\big(0.54 + 0.46\cos\part{angle}{(2\pi n / (N-1))}\big)} \]
@@ -375,7 +420,7 @@ There’s nothing deep about 0.54 and 0.46: they were picked to keep the side lo
 
 [[diagram:taper]]
 
-It hardly touches the big coefficients in the middle and squashes the little outer ones, the very ones whose sudden disappearance caused the trouble.
+It squashes the little outer coefficients, the ones whose sudden disappearance caused the trouble.
 
 ::: fold All 31 coefficients’ worth of pencil work
 | n | ideal h[n] | weight | new coefficient |
@@ -393,22 +438,21 @@ It hardly touches the big coefficients in the middle and squashes the little out
 The even ones stay zero, because zero times anything is zero.
 :::
 
-Is the taper any good? Look at a tone just past the cutoff, 4,300 Hz, with 31 coefficients each way. The plain cut lets 0.6% of it through there, and Hamming lets through 22%. That’s the wider hump at work, turning the cliff into a slope.
+Is the taper any good? Look at a tone just past the cutoff, 4,300 Hz, with 31 coefficients each way. The plain cut lets 0.6% of it through there, and Hamming lets through 22%. That’s the wider hump at work, turning the cliff into a slope. (4,300 Hz happens to sit right beside one of the plain cut’s silent spots, at 4,306 Hz, so this one tone flatters it.)
 
-The slope has a name. The **transition band** is the stretch of tones between the last one a filter passes within 1% and the first one it removes to below 1%. For Hamming with 31 coefficients it runs from 3,191 to 4,809 Hz, about 1,600 Hz wide. That’s too wide for your job, which leaves 1,200. Make the list 89 long and it narrows to about 540 Hz, from 3,729 to 4,271. The plain cut of 31 has no transition band by this definition at all, since its ripples never settle within 1%.
+The slope has an exact name. The **transition band** runs from where the gain first strays more than 1% from whole to where it drops below 1% and stays there. We’ll go on saying slope, and its width is the width of this band. For Hamming with 31 coefficients it runs from 3,191 to 4,809 Hz, about 1,600 Hz, which is too wide for your job, with its room for 1,200. Make the list 89 long and it narrows to about 540 Hz, from 3,729 to 4,271. The plain cut of 31 doesn’t have one. Its ripple is bigger than 1% all the way down to 0 Hz and all the way up to 8,000, so there’s no place where you could say the slope starts or ends.
 
 [[diagram:transition-band]]
 
-And that’s the trade every filter designer makes with windows.
-
 ::: romanesco
-The window’s **shape** decides how tall the ripples are. Its **length** decides how wide the slope is. When a filter isn’t good enough, ask which of the two is failing before you turn anything.
+The window’s **shape** sets how tall the ripples are. Its **length and shape together** set how wide the slope is. Ripples too tall? Change the window, because length won’t shrink the tallest one. Slope too wide? Add length, or, if your budget is used up, take a window with a narrower hump, provided you can live with its taller ripples.
 :::
 
 [[diagram:trade]]
 
-For a fair fight, put the two at the same length, one that your chip can run.
+For a fair fight, put the two at the same length, 45, which your chip can run.
 
+::: fold Tone by tone, both at 45 coefficients
 | tone in | plain cut, 45 | Hamming, 45 |
 |---|---|---|
 | 1,000 | 0.989 | 0.999 |
@@ -418,16 +462,15 @@ For a fair fight, put the two at the same length, one that your chip can run.
 | 4,300 | −0.073 | 0.125 |
 | 4,600 | 0.018 | 0.002 |
 | 5,000 | −0.023 | −0.001 |
+:::
 
 The plain cut still wobbles by up to 5% in the voice band and leaks up to 5% above 4,600 Hz. Hamming holds the voice band within 0.24% and leaks at most 0.24% above 4,600 Hz, which is −52 dB, and that worst leak is right at 4,600, just the end of the slope.
 
-Why 45 and not fewer? Hamming with 31 is too short for this job: it passes only 94.7% at 3,400 Hz and leaks 5.3% at 4,600 Hz. At 41 it scrapes through with 0.93%, too close for comfort. At 45 there’s room to spare.
-
-The sweep’s first moment still leaks, fading below 1% by 4,542 Hz, but all of that lands in the empty margin. The top of a wideband voice changes too: 3,500 Hz now comes out at 98% instead of 109%, a touch quieter instead of louder, and also in the margin.
+Why not fewer? At 31 Hamming is too short, and at 41 it scrapes through with 0.93%. The sweep’s first moment still leaks, but it lands in the empty margin, and so does the top of a wideband voice, which now comes out at 98% instead of 109%.
 
 ## Build a filter with no ghost
 
-Now it’s your turn to choose. You get a window, a length, and a chip with a budget, and the engineer’s sweep plays through whatever you build. Two meters tell you how you’re doing: how far the worst tone in the voice band strays from whole, and the loudest ghost from above 4,600 Hz.
+Now you choose the window and the length. Two meters show how far the worst wanted tone strays from whole, and how loud the worst ghost is.
 
 First, though, another customer is in a hurry. The loading-dock intercom prints its own limits and has its own chip, and neither is like yours, so think before you reach for a window. After that it’s your line:
 
@@ -440,10 +483,10 @@ The length moves in steps of two here, because a Hamming filter changes at every
 [[lab-act2]]
 
 ::: broccoli
-One meter or the other stuck? First ask what’s wrong: ripples that are too tall are the window’s job, and a slope that’s too wide is the length’s. And if a filter passes both meters but the lab won’t accept it, count your coefficients.
+Meters stuck over the line? Read the sentence under them, which says whether the ripples are too tall or the slope too wide. And if a filter passes both meters but the lab won’t accept it, count your coefficients.
 :::
 
-You may have noticed that the two meters always show the same number. That’s no accident, and it saves you work: fix one and you’ve fixed the other.
+In this lab the two meters always show the same number. That’s no accident, and it saves you work: fix one and you’ve fixed the other.
 
 ::: fold Why the two meters always agree
 Take a tone and its mirror image around 4,000 Hz. Their turns are θ and 180° − θ. For every odd m, \(\cos(m(180° - \theta)) = -\cos(m\theta)\), and the even coefficients are zero, window or no window. So all the pairs change sign while the middle 0.5 stays put, and the two gains add up to exactly 1. Whatever one tone in the band is missing, its mirror above the cutoff leaks.
@@ -459,7 +502,7 @@ Here’s what done looks like: the curve stays inside the pass and remove zones,
 - The **ideal low-pass** passes every tone below its **cutoff** whole and removes every tone above it, and its coefficients never end.
 - **Truncation** keeps a finite piece. A plain cut overshoots the cliff by about 9%, about −21 dB, at any length: the **Gibbs phenomenon**.
 - A **window** is the list of weights that keeps the piece. The filter’s curve is the ideal step smeared by the window’s own response.
-- A window’s shape sets the ripple, and its length sets the **transition band**.
+- A window’s shape sets the ripple. Its length and shape together set the **transition band**, from the first stray of more than 1% to where the gain stays below 1%.
 - Before you design, work out where each tone lands. A slope in an empty margin costs you nothing.
 :::
 
@@ -498,7 +541,7 @@ It prints a weight of 0.08 for the middle and 1 for the ends, so the window is u
 ## Your turn
 
 1. Take the plain cut with 7 coefficients. What’s its gain at 8,000 Hz?
-2. Take the file you start with, from the top of this page, and run it. It sends the sweep through lesson 5’s filter. Change `design()` until the ghost is below 1%.
+2. Take the file you start with, from the top of this page, and run it. It sends the sweep through lesson 5’s filter. Change `design()` until the ghost is below 1%, with at most 47 coefficients.
 3. Hamming with 31 coefficients leaks 5.3% at 4,600 Hz. What’s that in decibels, and how far is it from the job?
 
 ::: fold Check your answers
@@ -531,6 +574,6 @@ The answer: it takes 55 coefficients, more than your chip has. It spends length 
 
 ## Next on the line
 
-The ghost is gone from the voices, and your boss has moved on to the basement, where the old analog exchange is being switched off. Its sound comes from a low-pass filter of its own, and customers are used to it, so the new digital line has to sound just the same.
+The ghost in the voices is down below 1%, and your boss has moved on to the basement, where the old analog exchange is being switched off. Its sound comes from a low-pass filter of its own, and customers are used to it, so the new digital line has to sound just the same.
 
 That should be easy. The exchange’s manual describes the filter, with its cutoff at 3,400 Hz, and there’s a textbook recipe that turns an analog filter into a digital one. You run the recipe, install the result, and a technician measures the new cutoff at 2,363 Hz. You copied the filter faithfully, so how did its cutoff move by a thousand hertz?

@@ -37,6 +37,18 @@ Every point of the first version, and where it went.
 | Recap, next | Five points, the analog exchange, 2,363 Hz | kept | Recap, Next on the line |
 | new | Three concept checks, spot the bug, three exercises, build it, start and finished files | added | End of the lesson |
 
+## After a fact check and a first reading
+
+| Point | Status | Where |
+|---|---|---|
+| Sizes and places of the swells in the opening | moved | A table in Above one and below zero, next to the gains |
+| Smearing by the window’s response | added | A six-number case by hand, with a guess |
+| Averaging against a wiggle | added | A four-tone case and a pencil question |
+| Transition band | corrected | From the first stray over 1% to where the gain stays below 1% |
+| “Length sets the slope” | corrected | Length and shape together |
+| 0 Hz totals table, plain 45 against Hamming 45 table | moved | Folds |
+| “A million coefficients” question | dropped | The answer repeated the one before it |
+
 ## Where a newcomer got lost in the first version
 
 - The opening was a list of measurements before the reader knew what a low-pass or a sweep was.

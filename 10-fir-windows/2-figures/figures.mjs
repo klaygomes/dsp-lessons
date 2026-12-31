@@ -196,18 +196,18 @@ export default k => {
   };
 
   const pairCosine = (L) => {
-    const ph = L.phone, ox = ph ? 70 : 90, oy = ph ? 160 : 170, R = ph ? 110 : 120, th = 30;
+    const ph = L.phone, ox = ph ? 70 : 90, oy = ph ? 160 : 170, R = ph ? 110 : 120, th = 45;
     const tip = d => [ox + R * Math.cos(d * PI / 180), oy - R * Math.sin(d * PI / 180)];
     const [ax, ay] = tip(th), [bx, by] = tip(-th), sumX = ox + 2 * R * Math.cos(th * PI / 180);
     const arc = (d0, d1, r) => { const a = [ox + r * Math.cos(d0 * PI / 180), oy - r * Math.sin(d0 * PI / 180)], b = [ox + r * Math.cos(d1 * PI / 180), oy - r * Math.sin(d1 * PI / 180)]; return path(`M${r2(a[0])} ${r2(a[1])}A${r} ${r} 0 0 ${d1 > d0 ? 0 : 1} ${r2(b[0])} ${r2(b[1])}`, { cls: 'w-arc', 'marker-end': `url(#${L.slug}-arrow)` }); };
     const ix = ph ? 180 : 560, iy = ph ? 450 : 170, iR = ph ? 52 : 70;
     return [
       line(ox - 20, oy, ox + 2 * R + 26, oy, { cls: 'k-axis' }),
-      step(1, 'the two arrows turn opposite ways, 30° each',
+      step(1, 'the two arrows turn opposite ways, 45° each',
         g({ anim: { k: 'turn', r0: `${th}deg`, steps: 16, d: 0.3, len: 2.4 }, style: `transform-origin:${ox}px ${oy}px` }, vec(ox, oy, ax, ay)),
         g({ anim: { k: 'turn', r0: `${-th}deg`, steps: 16, d: 0.3, len: 2.4 }, style: `transform-origin:${ox}px ${oy}px` }, vec(ox, oy, bx, by))),
       arc(4, th - 4, R * 0.42), arc(-4, -th + 4, R * 0.42),
-      text(ox + R * 0.5, oy - R * 0.1 - 6, '30°', { anchor: 'start', cls: 'k-num' }),
+      text(ox + R * 0.5, oy - R * 0.1 - 6, '45°', { anchor: 'start', cls: 'k-num' }),
       text(ax + 6, ay - 8, ph ? 'h[−m]: forward m' : 'h[−m]: turned forward m steps', { anchor: 'start', cls: 'k-label' }),
       text(bx + 6, by + 18, ph ? 'h[m]: back m' : 'h[m]: turned back m steps', { anchor: 'start', cls: 'k-label' }),
       line(ax, ay, ax, oy, { cls: 'k-guide' }), line(bx, by, bx, oy, { cls: 'k-guide' }),
@@ -215,14 +215,15 @@ export default k => {
       step(2, 'their sum lies flat, 2 h[m] cos(m × turn) long',
         g({ anim: { k: 'scale', sx: 1 / Math.cos(th * PI / 180), d: 0.3, len: 2.4 }, style: `transform-origin:${ox}px ${oy}px` }, line(ox, oy + 1, sumX, oy + 1, { cls: 'w-sum' })),
         g({}, circle(sumX, oy, 5, { cls: 'k-dot' }), text(ph ? 20 : 30, oy + R * 0.5 + (ph ? 64 : 70), ph ? 'flat sum: 2 h[m] cos(m × turn)' : 'their sum, flat: 2 h[m] cos(m × turn)', { anchor: 'start', cls: 'k-num-accent' }))),
-      g({},
+      step(3, 'at 90 degrees, 4,000 Hz, an odd pair adds up to nothing',
+        g({},
         ph ? line(20, 340, 340, 340, { cls: 'k-grid' }) : line(410, 40, 410, 300, { cls: 'k-grid' }),
         line(ix - iR - 10, iy, ix + iR + 10, iy, { cls: 'k-axis' }),
         vec(ix, iy, ix, iy - iR), vec(ix, iy, ix, iy + iR),
         circle(ix, iy, 5, { cls: 'k-dot' }),
         text(ix + 10, iy - 8, 'sum: 0', { anchor: 'start', cls: 'k-num-accent' }),
         text(ix, ph ? 372 : 66, 'at 90°: 4,000 Hz, odd m', { cls: 'k-name' }),
-        text(ix, iy + iR + 28, ph ? 'straight up and down' : 'the arrows point up and down', { cls: 'k-label' })),
+        text(ix, iy + iR + 28, ph ? 'straight up and down' : 'the arrows point up and down', { cls: 'k-label' }))),
     ];
   };
 
@@ -470,7 +471,7 @@ export default k => {
         text(P.x0, y - 16, title, { anchor: 'start', cls: 'k-name' }),
         axes(P, { yTicks: [[0, '0'], [1, '1']], xTicks: hzTicks(ph ? [2000, 4000, 6000] : [2000, 3000, 4000, 5000, 6000]) }),
         stepPath(P),
-        step(d + 1, `${title}: the hump slides to the cliff and draws the curve`,
+        step(d + 1, `${title}: the response slides to the cliff and draws the curve`,
           g({ 'clip-path': `url(#${clip})` }, `<clipPath id="${clip}"><rect x="${P.x0}" y="${P.y0 - 10}" width="${P.w}" height="${P.h + 20}"/></clipPath>`, g({ anim: { k: 'move', dx, d: 0.3 + d * 3.2, len: 2.4 }, style: lin }, path(humpD, { cls: 'w-hump' }))),
           g({}, path(seg(xs[0], start), { cls: 'w-main' }), path(seg(start, center), { cls: 'w-main', pathLength: 1, style: lin, anim: { k: 'draw', d: 0.3 + d * 3.2, len: 2.4 } }), g({ anim: { k: 'in', d: 2.7 + d * 3.2, len: 0.5 } }, path(seg(center, xs[1]), { cls: 'w-main' }), path(outD, { cls: 'w-left-out', style: `fill:url(#${L.slug}-leftout)` }), circle(P.X(center), P.Y(H(center)), 5, { cls: 'k-dot' }),
             text(P.X(center) - 8, P.Y(H(center)) - 10, fmt(H(center), 2), { anchor: 'end', cls: 'k-num-accent' }),
@@ -614,8 +615,8 @@ export default k => {
       'Left: the ideal coefficients from −23 to 23, kept solid from −15 to 15 and faded beyond; right: the running total of the kept coefficients, the gain at 0 Hz, as a staircase 0.5000, 1.1366, 0.9244, 1.0517, 0.9608, 1.0315, 0.9737, 1.0226, 0.9802 around a dashed line at 1.',
       'Each pair of coefficients adds a step. The total overshoots to 1.1366, dives, and swings around 1, ending at 0.9802 with 31 kept.', truncation, ["The middle coefficient alone gives 0.5000, and the first pair lifts it to 1.1366.", "The next pair drops it to 0.9244.", "Up again, to 1.0517.", "Down to 0.9608.", "Up to 1.0315.", "Down to 0.9737.", "Up to 1.0226.", "With 31 coefficients it stands at 0.9802."]),
     fig('pair-cosine', [320, 560], 'A pair of equal coefficients makes a flat number',
-      'Two arrows of the same size turn opposite ways from 0 degrees, one forward and one back, to 30 degrees each; their up-and-down parts cancel and their sum lies flat on the horizontal line, 2 h[m] cos(m × turn) long. An inset at 90 degrees shows the arrows straight up and down, summing to 0.',
-      'Coefficient h[m] sees the arrow turned back m steps, h[−m] the arrow turned forward. Their sum is flat: 2 h[m] cos(m × turn). At 90°, as for 4,000 Hz with odd m, it is zero.', pairCosine, ["One arrow turns forward and its partner turns back, by the same angle.", "Together they lie flat."]),
+      'Two arrows of the same size turn opposite ways from 0 degrees, one forward and one back, to 45 degrees each; their up-and-down parts cancel and their sum lies flat on the horizontal line, 2 h[m] cos(m × turn) long. An inset at 90 degrees shows the arrows straight up and down, summing to 0.',
+      'Coefficient h[m] sees the arrow turned back m steps, h[−m] the arrow turned forward. Their sum is flat: 2 h[m] cos(m × turn). At 90°, as for 4,000 Hz with odd m, it is zero.', pairCosine, ["A 2,000 Hz tone turns 45° per sample. For the pair h[1] and h[−1], one arrow turns forward and the other back.", "Together they lie flat.", "At 4,000 Hz the turn is 90°: the arrows point straight up and down, and add up to nothing."]),
     fig('pair-bars', [340, 560], 'A negative gain, built from its parts',
       'Bars for each pair’s contribution at 4,500 Hz: 0.500 for the middle, then −0.124, −0.118, −0.106, −0.089, −0.069, −0.048, −0.027, −0.008, and a final coral bar for the sum, −0.090; an inset shows a tone and its small flipped copy, labelled −0.09 is 9%, upside down.',
       'At 4,500 Hz every pair pulls the gain down, and together they land on −0.090: 9% of the tone gets out, upside down.', pairBars),
@@ -643,9 +644,9 @@ export default k => {
     fig('rect-response', [290, 560], 'A window has a response of its own',
       'Left: the 31-long rectangle’s response, a tall central hump with side lobes, the first one negative at −22% of the hump. Right, at the same length and on the same scale: the 31-long Hamming window’s response, a hump about twice as wide with side lobes under 1%, too small to see.',
       'The rectangle’s sharp edges give its response side lobes; the first is −22% of the hump. At the same length, Hamming’s soft edges leave a hump about twice as wide and almost no side lobes.', rectResponse),
-    fig('smear', [460, 580], 'Sliding the hump along the cliff',
-      'Two panels. Top: the rectangle’s hump slides along the ideal step and the curve it draws overshoots to 1.09; parked with its main hump touching the cliff, the part past the cliff, left out, is shaded: −9% of its area. Bottom: the Hamming hump slides and draws a gentle slope, leaving out under 1%.',
-      'The cut filter’s gain at each tone is the share of the hump’s area still on the pass side. The rectangle’s left-out side lobes are worth −9%, so 109% remains.', smear, ["The rectangle’s hump draws a curve with a 9% bump.", "The Hamming hump draws a gentle slope with no bump to see."]),
+    fig('smear', [460, 580], 'Sliding the response along the cliff',
+      'Two panels. Top: the rectangle’s response slides along the ideal step and the curve it draws overshoots to 1.09; parked with its central hump touching the cliff, the part past the cliff, left out, is shaded: −9% of its area. Bottom: the Hamming response slides and draws a gentle slope, leaving out under 1%.',
+      'The cut filter’s gain at each tone is the share of the window response’s area still on the pass side. The rectangle’s left-out side lobes are worth −9%, so 109% remains.', smear, ["The rectangle’s response draws a curve with a 9% bump.", "The Hamming response draws a gentle slope with no bump to see."]),
     fig('spec', [340, 400], 'The honest job, and where each band lands',
       'Input tones from 0 to 8,000 Hz: pass from 0 to 3,400 Hz, slope from 3,400 to 4,600 Hz, remove from 4,600 to 8,000 Hz. After downsampling, the remove band folds onto the voice band, 0 to 3,400 Hz, and the slope lands in the margin, 3,400 to 4,000 Hz.',
       'Anything above 4,600 Hz lands in the voice band and must go. The slope may live between 3,400 and 4,600 Hz, because it lands in the empty margin.', spec, ["On the way in: pass, slope, remove.", "After downsampling, the remove band lands on the voices and the slope lands in the margin."]),
@@ -654,10 +655,10 @@ export default k => {
       'Hamming barely touches the big middle coefficients and squashes the small outer ones.', taper),
     fig('transition-band', [334, 434], 'The transition band of the Hamming filter',
       'The Hamming 31 response from 2,000 to 6,000 Hz with thin strips within 1% of 1 and of 0; the transition band from 3,191 to 4,809 Hz, about 1,600 Hz wide, is shaded.',
-      'Between 3,191 and 4,809 Hz the Hamming filter of 31 is neither within 1% of whole nor below 1%: that stretch is its transition band.', transitionBand),
+      'The Hamming filter of 31 first strays more than 1% from whole at 3,191 Hz, and stays below 1% from 4,809 Hz. Between the two lies its transition band.', transitionBand),
     fig('trade', [450, 640], 'The window trade: shape sets the ripple',
       'Top: rectangle and Hamming weights, 31 long. Bottom: their responses in dB from 0 to 8,000 Hz; the rectangle’s ripple reaches −21 dB, Hamming’s stays below −51 dB from 5,000 Hz up.',
-      'Same length, different shape: the rectangle’s ripple sits near −21 dB, Hamming’s below −51 dB.', trade),
+      'Same length, different shape: next to the cliff the rectangle’s ripple reaches −21 dB, and its later ones are lower. Hamming’s stays below −51 dB from 5,000 Hz up.', trade),
     fig('done', [300, 450], 'What done looks like',
       'The Hamming 45 response over the job: inside the pass region from 0 to 3,400 Hz, inside the remove region above 4,600 Hz, with its slope crossing the gap; the meter reads 0.24% for the voice band and 0.24% for the ghost, both ticked.',
       'Hamming, 45 coefficients: the voice band within 0.24%, the ghost at most 0.24%, and the slope only in the margin.', done),
