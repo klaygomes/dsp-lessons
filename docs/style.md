@@ -2,6 +2,8 @@
 
 It should feel like the sibling of the STM32 course (https://www.estacouveflor.com/stm32-lessons/): a friend at your desk who can't wait to show you something, not a lecturer. Same voice, same jokes on the side, same way of letting the reader do the work, same colors.
 
+The Brazilian edition has its own page: `style-pt.md`.
+
 ## What must not change
 
 - The subject, the order of ideas, every definition, theorem, proof step, number, algorithm, lab, and exercise. The reader is a software engineer who's new to signal processing, and wants the full math. Playful isn't the same as shallow.
