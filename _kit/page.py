@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blocks
 import chrome
 import course
+import expressions
 import highlight
 import markup
 import moments
@@ -191,6 +192,7 @@ def motion_text(body, still):
 
 
 def keep_punctuation(body):
+    body = body.replace(r"\(\blacksquare\)", r'<span class="k-qed">\(\blacksquare\)</span>')
     return re.sub(r"(\\\((?:(?!\\\)).)+\\\))([,.:;!?)]+)", r'<span class="k-nowrap">\1\2</span>', body, flags=re.S)
 
 
@@ -288,6 +290,7 @@ def build(lesson, figures=True, drop_heading=None, append=None, working=None, st
     root = chrome.relative_root(here)
     entries = chrome.contents(body)
     body = blocks.finish(body, number, root)
+    body = expressions.mark(body)
     body = terms.mark(body, number)
     body = contents(lead(body, files(lesson)), entries)
     body = highlight.highlight(body)

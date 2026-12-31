@@ -28,9 +28,11 @@ class Links(HTMLParser):
         if "term" in (a.get("class") or "").split():
             self.tips += [f"a tip inside <{t}>" for t in self.open if t in ("h1", "h2", "h3", "h4", "a", "code", "pre", "figure", "nav", "button")]
         if tag not in VOID:
-            self.open.append(tag)
+            self.open.append("math" if tag == "code" and a.get("class") == "math" else tag)
 
     def handle_endtag(self, tag):
+        if tag == "code" and "math" in self.open and "code" not in self.open:
+            tag = "math"
         if tag in self.open:
             while self.open.pop() != tag:
                 pass

@@ -167,3 +167,15 @@ A lesson with code has `5-files/NAME-start.py` and `5-files/NAME-finished.py`. T
 ## Lose nothing
 
 `1-coverage.md` lists every point of the old lesson as **kept**, **moved**, **dropped** (with the reason), or **added**. `goals.yml` names the section that delivers each goal, and `python3 _kit/check_goals.py` fails when it's gone.
+
+## Math and programs
+
+The STM32 course colors what's inside the chip and what's on the board. Here the two worlds are math and programs.
+
+| What | Write | Looks |
+|---|---|---|
+| Math: x[n], n = 0, H(z), 0.8 ÷ 0.5 = 1.6 | Plain text, or `\(...\)` when it needs typesetting. The kit finds the plain ones (`_kit/expressions.py`) | Purple on lilac |
+| A name or line from a program: `input[n]`, `True` | Between backticks | Dark green on light green |
+
+One symbol is math even when a program has a variable of the same name. Use backticks only when the reader should look at the code. Headings, buttons, links, and labs are left alone. In tables, plain sums stay unmarked.
+

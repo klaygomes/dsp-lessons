@@ -14,4 +14,20 @@ You write only in `pt/{FOLDER}/`. Never edit the English lesson, `_kit/`, `site/
 5. Links to other lessons keep the form of the English text.
 6. Read the Portuguese alone, top to bottom, twice: once for sentences that sound translated, once for sentences that perform instead of talk. Check every “sai”, “cabe”, and “é cortado” against the rule “diga o que sai, não quem fala”, in the figures and labs too. Check every short sentence and every sentence that starts with “E” against “frase inteira, ligada à seguinte”. Then compare facts, numbers, and conditions with the English, line by line.
 
+7. Write `terms.yml` in your folder: the terms that `../../terms.yml` (the English one) gives your lesson, in the format of `pt/terms.yml`, plus the symbols and formulas of your lesson. Keep `symbol`, `tex`, `kind`, `lesson`, and `only`. A `tex` must be written exactly as in your Portuguese text. Write `glossary.md` too: the glossary lines of your lesson from `series.md`, in the format of `pt/series.md`.
+8. Build and look at it (the setup is at the end of this page). Fix every problem that the build or `check_look` reports. Look at screenshots of your figures and labs at 1280 and 390 px, and play the labs to the end.
+
 Report: new nicknames and terms that belong in the vocabulary table, terms from `terms.yml` that this lesson introduces with a Portuguese name, plural forms, and tip for each, places where the English is wrong or unclear, and numbers formatted by hand.
+
+## Building one lesson
+
+```bash
+cd /Users/cleiton/dsp-lessons
+. "$SETUP/env.sh"
+export COURSE_LANG=pt COURSE_DRAFT=1
+python3 pt/{FOLDER}/3-page/build.py
+TABS=1 node _kit/check_look.mjs pt/{FOLDER}/3-page/3-page.html
+node "$SETUP/view.mjs" http://127.0.0.1:8123/pt/{FOLDER}/3-page/3-page.html OUT 1280 "JAVASCRIPT TO RUN FIRST"
+```
+
+`view.mjs` writes `OUT.png`, one screen of 900 px. Never run `_kit/index.py` or `_kit/stamp.py`: the lead does that. Plain math such as x[n], n = 0, or 0,8 ÷ 0,5 needs no markup: the kit sets it apart. Real program text goes between backticks, as in English.

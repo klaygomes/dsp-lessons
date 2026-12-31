@@ -8,7 +8,9 @@ a { color: var(--link); text-decoration-thickness: var(--line-hair); text-underl
 a:hover { text-decoration-thickness: var(--line-strong); }
 strong, b { font-weight: var(--weight-bold); }
 code, .num { font-family: var(--font-mono); font-size: 0.85em; font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
-:not(pre) > code { padding: 0.2em; border-radius: 6.4px; background: var(--code-inline); color: var(--brand); font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+:not(pre) > code { padding: 0.1em 0.4em; border-radius: 6.4px; background: var(--code-inline); color: var(--code-inline-ink); font-weight: var(--weight-medium); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+code.math { background: var(--math-inline); color: var(--math-inline-ink); }
+code[data-short] { white-space: nowrap; }
 p { margin: 0; max-width: var(--measure); }
 p, li { text-wrap: pretty; hanging-punctuation: first; overflow-wrap: break-word; }
 li::marker { color: var(--magenta-2); font-weight: var(--weight-bold); }

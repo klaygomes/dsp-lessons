@@ -31,7 +31,7 @@ def other_edition(root, page):
     if words.LANG == "en":
         if not (home / "index.html").exists():
             return ""
-        found = page if (home / page).exists() or (home / page).parent.with_name("1-prose.md").exists() else "index.html"
+        found = page if (home / page).exists() and course.released_in_portuguese(page) else "index.html"
         return f'<a class="edition" href="{root}/pt/{found}" lang="pt-BR" hreflang="pt-BR">Português</a>'
     found = page if (course.ROOT / page).exists() else "index.html"
     return f'<a class="edition" href="{assets(root)}/{found}" lang="en" hreflang="en">English</a>'

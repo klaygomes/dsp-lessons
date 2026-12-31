@@ -1,5 +1,6 @@
 """The course plan, its parts, and the terms, read from series.md and terms.yml."""
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -21,7 +22,23 @@ PARTS = [
 ]
 
 
+def released(number):
+    """In the Brazilian edition, a lesson shows up once its row in pt/series.md says that it's ready."""
+    if words.LANG == "en" or os.environ.get("COURSE_DRAFT"):
+        return True
+    return bool(re.search(rf"^\| {int(number)} \|.*\| pronta \|$", (HOME / "series.md").read_text(encoding="utf-8"), re.M))
+
+
+def released_in_portuguese(page):
+    """Whether the Brazilian edition already has this page of the site."""
+    number = re.match(r"(\d+)-", page)
+    rows = (ROOT / "pt" / "series.md").read_text(encoding="utf-8")
+    return not number or bool(re.search(rf"^\| {int(number.group(1))} \|.*\| pronta \|$", rows, re.M))
+
+
 def folder(number):
+    if not released(number):
+        return None
     return next(iter(sorted(f for f in HOME.glob(f"{int(number):02d}-*/") if (f / "1-prose.md").exists())), None)
 
 

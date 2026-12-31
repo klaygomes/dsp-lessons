@@ -208,6 +208,41 @@ Os três vegetais se chamam romanesco, brócolis e couve-flor.
 
 Apelido novo entra nesta tabela antes de aparecer na segunda lição.
 
+### Os nomes da linha, lição por lição
+
+Estes nomes aparecem em mais de uma lição. Use exatamente estes.
+
+| Lição | Inglês | Aqui |
+|---|---|---|
+| 2 | click (the impulse) | estalo |
+| 2 | copy, echo; to convolve | cópia, eco; fazer a convolução |
+| 3 | tone as a wheel, dot | o tom como roda, a roda; ponto |
+| 3 | boost, boost knob; band | reforço, botão de reforço; faixa |
+| 3 | east route, west route | rota leste, rota oeste |
+| 3 | muffled; the wall | abafado; a parede |
+| 4 | the true tone | o tom verdadeiro |
+| 4 | whistle | assobio |
+| 4 | what the phone stores; voice band | o que o telefone guarda; faixa da voz |
+| 5 | wideband line; ghost | linha de banda larga; fantasma |
+| 5 | to keep every other sample | ficar com uma amostra sim, outra não |
+| 6 | whine; line two | apito; linha dois |
+| 6 | passes, removes (a tone) | deixa passar, remove |
+| 6 | zero pair, mirror arrow | par de zeros, seta espelhada |
+| 6 | quarter turn; tone arm, test bench | quarto de volta; braço, bancada de teste |
+| 7 | ring, to ring; bell; *tink* | o som que fica, ficar soando; sininho; *tim* |
+| 7 | shadow; decay time | sombra; tempo de decaimento |
+| 8 | burst, swell; smeared | rajada, onda de volume; borrado |
+| 9 | hum; volume factor | zumbido do chip; fator de volume |
+| 10 | sweep; ideal low-pass; truncation | varredura; passa-baixas ideal; truncamento |
+| 10 | taper; ripple; decibel | janela suave, suavizar as pontas; ondulação; decibel |
+| 11 | exchange (telephone) | central |
+| 12 | key, keypad; test tone, test wheel | tecla, teclado; tom de teste, roda de teste |
+| 12 | match; block; spill; bar | semelhança; bloco; respingo; a barra |
+| 13 | even part, odd part; layer | parte par, parte ímpar; camada |
+| 14 | chain, mirror chain, leftover arrow | corrente, corrente espelhada, seta que sobra |
+| 15 | negative tone; to shift | tom negativo; deslocar |
+| 16 | strength (of an echo); log spectrum | força; espectro em log |
+
 ## Como uma lição fica pronta
 
 ```mermaid

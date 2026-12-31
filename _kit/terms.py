@@ -80,8 +80,10 @@ def mark(body, number):
                 block += tag in BLOCK_TAGS
                 if tag == "section":
                     seen = set()
-        elif words and not any(tag in SKIP_TAGS or SKIP_CLASSES & set(markup.classes(opening)) for tag, opening in stack):
-            token = any_term.sub(one, token)
+        elif words and not any((tag in SKIP_TAGS and "math" not in markup.classes(opening)) or SKIP_CLASSES & set(markup.classes(opening))
+                               for tag, opening in stack):
+            whole = any(tag == "code" for tag, _ in stack)
+            token = token if whole and not any_term.fullmatch(token) else any_term.sub(one, token)
         out.append(token)
     body = markup.restore("".join(out), maths)
     return flag_definitions(body, number, entries, defined)
