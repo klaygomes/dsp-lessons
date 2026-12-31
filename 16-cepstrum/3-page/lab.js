@@ -367,7 +367,9 @@
     ctx.closePath(); ctx.fill(); ctx.restore();
     if (!a2.unlocked) return;
     const lx = P.X(a2.D);
-    pen.line([[lx, P.y], [lx, P.y + P.h]], c.input, 2);
+    const near = Math.max(0, ...[-2, -1, 0, 1, 2].map(i => cc[a2.D + i] || 0));
+    pen.line([[lx, P.y], [lx, P.Y(near) - 8]], c.input, 2);
+    pen.line([[lx, P.Y(0) + 8], [lx, P.y + P.h]], c.input, 2);
     const span = 40, Z = frame(left, P.y + P.h + (phone ? 74 : 70), pw, phone ? 110 : 100, [a2.D - span - 0.5, a2.D + span + 0.5], [-0.2, 0.4]);
     title(s, phone ? 'close up round your delay' : 'close up round your delay, one stem per sample', 0, Z.y - 14);
     yTicks(s, Z, [[0.2, '0.2'], [0, '0']]);
@@ -389,7 +391,7 @@
   function a2Message(e) {
     const { H, cD, delayOK, cur } = e, mine = cur.c[a2.D];
     if (e.solved) {
-      const head = `Fixed. The echo was ${samples(H.D)} late, ${sec(H.D)}, and your canceller subtracts ${a2.s.toFixed(2)} of its own output from that far back. The cepstrum at ${hz(H.D)} reads ${fmt(cD, 3)}, as flat as the voice alone.`;
+      const head = `Fixed. The echo was ${samples(H.D)} late, ${sec(H.D)}, and your canceller subtracts ${a2.s.toFixed(2)} of its own output from that far back. The cepstrum at ${hz(H.D)} is now below 0.010, as flat as the voice alone.`;
       return a2.round === 0 ? `${head} The far caller’s words come through once, and the partner tickets stop.` : head;
     }
     if (a2.s === 0) {

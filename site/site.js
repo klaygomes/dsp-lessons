@@ -1,5 +1,6 @@
 (() => {
   const html = document.documentElement;
+  const version = new URL(document.currentScript.src).search;
   const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
 
   const openTo = () => {
@@ -70,7 +71,7 @@
     document.body.append(box);
     let loading;
     const load = () => loading ||= new Promise((done, fail) => {
-      document.head.append(el('script', { src: `${root}/site/search-index.js`, onload: done, onerror: fail }));
+      document.head.append(el('script', { src: `${root}/site/search-index.js${version}`, onload: done, onerror: fail }));
     });
     let active = 0;
     const show = () => {

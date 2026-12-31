@@ -316,6 +316,15 @@ To move to another version: copy `pyodide.mjs`, `pyodide.asm.mjs`, `pyodide.asm.
 | `site/pyodide/` | Python for the page. See above and `NOTICE`. |
 | `site/fonts/`, `site/art/` | Fonts and the characters. See `NOTICE`. |
 
+## Fresh files
+
+GitHub Pages and Cloudflare tell browsers to keep style and script files for four hours. `python3 _kit/stamp.py` adds a fingerprint of the content to each address, so a changed file is fetched at once and a page never meets old styles. `index.py` runs it, so run `index.py` last. `python3 _kit/stamp.py --check` fails when a page is behind; run it before publishing.
+
+```mermaid
+flowchart LR
+  B[build.py of each lesson] --> I[index.py: home, glossary, credits, search] --> S[stamp.py: ?v=fingerprint] --> C[stamp.py --check] --> P[publish]
+```
+
 ## Credits
 
 `lab.js` adapts the canvas grammar of the iwrzwr visual archive's Sample Hold Ladder study (MIT); keep its notice, and credit the study in the page footer.

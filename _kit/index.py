@@ -6,6 +6,7 @@ import course
 import credits
 import glossary
 import search
+import stamp
 
 INTRO = """<p>You’ve just been handed a phone line. It’s digital, it’s brand new, and your customers hate it. Loud callers buzz. People hear their own voice come back. Somebody whistles, and a different note comes out at the other end.</p>
 <p>You can program, and that’s all you need. You don’t have to know what a filter is, and if the word “convolution” makes you want to close this tab, stay a little. You’ll have built one before anybody says the word.</p>
@@ -38,6 +39,8 @@ def build():
     credits.build()
     glossary.build()
     print(search.write())
+    for path in stamp.pages():
+        stamp.stamp(path)
 
 
 if __name__ == "__main__":

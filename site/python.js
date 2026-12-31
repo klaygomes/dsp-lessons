@@ -15,7 +15,7 @@
     return new Promise(done => {
       if (!supported()) return done({ unavailable: location.protocol === 'file:' ? 'the page was opened from a file' : 'this browser is missing something Python needs', out: '', error: null, checks: [] });
       if (!worker) {
-        worker = new Worker(new URL('python-worker.js', here), { type: 'module' });
+        worker = new Worker(new URL(`python-worker.js${new URL(here).search}`, here), { type: 'module' });
         worker.onerror = () => { waiting?.done({ unavailable: 'it did not load', out: '', error: null, checks: [] }); waiting = null; worker = null; };
         worker.onmessage = ({ data }) => {
           if (!waiting) return;

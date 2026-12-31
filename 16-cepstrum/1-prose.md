@@ -124,7 +124,7 @@ At 1,000 Hz, eight turns of 45° make a full lap. The echo is back on top after 
 
 On a real call, what you can look at is its spectrum, the size of every bin, and a voice’s spectrum is anything but flat. Suppose the voice is loud around 700 Hz, size 100, and faint around 3,000 Hz, size 1. The echo multiplies each tone by its gain, so it multiplies the voice’s spectrum by the ripple. Near 700 Hz the spectrum now swings between 150 and 50. Near 3,000 Hz it swings between 1.5 and 0.5. It’s the same ripple, a hundred times taller in one place than in the other, riding on a shape you don’t know.
 
-It would be much easier if the ripple were *added* to the voice instead. You already own a tool that turns “times” into “plus”, the logarithm:
+It would be much easier if the ripple were *added* to the voice instead. There’s a tool that does exactly that, the logarithm. You’ve used it to count decibels. It answers “to what power?”, and powers add when numbers multiply: 100 × 1,000 is 10² × 10³, which is 10⁵. A number below 1 has a negative log, because it takes a negative power to get there. In general:
 
 \[ \log(a \times b) = \log a + \log b \]
 
@@ -146,7 +146,7 @@ Take the log of every bin’s size and you get a new list, the **log spectrum**.
 
 Forget the voice for a moment and go back to the tiny echo, 4 samples late. Write down the log of its gain at 0, 500, 1,000 and 1,500 Hz, and you get 0.41, 0.11, −0.69 and 0.11. Carry on upward and the same four numbers come round again and again. Take 16 tones, 500 Hz apart, and you have the block of four exactly four times.
 
-So now you’ve got a list of numbers that repeats, and you want to know how often. You’ve solved that one! It’s what lesson 12’s test tones are for. A test tone that makes 4 turns in 16 samples reads 1, 0, −1, 0 and round again, so multiply one block of four by it:
+So now you’ve got a list of numbers that repeats, and you want to know how often. That’s what lesson 12’s test tones are for. A test tone that makes 4 turns in 16 samples reads 1, 0, −1, 0 and round again, so multiply one block of four by it:
 
 ```text
 log list   0.41  0.11  −0.69  0.11
@@ -203,7 +203,7 @@ total = 0
 0.27
 ```
 
-- log: The log of the gain at tone number k. The three lines above it find that gain, just as you did on the wheel.
+- log: The log of the gain at tone number k. `lr`, `ud` and `g` find that gain, just as you did on the wheel.
   Here: 0.41 at tone 0.
 - test: The test tone that makes q turns in N entries.
   Here: q = 4 reads 1, 0, −1, 0.
@@ -237,10 +237,10 @@ Look back at the log of the gain. It goes up to 0.41 and down to −0.69. The lo
 
 [[diagram:lopsided-log]]
 
-They aren’t extra echoes. They shrink, they flip sign as they go, and they all belong to the tall one. They’re even useful: if you think you’ve found an echo at 1,200, you should see a dip at 2,400.
+They aren’t extra echoes. They shrink, they flip sign as they go, and they all belong to the tall one. They’re even useful: if you think you’ve found a strong echo at 1,200, look for a dip at 2,400. (For a weak one, the dip is too small to see under the voice.)
 
 ::: fold Why the peak is about α ÷ 2 tall: the proof, in five steps
-This is the reasoning of chapter 12 in the book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989). **What we show.** For an echo of strength α, with 0 < α < 1, and a delay D of at least 1 sample, the cepstrum of the echo alone, taken over all the tones of the circle, is α/2 at D, −α²/4 at 2D, α³/6 at 3D and so on, with their mirrors, and 0 at every other position except 0.
+This is the reasoning of chapter 12 in the book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989). **What we show.** For an echo of strength α, with 0 < α < 1, and a delay D of at least 1 sample, the cepstrum of the echo alone, taken over N tones spread evenly round the circle, with N far larger than D, is very nearly α/2 at D, −α²/4 at 2D, α³/6 at 3D and so on, with their mirrors, and 0 at every other position except 0.
 
 Three reminders from lesson 6. The turn per sample in radians is \(\omega = 2\pi \times \text{tone} / 8000\). The letter \(j\) is a quarter turn counter-clockwise, so \(j \times j = -1\). And \(e^{j\theta}\) is the point at angle θ on the unit circle.
 
@@ -303,7 +303,7 @@ Now for the ticket’s call. Say its route delays the echo by 0.15 s, which is 0
 So fine, in fact, that you can miss it. You take a block of N samples and its DFT, and the bins are samples of the ripple. Lesson 4 told you what sampling needs: more than two samples in each cycle. Bins sit 8,000 ÷ N Hz apart, so there are N ÷ D of them in one ripple, and **the block must hold more than twice as many samples as the delay: N > 2D.** For this echo that’s more than 2,400.
 
 ::: guess
-You use 2,048 samples anyway, and there’s no voice, only the echo. In the first half of the cepstrum, where is the tallest peak?
+You use 2,048 samples anyway, and there’s no voice, only the echo. Where does the search find the tallest peak?
 - At 1,200: The echo is still 1,200 samples late. But are there enough bins to see its ripple?
 - Nowhere: A ripple that is sampled too rarely doesn’t vanish. Think of lesson 4’s whistle.
 + At the wrong place: Yes, like an alias.
@@ -321,7 +321,7 @@ Its position in the cepstrum has a name, because it isn’t a frequency. A **que
 
 With a voice on the line, N > 2D is only the minimum, so take blocks of 8,192 samples, about a second, with lesson 14’s Hann window. And there’s a worse problem than size. A voice buzzes at a pitch, and a buzz is a sound that repeats. Anything that repeats in time ripples the spectrum, so the pitch gets a peak of its own: a voice at 125 Hz repeats every 64 samples, and peaks at 64, 128, 192 and so on. In a single block, one of those can stand taller than a weak or late echo.
 
-Here’s the way out. The echo is the same all through the call. The voice isn’t: its pitch keeps sliding up and down.
+What tells them apart is the rest of the call. The partner’s equipment doesn’t change while two people talk, but a speaking voice keeps sliding up and down in pitch.
 
 ::: guess
 You cut the call into 8 blocks, take each one’s log spectrum, and average them. What happens to the peaks in the cepstrum?
@@ -347,13 +347,13 @@ Why start at 100? Below it lives the broad shape of the voice’s spectrum, a fe
 
 [[diagram:cepstrum]]
 
-The method has limits, and you should know them. On the made-up voice in this lesson’s file, with 8 blocks, it finds every delay we tried from 200 to 3,000 samples, at strengths from 0.2 to 0.8. It stops working when a very weak echo (0.1 or less) is also very late, and at delays near 4,096, where the block is too short. It misses anything under 100 samples. And it needs that sliding pitch: a voice that holds one note keeps its peaks in place, and they survive the average.
+The method has limits. On the made-up voice in this lesson’s file, with 8 blocks, it finds every delay we tried from 200 to 3,000 samples, at strengths from 0.2 to 0.8. It stops working when a very weak echo (0.1 or less) is also very late. And past half a block, 4,096 samples, or below the 100 where the search starts, it doesn’t fail loudly: it names a wrong delay, 3,692 for an echo at 4,500, for instance. And it needs that sliding pitch: a voice that holds one note keeps its peaks in place, and they survive the average.
 
 ## Fix the line
 
 You can read the delay now. To remove the echo, you subtract a delayed copy, as before. But a copy of what? Last time you held the clean voice. This time the only recording you have is the one with the echo in it.
 
-Try the obvious thing on a single click through the tiny echo, which arrives as 1 at sample 0 and 0.5 at sample 4. Subtract half of what you **heard** 4 samples ago. At sample 4 that’s 0.5 − 0.5 = 0, lovely. At sample 8 you heard nothing, but 4 samples earlier you heard 0.5, so out comes 0 − 0.25. You’ve removed the echo and made a new one, twice as late.
+Try the obvious thing on a single click through the tiny echo, which arrives as 1 at sample 0 and 0.5 at sample 4. Subtract half of what you **heard** 4 samples ago. At sample 4 that’s 0.5 − 0.5 = 0, as it should be. At sample 8 you heard nothing, but 4 samples earlier you heard 0.5, so out comes 0 − 0.25. You’ve removed the echo and made a new one, twice as late.
 
 ::: guess
 Now subtract half of what you have already **cleaned** 4 samples ago instead: `clean[n] = heard[n] − 0.5 × clean[n − 4]`. What comes out at sample 8?
