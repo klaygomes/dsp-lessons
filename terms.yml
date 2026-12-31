@@ -507,3 +507,108 @@ system function:
   lesson: 6
   only: ["6"]
   tip: "The same notch, one factor per point: zeros on top, poles underneath."
+shadow:
+  also: [shadows]
+  kind: idea
+  lesson: 7
+  tip: "Where a line dropped from the dot lands on the horizontal axis: its left-right position, R cos θ."
+decay time:
+  also: [decay times]
+  kind: idea
+  lesson: 7
+  tip: "How long the ring takes to shrink to 1% of where it started."
+bandwidth:
+  also: [bandwidths]
+  kind: idea
+  lesson: 7
+  tip: "The width of the notch in Hz, between the two tones beside it that pass at 71%."
+"formula 140":
+  tex: y[n] = 2r\cos\theta\; y[n-1] - r^2\, y[n-2].
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "The loop with nothing coming in: each sample is made from the two before it."
+"formula 141":
+  tex: y[n] = A\, r^n \cos(\theta n + \varphi)
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "A spiral's shadow: size A, shrinking by r per sample, turning θ per sample, starting at angle φ."
+"formula 142":
+  tex: y[n] = -r^2 y[n-2]
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Half a turn flips the sign, and two shrinks give r times r."
+"formula 143":
+  tex: \frac{0.905\,(1 + z^{-2})}{1 + 0.81\,z^{-2}} = 1.1173 - \frac{0.2123}{1 + 0.81\,z^{-2}}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "The notch is a plain number (the click passing through) minus a loop (the ring)."
+"formula 144":
+  tex: h[n] = 1.1173\,\delta[n] - 0.2123\,s[n]
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "The impulse response: a click of 1.1173, minus 0.2123 times the spiral's shadow s[n]."
+"formula 145":
+  tex: \frac{c\,(1 + z^{-2})}{1 + r^2 z^{-2}} = A - \frac{B}{1 + r^2 z^{-2}}.
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "The same split with letters: find the number A and the loop's size B."
+"formula 146":
+  tex: 0.2123 \div (1 + 0.81 z^{-2})
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "The ring's arrow for the tone z. It is big only near 2,000 Hz."
+"formula 147":
+  tex: n = \ln 100 \div (-\ln r)
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "The number of samples until r to the power n is down to one hundredth."
+"formula 148":
+  tex: n \approx \frac{4.6}{1 - r} \text{ samples.}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Near the circle, the decay time is about 4.6 divided by the gap."
+"formula 149":
+  tex: \frac{a}{\sqrt{a^2 + (1-r)^2}}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Distance to the zero over distance to the pole, for a tone a small arc a from the whine."
+"formula 150":
+  tex: \text{bandwidth} \approx (1 - r) \times \frac{8000}{\pi} \text{ Hz.}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Near the circle, the notch's width is about the gap times 8,000 over π."
+"formula 151":
+  tex: \frac{4.6}{(1-r) \times 8000} \times \frac{(1-r) \times 8000}{\pi} = \frac{4.6}{\pi}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Decay time in seconds times bandwidth in Hz: the gap and the 8,000 cancel, leaving about 1.46."
+"formula 152":
+  tex: (1 + r^2) \div (1 + r)
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "What the far-away zero and pole, and the comparison with 0 Hz, multiply the gain by."
+"formula 153":
+  tex: \frac{8000}{\pi}\arctan\frac{1 - r^2}{1 + r^2}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "The exact bandwidth of this notch, in Hz."
+"formula 154":
+  tex: a \div \sqrt{a^2 + (1-r)^2} = 0.9
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Asks how far from the whine a tone climbs back to 90%."

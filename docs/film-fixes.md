@@ -22,3 +22,6 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 6 | `4-video/vo.txt`, line 7 | so they cancel | they nearly cancel |
 | 6 | `4-video/vo.txt`, line 2 | says nothing about the first sample | one sample of whine gets through |
 | 6 | whole film | coral and teal marks | amber and blue |
+| 7 | scene 8, the main picture of the film | the ring's peak, turned over, hangs from the click's flat line | sizes don't subtract, only arrows do: at 1,900 Hz that picture gives 22%, the notch passes 60%. The scene needs a new idea |
+| 7 | `4-video/vo.txt`, lines 3 and 4 | up, nothing, down, nothing, starting at 0.905, 0, 0.172 | the pattern starts at n = 2 |
+| 7 | `4-video/vo.txt`, line 6 | the decay time doubles | about doubles |

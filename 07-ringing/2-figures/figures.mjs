@@ -266,8 +266,8 @@ export default k => {
       ph ? keyRow(30, 300, radii.map(r => [SERIES[r].cls, `pole ${SERIES[r].name}`, { shape: SERIES[r].shape }]), { cols: 1, slug: L.slug })
         : keyRow(330, 400, radii.map(r => [SERIES[r].cls, SERIES[r].name.replace('radius ', ''), { shape: SERIES[r].shape }]), { dx: 110, slug: L.slug }),
       ph ? '' : text(330, 380, 'pole radius:', { anchor: 'start', cls: 'k-label' }),
-      ph ? text(180, 690, 'smaller gap, longer ring: halve it, double it', { cls: 'k-note' }) : text(170, 316, 'smaller gap, longer ring:', { cls: 'k-note' }),
-      ph ? '' : text(170, 340, 'halve the gap, double the ring', { cls: 'k-note' }),
+      ph ? text(180, 690, 'halve the gap, about double the ring', { cls: 'k-note' }) : text(170, 316, 'smaller gap, longer ring:', { cls: 'k-note' }),
+      ph ? '' : text(170, 340, 'halve the gap, about double the ring', { cls: 'k-note' }),
     ];
   };
 
@@ -296,7 +296,7 @@ export default k => {
         g({ anim: { k: 'in', d: 1.2, len: 0.6 } }, drawRow(B, n => x(n - 2))),
         g({ anim: { k: 'in', d: 1.8, len: 0.6 } }, k.arrow(L.slug, [[A.X(0), A.Y(0) + 6], [A.X(0), B.Y(0) - 10]], { tone: 'accent' }),
           circle(B.X(0), B.Y(0), 6, { cls: 'k-ring-missing' }),
-          text(A.X(0) - 10, (A.Y(0) + B.Y(0)) / 2 + 6, ph ? 'no partner' : 'nothing two back to cancel', { anchor: 'end', cls: 'k-note-accent' }))),
+          text(A.X(0) - 10, (A.Y(0) + B.Y(0)) / 2 + 6, ph ? 'no partner' : 'nothing to cancel', { anchor: 'end', cls: 'k-note-accent' }))),
       step(5, 'the same ring as the click’s: its size keeps 0.9 per sample',
         g({ anim: { k: 'in', d: 3.4 + last * 0.12, len: 0.8 } },
           curve(C, n => 0.905 * 0.9 ** n, { from: 0, to: last, cls: 'r7-env' }), curve(C, n => -0.905 * 0.9 ** n, { from: 2, to: last, cls: 'r7-env' }),
@@ -323,7 +323,7 @@ export default k => {
       bracketH(P.X(e9[0]), P.X(e9[1]), by9, { cls: 'r7-s90' }),
       bracketH(P.X(e98[0]), P.X(e98[1]), by98, { cls: 'r7-s98' }),
       text(P.X(e9[1]) + 12, by9 + 4, ph ? '266 Hz' : '266 Hz: 1,867 to 2,133 Hz', { anchor: 'start', cls: 'k-num' }),
-      text(P.X(e98[1]) + 12, by98 + 4, ph ? '51 Hz' : '51 Hz: 1,974 to 2,026 Hz', { anchor: 'start', cls: 'k-num' }),
+      text(P.X(e98[1]) + 12, by98 + 4, ph ? '51 Hz' : '51 Hz: 1,974.3 to 2,025.7 Hz', { anchor: 'start', cls: 'k-num' }),
       ph ? keyRow(30, 380, [['r7-s90', 'pole radius 0.90', { shape: 'circle' }], ['r7-s98', 'pole radius 0.98', { shape: 'triangle' }], ['r7-level', 'the 71% line']], { cols: 1, slug: L.slug })
         : keyRow(90, 362, [['r7-s90', 'pole radius 0.90', { shape: 'circle' }], ['r7-s98', 'pole radius 0.98', { shape: 'triangle' }], ['r7-level', 'the 71% line']], { dx: 200, slug: L.slug }),
     ];
@@ -342,8 +342,8 @@ export default k => {
       text(P.x1, P.y1 + 40, 'decay time, ms, from 0', { anchor: 'end', cls: 'k-tick' }),
       poly(rs.map(pt), { cls: 'r7-s90' }),
       dots.map(r => { const [x, y] = pt(r), [dx, dy, a] = place[r]; return g({}, mark('circle', x, y, { size: 5 }), text(x + dx, y + dy, fmt(r), { anchor: a, cls: 'k-num' })); }),
-      text(P.X(ph ? 8 : 9), P.Y(500), ph ? 'bandwidth (Hz) × decay (s)' : 'every notch of this kind: bandwidth (Hz) × decay time (s) ≈ 1.46', { anchor: 'start', cls: ph ? 'k-label' : 'k-note' }),
-      ph ? text(P.X(8), P.Y(500) + 18, '≈ 1.46 everywhere', { anchor: 'start', cls: 'k-label' }) : '',
+      text(P.X(ph ? 8 : 9), P.Y(500), ph ? 'bandwidth (Hz) × decay (s)' : 'from radius 0.80 up: bandwidth (Hz) × decay time (s) ≈ 1.46', { anchor: 'start', cls: ph ? 'k-label' : 'k-note' }),
+      ph ? text(P.X(8), P.Y(500) + 18, '≈ 1.46, from radius 0.80 up', { anchor: 'start', cls: 'k-label' }) : '',
       text(P.X(ph ? 8 : 12), P.Y(ph ? 390 : 420), ph ? '0.90: 266 × 0.00546 = 1.45' : 'at 0.90: 266 Hz × 0.00546 s = 1.45', { anchor: 'start', cls: 'k-num' }),
       text(P.X(ph ? 8 : 12), P.Y(ph ? 340 : 370), ph ? 'labels: pole radius' : 'dots are labeled with the pole radius', { anchor: 'start', cls: 'k-tick' }),
     ];
@@ -386,17 +386,17 @@ export default k => {
       : i => ({ t: plot({ x: 70 + i * 225, y: 80, w: 175, h: 110, xs: [-0.6, tN + 0.6], ys }), f: plot({ x: 70 + i * 225, y: 280, w: 175, h: 110, xs: [0, 4000], ys: [0, 1.25] }) });
     const L0 = layout(0), L1 = layout(1), L2 = layout(2);
     const tStems = (P, fn, o = {}) => g({}, zeroDots(P, range(0, tN).filter(n => Math.abs(fn(n)) < 1e-9), 1.8), stems(P, range(0, tN).map(n => [n, fn(n)]).filter(([, v]) => Math.abs(v) > 1e-9), { dot: 3, ...o }));
-    const fx = ph ? [[0, '0'], [2000, '2,000'], [4000, '4,000']] : [[0, '0'], [2000, '2,000'], [4000, '4,000 Hz']];
+    const fx = ph ? [[0, '0'], [2000, '2,000'], [4000, '4,000']] : [[0, '0'], [2000, '2,000'], [4000, '4,000']];
     const hatchPeak = P => {
       const pts = range(0, 200).map(i => [P.X(4000 * i / 200), P.Y(peakAt(4000 * i / 200))]);
       return path(`M${r2(P.x0)} ${r2(P.Y(0))}` + pts.map(([x, y]) => `L${r2(x)} ${r2(y)}`).join('') + `L${r2(P.x1)} ${r2(P.Y(0))}Z`, { fill: `url(#${L.slug}-hatch)`, cls: 'r7-hatch-line' });
     };
-    const titles = ph ? ['the click, × 1.117', 'minus the spiral, × 0.212', 'equals the notch'] : ['the click, × 1.117', 'the spiral, × 0.212', 'the notch'];
+    const titles = ph ? ['the click, × 1.117', 'the spiral, × 0.212', 'the notch'] : ['the click, × 1.117', 'the spiral, × 0.212', 'the notch'];
     const tt = (Lx, s) => text(ph ? 20 : Lx.t.x0, ph ? Lx.t.y0 - 34 : Lx.t.y0 - 30, s, { anchor: 'start', cls: 'k-name' });
-    const ops = ph ? [] : [[L0.t.x1 + 25, L0.t.Y(0.4), '−'], [L1.t.x1 + 25, L1.t.Y(0.4), '='], [L0.f.x1 + 25, L0.f.Y(0.6), '−'], [L1.f.x1 + 25, L1.f.Y(0.6), '=']];
+    const ops = ph ? [] : [[L0.t.x1 + 25, L0.t.Y(0.4), '−'], [L1.t.x1 + 25, L1.t.Y(0.4), '=']];
     return [
       ph ? g({}, text(L0.t.x0, 40, 'in time, n', { anchor: 'start', cls: 'k-label' }), text(L0.f.x0, 40, 'in tones, Hz', { anchor: 'start', cls: 'k-label' }))
-        : g({}, text(20, L0.t.y0 - 52, 'in time: samples n = 0 to 12', { anchor: 'start', cls: 'k-label' }), text(20, L0.f.y0 - 52, 'in tones: how strong each tone comes out, 0 to 4,000 Hz', { anchor: 'start', cls: 'k-label' })),
+        : g({}, text(20, L0.t.y0 - 52, 'in time: samples n = 0 to 12', { anchor: 'start', cls: 'k-label' }), text(20, L0.f.y0 - 52, 'in tones, 0 to 4,000 Hz: the arrows subtract, not these heights', { anchor: 'start', cls: 'k-label' })),
       [L0, L1, L2].map((Lx, i) => g({}, tt(Lx, titles[i]),
         axes(Lx.t, { xTicks: [[0, '0'], [12, '12']], yTicks: i === 0 ? [[1, '1']] : [] }),
         axes(Lx.f, { xTicks: fx, yTicks: i === 0 ? [[1.1173, '1.117'], [0, '0']] : [[1.1173, '1.117']], zero: false }))),
@@ -472,8 +472,8 @@ export default k => {
       zoom(460, 90, 0.1, 0.1, '', true),
       text(280, 316, 'arc a on the rim ≈ the angle a, in radians', { cls: 'k-tick' }),
       line(540, 40, 540, 320, { cls: 'k-grid' }),
-      text(630, 30, 'the whole circle', { cls: 'k-name' }),
-      inset(630, 130, 62),
+      text(618, 30, 'the whole circle', { cls: 'k-name' }),
+      inset(618, 130, 62),
     ];
   };
 
@@ -484,28 +484,23 @@ export default k => {
     const ang = (f, n) => (360 * f * n / FS) % 360;
     const W1 = ph ? plot({ x: 40, y: 340, w: 280, h: 70, xs: [0, 1], ys: [-1.1, 1.1] }) : plot({ x: 70, y: 300, w: 280, h: 100, xs: [0, 1], ys: [-1.1, 1.1] });
     const W2 = ph ? plot({ x: 40, y: 460, w: 280, h: 70, xs: [9.5, 10.5], ys: [-1.1, 1.1] }) : plot({ x: 410, y: 300, w: 280, h: 100, xs: [9.5, 10.5], ys: [-1.1, 1.1] });
-    const wheelBase = (cx, label) => g({}, line(cx - R - 10, wy, cx + R + 10, wy, { cls: 'k-axis' }), circle(cx, wy, R, { cls: 'r7-rim', fill: 'none' }), text(cx, wy - R - 18, label, { cls: 'k-name' }));
+    const wheelBase = (cx, label) => g({}, line(cx - R - 10, wy, cx + R + 10, wy, { cls: 'k-axis' }), circle(cx, wy, R, { cls: 'r7-rim', fill: 'none' }), text(cx, wy - R - 34, label, { cls: 'k-name' }));
     const dotOn = (cx, a, cls = 'r7-m', shape = 'circle') => {
       const x = cx + R * cosd(a), y = wy - R * sind(a);
       return g({}, line(cx, wy, x, y, { cls: 'k-spoke-line' }), mark(shape, x, y, { cls, size: 5.5 }));
     };
     const counterX = ph ? 180 : 560, counterY = ph ? 238 : 120;
-    const counter = n => text(counterX, counterY, `sample ${n}${n === 80 ? ' = 10 ms' : ''}`, { cls: 'k-name' });
-    const ghosts = [20, 40, 60].map(n => g({ cls: 'k-faint' }, mark('triangle', w2 + R * cosd(ang(2050, n)), wy - R * sind(ang(2050, n)), { size: 4 })));
-    const arcPath = (cx, from, to, rr) => poly(range(0, 30).map(i => { const a = from + (to - from) * i / 30; return [cx + rr * cosd(a), wy - rr * sind(a)]; }), { cls: 'r7-turn' });
+    const at2 = (n, cls) => {
+      const a = ang(2050, n), x = w2 + (R + 16) * cosd(a), y = wy - (R + 16) * sind(a);
+      return g({}, dotOn(w2, a, cls, 'triangle'), text(x, y + 4, String(n), { cls: 'k-num' }));
+    };
     return [
       wheelBase(w1, '2,000 Hz'), wheelBase(w2, '2,050 Hz'),
       dotOn(w1, 0),
       text(w1, wy + R + 26, ph ? 'back here every 4' : 'back every 4 samples', { cls: 'k-tick' }),
-      circle(w2 + R, wy, 6, { cls: 'r7-m-hollow' }),
-      step(1, 'at sample 0 both dots start together at the right',
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 0, len: 1 } }, dotOn(w2, 0, 'r7-m', 'triangle'), counter(0))),
-      snaps.slice(1, 4).map((n, i) => step(i + 2, `at sample ${n} the 2,050 Hz dot is ${ang(2050, n)} degrees ahead; the 2,000 Hz dot is back at the right`,
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 1 + i, len: 1 } }, dotOn(w2, ang(2050, n), 'r7-m', 'triangle'), counter(n)))),
-      step(5, 'at sample 80, 10 ms, the dots are 180 degrees apart: half a cycle',
-        g({ anim: { k: 'in', d: 4, len: 0.6 } }, ghosts, dotOn(w2, 180, 'r7-m', 'triangle'), arcPath(w2, 8, 172, R + 12), counter(80),
-          text(w2, wy + R + 26, ph ? '180° from the ○' : '180° from the ○ (2,000 Hz)', { cls: 'k-label' }),
-          text(counterX, counterY + 24, ph ? 'faint: 20, 40, 60. ○: 2,000 Hz' : 'faint: where it was at 20, 40, 60', { cls: 'k-tick' }))),
+      text(w2, wy + R + 40, ph ? 'numbers: the sample' : 'numbers: the sample it was at', { cls: 'k-tick' }),
+      text(counterX, counterY, ph ? 'looked at every 20 samples' : 'every 20 samples', { cls: 'k-name' }),
+      snaps.map((n, i) => step(i + 1, `sample ${n}`, g({ anim: { k: 'in', d: i, len: 0.4 } }, at2(n, 'r7-m')))),
       step(6, 'their shadows: in step in the first millisecond, opposite around 10 ms',
         g({ anim: { k: 'in', d: 4.9, len: 0.8 } }, [[W1, 0, 'from 0 ms: in step'], [W2, 9.5, 'at 10 ms: opposite']].map(([P, t0, lab]) => g({},
           axes(P, { xTicks: [[t0, `${fmt(t0, t0 % 1 ? 1 : 0)}`], [t0 + 1, `${fmt(t0 + 1, (t0 + 1) % 1 ? 1 : 0)} ms`]], yTicks: [[1, '1'], [-1, `${M}1`]] }),
@@ -564,7 +559,7 @@ export default k => {
     ];
   };
 
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, css: css.replace(/\n/g, ' ').trim(), eyebrow: 'Lesson 7 · how long a filter rings', body: (kk, L) => body(L) });
+  const fig = (name, size, title, desc, caption, body, notes) => ({ ...(notes && { notes }), name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps: notes ? notes.length : 0, css: css.replace(/\n/g, ' ').trim(), eyebrow: 'Lesson 7 · how long a filter rings', body: (kk, L) => body(L) });
 
   return [
     fig('meter', [310, 510], 'The meter after the click',
@@ -575,37 +570,37 @@ export default k => {
       'The first output sample is two things added: the click passing straight through and the very start of the ring. After that, only the ring is left.', splitZero),
     fig('click-ring', [360, 370], 'One click, and the notch rings',
       'The notch’s answer to one click, n = 0 to 40: sample 0 is 0.905, then the even samples alternate in sign, 0.172, −0.139, 0.113, with zeros between, inside a dashed envelope that keeps 0.9 per sample.',
-      'After the click the output never quite stops: up, nothing, down, nothing, at 2,000 Hz, each swing 0.9 of the one before per sample.', clickRing, 4),
+      'After the click the output never quite stops: up, nothing, down, nothing, at 2,000 Hz, each swing 0.9 of the one before per sample.', clickRing, ['Sample 0 is 0.905, off the top of the scale.', 'Then up, nothing, down, nothing: that’s 2,000 Hz.', 'It keeps going, a little smaller every swing.', 'Dashed: the size keeps 0.9 per sample.']),
     fig('spiral', [440, 680], 'A pole pair in time is a spiral',
       'A dot starts on the unit circle at radius 1 and each sample turns 90 degrees and shrinks to 0.9; its left-right shadow is 1, 0, −0.81, 0, 0.656. A dotted spiral at radius 0.98 shrinks much more slowly.',
-      'The turn per sample is the ring’s pitch, the shrink per sample is its decay. After one sample the dot sits exactly on the pole.', spiral, 5),
+      'The turn per sample is the ring’s pitch, the shrink per sample is its decay. After one sample the dot sits exactly on the pole.', spiral, ['The dot starts on the rim. Its shadow is 1.', 'Each sample, a quarter turn and a shrink to 0.9. Shadows: 0, −0.81, 0, 0.66.', 'On and on, with smaller swings.', 'Join the stops, and there’s the spiral.', 'A pole at 0.98 (dotted) would close in far more slowly.']),
     fig('decay-time', [440, 460], 'Decay time: down to 1%',
       'The ring’s size at radius 0.9 falls from 100% as 0.9 to the power n: 0.35 after 10 samples, 0.12 after 20; zoomed in, it crosses 1% at 43.7 samples, 5.5 ms.',
       'The decay time is how long the ring takes to fall to 1% of where it started. At radius 0.9 that is 43.7 samples, 5.5 ms.', decayTime),
     fig('pole-gaps', [430, 710], 'Halve the gap, double the ring',
       'Poles at 0.90, 0.95 and 0.98 sit 0.10, 0.05 and 0.02 below the zero on the rim; their rings fall to 1% at 5.5, 11.2 and 28.5 ms.',
-      'Each time the pole halves its gap to the circle, its ring lasts twice as long.', poleGaps),
+      'Each time the pole halves its gap to the circle, its ring lasts about twice as long.', poleGaps),
     fig('whine-on', [480, 480], 'The whine switching on rings too',
       'The whine 1, 0, −1, 0 starts at n = 0; from n = 2 each sample cancels the one two back, but the n = 0 sample has no partner, so the output 0.905, −0.733, 0.594, −0.481 leaks out and fades by 0.9 per sample.',
-      'From n = 2 on the zero pair cancels the whine exactly. The first sample had nothing to cancel against, and the feedback carries it on as a fading ring.', whineOn, 5),
+      'From n = 2 on the zero pair cancels the whine exactly. The first sample had nothing to cancel against, and the feedback carries it on as a fading ring.', whineOn, ['The whine switches on at n = 0.', 'Copy it two samples late. Under n = 0 there’s nothing.', 'From n = 2 on, the two rows cancel exactly.', 'Yet out comes 0.905, −0.733, 0.594, and so on.', 'Dashed: the same fade as the click’s ring.']),
     fig('bandwidth', [390, 460], 'Bandwidth: the notch’s width at 71%',
-      'The notch’s gain from 1,500 to 2,500 Hz at radius 0.90 (solid) and 0.98 (dotted); it crosses 71% at 1,867 and 2,133 Hz, 266 Hz apart, and at 1,974 and 2,026 Hz, 51 Hz apart.',
+      'The notch’s gain from 1,500 to 2,500 Hz at radius 0.90 (solid) and 0.98 (dotted); it crosses 71% at 1,867 and 2,133 Hz, 266 Hz apart, and at 1,974.3 and 2,025.7 Hz, 51 Hz apart.',
       'The bandwidth is the distance between the two tones where the notch passes 71%. Poles closer to the circle make it narrower.', bandwidthFig),
     fig('trade-off', [340, 340], 'Every notch sits on one curve',
-      'Bandwidth in Hz against decay time in ms for this notch: one falling curve, with pole radii 0.80, 0.85, 0.90, 0.95 and 0.98 marked from short and wide to long and narrow; bandwidth times decay time is about 1.46 everywhere.',
+      'Bandwidth in Hz against decay time in ms for this notch: one falling curve, with pole radii 0.80, 0.85, 0.90, 0.95 and 0.98 marked from short and wide to long and narrow; bandwidth times decay time is between 1.42 and 1.47 from radius 0.80 up.',
       'Pick a pole radius and you pick a point on this curve. A short ring means a wide notch, a narrow notch means a long ring.', tradeOff),
     fig('half-turn', [360, 360], 'Two samples back: half a turn, a little farther out',
       'On the spiral at radius 0.9, the dot two samples back sits at 0.81 on the left, shadow −0.81; at sample n it is half a turn later at 0.656 on the right, so the new shadow is the old one times −0.81.',
-      'Two samples is half a turn, which flips the shadow’s sign, and two shrinks of 0.9, which is 0.81. Together: × −0.81, exactly the feedback rule.', halfTurn, 3),
+      'Two samples is half a turn, which flips the shadow’s sign, and two shrinks of 0.9, which is 0.81. Together: × −0.81, exactly the feedback rule.', halfTurn, ['Two samples ago the dot was on the left: shadow −0.81.', 'Now it’s half a turn on, and two shrinks closer in.', 'So the new shadow is the old one × −0.81.']),
     fig('click-minus-ring', [500, 800], 'The notch is a click minus a ring',
       'In time, a click of 1.117 minus the spiral scaled by 0.212 gives the notch’s answer 0.905, 0, 0.172. In tones, a flat line at 1.117 minus a narrow hatched peak reaching 1.117 at 2,000 Hz leaves the notch, which dips to 0 at 2,000 Hz.',
-      'A click is every tone at once. Take away the ring, a narrow peak at 2,000 Hz, and what is left is the notch.', clickMinusRing, 5),
+      'In time, the click minus the ring, sample by sample. In tones, the ring is big only near 2,000 Hz; there it takes away everything, arrow from arrow.', clickMinusRing, ['A click of 1.117, and the spiral’s shadow times 0.212.', 'Take one from the other, sample by sample: the notch.', 'Tone by tone: the click is flat, the ring is one narrow peak.', 'At 2,000 Hz the two arrows are the same, so they cancel.', 'What’s left, over all the tones, is the notch.']),
     fig('triangle', [340, 740], 'Near the top, a right triangle',
       'Zoomed in at the top of the unit circle: the zero on the rim, the pole 1 − r below it and a tone a small arc a away make a right triangle; when a equals 1 − r the legs are equal and the ratio is 71%. Inset: the bottom zero and pole, about 2 and 1.9 away, together with the 0 Hz comparison give about 0.95.',
       'Near the whine only two distances matter: to the top zero, about a, and to the top pole, the triangle’s long side.', triangle),
     fig('drift', [480, 610], 'Telling close tones apart takes time',
       'Two wheels, 2,000 Hz and 2,050 Hz, start together; seen every 20 samples, the 2,050 Hz dot gains 45 degrees each time and is 180 degrees ahead at sample 80, 10 ms. Their shadows over 20 ms start in step and are opposite at 10 ms.',
-      'Two tones 50 Hz apart look alike at first. Only after 10 ms are they half a cycle apart.', drift, 6),
+      'Two tones 50 Hz apart look alike at first. Only after 10 ms are they half a cycle apart.', drift, ['Both dots start at the right.', 'By sample 20 the 2,050 Hz dot is 45° ahead.', 'At 40, a quarter turn ahead.', 'At 60, 135° ahead.', 'At sample 80, after 10 ms, they’re opposite.', 'Their shadows: in step at first, opposite at 10 ms.']),
     fig('ninety', [350, 390], 'Where the notch gets back to 90%',
       'The notch at radius 0.90 from 1,500 to 2,500 Hz, with lines at 71% and 90%: the bandwidth is 266 Hz, and the gain is back at 90% at 1,728 Hz, 272 Hz from the whine, about one bandwidth.',
       'For this notch a tone gets back to 90% about one bandwidth away from the whine.', ninety),

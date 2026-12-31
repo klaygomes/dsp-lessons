@@ -84,6 +84,7 @@
     const state = { r: 0.9, progress: Infinity, filter: true, pinned: null, q1: false, q2: false, phase: 'a', caseIx: 0, seenRing: false, seenTone: false, solved: false, unlocked: false };
 
     const radius = $('radius');
+    const code = K.code($('code'), 'r = {r}\nout[n] = {g} * (x[n] + x[n - 2])\n         - {k} * out[n - 2]');
     if (!explore) { radius.step = '0.005'; $('fine').hidden = false; }
     const spec = () => (state.phase === 'a' ? PHASE_A : CASES[state.caseIx]);
 
@@ -196,13 +197,13 @@
 
     function exploreWhy() {
       const r = state.r, d = decayMs(r), swings = Math.round(d * 2);
-      if (r < 0.8 - 1e-9) return `Poles far from the circle: the ring is gone in ${msText(d)} ms, about ${swings} swings. Too short to hear as a pitch, just a click, but the notch is very wide.`;
-      if (r < 0.9 - 1e-9) return `The ring falls to 1% in ${msText(d)} ms, about ${swings} swings of 2,000 Hz. Shorter than the notch on your line, and a wider notch to pay for it.`;
-      if (Math.abs(r - 0.9) < 1e-9) return 'The notch on your line: 43.7 samples, 5.5 ms, about 11 swings of 2,000 Hz. Long enough to hear a pitch, which is the tink.';
-      if (r < 0.98 - 1e-9) return `Closer to the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms, about ${swings} swings. The bell rings longer.`;
-      if (Math.abs(r - 0.98) < 1e-9) return 'Lesson 6’s upgrade: 228 samples, 28.5 ms, about 57 swings. A clear little bell after every click.';
-      if (r < 0.995 - 1e-9) return `Almost on the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms. A real bell.`;
-      return `The slider’s end, 0.995: ${samplesText(decayN(r))} samples, ${msText(d)} ms, past this plot. On the circle itself, at 1, the ring would never stop.`;
+      if (r < 0.8 - 1e-9) return `Gone in ${msText(d)} ms, about ${swings} swings. Hardly a tink at all. The catch is out of sight here: this notch is very wide.`;
+      if (r < 0.9 - 1e-9) return `Down to 1% in ${msText(d)} ms, about ${swings} swings of 2,000 Hz. Quicker than your line’s notch, and you pay for it in width.`;
+      if (Math.abs(r - 0.9) < 1e-9) return 'This is what’s running on your line: 43.7 samples, 5.5 ms, about 11 swings of 2,000 Hz. Meet the tink.';
+      if (r < 0.98 - 1e-9) return `Closer to the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms, about ${swings} swings. The bell is getting comfortable.`;
+      if (Math.abs(r - 0.98) < 1e-9) return 'Lesson 6’s free upgrade: 228 samples, 28.5 ms, about 57 swings. A proper little bell after every click.';
+      if (r < 0.995 - 1e-9) return `Nearly on the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms. The clock man would charge you for this one.`;
+      return `The end of the slider: ${samplesText(decayN(r))} samples, ${msText(d)} ms. That’s no tink, that’s a doorbell. On the circle itself, at 1, it would never stop.`;
     }
     function pinText() {
       const p = state.pinned, r = state.r;
@@ -247,6 +248,7 @@
     function render() {
       const r = state.r;
       radius.value = r; $('radius-out').textContent = fmtR(r);
+      code({ r: fmtR(r), g: fmtR((1 + r * r) / 2), k: String(Number((r * r).toFixed(6))) });
       $('filter').setAttribute('aria-pressed', String(state.filter)); $('filter').textContent = state.filter ? 'Notch on' : 'Notch off';
       $('click').disabled = !state.filter || (explore && !state.q1) || (!explore && !state.unlocked);
       if (explore) {
@@ -254,7 +256,7 @@
         const d = decayMs(r);
         setMeter(meters.decay, d, { text: `${msText(d)} ms${d > 60 ? ', past the bar' : ''}` });
         $('result').textContent = `radius ${fmtR(r)} · keeps ${fmtR(r)} per sample · decay time ${samplesText(decayN(r))} samples, ${msText(d)} ms`;
-        $('why').textContent = state.q1 ? exploreWhy() : 'Answer the question above to unlock the slider.';
+        $('why').textContent = state.q1 ? exploreWhy() : 'Place your bet above, and the slider is yours.';
         $('compare').hidden = !state.pinned; if (state.pinned) $('compare').textContent = pinText();
         $('key-pin').hidden = !state.pinned;
         $('stage').setAttribute('aria-label', `Pole pair at radius ${fmtR(r)} and its ring after a click: it falls to 1% in ${msText(d)} ms.`);
@@ -270,7 +272,7 @@
         setMeter(meters.tone, gT, { limit: 0.9, ok: gT >= 0.9, text: pctVs(gT) });
         setMeter(meters.w, 0, { text: '0%, removed', ok: true });
         $('result').textContent = `radius ${fmtR(r)} · decay ${msText(d)} ms · bandwidth ${hz(bandwidth(r))} Hz · ${hz(S.tone)} Hz at ${pctVs(gT)}`;
-        $('why').textContent = state.unlocked ? fixMessage() : 'Answer the question above to unlock the slider.';
+        $('why').textContent = state.unlocked ? fixMessage() : 'Answer the question above, and the slider is yours.';
         $('another').hidden = !state.solved;
         if (state.solved && state.caseIx === 0) document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }));
         $('stage').setAttribute('aria-label', `Notch at radius ${fmtR(r)}: ${hz(S.tone)} Hz passes ${pct(gT)}, and on the bandwidth against decay time curve your notch sits at ${msText(d)} ms, with the request's limits drawn as dotted lines.`);
@@ -286,13 +288,13 @@
     function buildAsks() {
       if (explore) {
         K.ask($('ask'), {
-          question: 'At radius 0.9 the tink lasts 5.5 ms. Lesson 6’s poles at 0.98 looked like an upgrade. How long will 0.98 ring?',
-          options: [['2', 'About twice as long, 11 ms'], ['5', 'About five times as long, 28 ms'], ['20', 'About twenty times as long, 110 ms']], right: '5',
+          question: 'At radius 0.9 the tink lasts 5.5 ms. Those tempting poles at 0.98: how long would they ring?',
+          options: [['2', 'About 11 ms, twice as long'], ['5', 'About 28 ms, five times as long'], ['20', 'About 110 ms, twenty times as long']], right: '5',
           hints: {
             2: 'Each sample, 0.9 loses 10% of the ring and 0.98 loses 2%. How many times slower is a 2% loss?',
             20: 'Each sample, 0.9 loses 10% and 0.98 loses 2%. That is slower, but not twenty times slower.',
           },
-          explain: '0.98 rings for 28.5 ms, 5.2 times as long as 0.9. Set the slider to 0.98 and press Click to hear it.',
+          explain: '28.5 ms, 5.2 times as long as at 0.9. Now put the slider on 0.98, press Click, and hear what you almost shipped.',
           solved: state.q1 ? 'right' : null,
           onSolved: () => { state.q1 = true; render(); askSecond(); }, focusAfter: () => $('ask2').querySelector('button'),
         });
@@ -344,14 +346,14 @@
     }
     function askSecond(silent = false) {
       K.ask($('ask2'), {
-        question: 'Now halve the pole’s gap to the circle, 1 − r: from 0.90 (gap 0.10) to 0.95 (gap 0.05). What happens to the decay time?',
-        options: [['half', 'It halves'], ['same', 'It stays the same'], ['double', 'It doubles'], ['four', 'It grows four times']], right: 'double',
+        question: 'Next: halve the gap, from 0.90 (gap 0.10) to 0.95 (gap 0.05). What does the decay time do?',
+        options: [['half', 'It halves'], ['same', 'It stays put'], ['double', 'It about doubles'], ['four', 'It grows four times']], right: 'double',
         hints: {
           half: 'Closer to the circle, the dot keeps more of the ring each sample. Does that make the ring shorter or longer?',
           same: 'The radius is what the ring keeps per sample. If it keeps more, does it take the same time to fall to 1%?',
           four: 'Each sample now loses about 5% instead of 10%. How many times slower is that?',
         },
-        explain: '0.95 rings 11.2 ms against 0.9’s 5.5 ms: twice as long. It loses half as much per sample, so it takes twice as many samples to fall to 1%. Try it on the slider, and pin one radius to compare.',
+        explain: '11.2 ms against 5.5: about twice as long. It loses about half as much per sample, so it needs about twice as many samples to get down to 1%. Pin one radius and compare for yourself.',
         solved: state.q2 ? 'right' : null,
         onSolved: () => { state.q2 = true; document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); render(); }, focusAfter: () => radius,
       });
@@ -403,16 +405,66 @@
     return { stop: () => { audio.stop(); loop.stop(); } };
   }
 
-  K.ask(document.getElementById('predict-ring'), {
-    question: 'The click is one sample. The rule’s input part, x[n] + x[n − 2], has nothing left after n = 2. When does the output stop?',
-    options: [['0', 'Right after n = 0'], ['2', 'After n = 2, when the input part runs out'], ['never', 'It keeps going, shrinking']], right: 'never',
-    hints: {
-      0: 'At n = 2 the input part still sees the click two samples back. And the rule also looks at y[n − 2].',
-      2: 'Look at the last term: − 0.81 y[n − 2]. Is y[2] zero?',
-    },
-    explain: 'It keeps going: every output feeds the one two samples later through − 0.81 y[n − 2], so the output never quite stops. Here it is, sample by sample.',
-    onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-ring' })),
-  });
+  (function arrows() {
+    const host = document.getElementById('arrows-lab'), $ = k => host.querySelector(`[data-k="${k}"]`);
+    const A = 1.1173, B = 0.2123;
+    const state = { f: 1800, open: false };
+    const ringArrow = f => {
+      const w = 2 * Math.PI * f / FS, re = 1 + 0.81 * Math.cos(2 * w), im = -0.81 * Math.sin(2 * w), d = re * re + im * im;
+      return [B * re / d, -B * im / d];
+    };
+    const code = K.code($('code'), 'import cmath, math\nf = {f}\nz = cmath.exp(2j*math.pi*f/8000)\nring = 0.2123 / (1 + 0.81 / z**2)\nprint(abs(1.1173 - ring))');
+    const stage = K.stage($('stage'), s => {
+      const { pen, c, w, h } = s;
+      if (w < 120) return;
+      const [x, y] = ringArrow(state.f), unit = Math.min((w - 60) / 1.3, (h - 40) / 1.25);
+      const ox = (w - A * unit) / 2, oy = h * 0.62, P = (a, b) => [ox + a * unit, oy - b * unit];
+      const head = (from, to, color, width) => {
+        pen.line([from, to], color, width);
+        const t = Math.atan2(to[1] - from[1], to[0] - from[0]), n = Math.min(10, Math.hypot(to[0] - from[0], to[1] - from[1]));
+        [-0.45, 0.45].forEach(a => pen.line([to, [to[0] - n * Math.cos(t + a), to[1] - n * Math.sin(t + a)]], color, width));
+      };
+      pen.line([[10, oy], [w - 10, oy]], c.soft, 1, [2, 4]);
+      head(P(0, 0), P(A, 0), c.soft, 2);
+      pen.text('click 1.117', P(A, 0)[0], oy + 18, { align: 'right', color: c.soft, size: 12 });
+      if (!state.open) {
+        head(P(0, 0), P(x, y), c.input, 2.5);
+      } else {
+        head(P(0, 0), P(x, y), c.input, 2.5);
+        if (Math.hypot(A - x, y) > 0.012) head(P(x, y), P(A, 0), c.accent, 3);
+        else pen.dot(...P(A, 0), 6, c.accent);
+      }
+      pen.text('ring', P(x, y)[0], P(x, y)[1] - 10, { color: c.input, size: 12 });
+      if (state.open && Math.hypot(A - x, y) > 0.15) pen.text('what’s left', (P(x, y)[0] + P(A, 0)[0]) / 2 + 8, (P(x, y)[1] + oy) / 2 - 8, { align: 'left', color: c.accentInk, size: 12 });
+    }, { height: w => (w < 560 ? 240 : 260) });
+    function render() {
+      const f = state.f, [x, y] = ringArrow(f), ring = Math.hypot(x, y), left = Math.hypot(A - x, y), bySize = A - ring;
+      $('f').value = f; $('f').disabled = !state.open; $('f-out').textContent = `${hz(f)} Hz`;
+      code({ f });
+      $('result').textContent = state.open ? `ring ${num(ring, 3)} long · what’s left ${num(left, 3)}, so ${pct(left)} passes` : `${hz(f)} Hz · click 1.117 long · ring ${num(ring, 3)} long`;
+      let why = 'Guess first. Then the slider wakes up.';
+      if (state.open) {
+        if (left < 0.0005) why = 'Same length, same direction. One minus the other is nothing at all. There goes your whine.';
+        else if (Math.abs(left - bySize) < 0.005) why = `The two arrows lie almost along each other here, so subtracting the sizes happens to work: 1.117 − ${num(ring, 3)}. Try somewhere nearer the whine.`;
+        else why = `By size alone you’d get 1.117 − ${num(ring, 3)} = ${num(Number(A.toFixed(3)) - Number(ring.toFixed(3)), 3)}. The real leftover is ${num(left, 3)}, because the two arrows point different ways.`;
+      }
+      $('why').textContent = why;
+      $('stage').setAttribute('aria-label', `At ${hz(f)} Hz the click arrow is 1.117 long, the ring arrow ${num(ring, 3)}${state.open ? `, and what is left after subtracting is ${num(left, 3)}` : ''}.`);
+      stage.redraw();
+    }
+    $('f').addEventListener('input', () => { state.f = Number($('f').value); render(); });
+    K.ask($('ask'), {
+      question: 'At 1,800 Hz the ring’s arrow is 0.63 long and the click’s is 1.12. How long is what’s left?',
+      options: [['size', 'About 0.49'], ['more', 'About 0.83'], ['sum', 'About 1.75']], right: 'more',
+      hints: {
+        size: 'That’s 1.12 − 0.63, which would be right if both arrows pointed the same way. Look at them.',
+        sum: 'That would take a ring arrow pointing exactly backwards, and then minus would add. It isn’t.',
+      },
+      explain: 'The ring’s arrow leans away, so taking it off costs the click much less than its full length. Now drag the tone.',
+      onSolved: () => { state.open = true; render(); }, focusAfter: () => $('f'),
+    });
+    render();
+  })();
 
   document.querySelectorAll('.table').forEach(t => { t.tabIndex = 0; t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Table, scrolls sideways on narrow screens'); });
   const act1 = mountLab(document.getElementById('lab'), 'explore');

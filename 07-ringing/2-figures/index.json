@@ -15,13 +15,26 @@
     "title": "One click, and the notch rings",
     "caption": "After the click the output never quite stops: up, nothing, down, nothing, at 2,000 Hz, each swing 0.9 of the one before per sample.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Sample 0 is 0.905, off the top of the scale.",
+      "Then up, nothing, down, nothing: that’s 2,000 Hz.",
+      "It keeps going, a little smaller every swing.",
+      "Dashed: the size keeps 0.9 per sample."
+    ]
   },
   "spiral": {
     "title": "A pole pair in time is a spiral",
     "caption": "The turn per sample is the ring’s pitch, the shrink per sample is its decay. After one sample the dot sits exactly on the pole.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The dot starts on the rim. Its shadow is 1.",
+      "Each sample, a quarter turn and a shrink to 0.9. Shadows: 0, −0.81, 0, 0.66.",
+      "On and on, with smaller swings.",
+      "Join the stops, and there’s the spiral.",
+      "A pole at 0.98 (dotted) would close in far more slowly."
+    ]
   },
   "decay-time": {
     "title": "Decay time: down to 1%",
@@ -31,7 +44,7 @@
   },
   "pole-gaps": {
     "title": "Halve the gap, double the ring",
-    "caption": "Each time the pole halves its gap to the circle, its ring lasts twice as long.",
+    "caption": "Each time the pole halves its gap to the circle, its ring lasts about twice as long.",
     "animated": false,
     "phone": true
   },
@@ -39,7 +52,14 @@
     "title": "The whine switching on rings too",
     "caption": "From n = 2 on the zero pair cancels the whine exactly. The first sample had nothing to cancel against, and the feedback carries it on as a fading ring.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The whine switches on at n = 0.",
+      "Copy it two samples late. Under n = 0 there’s nothing.",
+      "From n = 2 on, the two rows cancel exactly.",
+      "Yet out comes 0.905, −0.733, 0.594, and so on.",
+      "Dashed: the same fade as the click’s ring."
+    ]
   },
   "bandwidth": {
     "title": "Bandwidth: the notch’s width at 71%",
@@ -57,13 +77,25 @@
     "title": "Two samples back: half a turn, a little farther out",
     "caption": "Two samples is half a turn, which flips the shadow’s sign, and two shrinks of 0.9, which is 0.81. Together: × −0.81, exactly the feedback rule.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Two samples ago the dot was on the left: shadow −0.81.",
+      "Now it’s half a turn on, and two shrinks closer in.",
+      "So the new shadow is the old one × −0.81."
+    ]
   },
   "click-minus-ring": {
     "title": "The notch is a click minus a ring",
-    "caption": "A click is every tone at once. Take away the ring, a narrow peak at 2,000 Hz, and what is left is the notch.",
+    "caption": "In time, the click minus the ring, sample by sample. In tones, the ring is big only near 2,000 Hz; there it takes away everything, arrow from arrow.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "A click of 1.117, and the spiral’s shadow times 0.212.",
+      "Take one from the other, sample by sample: the notch.",
+      "Tone by tone: the click is flat, the ring is one narrow peak.",
+      "At 2,000 Hz the two arrows are the same, so they cancel.",
+      "What’s left, over all the tones, is the notch."
+    ]
   },
   "triangle": {
     "title": "Near the top, a right triangle",
@@ -75,7 +107,15 @@
     "title": "Telling close tones apart takes time",
     "caption": "Two tones 50 Hz apart look alike at first. Only after 10 ms are they half a cycle apart.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Both dots start at the right.",
+      "By sample 20 the 2,050 Hz dot is 45° ahead.",
+      "At 40, a quarter turn ahead.",
+      "At 60, 135° ahead.",
+      "At sample 80, after 10 ms, they’re opposite.",
+      "Their shadows: in step at first, opposite at 10 ms."
+    ]
   },
   "ninety": {
     "title": "Where the notch gets back to 90%",

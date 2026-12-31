@@ -72,3 +72,16 @@ Assumptions:
 - 71% is tied to half the sound energy (0.71² = 0.5) without the word "power" or decibels.
 - Partial fraction expansion is named once as the book's term. The inverse z-transform and the region of convergence are not introduced.
 - The book's chapter 5 treats the second-order resonator's impulse response and bandwidth in terms of the pole radius; the bandwidth × decay-time constant (ln 100 / π) is derived here for this lesson's definitions.
+
+## Changes in the retelling
+
+Where this list and the sections above disagree, this list holds. `1-coverage.md` has the details.
+
+- Terms: “ring” is defined in the first section; “shadow” is the left-right position (R cos θ).
+- Misconception, “why wrong”: a narrow notch removes 2,000 Hz by subtracting, arrow from arrow, a ring that is big only near 2,000 Hz. Zeros alone remove it too, with a two-sample ring and a 2,000 Hz wide notch.
+- Feedback alone rules the click response from n = 3; the factor −0.81 per two samples holds from n = 4.
+- Gains: click minus ring is a difference of arrows. At 1,800 Hz: ring 0.625, left 0.834 (sizes would give 0.492). At 1,900 Hz: 0.897 and 0.600.
+- Exact bandwidth: (8,000 / π) × arctan((1 − r²) / (1 + r²)) Hz.
+- Approximations: 4.6 / (1 − r) is 11%, 5%, 2.5%, 1% too long and (1 − r) × 8,000 / π is 7%, 4%, 2.4%, 1% too narrow at r = 0.8, 0.9, 0.95, 0.98.
+- Product: 1.42 to 1.47 for r of 0.8 or more.
+- Labs: `lab` (decay), `arrows-lab` (new: click arrow minus ring arrow), `lab-act2` (fix). `predict-ring` is now a `::: guess`. Animations are stepped figures.
