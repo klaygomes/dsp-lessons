@@ -5,19 +5,23 @@ Copyright (c) 2026 Cleiton Loiola
 SPDX-License-Identifier: LicenseRef-MITNC-1.1
 MIT + No Capture License: https://github.com/klaygomes/dsp-lessons/blob/main/LICENSE
 """
+import base64
+import json
 import math
 import wave
 
 RATE = 8000
 CLICK = 0.1
+SEALED = b"WzIwMDAsIDAuNCwgMC4yXQ=="
 
 
 def box(signal):
-    """The box on the street corner. No peeking: measure it."""
-    out = [0.0] * (len(signal) + 2001)
+    """The box on the street corner. It is sealed: measure it."""
+    delay, a, b = json.loads(base64.b64decode(SEALED))
+    out = [0.0] * (len(signal) + delay + 1)
     for n, sample in enumerate(signal):
-        out[n + 2000] += 0.4 * sample
-        out[n + 2001] += 0.2 * sample
+        out[n + delay] += a * sample
+        out[n + delay + 1] += b * sample
     return out
 
 

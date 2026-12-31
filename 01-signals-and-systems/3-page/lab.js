@@ -286,7 +286,7 @@
     host.querySelectorAll('[data-caller]').forEach(b => b.addEventListener('click', () => { state.caller = Number(b.dataset.caller); render(); }));
     $('another').addEventListener('click', () => {
       audio.stop(); state.caseIx = (state.caseIx % (CASES.length - 1)) + 1;
-      Object.assign(state, { gain: 4, solved: false, caller: 0 }); buildAsks(); render(); $('gain').focus();
+      Object.assign(state, { gain: 4, solved: false, caller: 0 }); buildAsks(); render(); land(host);
     });
     $('reset').addEventListener('click', () => {
       audio.stop();
@@ -306,6 +306,13 @@
     onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-clean' })),
   });
 
+  function land(host) {
+    const top = host.querySelector('[data-k="task-text"]');
+    top.tabIndex = -1;
+    top.focus({ preventScroll: true });
+    top.scrollIntoView({ block: 'start' });
+  }
+
   const act1 = mountBooster(document.getElementById('lab'), 'explore');
   document.getElementById('start-act2').addEventListener('click', () => {
     act1.stop();
@@ -313,7 +320,7 @@
     host.className = 'lab'; host.id = 'lab2';
     mount.replaceChildren(host);
     mountBooster(host, 'fix');
-    host.querySelector('.k-ask button').focus();
+    land(host);
   });
 
   const SYSTEMS = {

@@ -205,7 +205,7 @@ export default k => {
       text(pos.h, fy, `h[n ${M} k]`, { cls: 'k-math', style: `font-size:${fs}px` }),
       badge(pos.y - 10, fy + 26, 4), badge(pos.S, fy + 46, 1), badge(pos.x, fy + 26, 2), badge(pos.h, fy + 26, 3));
     const code = ['y = [0.0 for _ in range(len(x) + len(h) - 1)]', 'for k in range(len(x)):', '    for m in range(len(h)):', '        y[k + m] += x[k] * h[m]'];
-    const cs = ph ? 10 : 11.5, cw = cs * 0.6, cx = ph ? 24 : 40, cy = ph ? 140 : 150, lh = 26;
+    const cs = ph ? 11.2 : 11.5, cw = cs * 0.6, cx = ph ? 24 : 40, cy = ph ? 140 : 150, lh = 26;
     const at = (line, col) => cx + (col + 0.5) * cw;
     const keyX = ph ? 24 : 400, keyY = ph ? 300 : 150, kl = ph ? 26 : 30;
     const keys = [
@@ -216,12 +216,12 @@ export default k => {
     ];
     return [
       formula,
-      rect(cx - 12, cy - 22, (ph ? 312 : 330), 4 * lh + 30, { cls: 'k-fill', rx: 6 }),
+      rect(cx - 12, cy - 22, (ph ? 336 : 330), 4 * lh + 30, { cls: 'k-fill', rx: 6 }),
       code.map((s, i) => text(cx, cy + i * lh, s.replace(/ /g, ' '), { anchor: 'start', cls: 'k-num', style: `font-size:${cs}px` })),
       badge(at(1, 25), cy + lh - 4, 1), badge(at(2, 29), cy + 2 * lh - 4, 1),
       badge(at(3, 11.5), cy + 3 * lh + 14, 4), badge(at(3, 21.5), cy + 3 * lh + 14, 2), badge(at(3, 28.5), cy + 3 * lh + 14, 3),
       keys.map(([n, s], i) => g({}, badge(keyX + 8, keyY + i * kl - 4, n), text(keyX + 24, keyY + i * kl, s, { anchor: 'start', cls: 'k-label', style: ph ? 'font-size:11px' : undefined }))),
-      text(keyX, keyY + 4 * kl + 10, ph ? 'the book writes this whole sum' : 'the book writes this whole sum as x * h;', { anchor: 'start', cls: 'k-note', style: ph ? 'font-size:15px' : 'font-size:16px' }),
+      text(keyX, keyY + 4 * kl + 10, ph ? 'people write this whole sum' : 'people write this whole sum as x * h;', { anchor: 'start', cls: 'k-note', style: ph ? 'font-size:15px' : 'font-size:16px' }),
       text(keyX, keyY + 4 * kl + (ph ? 32 : 32), ph ? 'as x * h; in code, * is plain times' : 'in the code, * is plain times', { anchor: 'start', cls: 'k-note', style: ph ? 'font-size:15px' : 'font-size:16px' }),
     ];
   };
@@ -257,7 +257,7 @@ export default k => {
         ks.filter(k => hAt(n, k)).map(k => text(cx(k), y + 22, xk(k) * hAt(n, k) ? f2(xk(k) * hAt(n, k)) : '0', { cls: xk(k) ? 'k-num-accent' : 'k-tick', style: ph ? 'font-size:9.5px' : 'font-size:11px' })),
         ph ? text(x0 + 3 * cw, y + 42, `y[${big(String(n))}] = ${sumText}`, { cls: 'k-num-accent', style: 'font-size:10.5px' })
           : text(x0 + 6 * cw + 12, y + 4, `y[${big(String(n))}] = ${sumText}`, { anchor: 'start', cls: 'k-num-accent', style: 'font-size:11px' }),
-        i ? text(x0 - 10, y + 18, 'one step right', { anchor: 'end', cls: 'k-tick', style: ph ? 'font-size:9px' : undefined }) : '');
+        i ? text(x0 - 10, y + 18, ph ? '1 right' : 'one step right', { anchor: 'end', cls: 'k-tick', style: ph ? 'font-size:9px' : undefined }) : '');
     };
     return [
       step(1, 'h, 0.4 then 0.2, is flipped to 0.2 then 0.4, under the word written along k', flipRow,
@@ -522,8 +522,10 @@ export default k => {
     ];
   };
 
-  const css = '.k-fig .l2-col { fill: var(--accent-soft); opacity: 0.55; } .k-fig .l2-tone { opacity: 0.4; } .k-fig .k-mark-ok { stroke: var(--ink); } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .k-fig .l2-col { fill: var(--accent); opacity: 0.22; } :root:not([data-theme="light"]) .k-fig .l2-tone { opacity: 0.7; } } :root[data-theme="dark"] .k-fig .l2-col { fill: var(--accent); opacity: 0.22; } :root[data-theme="dark"] .k-fig .l2-tone { opacity: 0.7; } .k-fig .l2-guess { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 3; } .k-fig .l2-guess-dot { fill: var(--ink-soft); } .k-fig .l2-chip { fill: var(--paper-2); } .k-fig .l2-badge { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.2; }';
-  const fig = (name, size, title, desc, caption, body, notes = null) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, ...(notes && { steps: notes.length, notes }), eyebrow: 'Lesson 2 · impulse response and convolution', css, body: (kk, L) => body(L) });
+  const css = '.k-fig .l2-phone :is(.k-tick, .k-num, .k-num-accent, .k-num-input, .k-label) { font-size: 11.2px; } .k-fig .l2-col { fill: var(--accent-soft); opacity: 0.55; } .k-fig .l2-tone { opacity: 0.4; } .k-fig .k-mark-ok { stroke: var(--ink); } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .k-fig .l2-col { fill: var(--accent); opacity: 0.22; } :root:not([data-theme="light"]) .k-fig .l2-tone { opacity: 0.7; } } :root[data-theme="dark"] .k-fig .l2-col { fill: var(--accent); opacity: 0.22; } :root[data-theme="dark"] .k-fig .l2-tone { opacity: 0.7; } .k-fig .l2-guess { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 3; } .k-fig .l2-guess-dot { fill: var(--ink-soft); } .k-fig .l2-chip { fill: var(--paper-2); } .k-fig .l2-badge { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.2; }';
+  const legible = parts => g({ cls: 'l2-phone' }, [parts].flat(Infinity).join('')
+    .replace(/font-size:\s*([\d.]+)px/g, (all, size) => `font-size:${Math.max(Number(size), 11.2)}px`));
+  const fig = (name, size, title, desc, caption, body, notes = null) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, ...(notes && { steps: notes.length, notes }), eyebrow: 'Lesson 2 · impulse response and convolution', css, body: (kk, L) => (L.phone ? legible(body(L)) : body(L)) });
 
   return [
     fig('the-line', [250, 552], 'Where the echo is made',

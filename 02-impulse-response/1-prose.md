@@ -44,7 +44,7 @@ That last answer is sly, and it’s right. You saw in lesson 1 that no list of t
 
 We’ll write it the same way as last time. The system is T, the signal that goes in is x (the caller’s voice), and what comes out is y (the echo). So y[n] = T{x[n]}.
 
-Lesson 1 got one nice thing out of those two promises: once such a system settles, it never adds a tone that wasn’t there. Today they give you something much greedier. One tiny measurement will tell you what the box does with every word anybody ever says into it.
+Lesson 1 got one nice thing out of those two promises: once such a system settles, it never adds a tone that wasn’t there. Today they’re worth far more than that. One tiny measurement will tell you what the box will do with any word somebody says into it, for as long as the box stays the same.
 
 ## Poke it with an impulse
 
@@ -76,7 +76,15 @@ So you have one delay and two sizes. Can they really tell you the echo of a word
 
 Let’s take a very short word. A real one lasts thousands of samples, but ours is a “hi” of four, so that it fits on the page: 0.8, 0.4, −0.6 and −0.2.
 
-[[hi-bet]]
+::: guess
+The word is four samples long, and h has two numbers that aren’t zero. How many samples of its echo will make a sound?
+
+- 4: That’s what a quieter copy of the word would do. But this box also spills into the next sample.
++ 5: One more than the word, thanks to the spill.
+- 8: Four samples times two sizes does make eight little products. But some of them land on the same sample.
+---
+Let’s see where those five come from. It’s the best part of the day.
+:::
 
 All you know is what the box does with a click. So turn the word into clicks! It already is a row of them.
 
@@ -84,7 +92,7 @@ All you know is what the box does with a click. So turn the word into clicks! It
 
 The first is a click of size 0.8 at n = 0, the second a click of size 0.4 at n = 1, and so on. Add the four and you have the word back, exactly.
 
-And you know what the box does with each one. Your first click has size 0.8, so it comes back as h times 0.8 (that’s linearity): 0.32 and 0.16, starting at n = 2,000. The next one has size 0.4 and goes in one sample later, so it comes back as h times 0.4, starting one sample later, at 2,001 (that’s time-invariance). Every click launches its own little two-bar **copy** of h. Then linearity says one more thing: clicks added going in means copies added coming out.
+And you know what the box does with each one. Your first click has size 0.8, so it comes back as h times 0.8 (that’s linearity): 0.32 and 0.16, starting at n = 2,000. The next one has size 0.4 and goes in one sample later, so it comes back as h times 0.4, starting one sample later, at 2,001 (that’s time-invariance). Every click launches its own little two-bar **copy** of h. And since the word is those four clicks added up, its echo is those four copies added up. That’s linearity again.
 
 [[diagram:copies]]
 
@@ -106,17 +114,19 @@ Did you notice that it isn’t only the word made quieter? A quieter copy would 
 
 One delay and two sizes, measured with one click, just predicted the echo of a word you never sent.
 
+::: /guess
+
 Now it’s your turn to send a word. The lab gives you a new one, “so”, and asks you to call its echo before it draws anything. After that, drag the samples around, change h, and play the recorded voice with its echo.
 
 [[lab]]
 
 ## Its name is convolution
 
-What you just did has a name. Building the output as a sum of shifted copies of the impulse response, each scaled by one input sample, is called **convolution**. Don’t let the formula scare you, you’ve already done all of it by hand:
+What a row of clicks does in that box has a name. Building the output as a sum of shifted copies of the impulse response, each scaled by one input sample, is called **convolution**. Don’t let the formula scare you. All it says is that every sample launches its own copy of h, scaled to that sample’s size, and the copies add:
 
 \[ y[n] = \sum_{k} x[k]\, h[n - k] \]
 
-Read it aloud: “the output at n is the input at k, times h at n minus k, added up over every k.” The big Σ is a capital sigma, and it only means “add up”. Each k is one row of your table. The row takes the input sample \(x[k]\) and a copy of h that starts k samples later, which is \(h[n - k]\): the same “minus means later” as the moved click.
+Read it aloud: “the output at n is the input at k, times h at n minus k, added up over every k.” The big Σ is a capital sigma, and it only means “add up”. Each k is one click of the input: take its sample \(x[k]\) and a copy of h that starts k samples later, which is \(h[n - k]\): the same “minus means later” as the moved click.
 
 “Every k” means every whole number, and that sounds like a lot of work. It isn’t. A term counts only when \(x[k]\) and \(h[n - k]\) are both nonzero. For n = 2,001, that’s k = 0 and k = 1: 0.8 × 0.2 + 0.4 × 0.4 = 0.32.
 
@@ -126,15 +136,15 @@ If you’d rather read code, here are the formula and the loop side by side.
 
 It’s short, and on our lists it spends nearly all its time multiplying by zero. We’ll fix that when we build the real thing.
 
-People write convolution with a star, \(y[n] = x[n] * h[n]\). And now a programmer’s eye gets into trouble, because in code a star means “multiply”. In NumPy, `x * h` multiplies two arrays sample by sample. (Our lists have different lengths, so it would [refuse outright](https://numpy.org/doc/stable/user/basics.broadcasting.html). Pad the word with zeros to the length of h, and it runs.) What comes out is 2,002 zeros. The word lives at n = 0 to 3, where h is 0, and h’s two numbers live where the word is 0.
+Now, the star. People write \(y[n] = x[n] * h[n]\). So picture yourself coding this late at night, with two arrays and a formula with a star between them. Of course you type `x * h`. But NumPy reads that star as “multiply sample by sample”. Pad the word with zeros to the length of h, so that [NumPy will take it](https://numpy.org/doc/stable/user/basics.broadcasting.html), and out come 2,002 zeros. The word sits at n = 0 to 3, h’s two numbers sit at 2,000 and 2,001, and they never meet.
 
 [[diagram:pointwise]]
 
-So that recipe predicts no echo at all, ever, for this box, while your ear is saying otherwise. Convolution isn’t one product per n. It’s the copies that carry the word 2,000 samples down the line. What you want is `np.convolve(x, h)`, NumPy’s [convolution function](https://numpy.org/doc/stable/reference/generated/numpy.convolve.html).
+No echo, says your program. “...hello,” says your ear. A longer sound, one that lasts past n = 2,000, would get something out of `x * h`, but only at those two places, and it wouldn’t be the echo. What you want is `np.convolve(x, h)`, NumPy’s [convolution function](https://numpy.org/doc/stable/reference/generated/numpy.convolve.html).
 
 ## One output sample at a time: flip and slide
 
-So far you’ve filled the table row by row, one input sample at a time. You can also go column by column, and ask about one output sample: which copies land on n = 2,002?
+So far we’ve gone one input sample at a time, a whole copy for each. You can also ask about a single output sample: which copies land on n = 2,002?
 
 Write the word along the top, and under each x[k] the number of h that it meets, which is h[2002 − k]:
 
@@ -144,15 +154,15 @@ Write the word along the top, and under each x[k] the number of h that it meets,
 | h[2002 − k] | 0 | 0.2 | 0.4 | 0 |
 | product | 0 | 0.08 | −0.24 | 0 |
 
-The products add up to −0.16, just like the column in your table. Now look at the middle row. Each step right in the word is a step *left* in h, so h’s two numbers show up backwards: first 0.2, then 0.4. To get the next output sample, you slide that backwards pair one step to the right. That’s why people say “flip h, slide it, multiply, add”.
+The products add up to −0.16, and that’s y[2002], the echo at that sample. Now look at the middle row. Each step right in the word is a step *left* in h, so h’s two numbers show up backwards: first 0.2, then 0.4. To get the next output sample, you slide that backwards pair one step to the right. That’s why people say “flip h, slide it, multiply, add”.
 
 [[diagram:flip-slide]]
 
 ::: pencil
-Slide once more, to n = 2,003. Which two samples of the word sit under the flipped pair, and what’s y[2003]?
+The caller says something new: 0.5, −0.5 and 1, starting at n = 0. Slide the backwards pair to n = 2,002. Which two samples sit above it, and what’s y[2002]?
 
 :::: answer Check your answer
-The pair sits under x[2] and x[3]: −0.6 × 0.2 = −0.12 and −0.2 × 0.4 = −0.08. So y[2003] = −0.20, the same as the column in the table of copies.
+x[1] and x[2] do: −0.5 × 0.2 = −0.1 and 1 × 0.4 = 0.4. So y[2002] = 0.3.
 ::::
 :::
 
@@ -182,24 +192,32 @@ From n = 1 on, that’s the smoother’s row from lesson 1, which was rounded to
 
 So one click described the echo path, and one click described the smoother. Why stop there? Let’s click the old booster too, the one with ×4 that clipped. A click of size 1 comes out as 4, clipped to 1.0.
 
-[[booster-bet]]
+::: guess
+Take that 1.0 as the booster’s “impulse response”. You now send a click of size 0.1. What comes out of the booster?
 
-Here’s what happens. The booster gives 0.4, four times what convolution predicts. It isn’t linear, so its answer to one click tells you nothing reliable about anything else.
+- 0.1: That’s what convolution predicts, 0.1 × 1.0. The booster hasn’t read the prediction.
++ 0.4: 4 × 0.1, well inside the range.
+- 1.0: Only when 4 times the click reaches the edge. This one is far too small for that.
+---
+It’s 0.4, four times what convolution predicts. The booster isn’t linear, so its answer to one click tells you nothing reliable about anything else.
+:::
 
 [[diagram:booster-fails]]
+
+::: /guess
 
 So “LTI” does real work here. With both promises, one click describes the whole system. Break one, and the click is only a click.
 
 ## Why one click is enough
 
-You’ve seen it work twice. Why does it *have* to?
+It worked for the smoother. Why does it *have* to work?
 
-**For a linear, time-invariant system, the impulse response and nothing else decides the output, for every input that ends.** The trick has three moves. Any signal is a pile of clicks. Linearity lets you send the clicks through one at a time and add up what comes out. And time-invariance says that a click sent k samples later comes back as h, k samples later. Each promise gets used exactly once.
+**For a linear, time-invariant system, the impulse response and nothing else decides the output, for every input that starts and ends.** The trick has three moves. Any signal is a pile of clicks. Linearity lets you send the clicks through one at a time and add up what comes out. And time-invariance says that a click sent k samples later comes back as h, k samples later. Each promise gets used exactly once.
 
 [[diagram:pile-of-clicks]]
 
 ::: cauliflower
-The exact statement and its proof are behind the next line. You’ve done it with numbers already, so if you’re itching to catch that echo, come back to it another day.
+The exact statement and its proof are behind the next line. It’s the same three moves with letters for numbers, so if you’re itching to catch that echo, come back to it another day.
 :::
 
 ::: fold The theorem and its proof, step by step
@@ -221,14 +239,13 @@ Why: T is linear. The promise covers two signals and two numbers, and using it a
 Each delayed click gives a delayed h:
 \[ T\{\delta[n - k]\} = h[n - k]. \]
 Why: T is time-invariant, and h is what δ gives.
-
-Put the third step into the second, and you have the statement.
-Why: nothing else is left to do.
 :::
+
+Put that into the second step, and there’s the statement.
 
 \(\blacksquare\)
 
-**Why “finitely many”?** Because linearity is a promise about two signals at a time, and that stretches to any *finite* number of them. Infinitely many at once is a further step, and it needs an extra condition on the system. Every call ends, so every call is covered. For the smoother you can also check the formula straight from its rule, tone without end included.
+**Why “finitely many”?** Because linearity is a promise about two signals at a time, and that stretches to any *finite* number of them. Infinitely many at once is a further step, and it needs an extra condition on the system. Every call starts and ends, so every call is covered. For the smoother you can also check the formula straight from its rule, tone without end included.
 :::
 
 Now here’s a bonus. In the sum, k counts positions in the word. You could just as well count positions in h, and you’d collect the same products in a different order. So **\(x * h = h * x\)**: it doesn’t matter which of the two you call the input.
@@ -267,14 +284,14 @@ clean = earpiece[n] - guess
 
 It works because the box keeps its promises. If it clipped like the old booster, the echo wouldn’t be \(x * h\), and you’d subtract the wrong thing. And it works as long as the box stays the way you measured it. A real box can drift, with the temperature for instance, and then you measure again. (Cancellers that keep measuring by themselves use an [adaptive filter](https://en.wikipedia.org/wiki/Adaptive_filter).)
 
-One more thing before the lab: how do you know how well you did? The lab has an **echo meter**. It squares every sample of the echo that’s left over, adds the squares, and compares the total with the same total for the echo alone. With no canceller it reads 100%, and when the echo is gone, 0%.
+One more thing before the lab: how do you know how well you did? The lab has an **echo meter**. It squares every sample of the echo that’s left over, adds the squares, and compares the total with the same total for the echo alone. With no canceller it reads 100%, and when the echo is gone, 0%. Why squares? So that a leftover of −0.3 counts just as much as +0.3, and so that one big leftover counts for more than a few tiny ones.
 
 Today’s ticket is waiting. That call has been rerouted and its box has drifted, so the numbers above are no use there. You’ll have to measure it yourself.
 
 1. Wait for a quiet moment, send a click, and read the delay and the two sizes off what comes back.
 2. Type them into the canceller, and play the call.
 
-You’re done when the echo meter reads 0% and the far voice still comes through at full size.
+You’re done when the echo meter reads 0%, so that all that’s left in the earpiece is the far person.
 
 [[lab-act2]]
 
@@ -292,13 +309,13 @@ You got to 0% because the lab’s line is kind to you. Real measurements are alw
 
 [[diagram:off-by-one]]
 
-133%. That’s *worse* than doing nothing! “Hi” zigzags, and a zigzag one sample late is nearly upside down, so subtracting it adds.
+133%. That’s *worse* than doing nothing! Look at what’s left: with the guess one sample late, each leftover is simply the echo’s step from the sample before. And “hi” takes big steps. It jumps from silence to 0.32, and later drops from 0.32 to −0.16. Squared and added up, those steps outweigh the echo itself.
 
-But don’t make a rule out of that yet. A slow wave barely moves in one sample, so a late guess still nearly lines up with it. On the steady 1,000 Hz tone, the same slip leaves 59%. Here’s how it goes across the pitches:
+But don’t make a rule out of that yet. A slow wave takes small steps from one sample to the next, so there’s little left over. On the steady 1,000 Hz tone, the same slip leaves 59%. Here’s how it goes across the pitches:
 
 [[diagram:slip-tones]]
 
-So a small error in the delay hurts more the higher the pitch. For a steady tone, anything above about 1,333 Hz comes out worse than with no canceller at all.
+So a slip of one sample hurts more the higher the pitch. For a steady tone, anything above about 1,333 Hz then comes out worse than with no canceller at all. (With bigger slips the order gets jumbled, as you’re about to see.)
 
 ::: fold Where those percentages come from
 Take a steady tone, sizes right, and a guess k samples late, so that guess[n] = echo[n − k]. The echo of a steady tone is a tone of the same pitch (lesson 1), say \(A\cos(\omega n + \varphi)\), where ω is the angle step per sample, 360° × f ÷ 8,000. The identity \(\cos P - \cos Q = -2\sin\frac{P+Q}{2}\sin\frac{P-Q}{2}\), one of the [sum-to-product identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities#Sum-to-product_identities), gives what’s left:
@@ -333,14 +350,14 @@ A steady tone can fool you completely: it looks the same again after every repea
 
 Get the delay far wrong, say 20 samples, and the leftover of a steady tone lands anywhere between 0% and 400%, depending on its pitch. Averaged evenly over the tones from 300 to 3,400 Hz, it’s about 200%.
 
-And a real voice? It’s mostly slow waves. On the recorded call in the lab, more than 90% of the sound sits below 1,333 Hz, and a one-sample slip leaves only about a quarter of the echo.
+And a real voice? It’s mostly slow waves. On the recorded call in the lab, more than 90% of the sound sits below 1,333 Hz, and a one-sample slip leaves only about a quarter of the echo. Try it: once your line is fixed, set the delay one sample late with the meter on the call.
 
 ## Recap
 
 ::: recap
 - An **impulse** is a single click: 1 at n = 0, and 0 everywhere else. The **impulse response** h[n] is what a system gives back for it.
 - **Convolution**, \(x * h\), adds up shifted copies of h, one for each input sample, scaled by that sample. The star isn’t multiplication.
-- For an LTI system, h gives you the output for every input that ends. For a system that isn’t, like the clipping booster, a click tells you little.
+- For an LTI system, h gives you the output for every input that starts and ends. For a system that isn’t, like the clipping booster, a click tells you little.
 - Your echo is \(x * h\), and you have x. So measure h with a click in a quiet moment, and subtract.
 - Sizes a little off leave a little echo. A delay even one sample off hurts, the sharp parts of a voice most.
 :::

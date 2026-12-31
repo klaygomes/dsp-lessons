@@ -206,6 +206,7 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
 .key .k-mark { width: 22px; border-top: 2px dashed var(--accent); }
 .key .k-tickmark { font-style: normal; color: var(--input); }
 .act2 { display: grid; }
+.act2 [data-k="task-text"] { scroll-margin-top: calc(var(--layout-bar) + var(--space-8)); }
 </style>
 
 <a class="skip" href="#story">Skip to the lesson</a>
@@ -1221,7 +1222,7 @@ window.Kit = (() => {
     host.querySelectorAll('[data-caller]').forEach(b => b.addEventListener('click', () => { state.caller = Number(b.dataset.caller); render(); }));
     $('another').addEventListener('click', () => {
       audio.stop(); state.caseIx = (state.caseIx % (CASES.length - 1)) + 1;
-      Object.assign(state, { gain: 4, solved: false, caller: 0 }); buildAsks(); render(); $('gain').focus();
+      Object.assign(state, { gain: 4, solved: false, caller: 0 }); buildAsks(); render(); land(host);
     });
     $('reset').addEventListener('click', () => {
       audio.stop();
@@ -1241,6 +1242,13 @@ window.Kit = (() => {
     onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-clean' })),
   });
 
+  function land(host) {
+    const top = host.querySelector('[data-k="task-text"]');
+    top.tabIndex = -1;
+    top.focus({ preventScroll: true });
+    top.scrollIntoView({ block: 'start' });
+  }
+
   const act1 = mountBooster(document.getElementById('lab'), 'explore');
   document.getElementById('start-act2').addEventListener('click', () => {
     act1.stop();
@@ -1248,7 +1256,7 @@ window.Kit = (() => {
     host.className = 'lab'; host.id = 'lab2';
     mount.replaceChildren(host);
     mountBooster(host, 'fix');
-    host.querySelector('.k-ask button').focus();
+    land(host);
   });
 
   const SYSTEMS = {

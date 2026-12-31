@@ -24,6 +24,7 @@
 .lab .state.k-busy { color: var(--accent-ink); }
 .lab .story { font-weight: 500; }
 .act2 { display: grid; }
+.act2 [data-k="task-text"] { scroll-margin-top: calc(var(--layout-bar) + var(--space-8)); }
 .lab .fields { margin-bottom: 6px; }
 .lab .k-meter output { padding-right: 4px; }
 @media (max-width: 520px) { .lab .k-meter { grid-template-columns: 1fr auto; } .lab .k-meter > span { grid-column: 1; grid-row: 1; } .lab .k-meter output { grid-column: 2; grid-row: 1; } .lab .k-meter .bar { grid-column: 1 / -1; grid-row: 2; } .lab .k-meter .scale { grid-column: 1 / -1; grid-row: 3; } }
