@@ -4,7 +4,7 @@
 
 Nobody hears the *tink* anymore, and the next ticket is about a fax machine. A notary’s office has been trying to send one page all morning. They’ve tried seventeen times, and every time the machine prints a slip that says ERROR.
 
-Your first thought is probably the notch again. You moved its poles in to 0.85, so it’s wider than it was. Maybe it removes some of the tones the fax needs? They lie between 1,000 and 1,800 Hz, so you send them through one by one. They all arrive: 1,000 Hz at 98.7% of its size, 1,500 Hz at 93%, and even 1,800 Hz, the one closest to the notch, at 70%. That’s plenty for a fax machine, so the sizes aren’t the problem.
+You’ve sent its tones through once already, but the notch is still the first suspect. You moved its poles in to 0.85, so it’s wider than it was. Maybe it removes some of the tones the fax needs? They lie between 1,000 and 1,800 Hz, so you measure them again, one by one. They all arrive: 1,000 Hz at 98.7% of its size, 1,500 Hz at 93%, and even 1,800 Hz, the one closest to the notch, at 70%. That’s plenty for a fax machine, so the sizes aren’t the problem.
 
 Here’s the rule that’s running on your line, the one with the pole radius at 0.85:
 

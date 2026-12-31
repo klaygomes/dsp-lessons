@@ -401,7 +401,7 @@ HIGH = <span class="c-builtin">range</span>(<span class="c-number">4600</span>, 
     <span class="c-call">main</span>()</code></pre></div></details>
 <p>On Tuesday, a customer on the wideband side calls to complain. They were on the phone with their mother, who uses your line, and there was a second voice behind hers. You don’t quite believe it, so all three of you get on a call and you ask Mom to sing a scale. She starts low and goes up. And there it is, thin and far away: a ghost that sings along with her, but going <em>down</em>.</p>
 <p>You ask her to hold one note, and the ghost holds one, too. So it isn’t somebody else on the line. Whatever she does, it does something back.</p>
-<p>What does your bridge do to a voice on its way over? Not much, really. The wideband side wants two numbers for every one you have, so the engineer before you passed each sample through and put a zero after it:</p>
+<p>What does your bridge do to a voice on its way over? Not much, really. The wideband side wants two numbers for every one you have, so you passed each sample through and put a zero after it:</p>
 <pre class="code"><code><span class="c-keyword">in</span>:   a     b     c     d
 out:  a  <span class="c-number">0</span>  b  <span class="c-number">0</span>  c  <span class="c-number">0</span>  d  <span class="c-number">0</span></code></pre>
 <p data-defines="upsample">That’s the whole program, and it has a name. To <strong>upsample</strong> by 2 is to put one zero between every two samples, so 8,000 samples per second become 16,000. We’ll number your samples with <code class="math" data-short>n</code>, as always, and the wideband ones with <code class="math" data-short>m</code>, so your sample <code class="math" data-short>n</code> lands at <code class="math" data-short>m = 2n</code>.</p>
@@ -764,7 +764,7 @@ wide[::<span class="c-number">2</span>] = voice
 <p>Follows <cite>Discrete-Time Signal Processing</cite> by Oppenheim and Schafer (1989), in our own words.</p>
 <ul><li><a href="https://github.com/klaygomes/dsp-lessons">Source on GitHub</a></li><li><a href="../../credits.html">Credits and license</a></li></ul>
 </footer>
-<script src="../../site/site.js?v=fc44a025de" defer></script>
+<script src="../../site/site.js?v=b4670970f7" defer></script>
 <script src="../../site/python.js?v=8180141d50" defer></script>
 
 

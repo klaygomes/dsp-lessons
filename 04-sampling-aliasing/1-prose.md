@@ -37,7 +37,7 @@ Two waves that agree at every sample and differ only in the gaps give the same l
 
 You have everything you need from lesson 3. A tone is a dot turning counter-clockwise on a wheel, 360° × tone ÷ 8,000 per sample, and the sample is the dot’s left-right position, far right +1, far left −1. (In lesson 1’s words, it’s the cosine of the dot’s angle.) That’s 45° for every 1,000 Hz.
 
-So let’s take the suspect, the 5,000 Hz whistle, and put beside it a 3,000 Hz tone like the one the patients matched. Both dots start at the right.
+You’ve met this pair before: in lesson 1, the booster’s 5,000 Hz tone hid at 3,000 Hz, and you had to take my word for it. Now you can see why. So let’s take the suspect, the 5,000 Hz whistle, and put beside it a 3,000 Hz tone like the one the patients matched. Both dots start at the right.
 
 ::: pencil
 Write down samples 0 to 4 of each tone. The whistle turns 225° per sample, the 3,000 Hz tone 135°, and the only awkward number you need is cos 45° = 0.71.

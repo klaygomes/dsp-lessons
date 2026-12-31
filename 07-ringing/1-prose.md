@@ -54,7 +54,7 @@ The click is long over, and there’s still something coming out. It gets smalle
 
 The leftover has a shape. Start at n = 2 and count every sample, the empty ones too: up, nothing, down, nothing, up. That’s 1, 0, −1, 0, a dot turning a quarter turn per sample, which on your line is 2,000 Hz. There’s your tink.
 
-And the sizes? From n = 4 on, the input side is silent, so each output is −0.81 times the one two samples earlier: 0.172 gives −0.139, and that gives 0.113. Over two samples the ring keeps 0.81, which is 0.9 × 0.9. So over one sample it keeps 0.9, the radius of your poles. Lesson 6 said that a pole’s radius is how much an echo keeps per sample. And there it is, in your own numbers.
+And the sizes? From n = 4 on, the input side is silent, so each output is −0.81 times the one two samples earlier: 0.172 gives −0.139, and that gives 0.113. Over two samples the ring keeps 0.81, which is 0.9 × 0.9. So over one sample it keeps 0.9, the radius of your poles. Lesson 6 said that a pole’s radius is how much of a sound survives each sample. And there it is, in your own numbers.
 
 ::: /guess
 
@@ -309,7 +309,7 @@ In a formula it’s \(0.2123 \div (1 + 0.81 z^{-2})\). The click’s arrow is al
 
 [[arrows-lab]]
 
-Did you catch it? Arrows don’t subtract like sizes. Far from the whine the ring’s arrow is short, and takes very little. (At 0 and 4,000 Hz it lies right along the click’s arrow, and in between it leans off at an angle.) As you near 2,000 Hz it grows, swings round, and lines up with the click’s arrow. At 2,000 Hz exactly, z is a quarter turn, so \(z^{-2}\) is a half turn, −1. The ring’s arrow is then 0.2123 ÷ 0.19 = 1.117, the same length and the same direction as the click’s. One minus the other is nothing.
+Did you catch it? Arrows don’t subtract like sizes. Far from the whine the ring’s arrow is short, and takes very little. (At 0, 2,000, and 4,000 Hz it lies right along the click’s arrow, and at any other tone it leans off at an angle.) As you near 2,000 Hz it grows, swings round, and lines up with the click’s arrow. At 2,000 Hz exactly, z is a quarter turn, so \(z^{-2}\) is a half turn, −1. The ring’s arrow is then 0.2123 ÷ 0.19 = 1.117, the same length and the same direction as the click’s. One minus the other is nothing.
 
 [[diagram:click-minus-ring]]
 
@@ -516,4 +516,4 @@ The challenge: write it, run it at r = 0.9, and get 266.3 Hz. Then check it agai
 
 With the poles at 0.85, nobody mentions the *tink* anymore.
 
-Then a customer connects a fax machine to your line, and it can’t get a single page through. You test every tone it sends, and they all arrive, loud enough. But the fax sends short bursts of tone, one right after the other, and at the far end they run into each other. It looks as if some tones take longer to get there than others. Can a filter do that?
+Then a notary’s office connects a fax machine to your line, and it can’t get a single page through. You test every tone it sends, and they all arrive, loud enough. But the fax sends short bursts of tone, one right after the other, and at the far end they run into each other. It looks as if some tones take longer to get there than others. Can a filter do that?

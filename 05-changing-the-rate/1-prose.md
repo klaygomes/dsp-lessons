@@ -8,7 +8,7 @@ On Tuesday, a customer on the wideband side calls to complain. They were on the 
 
 You ask her to hold one note, and the ghost holds one, too. So it isn’t somebody else on the line. Whatever she does, it does something back.
 
-What does your bridge do to a voice on its way over? Not much, really. The wideband side wants two numbers for every one you have, so the engineer before you passed each sample through and put a zero after it:
+What does your bridge do to a voice on its way over? Not much, really. The wideband side wants two numbers for every one you have, so you passed each sample through and put a zero after it:
 
 ```
 in:   a     b     c     d

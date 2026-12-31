@@ -14,7 +14,7 @@ Both whines are already mixed into your numbers, together with everything the ca
 
 Start with the easy one, at 4,000 Hz. What does it look like in the list? You know from lesson 4 that a 4,000 Hz dot turns half a turn per sample, so its samples can only flip: up, down, up, down, all the same size. The voice is added on top, and a filter that keeps both of lesson 1’s promises treats each tone as if it were alone. So let’s watch the whine alone, at size 1.
 
-Here’s the laziest thing you could try. Give out the average of each sample and the one before it.
+Here’s the laziest thing you could try. Give out the average of each sample and the one before it, like the smoother from lesson 1.
 
 ```
 out[n] = (x[n] + x[n - 1]) / 2
@@ -55,7 +55,7 @@ Same tone, a touch smaller, running half a sample late.
 
 You’ve been saying “filter” since lesson 4, and now you’re writing them, so let’s pin it down. A **filter** is a rule that builds each output sample from input samples, and with feedback also from its own earlier outputs. (Feedback comes later today.) Lesson 5’s weighted sums were filters, and so is this one: a convolution with the impulse response ½, ½.
 
-How much of a tone a filter **passes** is its gain, as a percentage. A tone that gets out at 0% is **removed**.
+How much of a tone a filter **passes** is its gain from lesson 3, as a percentage. A tone that gets out at 0% is **removed**.
 
 ## Why it works: a point halfway
 
@@ -118,7 +118,7 @@ If the distance story is true, this filter has a zero at the top of the circle. 
 
 ## A quarter turn called j
 
-Think of the number 1 as an arrow from the center of the wheel to the right-hand edge. Now invent a number called **j** that means “a quarter turn counter-clockwise”. 1 times j is the arrow pointing straight up, so the top of the circle is called j. Times j again, another quarter turn, and the arrow points left. That’s −1.
+Think of the number 1 as an arrow from the center of the wheel to the right-hand edge. Now invent a number called **j** that means “a quarter turn counter-clockwise”. 1 times j is the arrow pointing straight up, so the top of the circle is called j. Times j again, another quarter turn, and the arrow points left. That’s −1. (If you opened the proof in lesson 3, it’s the same j.)
 
 So j × j = −1. No ordinary number does that, which is why mathematicians call it “the imaginary unit”. That makes it sound much scarier than it is. Here it’s a quarter turn, and two quarter turns make a flip.
 
@@ -499,18 +499,18 @@ To see what a pole does over time, you need only its own arithmetic. Take the po
 
 [[spiral-lab]]
 
-You’ve drawn a spiral, and it isn’t a doodle. It’s what the feedback side of your filter does all by itself. Take the loop alone, \(y[n] = x[n] - 0.81\,y[n-2]\), send it one click, and it answers 1, 0, −0.81, 0, 0.66, 0, −0.53: the left-right shadow of the spiral, a 2,000 Hz tone fading away. The poles’ angle set its pitch. Their radius, 0.9, is **how much of an echo survives each sample**. After 50 samples, about 6 milliseconds, it’s down to half a percent.
+You’ve drawn a spiral, and it isn’t a doodle. It’s what the feedback side of your filter does all by itself. Take the loop alone, \(y[n] = x[n] - 0.81\,y[n-2]\), send it one click, and it answers 1, 0, −0.81, 0, 0.66, 0, −0.53: the left-right shadow of the spiral, a 2,000 Hz tone fading away. The poles’ angle set its pitch. Their radius, 0.9, is **how much of the sound survives each sample**. After 50 samples, about 6 milliseconds, it’s down to half a percent.
 
 [[diagram:echo]]
 
-At radius 1.1, every echo grows. After 50 samples it’s 117 times the click, and it isn’t finished. That’s a filter with a pole outside the circle, and it’s as useful as a microphone held against its own loudspeaker.
+At radius 1.1, what’s left of the click grows and grows. After 50 samples it’s 117 times the click, and it isn’t finished. That’s a filter with a pole outside the circle, and it’s as useful as a microphone held against its own loudspeaker.
 
 The interesting one is the fence.
 
 ::: guess
 Put the poles exactly on the circle: \(y[n] = x[n] - y[n-2]\). A click only rings at size 1 forever. Now send in a steady 2,000 Hz tone of size 1. After 100 samples, how big is the output?
 - About 1: The click stayed at size 1, so that’s a kind thought. But here a new push arrives every other sample.
-- About 2: The first echo and the tone do add up to 2. Keep going one more round.
+- About 2: The first leftover and the tone do add up to 2. Keep going one more round.
 + About 50, and climbing: Yes. Every push lands in step with the ringing, like pushing a child on a swing.
 ---
 The outputs at every second sample run 1, −2, 3, −4, 5, and at n = 100 you’re at 51. A tone of size 1 goes in, and what comes out grows without end. “It only rings” was never safe.
@@ -583,7 +583,7 @@ The whine is still removed, once settled, and 3,000 Hz now keeps 99% where the a
 - Every tone has a point on the **unit circle**, at the angle ω = 2π × tone ÷ 8,000. A real tone also has a **mirror arrow** on the bottom half.
 - **j** is a quarter turn. Multiplying points multiplies sizes and adds angles, and “one sample ago” becomes \(z^{-1}\).
 - How much passes: distances to the **zeros** multiplied, divided by distances to the **poles**, compared with 0 Hz. A zero pair on a whine plus a pole pair just inside makes a **notch**.
-- A pole’s radius is how much an echo keeps per sample. **Stable** means every pole strictly inside the circle.
+- A pole’s radius is how much of a click’s leftovers survives each sample. **Stable** means every pole strictly inside the circle.
 :::
 
 ## Before you go on, take a guess

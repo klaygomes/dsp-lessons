@@ -641,9 +641,9 @@ export default k => {
       'Gain from 0 to 4,000 Hz: the average falls from 100% to 0 at 4,000 Hz (38% at 3,000 Hz), the two-back filter dips to 0 at 2,000 Hz, and the notch stays near 100% except a narrow dip to 0 at 2,000 Hz (60% at 1,900 Hz).',
       'The notch removes 2,000 Hz and keeps almost everything else. The two-back filter takes the middle of the voice with it.',
       gainCurves),
-    fig('echo', 450, 590, 'A pole’s radius: how much an echo keeps',
-      'One click through the feedback loop alone: with poles at radius 0.9 the echo fades to 0.5% by sample 50, at radius 1 it rings at ±1 forever, at radius 1.1 it grows to 117 by sample 50, drawn on its own scale.',
-      'The feedback loop alone, one click in. Each echo is the last one times −r².',
-      echo, ['Poles inside the circle: the echo fades.', 'Poles on the circle: it never fades.', 'Poles outside: it grows. This row needs its own scale, 117 times taller.']),
+    fig('echo', 450, 590, 'A pole’s radius: how much is left of a click',
+      'One click through the feedback loop alone: with poles at radius 0.9 the click’s leftovers fade to 0.5% by sample 50, at radius 1 it rings at ±1 forever, at radius 1.1 it grows to 117 by sample 50, drawn on its own scale.',
+      'The feedback loop alone, one click in. Each number is the last one times −r².',
+      echo, ['Poles inside the circle: the leftovers fade.', 'Poles on the circle: they never fade.', 'Poles outside: they grow. This row needs its own scale, 117 times taller.']),
   ];
 };

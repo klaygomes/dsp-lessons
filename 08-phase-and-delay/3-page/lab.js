@@ -326,7 +326,7 @@
       pen.text('group delay, samples', gd.x - 30, gd.y - 14, { align: 'left', color: c.soft, size: 11 });
       [600, 1000, 1400, 1800].forEach(f => pen.text(f === 1800 ? '1,800' : hz(f), X(f), gd.y + gd.h + 16, { color: c.soft, size: 10 }));
       pen.text('tone, Hz', gd.x + gd.w, gd.y + gd.h + 32, { align: 'right', color: c.soft, size: 10 });
-      pen.text(`fax band ${hz(C.lo)} to ${hz(C.hi)} Hz`, X(C.lo) + 4, gd.y + 12, { align: 'left', color: c.soft, size: 10 });
+      pen.text(`band ${hz(C.lo)} to ${hz(C.hi)} Hz`, X(C.lo) + 4, gd.y + 12, { align: 'left', color: c.soft, size: 10 });
       const curve = (fn, color, width, dash, shape) => {
         const pts = []; for (let f = f0; f <= 1990; f += 10) pts.push([X(f), Y(fn(f))]);
         pen.line(pts, color, width, dash);

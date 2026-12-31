@@ -182,7 +182,7 @@
       if (!state.unlocked) return 'Answer the question above first, then you can move the zero pair.';
       if (offChart(F)) return `Your zeros weaken 0 Hz a lot, and every tone is measured against 0 Hz. That’s why the shares come out above 100%. Move the zeros toward the whine.${state.heard ? '' : ' Play the call: once you’ve heard it, the frequency meter marks the whine.'}`;
       if (!F.stable) return state.r > 1
-        ? `Poles at ${state.r.toFixed(2)}, outside the circle: every echo grows about ${state.r.toFixed(2)} times with each sample. The filter blows up. Pull them back inside.`
+        ? `Poles at ${state.r.toFixed(2)}, outside the circle: whatever is left of a sound grows about ${state.r.toFixed(2)} times with each sample. The filter blows up. Pull them back inside.`
         : 'Poles exactly on the circle land on the zeros. On paper they cancel: a stable filter that does nothing. The loop in your program still sits on the rim, and it never forgets a thing. Pull them inside.';
       if (!F.known) return 'Your zeros sit on 0 Hz, so 0 Hz is removed and there’s nothing left to compare with. The whine isn’t down there.';
       const whine = F.gain(state.whine);
@@ -200,7 +200,7 @@
         if (state.r < 0.7) return `No whine, and the voice is up to ${voiceText(F.voice)}. This far from the rim, a pole is too far from its zero to make up for it.`;
         return `The voice keeps ${voiceText(F.voice)}, and you need 90%. Tones near the whine still feel the zeros more than the poles.`;
       }
-      return `Fixed! The whine at ${hz(state.whine)} Hz passes 0%, and the voice keeps ${voiceText(F.voice)}. The poles are at ${state.r.toFixed(2)}, inside the circle, so every echo dies out.`;
+      return `Fixed! The whine at ${hz(state.whine)} Hz passes 0%, and the voice keeps ${voiceText(F.voice)}. The poles are at ${state.r.toFixed(2)}, inside the circle, so nothing keeps ringing.`;
     }
 
     function nowText() {

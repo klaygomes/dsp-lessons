@@ -471,9 +471,9 @@ export default k => {
       zoom(220, 90, 0.16, 0.1, 'any small a', false),
       zoom(460, 90, 0.1, 0.1, '', true),
       text(280, 316, 'arc a on the rim ≈ the angle a, in radians', { cls: 'k-tick' }),
-      line(540, 40, 540, 320, { cls: 'k-grid' }),
-      text(618, 30, 'the whole circle', { cls: 'k-name' }),
-      inset(618, 130, 62),
+      line(528, 40, 528, 320, { cls: 'k-grid' }),
+      text(628, 30, 'the whole circle', { cls: 'k-name' }),
+      inset(628, 130, 62),
     ];
   };
 
