@@ -91,7 +91,6 @@
       };
       if (!explore) {
         pen.rect(X(VOICE_LO), C.y0, X(VOICE_HI) - X(VOICE_LO), C.y1 - C.y0, c.paper2);
-        pen.text('voice tones', X(VOICE_LO), C.y0 - 8, { align: 'left', color: c.soft, size: 10 });
       }
       [0, 0.5, 1].forEach(g => { pen.line([[C.x0, Y(g)], [C.x1, Y(g)]], c.rule, 1); pen.text(`${g * 100}%`, C.x0 - 8, Y(g) + 4, { align: 'right', color: c.soft }); });
       pen.line([[C.x0, C.y1], [C.x1, C.y1]], c.soft, 1);
@@ -118,6 +117,7 @@
       }
       runs.forEach(r => pen.line(r.pts, c.ink, 2, r.over ? [4, 4] : []));
       whineLabel();
+      if (!explore && (C.x1 - C.x0 > 420 || !runs.some(r => r.over))) pen.text('voice tones', X(VOICE_LO), C.y0 - 8, { align: 'left', color: c.soft, size: 10 });
       if (runs.some(r => r.over)) pen.text('dashed: above 100%, louder than 0 Hz', C.x1, C.y0 - 8, { align: 'right', color: c.soft, size: 10 });
       if (pin !== null) { pen.line([[X(pin), C.y1], [X(pin), Y(gain(pin))]], c.input, 1.5, [4, 4]); pen.ring(X(pin), Y(gain(pin)), 5, c.input, 2); }
       if (mark !== null) pen.dot(X(mark), Y(gain(mark)), 5.5, c.accent);
@@ -180,7 +180,7 @@
 
     function fixMessage(F) {
       if (!state.unlocked) return 'Answer the question above, and the zero pair is yours.';
-      if (offChart(F)) return `Your zeros sit so close to 0 Hz that 0 Hz itself nearly vanishes. Every share is measured against it, so they all come out enormous. Slide the zeros up, toward the whine.${state.heard ? '' : ' Play the call: once you’ve heard it, the frequency meter marks the whine.'}`;
+      if (offChart(F)) return `Your zeros weaken 0 Hz a lot, and every tone is measured against 0 Hz. That’s why the shares come out above 100%. Move the zeros toward the whine.${state.heard ? '' : ' Play the call: once you’ve heard it, the frequency meter marks the whine.'}`;
       if (!F.stable) return state.r > 1
         ? `Poles at ${state.r.toFixed(2)}, outside the circle: every echo grows about ${state.r.toFixed(2)} times with each sample. The filter blows up. Pull them back inside.`
         : 'Poles exactly on the circle land on the zeros. On paper they cancel: a stable filter that does nothing. The loop in your program still sits on the rim, and it never forgets a thing. Pull them inside.';

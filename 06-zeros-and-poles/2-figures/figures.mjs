@@ -476,8 +476,7 @@ export default k => {
         box(160, 100, 132, 40, 'two samples ago'), sum(120, 220), box(72, 260, 96, 40, '× 0.905'), sum(120, 360),
         text(120, 538, 'y[n]', { cls: 'k-name' }),
         step(2, 'the loop: the output, two samples ago, times minus 0.81, back into the sum',
-          g({}, A([[120, 470], [282, 470], [282, 454]], 'accent'), A([[282, 410], [282, 360], [258, 360]], 'accent'), A([[176, 360], [138, 360]], 'accent')), box(220, 412, 124, 40, 'two samples ago', 'k-box-accent'), box(176, 340, 80, 40, '× −0.81', 'k-box-accent')),
-          text(200, 500, 'feedback', { anchor: 'start', cls: 'k-note-accent' }),
+          g({}, A([[120, 470], [282, 470], [282, 454]], 'accent'), A([[282, 410], [282, 360], [258, 360]], 'accent'), A([[176, 360], [138, 360]], 'accent'), text(200, 500, 'feedback', { anchor: 'start', cls: 'k-note-accent' })), box(220, 412, 124, 40, 'two samples ago', 'k-box-accent'), box(176, 340, 80, 40, '× −0.81', 'k-box-accent')),
       ];
     }
     return [
@@ -488,8 +487,7 @@ export default k => {
       box(100, 104, 132, 40, 'two samples ago'), sum(240, 46), box(284, 26, 96, 40, '× 0.905'), sum(440, 46),
       text(648, 52, 'y[n]', { anchor: 'start', cls: 'k-name' }),
       step(2, 'the loop: the output, two samples ago, times minus 0.81, back into the sum',
-        g({}, A([[600, 46], [600, 88]], 'accent'), A([[600, 130], [600, 186], [490, 186]], 'accent'), A([[440, 166], [440, 64]], 'accent')), box(534, 90, 132, 40, 'two samples ago', 'k-box-accent'), box(392, 166, 96, 40, '× −0.81', 'k-box-accent')),
-      text(250, 232, 'feedback: the filter reuses its own output', { anchor: 'start', cls: 'k-note-accent' }),
+        g({}, A([[600, 46], [600, 88]], 'accent'), A([[600, 130], [600, 186], [490, 186]], 'accent'), A([[440, 166], [440, 64]], 'accent'), text(250, 232, 'feedback: the filter reuses its own output', { anchor: 'start', cls: 'k-note-accent' })), box(534, 90, 132, 40, 'two samples ago', 'k-box-accent'), box(392, 166, 96, 40, '× −0.81', 'k-box-accent')),
     ];
   };
 

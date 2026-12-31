@@ -539,7 +539,7 @@ The right side is \(M / (1 - r^2)\) again.
 Why: put both terms over \(1 - r^2\).
 :::
 
-So the bound passes from each sample to the one two later, and covers them all. \(\blacksquare\) With r = 0.9 the output never passes 5.3 times the input’s biggest sample. The same statement for any set of poles inside the circle is [BIBO stability](https://en.wikipedia.org/wiki/BIBO_stability), bounded input, bounded output.
+So the bound carries over from each sample to the one two later, and covers them all. \(\blacksquare\) With r = 0.9 the output never passes 5.3 times the input’s biggest sample. The same statement for any set of poles inside the circle is [BIBO stability](https://en.wikipedia.org/wiki/BIBO_stability), bounded input, bounded output.
 :::
 
 ::: romanesco
@@ -629,7 +629,7 @@ It prints `9.53`. The feedback is added, and it must be subtracted. With the plu
 
 **The file.** Compare yours with the finished one. It runs two notches one after the other, one for each whine.
 
-**The third one.** Right beside the zero, inside the circle: a pole at 0.99, say. Then `out[n] = 0.995 * (x[n] - x[n-1]) + 0.99 * out[n-1]`, which keeps more than 99% of 200 Hz and still removes a constant.
+**The third one.** Right beside the zero, inside the circle: a pole at 0.99, say. Then `out[n] = 0.995 * (x[n] - x[n-1]) + 0.99 * out[n-1]`, which keeps more than 99% of 200 Hz and still removes a constant. (The 0.995 can’t set 0 Hz to 100% here, because 0 Hz is what you’re removing. So it does that for 4,000 Hz.)
 :::
 
 ::: fold Build it: the notch on the cheap chip
