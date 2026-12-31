@@ -374,7 +374,7 @@ export default k => {
         g({ anim: { k: 'in', d: 3.6, len: 0.6 } },
           line(inset.x - 10, inset.y, inset.x + iu * 1.6, inset.y, { cls: 'k-axis' }), line(inset.x, inset.y + 10, inset.x, inset.y - iu * 1.75, { cls: 'k-axis' }),
           line(inset.x, inset.y, inset.x, inset.y - iu * Math.SQRT2, { cls: 'b11-vec-accent', 'marker-end': `url(#${L.slug}-arrow-accent)` }),
-          text(inset.x + 10, inset.y - iu * Math.SQRT2 + 4, 'j√2', { anchor: 'start', cls: 'k-num-accent' },
+          text(inset.x + 10, inset.y - iu * Math.SQRT2 + 4, 'j√2', { anchor: 'start', cls: 'k-num-accent' }),
           ph ? g({}, text(20, inset.y - 108, 'the bottom of H at 3,400 Hz (u = 1):', { anchor: 'start', cls: 'k-label' }),
         text(160, inset.y - 50, '(1 − 1) + j√2 = j√2', { anchor: 'start', cls: 'k-num' }),
         text(160, inset.y - 28, 'length 1.41, so', { anchor: 'start', cls: 'k-num' }),
@@ -383,7 +383,7 @@ export default k => {
           text(inset.x - 20, 104, 'where u = 1:', { anchor: 'start', cls: 'k-label' }),
           text(inset.x - 20, 130, '(1 − u²) + j√2 u = j√2', { anchor: 'start', cls: 'k-num' }),
           text(inset.x - 20, inset.y + 30, 'length 1.41, so', { anchor: 'start', cls: 'k-label' }),
-          text(inset.x - 20, inset.y + 50, 'gain = 1 ÷ 1.41 = 71%', { anchor: 'start', cls: 'k-num' }))))),
+          text(inset.x - 20, inset.y + 50, 'gain = 1 ÷ 1.41 = 71%', { anchor: 'start', cls: 'k-num' })))),
     ];
   };
 
@@ -560,19 +560,21 @@ export default k => {
 
   const fig = (name, size, title, desc, caption, body, notes) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, ...(notes && { notes }), steps: notes ? notes.length : 0, css: css.replace(/\n/g, ' ').trim(), eyebrow: 'Lesson 11 · the bilinear transform', body: (kk, L) => body(L) });
 
+  const frozen = body => L => [body(L)].flat(Infinity).join('').replace(/ data-motion-item="" data-step="\d+"/g, '').replace(/ ?\bk-a-[a-z0-9]+/g, '');
+
   return [
     fig('overlay-bug', [380, 440], 'The copy falls apart up high',
       'Gain from 0 to 4,000 Hz: the old exchange, solid with circles, crosses 71% at 3,400 Hz; your copy, dashed with squares, crosses it at 2,363 Hz; at 3,400 Hz they pass 70.7% and 10.2%.',
       'The technician’s two columns as curves. Low tones match; the higher the tone, the further the copy falls below the exchange.', overlayBug),
     fig('analog', [420, 440], 'Analog and digital filters',
       'Top: a smooth voltage flows through an analog filter of capacitors and coils, and its frequency axis runs on forever. Bottom: samples, 8,000 a second, tick through a digital filter, and its frequency axis stops at 4,000 Hz.',
-      'An analog filter works on the voltage itself, every instant, and has a response at every frequency. A digital filter works on samples and stops at 4,000 Hz.', analog, ['The exchange gets a smooth voltage, and changes it at every instant.', 'Your line gets a list of samples, and changes them one at a time.']),
+      'An analog filter works on the voltage itself, every instant, and has a response at every frequency. A digital filter works on samples and stops at 4,000 Hz.', frozen(analog)),
     fig('prototype', [370, 380], 'The exchange’s gain, past the wall',
       'The exchange’s gain from 0 to 10,000 Hz: 70.7% at 3,400 Hz, 42.0% at 5,000 Hz and 11.5% at 10,000 Hz; a wall at 4,000 Hz marks where your line stops, and the curve runs straight past it.',
       'The analog prototype: the exchange’s filter. It has a response far beyond 4,000 Hz, where your line cannot follow.', prototype),
     fig('wrap-vs-squeeze', [400, 674], 'Wrap it, or squeeze it',
       'Left: the exchange’s echo to a click, sampled: the analog ruler wraps around the half circle in 4,000 Hz laps, inner ring 0 to 4,000 Hz, middle 4,000 to 8,000, outer 8,000 to 12,000, so 5,000 Hz lands on 3,000 Hz. Right: the same ruler bent once onto the half circle, its ticks 0, 1,000, 2,000, 3,400, 5,000, 10,000 and 100,000 even near 0 Hz and bunching toward 4,000 Hz.',
-      'Wrapping lays the ruler round and round, so different frequencies share a spot. Squeezing bends it on once, so every frequency gets its own spot.', wrapSqueeze, ['Sampling the echo winds the ruler round and round, so 5,000 Hz lands on 3,000 Hz.', 'The recipe bends the same ruler on just once, pressing harder toward 4,000 Hz.']),
+      'Wrapping lays the ruler round and round, so different frequencies share a spot. Squeezing bends it on once, so every frequency gets its own spot.', frozen(wrapSqueeze)),
     fig('arctan', [340, 380], 'The shape of arctan',
       'y = arctan x for x from 0 to 20: it starts along the diagonal y = x, bends, and flattens under a ceiling at π/2, which is 90 degrees.',
       'Small inputs come back almost unchanged; big ones crowd under the ceiling.', arctanFig),
@@ -584,13 +586,13 @@ export default k => {
       'Add an arrow and its mirror and the up-down parts cancel. Subtract them and the left-right parts cancel.', arrows, ['An arrow and its mirror sit at the same angle above and below.', 'Add them and you get a flat arrow.', 'Subtract them and you get an upright one.']),
     fig('two-radians', [320, 340], 'Two kinds of radian',
       'Two axes: ω in radians per sample runs from 0 to π (0 to 4,000 Hz) and stops; Ω in radians per second runs from 0 on forever. 3,400 Hz sits at 0.85π on the first and at 21,363 on the second.',
-      'Digital tones count turns per sample and stop at π. Analog frequencies count turns per second and never stop.', twoRadians),
+      'Digital tones count radians per sample and stop at π. Analog frequencies count radians per second and never stop.', twoRadians),
     fig('s-line', [360, 560], 'Climbing the analog ruler',
       'The analog ruler drawn as the line s = j2πF; a dot climbs it while the size of H traces the gain curve 1 over the root of 1 + (F/3400)^4. At 3,400 Hz the bottom of H is the arrow j√2, length 1.41, so the gain is 71%.',
       'Walk up the ruler and read the size of H: it is the manual’s gain formula. At 3,400 Hz the bottom of H points straight up.', sLine, ['Climb the ruler to 3,400 Hz and read the size of H as you go.', 'Keep climbing, and the curve keeps falling.', 'At 3,400 Hz the bottom of H points straight up, which gives 71%.']),
     fig('bilinear', [360, 560], 'The bilinear transform as a machine',
       'The exchange’s formula in s goes into a box that replaces every s by 16,000 (1 − z⁻¹) ÷ (1 + z⁻¹); out comes a program: x[n], x[n−1] and x[n−2] times 0.7157, 1.4315 and 0.7157 forward, and y[n−1] and y[n−2] times −1.3490 and −0.5140 fed back. Here Ωc is the prewarped cutoff.',
-      'One substitution turns a formula in s into five numbers you can run, sample by sample.', bilinear, ['The formula written with s goes in.', 'Every s is replaced by the fraction in z.', 'Out comes a program with three inputs and two fed-back outputs.']),
+      'One substitution turns a formula in s into five numbers you can run, sample by sample.', frozen(bilinear)),
     fig('zplane', [380, 620], 'The script’s filter on the circle',
       'The unit circle with the script’s filter: a double zero at the far left, z = −1, and a pole pair at radius 0.44. A tone dot sweeps the top half; beside it the copy’s gain falls from 100% to 0% at 4,000 Hz, and the dot rests at 2,363 Hz, where the copy passes 71%.',
       'The double zero sits on 4,000 Hz, where infinity landed. The poles sit well inside the circle: the filter is stable.', zplane, ['A tone walks round the top half of the circle while the gain is read off.', 'At 2,363 Hz the copy passes 71%.']),
@@ -602,7 +604,7 @@ export default k => {
       'From n = 1 on, the echo flips sign at almost every sample: the new poles sit near the far left of the circle, where a tone turns almost half a turn per sample. Both pairs are inside it: stable.', echo),
     fig('squeezed-prototype', [480, 520], 'The prototype, squeezed onto the line',
       'The 10,607 Hz prototype on the analog ruler from 0 to 20,000 Hz, its stretch from 0 to 10,607 Hz highlighted; squeezed onto the line, that stretch fills 0 to 3,400 Hz, where the prewarped copy stays nearly flat.',
-      'The whole nearly flat stretch of the prototype lands below 3,400 Hz. That is why the prewarped copy is flatter than the exchange.', squeezed, ['Here is the 10,607 Hz prototype, with its stretch up to the cutoff shaded.', 'The recipe squeezes each analog frequency to its digital tone.', 'On your line that stretch fills 0 to 3,400 Hz, and it is nearly flat.']),
+      'The stretch up to the prototype’s cutoff lands below 3,400 Hz, squeezed unevenly: the low tones look up only the very bottom of it, where it is flattest.', frozen(squeezed)),
     fig('overlay', [400, 480], 'Three curves, one pinned point',
       'Gain from 0 to 4,000 Hz for the exchange (solid, circles), the script’s copy (dashed, squares) and the prewarped copy (dotted, triangles): the exchange and the prewarped copy cross 71% together at 3,400 Hz, the script’s copy at 2,363 Hz. At 3,000 Hz: 78.9% against 94.8%; at 4,000 Hz: 58.6% against 0%.',
       'Prewarping pins one point. Below it the prewarped copy is flatter than the exchange, above it steeper.', overlay),

@@ -14,7 +14,7 @@ Every point of the first version, and where it went.
 | A ruler and half a circle | Ruler, half circle, wrapping by sampling the click echo, 5,000 on 3,000, squeeze; figure | kept | A ruler with no end, half a circle with one |
 | The squeeze, in numbers | Bilinear transform, arctan formula, ceiling, arctan figure | kept | And to every other tone; arctan figure in the squeeze fold |
 | The squeeze, in numbers | Landing table of eleven rows, 629 Hz | moved | Four rows in the main path, the rest in the fold |
-| The squeeze, in numbers | Warping, warping figure, gains only move, 3,000 copies 6,148 | kept | And to every other tone; the 6,148 is now the reader’s move, so the figure no longer draws it |
+| The squeeze, in numbers | Warping, warping figure, gains only move, 3,000 copies 6,148 | kept | And to every other tone; 3,000 Hz is now worked by hand with the arrows, so the figure no longer draws it |
 | The squeeze, in numbers | Lab act 1 | kept | And to every other tone |
 | Two kinds of radian | ω and j recap, arrow and mirror, arrows figure | kept | And to every other tone, figure in the tan fold |
 | Two kinds of radian | Ω = 2πF, two-radians figure | moved | Fold “Where s comes from” |
@@ -27,8 +27,8 @@ Every point of the first version, and where it went.
 | Aim before you squeeze | Coefficient build, numbers, program, 0 Hz check, poles 0.72, echo figure | kept | From one number to a program; algebra in a fold |
 | Aim before you squeeze | Table of prewarped gains, locked | moved | Fold in So does it sound the same now?, after the lab, so no lock is needed |
 | Aim before you squeeze | Squeezed-prototype figure, locked | moved | So does it sound the same now? |
-| Your turn (lab) | Aged rack, two steps, lab act 2 | kept | Fix the real rack |
-| What people get wrong | One pinned point, 1.6 dB near 3,030, empty top of the line, pinning 3,000 costs the cutoff | kept | So does it sound the same now? |
+| Your turn (lab) | Aged rack, two steps, lab act 2 | kept | The exchange across town: a second exchange with a lost manual, in place of drifted capacitors |
+| What people get wrong | One pinned point, 1.6 dB near 3,030, empty top of the line, pinning 3,000 costs the cutoff | kept | So does it sound the same now?; the 3,000 Hz sum is in a fold |
 | Recap | Five points | kept | Recap, four points |
 | Next on the line | Keypad, two tones, the exchange used to listen | kept | Next on the line |
 | new | One tone by hand (2,000 Hz copies 2,546 Hz), the 0 and 4,000 Hz move, proof of stability, formulas beside Python, overlay figure back on the page, concept checks, spot the bug, exercises, build-it, start and finished files | added | Through the lesson |

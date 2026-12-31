@@ -1,8 +1,7 @@
 (() => {
   const K = window.Kit, FS = 8000;
-  const { hz, MINUS } = K;
+  const { hz } = K;
   const pc = v => `${(v * 100).toFixed(1)}%`;
-  const signed = v => (Math.round(Math.abs(v)) === 0 ? '0' : `${v < 0 ? MINUS : '+'}${hz(Math.abs(v))}`);
   const warp = F => FS / Math.PI * Math.atan(Math.PI * F / FS);
   const unwarp = f => FS / Math.PI * Math.tan(Math.PI * f / FS);
   const exg = (F, c) => 1 / Math.sqrt(1 + (F / c) ** 4);
@@ -34,9 +33,9 @@
   const posOfC = C => Math.log(C / C_MIN) / CLOG, CofPos = p => C_MIN * Math.exp(p * CLOG);
 
   const CASES = [
-    { X: 3250, text: 'The technician measured the real exchange this morning. Its capacitors have aged, and its 71% point now sits at 3,250 Hz, not the manual’s 3,400. Customers hear the real rack, so match the real rack: set the prototype’s cutoff so your copy passes 71% at 3,250 Hz.' },
-    { X: 3100, text: 'The exchange in the next town is being switched off too. Its line filter is the same Butterworth design, with its 71% point at 3,100 Hz. Copy it.' },
-    { X: 3500, text: 'A newer rack with a wider band: its 71% point sits at 3,500 Hz, up where the squeeze is strongest. Copy it.' },
+    { X: 3250, text: 'The exchange across town is being switched off too, and its manual is lost. Your technician measured it this morning: it passes 71% at 3,250 Hz. Set the prototype’s cutoff so your copy passes 71% there as well.' },
+    { X: 3100, text: 'A third exchange, one town further on. Its line filter is the same Butterworth design, with its 71% point at 3,100 Hz. Copy it.' },
+    { X: 3500, text: 'A newer exchange with a wider band: its 71% point sits at 3,500 Hz, up where the squeeze is strongest. Copy it.' },
     { X: 2900, text: 'An old rural line with a narrower band: its 71% point sits at 2,900 Hz. Copy it.' },
   ];
 
@@ -138,11 +137,11 @@
       const x4k = xOnRuler(G, 4000);
       pen.rect(x4k, G.rulerY - 9, G.rx1 - x4k, 9, c.paper2);
       pen.line([[G.rx0, G.rulerY], [G.rx1, G.rulerY]], c.ink, 1.5);
-      const ticks = G.phone ? [[0, '0'], [10, '10'], [100, '100'], [1000, '1,000'], [10000, '10,000']] : [[0, '0'], [10, '10'], [100, '100'], [1000, '1,000'], [10000, '10,000'], [100000, '100,000 Hz']];
+      const ticks = G.phone ? [[0, '0'], [10, '10'], [100, '100'], [1000, '1,000'], [10000, '10,000'], [100000, '100,000']] : [[0, '0'], [10, '10'], [100, '100'], [1000, '1,000'], [10000, '10,000'], [100000, '100,000 Hz']];
       ticks.forEach(([t, lab]) => {
         const x = xOnRuler(G, t);
         pen.line([[x, G.rulerY], [x, G.rulerY + 5]], c.soft, 1);
-        pen.text(lab, x, G.rulerY + 18, { color: c.soft, size: 10, align: t === 0 ? 'left' : t === RULER_MAX ? 'right' : 'center' });
+        pen.text(lab, G.phone && t === 10000 ? x - 10 : x, G.rulerY + 18, { color: c.soft, size: 10, align: t === 0 ? 'left' : t === RULER_MAX ? 'right' : 'center' });
       });
       pen.line([[x4k, G.rulerY - 9], [x4k, G.rulerY + 5]], c.soft, 2);
       pen.text(G.phone ? 'analog ruler F, log scale: each tick ×10' : 'the analog ruler: frequency F, log scale, each tick ×10, 0 at the far left', G.rx0, G.rulerY + 36, { color: c.ink, size: 11, align: 'left' });
@@ -222,10 +221,10 @@
         const fc = warp(state.C), xe = P.X(X()), xc = P.X(fc), y71 = P.Y(Math.SQRT1_2);
         pen.ring(xe, y71, 7, c.ink, 2);
         pen.dot(xc, y71, 5.5, c.accent);
-        pen.text(G.phone ? `ring: exchange, ${hz(X())} Hz` : `ring: the exchange's 71% point, ${hz(X())} Hz`, P.x0 + 10, P.y1 - 30, { color: c.ink, size: 11, align: 'left' });
-        pen.text(G.phone ? `dot: your copy, ${hz(fc)} Hz` : `dot: your copy's 71% point, ${hz(fc)} Hz`, P.x0 + 10, P.y1 - 12, { color: c.accentInk, size: 11, align: 'left' });
+        pen.text(G.phone ? `ring: exchange, ${hz(X())} Hz` : `ring: the exchange's 71% point, ${hz(X())} Hz`, P.x0, P.y1 + 52, { color: c.ink, size: 11, align: 'left' });
+        pen.text(G.phone ? `dot: your copy, ${hz(fc)} Hz` : `dot: your copy's 71% point, ${hz(fc)} Hz`, P.x0, P.y1 + 70, { color: c.accentInk, size: 11, align: 'left' });
       }
-    }, { height: w => (w < 560 ? 550 : 530) });
+    }, { height: w => (w < 560 ? 550 : 530) + (explore ? 0 : 44) });
 
     const regions = (F, f) => {
       const d = f - F;
@@ -250,7 +249,7 @@
       const x = X(), C = state.C, T = target(), fc = warp(C), gx = dgain(design(C), x), drop = x - warp(x);
       state.solved = Math.abs(gx - Math.SQRT1_2) <= 0.01;
       if (state.solved) return `Fixed. At ${hz(x)} Hz your copy passes ${pc(gx)}, and its 71% point sits on the exchange’s. The prototype’s cutoff is ${hz(C)} Hz, ${(C / x).toFixed(1)} times the exchange’s own. ${state.caseIx === 0 ? 'The technician plays her tones through both, and the line sounds bright again.' : 'Another exchange copied.'}`;
-      if (Math.abs(C - x) / x < 0.005) return `That is the script’s setting: the prototype at the exchange’s own ${hz(x)} Hz. The squeeze drags that cutoff down to ${hz(fc)} Hz, and at ${hz(x)} Hz your copy passes only ${pc(gx)}.`;
+      if (Math.abs(C - x) / x < 0.005) return `That is the measured cutoff itself, ${hz(x)} Hz, with no prewarping. The squeeze drags it down to ${hz(fc)} Hz, and at ${hz(x)} Hz your copy passes only ${pc(gx)}.`;
       if (Math.abs(C - warp(x)) / warp(x) < 0.02) return `${hz(C)} Hz is where ${hz(x)} Hz lands: the squeeze run forward, with arctan. Prewarping runs it backward, with tan, from the tone you want.`;
       if (Math.abs(C - PREWARPED) / PREWARPED < 0.01) return `${hz(C)} Hz is the answer for the manual’s 3,400 Hz. This exchange’s 71% point sits at ${hz(x)} Hz, so it needs the same backward calculation, run from ${hz(x)} Hz. With ${hz(C)} Hz your copy’s 71% point lands at ${hz(fc)} Hz, and at ${hz(x)} Hz it passes ${pc(gx)}.`;
       if (C < x) return `Below the exchange’s own cutoff. The squeeze only ever moves frequencies down, so a lower prototype lands lower still, at ${hz(fc)} Hz. Go up, not down.`;
@@ -301,7 +300,7 @@
         if (state.revealed) {
           $('result').textContent = `F = ${hz(F)} Hz on the ruler → `;
           const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = `f = ${hz(f)} Hz`;
-          $('result').append(sp, ` · moved ${signed(f - F)} Hz`);
+          $('result').append(sp, Math.round(F - f) === 0 ? ' · not moved' : ` · moved down by ${hz(F - f)} Hz`);
           $('why').textContent = regions(F, f) + (F < 0.5 || Math.abs(F - 3400) < 0.5 ? '' : gainLine(F, f));
         } else {
           $('result').textContent = `F = ${hz(F)} Hz on the ruler → f = ${hz(f)} Hz`;
@@ -326,7 +325,7 @@
         $('result').textContent = `prototype cutoff ${hz(state.C)} Hz → your copy’s 71% point at `;
         const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = `${hz(fc)} Hz`;
         $('result').append(sp, ` · the exchange’s at ${hz(x)} Hz`);
-        $('why').textContent = state.unlocked ? fixFeedback() : 'Answer the question above to unlock the knob. Right now the knob sits where the script put it: the exchange’s own cutoff.';
+        $('why').textContent = state.unlocked ? fixFeedback() : 'Answer the question above to unlock the knob. Right now it sits at the measured cutoff itself.';
         K.meter($('meter'), gx, { max: 1, text: `${pc(gx)} at ${hz(x)} Hz` });
         $('meter-label').textContent = `The technician’s meter: your copy at ${hz(x)} Hz (target 70.7%)`;
         $('another').hidden = !state.solved;

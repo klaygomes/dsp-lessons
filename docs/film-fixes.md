@@ -36,3 +36,4 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 12 | `4-video/vo.txt`, line 3 | the two sums as “shadows” and an arrow | the page tells them as a walk; same numbers |
 | 12 | `4-video/vo.txt`, line 9 | “silence has a strongest bin too” | faint hiss has one, pure silence doesn’t |
 | 12 | `4-video/storyboard.md`, “Departures” | old section names and sentences | rewritten |
+| 11 | `4-video/storyboard.md` | the exchange’s capacitors have aged | a second exchange across town, manual lost |
