@@ -155,18 +155,18 @@
       state.solved = false;
       if (clipped.length) {
         const names = joinList(clipped.map(i => `${CALLER_NAMES[i]} chega a ${f2(cols[i].peak)}`));
-        const sumNote = clipped.length === 1 && clipped[0] === 2 ? ' Quem fala alto, sem mais ninguém, cabe: o que é cortado é a soma. Ajuste pela maior entrada, somas incluídas.' : '';
+        const sumNote = clipped.length === 1 && clipped[0] === 2 ? ' A voz de quem fala alto, sozinha, cabe: o que é cortado é a soma. Ajuste pela maior entrada, somas incluídas.' : '';
         return `Em ×${K.local(g.toFixed(1))}, ${names}, além do limite. Zumbido: ${joinList(clipped.map(i => pctText(cols[i].buzz)))}. Abaixe o amplificador.${sumNote}`;
       }
-      if (near(loudest, 1)) return 'Bem em cima do limite: zumbido 0%, mas sem folga nenhuma. A primeira pessoa que falar um tiquinho mais alto é cortada de novo. Segure o maior pico em 0,8, um quinto abaixo do limite.';
+      if (near(loudest, 1)) return 'Bem em cima do limite: zumbido 0%, mas sem folga nenhuma. A primeira pessoa que falar um tiquinho mais alto vai ter a voz cortada de novo. Segure o maior pico em 0,8, um quinto abaixo do limite.';
       const shownPeak = Math.round(loudest * 100) / 100;
       if (loudest > 0.8 + 1e-9) return `Sem zumbido, mas a maior entrada sai em ${fmt(shownPeak)}: só sobra ${fmt(1 - shownPeak)} até o limite. Segure o maior pico em 0,8, um quinto abaixo do limite.`;
-      if (!near(g, target) && loudest >= 0.7) return `Limpo, mas com um pouco mais de espaço do que a gente precisa: a maior entrada sai em ${f2(loudest)}, abaixo de 0,8, e quem fala baixo ficou em ${f2(cols[1].peak)}. Aumente um pouco o amplificador.`;
-      if (!near(g, target)) return `Limpo, com muito espaço lá em cima, mas mais baixo do que precisava: quem fala baixo ficou em ${f2(cols[1].peak)}. Aumente o amplificador até a maior entrada sair em 0,8.`;
+      if (!near(g, target) && loudest >= 0.7) return `Limpo, mas com um pouco mais de espaço do que a gente precisa: a maior entrada sai em ${f2(loudest)}, abaixo de 0,8, e a voz de quem fala baixo ficou em ${f2(cols[1].peak)}. Aumente um pouco o amplificador.`;
+      if (!near(g, target)) return `Limpo, com muito espaço lá em cima, mas mais baixo do que precisava: a voz de quem fala baixo ficou em ${f2(cols[1].peak)}. Aumente o amplificador até a maior entrada sair em 0,8.`;
       state.solved = true;
-      if (state.caseIx === 1) return 'Consertado. Quem fala alto chega a 0,80, a dupla no viva-voz a 0,64 e quem fala baixo a 0,32, e o medidor de zumbido marca 0% para os três. Agora dá para chegar a 0,625 antes de qualquer corte, um quarto acima da maior entrada que você já viu. Quem fala alto voltou a soar como gente falando alto.';
+      if (state.caseIx === 1) return 'Consertado. A voz de quem fala alto chega a 0,80, a da dupla no viva-voz a 0,64 e a de quem fala baixo a 0,32, e o medidor de zumbido marca 0% para os três. Agora dá para chegar a 0,625 antes de qualquer corte, um quarto acima da maior entrada que você já viu. Quem fala alto voltou a soar como gente falando alto.';
       const top = cols.reduce((b, col, i) => (col.peak > cols[b].peak ? i : b), 0);
-      return `Consertado em ×${K.local(g.toFixed(1))}. A maior entrada, ${CALLER_NAMES[top]}, sai em 0,80, e o medidor de zumbido marca 0% para os três. Quem fala baixo está em ${f2(cols[1].peak)}. Dá para chegar a ${f2(1 / g)} antes de qualquer corte.`;
+      return `Consertado em ×${K.local(g.toFixed(1))}. A maior entrada, ${CALLER_NAMES[top]}, sai em 0,80, e o medidor de zumbido marca 0% para os três. A voz de quem fala baixo está em ${f2(cols[1].peak)}. Dá para chegar a ${f2(1 / g)} antes de qualquer corte.`;
     }
 
     function nowText() {

@@ -465,7 +465,7 @@ export default k => {
     fig('clip', [340, 560], 'O amplificador corta quem fala alto',
       `Os dois tons de 1.000 Hz crescem 4 vezes, com o intervalo de ${M}1 a +1 marcado; o de quem fala baixo fica dentro, com 0,80, o de quem fala alto chega a 2,00, e toda amostra que passa do limite é cortada nele.`,
       'Os dois amplificados 4 vezes. A faixa sombreada é tudo o que o chip consegue guardar; as hastes de quem fala alto passam do limite e são empurradas de volta.', clipFig, [
-      'Quem fala baixo cresce 4 vezes e ainda cabe.',
+      'A voz de quem fala baixo cresce 4 vezes e ainda cabe.',
       'Quem fala alto também cresce 4 vezes, e estoura em cima e embaixo.',
       'No lugar, o chip anota o limite.',
     ]),
@@ -521,7 +521,7 @@ export default k => {
       'Um tom de 1.500 Hz que a pessoa falou e um tom de 1.500 Hz criado pelo corte são a mesma barra; nada nas amostras distingue um do outro.',
       'Depois que o zumbido entra nas amostras, ele é só mais um tom. No gráfico de cima, a gente listrou os novos para você. Amostra não vem com listra.', tangled),
     fig('fix', [520, 540], 'Ajustando o amplificador',
-      'Em ×4, quem fala alto e a dupla do viva-voz passam do limite; em ×2, quem fala alto fica exatamente nele, sem folga; em ×1,6, quem fala alto chega a 0,80, a dupla a 0,64 e quem fala baixo a 0,32, e sobra folga de 0,8 a 1.',
+      'Em ×4, a voz de quem fala alto e a da dupla do viva-voz passam do limite; em ×2, a de quem fala alto fica exatamente nele, sem folga; em ×1,6, ela chega a 0,80, a da dupla a 0,64 e a de quem fala baixo a 0,32, e sobra folga de 0,8 a 1.',
       'Três ajustes do amplificador, três casos em cada um. Só ×1,6, a linha sombreada, mantém todo mundo dentro da faixa e ainda sobra espaço.', fix),
   ];
 };

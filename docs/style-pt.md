@@ -55,6 +55,7 @@ Abra com o problema de quem lê, em frases ligadas umas às outras. O modelo em 
 | "Tenha uma brincadeira com a figura" | "Mexa na figura à vontade" |
 | "Faz sentido?" depois de cada parágrafo | Só quando a dúvida é real |
 | "já não sabe", "vem logo com" | "não sabe mais", "já vem com" |
+| "Quem fala baixo sai limpo. Quem fala alto sai parecendo uma vuvuzela." | "Para quem fala baixo, o áudio sai limpo. Já quem fala alto fica parecendo uma vuvuzela." (correção do dono: quem sai limpo é o áudio, não a pessoa, e as duas frases se ligam) |
 | "uma luz pisca" (um LED) | "o LED pisca" |
 | "um tom mais baixo" (menos volume) | "um tom mais fraco": perto de "agudo", "baixo" vira "grave" |
 | "algumas vezes a altura" (*a few times*) | "um múltiplo da frequência" |

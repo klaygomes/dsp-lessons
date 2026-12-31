@@ -223,7 +223,7 @@ Vamos interrogar um de cada vez, com números de verdade.
 
 ### O amplificador e o viva-voz
 
-Duas pessoas que falam baixo dividem um viva-voz, uma com um tom de 1.000 Hz, a outra com um de 500 Hz, os dois de tamanho 0,2. Sozinha, cada uma sai do amplificador com 0,8, limpinha. Então as duas juntas também vão sair bem, certo?
+Duas pessoas que falam baixo dividem um viva-voz, uma com um tom de 1.000 Hz, a outra com um de 500 Hz, os dois de tamanho 0,2. Quando só uma fala, a voz dela sai do amplificador com 0,8, limpinha. Então, com as duas falando juntas, o áudio também vai sair limpo, certo?
 
 | n | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
@@ -232,7 +232,7 @@ Duas pessoas que falam baixo dividem um viva-voz, uma com um tom de 1.000 Hz, a 
 
 [[diagram:speakerphone]]
 
-Não vão, não. Duas vozes que se saem bem sozinhas fazem zumbido juntas. E tem uma armadilha danada aí. Você podia testar o amplificador com cem pessoas falando baixo, uma depois da outra, e ele ia passar cem vezes. Aí você pensa: “Então é linear!” Não é. Ser linear é uma promessa sobre *somas*, para *toda* entrada, e você não testou soma nenhuma.
+Não vai, não. Cada voz passa bem sozinha, mas as duas juntas fazem zumbido. E tem uma armadilha danada aí. Você podia testar o amplificador com cem pessoas falando baixo, uma depois da outra, e ele ia passar cem vezes. Aí você pensa: “Então é linear!” Não é. Ser linear é uma promessa sobre *somas*, para *toda* entrada, e você não testou soma nenhuma.
 
 ### O suavizador
 
@@ -426,7 +426,7 @@ Você termina quando o medidor marcar 0% para os três e ainda der para ouvir be
 
 [[lab-act2]]
 
-Você vai notar que isso não sai de graça. Com ×1,6, quem fala baixo sai com 0,32 em vez de 0,80, e a dupla do viva-voz, com 0,64. Todos saem mais baixo agora, mas saem limpos. E o que está baixo dá para aumentar na outra ponta. Um zumbido não dá para tirar.
+Você vai notar que isso não sai de graça. Com ×1,6, a voz de quem fala baixo sai com 0,32 em vez de 0,80, e a da dupla do viva-voz, com 0,64. O áudio de todo mundo fica mais baixo, mas fica limpo. E o que está baixo dá para aumentar na outra ponta. Um zumbido não dá para tirar.
 
 ::: broccoli
 Continua zumbindo? Então toque os três de novo e fique de olho no medidor. O último que ainda zumbe é o que manda no ajuste do amplificador, e nem sempre é quem você imagina.

@@ -6,7 +6,7 @@ Mesma ordem e mesma história de `../series.md`. O texto de cada linha é o que 
 
 | n | assunto | o defeito |
 |---|---|---|
-| 1 | Sinais e sistemas (ch. 2) | quem fala alto sai com um zumbido áspero, e quem fala baixo sai bem |
+| 1 | Sinais e sistemas (ch. 2) | a voz de quem fala alto sai com um zumbido áspero, mas a de quem fala baixo sai limpa |
 | 2 | Resposta ao impulso e convolução (ch. 2) | quem liga ouve a própria voz voltar 0,25 s depois |
 | 3 | Resposta em frequência (ch. 2) | as ligações saem abafadas, como se viessem de trás de uma parede |
 | 4 | Amostragem e aliasing (ch. 3) | um assobio de 5.000 Hz sai em 3.000 Hz |
