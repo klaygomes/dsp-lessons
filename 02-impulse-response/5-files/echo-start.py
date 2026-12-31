@@ -12,7 +12,7 @@ import wave
 
 RATE = 8000
 CLICK = 0.1
-SEALED = b"WzIwMDAsIDAuNCwgMC4yXQ=="
+SEALED = b"WzE3MDAsIDAuMywgMC4xNV0="
 
 
 def box(signal):

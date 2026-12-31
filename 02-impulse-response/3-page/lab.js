@@ -297,7 +297,7 @@
       else if (near(a, 0)) spill = `h[2,000] is 0, so only the spill is left: the echo is the word times ${sf(b)}, delayed by 2,001 samples.`;
       else if (near(a, b)) spill = `Equal sizes: each echo sample is ${sf(a)} × (x[n ${MINUS} 2,000] + x[n ${MINUS} 2,001]). That’s the smoother, wearing a long delay.`;
       else if (b < 0) spill = `A negative spill takes away part of the sample before. Where the word zigzags, the copies pile up and the echo gets sharper.`;
-      else spill = `The spill smears each sample into the next one, so the echo isn’t only quieter, it’s blurrier.`;
+      else spill = `The spill smears each sample into the next one, so the echo isn’t just your word again at another size, it’s blurrier.`;
       let both = null;
       for (let n = 2001; n <= 2004; n++) { const k1 = n - 2000, k2 = n - 2001; if (st.word[k1] && st.word[k2] && a && b && Math.abs(d.sum[n - 2000]) > 1e-9) { both = n; break; } }
       const landing = both ? ` At n = ${hz(both)} two copies land: ${fmt(st.word[both - 2000], 1)} × ${sf(a)} + ${fmt(st.word[both - 2001], 1)} × ${sf(b)} = ${fmt(d.sum[both - 2000])}.` : '';
@@ -362,6 +362,7 @@
         const p = Math.round(Math.abs(1 - k1) * 100);
         return `Delay right, and both sizes are ${p}% too ${k1 < 1 ? 'small' : 'big'}, so every leftover sample is ${sf(Math.abs(1 - k1))} of the echo’s, for any word. ${meter}${m < 0.05 ? ' Close: now match the click exactly.' : ''}`;
       }
+      if (keep1 || keep2) return `Delay right, and so is the ${keep1 ? 'first' : 'second'} size. The ${keep1 ? 'second' : 'first'} one isn’t: it’s the number at ${keep1 ? 'the sample after the delay' : 'the delay'}, divided by the click size, 0.1. ${meter}`;
       return `Delay right. Your sizes are ${s3(g.s1)} and ${s3(g.s2)}: divide the two numbers right after the silence by the click size, 0.1. ${meter}`;
     }
 
@@ -411,7 +412,7 @@
         if (st.pinned) {
           const now = rowsData().sum, same = now.every((v, i) => near(r2(v), r2(st.pinned.sum[i])));
           $('compare').textContent = same ? `Pinned: ${st.pinned.label}. Change the word or h to compare.`
-            : `Pinned: ${st.pinned.label}, echo ${list(st.pinned.sum.slice(0, 5))}. Now: echo ${list(now.slice(0, 5))}. ${near(st.pinned.h[0], st.h[0]) && near(st.pinned.h[1], st.h[1]) ? 'Same h, different word: the copies are the same shape, only their sizes moved.' : 'Different h: every copy changed shape, so the whole echo did.'}`;
+            : `Pinned: ${st.pinned.label}, echo ${list(st.pinned.sum.slice(0, 5))}. Now: echo ${list(now.slice(0, 5))}. ${near(st.pinned.h[0], st.h[0]) && near(st.pinned.h[1], st.h[1]) ? 'Same h, different word: the copies are the same shape, only their sizes moved.' : 'Different h: every copy changed with it, and so did the whole echo.'}`;
         }
         $('stage').setAttribute('aria-label', st.revealed ? `The word ${list(st.word)} and its four copies of h; ${echoText()}.` : `The word ${list(st.word)}; the echo is not drawn yet.`);
         $('hstage').setAttribute('aria-label', st.clicked && st.clickSize === 0 ? 'A click of size 0: nothing comes back, so there is no h to show.' : st.clicked ? `h: 2,000 zeros, then ${sf(st.h[0])} and ${sf(st.h[1])}, shown for a click of ${sf(st.clickSize)}.` : 'No click sent yet.');

@@ -288,7 +288,7 @@ One more thing before the lab: how do you know how well you did? The lab has an 
 
 Today’s ticket is waiting. That call has been rerouted and its box has drifted, so the numbers above are no use there. You’ll have to measure it yourself.
 
-1. Wait for a quiet moment, send a click, and read the delay and the two sizes off what comes back.
+1. Wait for a quiet moment, send a click, and look at what comes back. Read off the delay, and divide the two numbers after the silence by the size of your click.
 2. Type them into the canceller, and play the call.
 
 You’re done when the echo meter reads 0%, so that all that’s left in the earpiece is the far person.
@@ -322,7 +322,7 @@ Take a steady tone, sizes right, and a guess k samples late, so that guess[n] = 
 
 \[ \begin{aligned} &A\cos(\omega n + \varphi) - A\cos(\omega (n-k) + \varphi) \\ &= -2A\sin\tfrac{\omega k}{2}\,\sin(\omega n + \varphi - \tfrac{\omega k}{2}). \end{aligned} \]
 
-That’s a tone again, \(2\sin\frac{\omega k}{2}\) times as big (never mind the sign). Below 4,000 Hz and over a whole number of repeats, a sine wave and a cosine wave of one pitch have equal sums of squares. So the meter reads
+That’s a tone again, \(2\sin\frac{\omega k}{2}\) times as big (never mind the sign). Below 4,000 Hz and over a whole number of repeats, a tone’s sum of squares depends only on its size, not on where in its cycle it starts, and not on whether you call it a sine or a cosine. So the meter reads
 
 \[ 4\sin^2\tfrac{\omega k}{2} = 2 - 2\cos(\omega k). \]
 
