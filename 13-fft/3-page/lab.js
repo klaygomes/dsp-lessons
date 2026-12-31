@@ -62,8 +62,8 @@
 
   function act1() {
     const root = document.getElementById('lab'), $ = id => document.getElementById(`lab-${id}`);
-    const st = { x: CLICK.slice(), k: 3, method: 0, pinned: null, solved: new Map(), matched: new Set(), bin5: false };
-    document.addEventListener('k:solved', e => { if (e.detail === 'predict-bin5') { st.bin5 = true; render(true); } });
+    const st = { x: CLICK.slice(), k: 3, method: 0, pinned: null, solved: new Map(), matched: new Set() };
+    const code = K.code($('code'), 'x = [{x}]\nk = {k}');
     const cells = [];
     for (let n = 0; n < 8; n++) {
       const lab = document.createElement('label'), inp = document.createElement('input');
@@ -147,6 +147,7 @@
     function render(keepAsk = false) {
       const p = parts(), key = caseKey(), deg = len(p.WO) < 0.005, shown = st.solved.has(key) || deg, k = st.k;
       cells.forEach((inp, n) => { inp.value = fmtInt(st.x[n]); });
+      code({ x: st.x.join(', '), k });
       root.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.k) === k)));
       root.querySelectorAll('[data-splits]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.splits) === st.method)));
       const ask = $('ask');
@@ -174,12 +175,11 @@
         : shown ? `${extra}${turnNote} Bin ${k} adds the turned odd part to E, bin ${k + 4} subtracts it: one turn shared by two bins.` : `${extra}${turnNote} Predict bin ${k + 4} above.`;
       const all = fftSplit(st.x, st.method), slow = fftSplit(st.x, 0);
       const diff = Math.max(...all.re.map((v, i) => Math.hypot(v - slow.re[i], all.im[i] - slow.im[i])));
-      const tone = st.x.every((v, i) => v === TONE[i]), early = tone && !st.bin5 && !(k === 1 && shown);
       const open = kk => st.solved.has(`${recKey()}|${kk}`) || len(parts(kk).WO) < 0.005;
       const waiting = [0, 1, 2, 3].filter(kk => !open(kk)).flatMap(kk => [kk + 4, (4 - kk + 8) % 8]);
-      const hide = i => i !== k && (waiting.includes(i) || (early && (i === 5 || i === 3)));
+      const hide = i => i !== k && waiting.includes(i);
       const list = [...all.re].map((v, i) => (hide(i) ? '?' : words([v, all.im[i]]))).map((s, i) => `${i}: ${s}`).join(' · ');
-      const held = early && k !== 1 ? ' Bins 3 and 5 stay hidden until you answer the bin 5 question in the text above.' : waiting.some(i => i !== k) ? ' Bins marked ? wait for a prediction on this recording: a bin k + 4 you have not predicted yet, or its mirror bin, which would give it away.' : '';
+      const held = waiting.some(i => i !== k) ? ' Bins marked ? wait for a prediction on this recording: a bin k + 4 you have not predicted yet, or its mirror bin, which would give it away.' : '';
       $('bins').textContent = `${['Slow DFT', 'Split once', 'Split all the way'][[0, 1, 3].indexOf(st.method)]}, ${all.mults} multiplications. Bins ${list}. Largest difference from the slow DFT: ${diff < 0.005 ? '0.00, rounding only' : fmt(diff)}.${held}`;
       const n = st.matched.size;
       const note = handEx() ? ' Bin 5 on the rough tone is the hand example from the text, so it does not count here.' : st.matched.has(recKey()) ? ' This recording has already counted one.' : '';
@@ -188,8 +188,8 @@
       $('compare').hidden = !st.pinned;
       if (st.pinned) {
         const pk = st.pinned;
-        const same2 = same(pk.Xk, p.Xk) && same(pk.Xk4, p.Xk4);
-        $('compare').textContent = `Pinned (the dashed teal rings in the bins panel): bin ${pk.k} = ${words(pk.Xk)}, bin ${pk.k + 4} = ${pk.shown ? words(pk.Xk4) : '?'}. Now: bin ${k} = ${words(p.Xk)}, bin ${k + 4} = ${shown ? words(p.Xk4) : '?'}. ${same2 ? 'The same two bins.' : pk.k === k ? 'Same bins, a different recording: both parts changed, but the rule did not.' : 'A different pair of bins: different arrows, the same add-and-subtract.'}`;
+        const both = pk.shown && shown, same2 = same(pk.Xk, p.Xk) && (!both || same(pk.Xk4, p.Xk4));
+        $('compare').textContent = `Pinned (the dashed teal rings in the bins panel): bin ${pk.k} = ${words(pk.Xk)}, bin ${pk.k + 4} = ${pk.shown ? words(pk.Xk4) : '?'}. Now: bin ${k} = ${words(p.Xk)}, bin ${k + 4} = ${shown ? words(p.Xk4) : '?'}. ${same2 ? (both ? 'The same two bins.' : `The same bin ${k}.`) : pk.k === k ? 'Same bins, a different recording: both parts changed, but the rule did not.' : 'A different pair of bins: different arrows, the same add-and-subtract.'}`;
       }
       $('stage').setAttribute('aria-label', `Bin ${k} and bin ${k + 4}: test-wheel arrows for samples 0 to 7, the odd ones flipped for bin ${k + 4}; the even part ${words(p.E)}, the turned odd part ${words(p.WO)}, bin ${k} ${words(p.Xk)}${shown ? `, bin ${k + 4} ${words(p.Xk4)}` : ''}.`);
       stage.redraw();
@@ -211,29 +211,6 @@
     });
     render();
   }
-
-  K.ask(document.getElementById('predict-bin5'), {
-    question: 'Bin 1 is the even part plus the turned odd part: 2 + 2.83 = 4.83. Bin 5 uses the same two parts. What is bin 5?',
-    options: [['4.83', '4.83'], ['0.83', '0.83'], ['-0.83', `${MINUS}0.83`], ['2', '2.00']], right: '-0.83',
-    hints: {
-      '4.83': 'That is bin 1. For bin 5 the odd samples’ arrows are flipped, so the turned odd part changes sign.',
-      '0.83': 'Look again at which part is subtracted from which.',
-      2: 'The odd part does not vanish for bin 5. Its arrows flip, so it is subtracted.',
-    },
-    explain: `Bin 5 = 2 ${MINUS} 2.83 = ${MINUS}0.83, an arrow of length 0.83 pointing left. Here is the whole step drawn out.`,
-    onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-bin5' })),
-  });
-
-  K.ask(document.getElementById('predict-same'), {
-    question: 'At how many of the eight samples, n = 0 to 7, do the test wheels of bin 1 and bin 5 point the same way?',
-    options: [['1', 'Only at n = 0'], ['4', 'At four of them'], ['8', 'At all eight']], right: '4',
-    hints: {
-      1: 'Try n = 2: bin 1 has turned back 90°, bin 5 has turned back 450°, a full turn plus 90°.',
-      8: 'Try n = 1: bin 1 has turned back 45°, bin 5 225°.',
-    },
-    explain: 'At four: the even samples, 0, 2, 4 and 6. At the odd ones they point opposite ways. Here is every sample.',
-    onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-same' })),
-  });
 
   act1();
 
@@ -302,6 +279,8 @@
     const LOGMIN = Math.log10(1000), LOGMAX = Math.log10(140000);
     const pos = v => Math.max(0, Math.min(1, (Math.log10(Math.max(v, 1000)) - LOGMIN) / (LOGMAX - LOGMIN)));
 
+    const code = K.code($('code'), 'N = {n}\nSPLITS = {s}');
+
     const stage = K.stage($('stage'), s => {
       const { w, h, c, pen } = s;
       if (!result) return;
@@ -336,6 +315,7 @@
       const budget = budgetOf(st.N), m = cost(st.N, st.splits, st.method), fits = m <= budget + 1e-9;
       result = detect(st.call, st.N, st.splits, st.method, CASES[st.caseIx].rate);
       $('task-text').textContent = CASES[st.caseIx].text;
+      code({ n: st.N, s: st.N === 256 && st.method === 'dft' ? st.splits : 0 });
       host.querySelectorAll('[data-n]').forEach(b => { b.setAttribute('aria-pressed', String(Number(b.dataset.n) === st.N)); b.disabled = !st.unlocked; });
       host.querySelectorAll('[data-method]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === st.method)));
       askSplits();

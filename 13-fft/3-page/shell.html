@@ -2,11 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Detector That Couldn't Keep Up</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="lesson.css">
-<link rel="stylesheet" href="../../_kit/theme.css">
 <style>
 <!--KIT:fig.css-->
 <!--KIT:page.css-->
@@ -15,18 +12,13 @@
 
 <div class="wrap">
   <header>
-    <p class="topic">Discrete-Time Signal Processing · lesson 13 · chapter 9</p>
     <h1>The Detector That Couldn't Keep Up</h1>
-    <p class="question">The keypad detector gets every key right on the laptop. On the line's cheap chip it falls further behind with every call. Is the DFT really doing 42,230 different things per block, or the same things over and over?</p>
+    <p class="question">Your detector gets every key right, and the digits still come out later and later. Is all that arithmetic really needed?</p>
   </header>
 
 <!--BODY-->
 
-  <footer>
-    <span>Source: Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989, chapter 9.</span>
-    <span>Next lesson: spectrum analysis with windows, where a loud 4 looks like two keys at once.</span>
-    <span>Lab drawing adapted from the Sample Hold Ladder study in the <a href="https://github.com/kaganin/iwrzwr-visual-archive">iwrzwr visual archive</a> (MIT).</span>
-  </footer>
+  <footer></footer>
 </div>
 
 <template id="act2-lab">
@@ -54,6 +46,7 @@
     <output aria-live="polite">?</output>
     <div class="scale" aria-hidden="true"><span style="left:0">1,000</span><span style="left:46.6%;transform:translateX(-50%)">10,000</span><span style="left:93.2%;transform:translateX(-70%)">100,000</span></div>
   </div>
+  <pre class="code" data-k="code"></pre>
   <p class="note" data-k="budget-cue" aria-live="polite"></p>
   <p class="bins" data-k="landings"></p>
   <div class="readout" aria-live="polite">

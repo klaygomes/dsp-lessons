@@ -1168,3 +1168,61 @@ bar:
   lesson: 12
   only: ["12"]
   tip: "The point on the unit circle k N-ths of the way round from 0 Hz."
+multiplication:
+  also: [multiplications]
+  kind: idea
+  lesson: 13
+  only: ["13"]
+  tip: "One number times another: the one cost this lesson counts."
+even part:
+  also: [even parts]
+  kind: idea
+  lesson: 13
+  only: ["13"]
+  tip: "The arrows of the even-numbered samples, added up once."
+odd part:
+  also: [odd parts]
+  kind: idea
+  lesson: 13
+  only: ["13"]
+  tip: "The arrows of the odd-numbered samples, added up once."
+butterfly:
+  also: [butterflies]
+  kind: idea
+  lesson: 13
+  tip: "Turn the odd part by one arrow of the test wheel, then add it to the even part for bin k and subtract it for bin k + N ÷ 2."
+layer:
+  also: [layers]
+  kind: idea
+  lesson: 13
+  only: ["13"]
+  tip: "All the butterflies that combine small DFTs of one size into DFTs twice that size."
+position:
+  also: [positions]
+  kind: idea
+  lesson: 13
+  only: ["13"]
+  not: [left-right position]
+  tip: "One of the N places the numbers sit in between layers."
+FFT:
+  also: [fast Fourier transform]
+  kind: idea
+  lesson: 13
+  tip: "The DFT split into even and odd samples again and again until only butterflies are left."
+Goertzel:
+  also: [Goertzel algorithm]
+  kind: idea
+  lesson: 13
+  tip: "A filter with a pole pair on the unit circle at one bin’s point, whose last two outputs give that one bin."
+"formula 300":
+  tex: W_N^k
+  kind: symbol
+  lesson: 13
+  only: ["13"]
+  tip: "Bin 1’s test wheel after k samples: an arrow of length 1, turned k N-ths of a full turn backward."
+"formula 301":
+  tex: \left(1 - p\, z^{-1}\right)\left(1 - \bar p\, z^{-1}\right) = 1 - \left(p + \bar p\right) z^{-1} + p \bar p\, z^{-2}
+  kind: symbol
+  lesson: 13
+  only: ["13"]
+  tip: "The bottom of H(z) with one pole at p and one at its mirror, multiplied out."

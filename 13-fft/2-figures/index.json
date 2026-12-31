@@ -9,7 +9,12 @@
     "title": "The bill for one block",
     "caption": "One row per bin, one column per sample. The dashed outline is what the chip finishes before the next block arrives: 25,625 of the 42,230 multiplications.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Each cell of the grid is one sample turned into an arrow: 103 rows of 205.",
+      "When the next block arrives, the chip has only got as far as the dashed line.",
+      "42,230 needed, 25,625 available."
+    ]
   },
   "back-wheel": {
     "title": "Turning back, in degrees and radians",
@@ -21,17 +26,32 @@
     "title": "Bins 1 and 5 share their arrows",
     "caption": "Bin 1 against bin 5, sample by sample. Even samples: the same arrow. Odd samples: flipped, half a turn apart.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Sample 0: both wheels point right.",
+      "Sample 1: opposite ways.",
+      "Sample 2: both point down.",
+      "Sample 3: opposite again.",
+      "Sample 4: the same.",
+      "Sample 5: opposite.",
+      "Sample 6: the same.",
+      "Sample 7: opposite. Even samples agree, odd ones are flipped."
+    ]
   },
   "odd-walk": {
     "title": "The odd part, by hand",
-    "caption": "In order: 1, the odd part laid tip to tail; 2, turned back the extra 45°; 3, added to the even part for bin 1 and subtracted for bin 5.",
+    "caption": "The odd part laid tip to tail, then turned back the extra 45°.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The four odd samples, tip to tail: right, up, right, up.",
+      "Together they make an arrow of length 2.83, 45° up.",
+      "Turn it back 45°, once. It now points straight right."
+    ]
   },
   "butterfly": {
     "title": "One butterfly",
-    "caption": "The even and odd results come in, the odd one is turned, and the crossing lines add it for bin 1 and subtract it for bin 5. X[k] means bin k.",
+    "caption": "The odd part is turned once. The crossing lines add it for bin k and subtract it for the bin half a block on.",
     "animated": false,
     "phone": true
   },
@@ -39,11 +59,18 @@
     "title": "Splitting all the way down",
     "caption": "Each level splits every block into its even and odd samples. The numbers count the multiplications if you stop splitting at that level.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Eight samples, the plain DFT: 128 multiplications.",
+      "Split once into even and odd samples: 80.",
+      "Split again: 64.",
+      "All the way down to single samples: 48, all of it butterflies.",
+      "Now build back up, three layers of butterflies."
+    ]
   },
   "butterfly-network": {
     "title": "The 8-sample FFT",
-    "caption": "Read from the inputs to the bins: three layers of four butterflies, each turn labelled with the arrow it turns by. The thick butterfly is the one you computed by hand.",
+    "caption": "Read from the inputs to the bins: three layers of four butterflies. Each angle says how far that leg is turned back. The thick butterfly makes bins 1 and 5.",
     "animated": false,
     "phone": true
   },
@@ -75,13 +102,29 @@
     "title": "A 4-sample DFT repeats after 4 bins",
     "caption": "Bin k turns back k × 90° per sample. Bins 4 to 7 add a full turn, which does not count, so each lands on the bin four below it.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Bin 0: all four arrows point right.",
+      "Bin 1: a quarter circle back per sample.",
+      "Bin 2: half a circle per sample.",
+      "Bin 3: three quarters.",
+      "Bin 4: a full circle extra, so the arrows of bin 0.",
+      "Bin 5: the arrows of bin 1.",
+      "Bin 6: the arrows of bin 2.",
+      "Bin 7: the arrows of bin 3. The wheel has nothing new to offer."
+    ]
   },
   "goertzel-swing": {
     "title": "Goertzel’s filter, pushed in time",
-    "caption": "The pole pair and their sum, 2 × cos 35.1°, then the filter’s output, growing like a swing pushed in time, against a tone at the wrong speed.",
+    "caption": "The pole pair on the circle, and the filter’s output, growing like a swing pushed in time.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The two poles sit on the unit circle, at bin 20’s point and its mirror.",
+      "The pole plus its mirror: the up parts cancel, leaving 1.636.",
+      "Key 5 pushes in time, and the ring grows to 158.",
+      "A tone at the wrong speed stays small."
+    ]
   },
   "goertzel-final": {
     "title": "The last step of Goertzel",

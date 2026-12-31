@@ -188,3 +188,14 @@
       where: "Tones that fall in the same bin"
     - goal: "Decode a key from one row bin and one column bin over the bar"
       where: "Read the account number"
+13-fft:
+  subject: "Why the DFT repeats itself, and how the FFT and Goertzel make the key detector keep up"
+  goals:
+    - goal: "Get two bins from one even part and one odd part, by hand"
+      where: "Eight samples by hand"
+    - goal: "Count the multiplications of a DFT and of an FFT"
+      where: "Why stop at one split?"
+    - goal: "Choose a block length and a number of splits that a chip can keep up with"
+      where: "205 won’t halve"
+    - goal: "Say when Goertzel beats the FFT, and why it gives the same bin"
+      where: "Do you even need every bin?"

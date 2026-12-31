@@ -1,291 +1,470 @@
-# The Detector That Couldn't Keep Up
+# The Detector That Couldn’t Keep Up
 
-## Falling behind
+## The digits arrive late
 
-The keypad detector from the last lesson works, and it now rejects voices that fake a key. Remember how: a voice that happens to hit a row tone and a column tone at once still has energy all over the spectrum. A real key press has almost nothing outside its two tones. To see that, the detector computes every bin a real recording needs, bins 0 to 102 of each block of 205 samples. Then you put it on the line's cheap chip, the one from lesson 9, and it starts falling behind.
+Your key detector doesn’t fall for voices anymore, because it now looks at every bin before it believes in a key. Then you put it on the line’s cheap chip, and something new goes wrong. A caller types a code, the right digits come out, but they come out late, and the longer the call lasts, the later they get.
 
-The chip has more work than time. Let's count the work in the one unit the chip cares about: ordinary **multiplications**, one number times another. Each sample becomes an arrow, pointing where the test wheel points (the last lesson's turning arrow, one per bin, that the DFT holds every sample against), with the sample's value as its length. An arrow has two parts, how far right and how far up. So making it from a sample takes two multiplications: the sample times the wheel's left-right part, and the sample times its up-down part.
+The reason is plain arithmetic. To look at every bin, the detector needs about 1.65 million multiplications a second, and the chip can do about a million. Nothing is broken. There’s simply more work than time, so each second of sound has to wait in line behind the one before it.
 
-Later we'll also need to turn something that's already an arrow, and that costs more. Turning an arrow by a wheel's arrow mixes all four parts. The new left-right part is (left-right × left-right) − (up-down × up-down). The new up-down part is (left-right × up-down) + (up-down × left-right). Four multiplications. The figure draws both: two small tiles for a sample, four for an arrow.
+You could buy a faster chip for every exchange. Before you spend the money, though, it’s worth asking whether those are really 1.65 million *different* multiplications.
 
-[[diagram:multiply-cost]]
+## Where does the time go?
 
-Now the bill. One bin turns 205 samples at two multiplications each, and there are 103 bins:
+Let’s see what the chip is busy with. We’ll count **multiplications**, one number times another, and nothing else. On a chip like this one they’re what takes the time, and adding is cheap.
 
-2 × 103 × 205 = 42,230 multiplications per block.
+To get one bin, you do lesson 12’s walk. Each sample becomes an arrow that points where the test wheel points, and is as long as the sample (a negative sample points the other way). An arrow has two parts, how far right and how far up, so making one costs two multiplications.
 
-Picture it as a grid with one row per bin and one column per sample, every cell a sample turned by an arrow. A new block arrives 8,000 ÷ 205 ≈ 39 times a second, so the chip must fill that grid 39 times a second: about 1.65 million multiplications. It manages about a million. The figure shows the grid filling, with the chip's share for one block outlined inside it: 25,625 multiplications, about 61% of the grid.
+One bin of a 205-sample block is 205 of those arrows. The voice check wants every bin up to 4,000 Hz, which is bins 0 to 102. So one block costs 2 × 103 × 205, or 42,230 multiplications, and a new block arrives about 39 times a second.
 
 [[diagram:work-grid]]
 
-So the detector needs 65% more than the chip can give. With every call it drifts further behind the sound, until key presses get decoded seconds late, or not at all.
+The chip gets through about 61% of one block’s grid before the next block is due. The rest goes on the pile.
 
-You could buy a faster chip. Or you could ask: is the DFT really doing 42,230 different things, or the same things over and over?
+Now look at that grid with a programmer’s eye. It has a lot of cells, but the wheels in them only ever point in a limited set of directions, and they go round and round. It would be surprising if the chip never did the same sum twice.
 
-## The DFT repeats itself
+## Four samples by hand
 
-Let's use a block small enough to see everything: N = 8. Its bins sit at 0, 1,000, 2,000, up to 7,000 Hz, and bins 5 to 7 are the mirror arrows of bins 3 to 1. (A mirror arrow, from the last lesson, is the same arrow flipped top to bottom: same left-right part, opposite up-down part.) Bin 1's test wheel turns back 360° ÷ 8 = 45° per sample. Bin 5's turns back five times as fast, 225° per sample.
+Let’s hunt for a repeat in a tiny block, four samples. Bin k’s test wheel makes k turns in the block, so here it turns back k × 90° a sample. (Back means clockwise, as in lesson 12.) Bin 0’s wheel never turns. Bin 2’s turns half a circle at a time.
 
-One reminder before the table. "Back" means clockwise. A wheel turned back 90° from the right points down, turned back 180° points left, and turned back 270° points up. Our textbook, Oppenheim and Schafer's *Discrete-Time Signal Processing*, measures the same angles in radians, where a full turn, 360°, is 2π, so 45° is 2π ÷ 8. The figure marks one wheel both ways.
+Take the recording 3, 2, 1, 1, and do both walks:
 
-[[diagram:back-wheel]]
+```text
+sample        x[0]  x[1]  x[2]  x[3]
+recording        3     2     1     1
+bin 0 points right right right right
+bin 2 points right  left right  left
+```
 
-Now guess. Bin 1 and bin 5 turn at very different speeds. Do their test wheels ever point the same way at the same sample? Commit to an answer before the table shows you.
+Bin 0 ends at 3 + 2 + 1 + 1 = 7 to the right. Bin 2 ends at 3 − 2 + 1 − 1 = 1.
 
-[[predict-same]]
+Look at what you just added twice. The arrows for x[0] and x[2] are the same in both walks, and together they come to 4. The arrows for x[1] and x[3] come to 3, and the only difference is that bin 2 walks them backward. So add each pair once, and then:
 
-Here's how far back each wheel has turned at each sample. Past a full turn the count wraps around, because 360° is the same as 0°.
+- bin 0 = 4 + 3 = 7
+- bin 2 = 4 − 3 = 1
 
-| n | bin 1 | bin 5 | same way? |
-|---|---|---|---|
-| 0 | 0° | 0° | yes |
-| 1 | 45° | 225° | opposite |
-| 2 | 90° | 90° | yes |
-| 3 | 135° | 315° | opposite |
-| 4 | 180° | 180° | yes |
-| 5 | 225° | 45° | opposite |
-| 6 | 270° | 270° | yes |
-| 7 | 315° | 135° | opposite |
+Those two sums get names. The arrows of the samples with even numbers, added up once, are the **even part** (here 4). The arrows of the odd-numbered samples, added up once, are the **odd part** (here 3).
 
-Look at the even samples, 0, 2, 4 and 6. The two wheels point exactly the same way. Look at the odd ones. They point exactly opposite, half a turn apart, every time. The figure steps the two wheels through the eight samples so you can watch it happen.
+::: pencil
+Your walk now. Same recording, 3, 2, 1, 1, bins 1 and 3. Bin 1’s wheel turns back a quarter turn a sample, so it points right, down, left, up. Bin 3’s turns three quarters, which looks like right, up, left, down.
+
+Walk x[0] and x[2] once, then x[1] and x[3] once, and see whether that’s enough for both bins.
+
+:::: answer Check your answer
+**Even part:** 3 to the right, then 1 step along “left” (that’s x[2]). You’re 2 to the right. Both wheels agree on it.
+
+**Odd part, bin 1:** 2 down (x[1]), then 1 up (x[3]). You’re 1 down. For bin 3 both arrows are flipped, so it’s 1 up.
+
+So bin 1 is 2 right, 1 down, and bin 3 is 2 right, 1 up: even part plus odd part, and even part minus odd part.
+::::
+:::
+
+It worked again. Two bins for little more than the price of one.
+
+## Two wheels in a hurry
+
+A block of four is a toy. Before we trust the trick, let’s try it on eight samples, where the wheels have more directions to choose from. Bin 1’s wheel turns back 45° a sample. Bin 5’s turns five times as far, 225°.
+
+::: guess
+At which samples, from n = 0 to 7, do the two wheels point the same way?
+- Only at n = 0: They do start together. Now try n = 2, where bin 1 has turned 90° and bin 5 has turned 450°.
+- At n = 0 and n = 4: Both of those work, but you stopped early. Try n = 2.
++ At every even n: All four of them.
+- At n = 0, and then never again: They feel too different to meet. Try n = 2, and remember that 450° is a full circle and a quarter.
+---
+At samples 0, 2, 4 and 6 they point exactly the same way. At 1, 3, 5 and 7 they point exactly opposite. Bin 5 turns 180° a sample further than bin 1. After an even number of samples that extra has piled up into whole circles, which change nothing, and after an odd number there’s half a circle left over.
+:::
 
 [[diagram:shared-arrows]]
 
-Why? Bin 5 turns 180° per sample faster than bin 1 (225° − 45°). After an even number of samples, that extra 180° has piled up into whole turns, which don't count. After an odd number, there's always half a turn left over.
+::: /guess
 
-Now think about the work. To compute bin 1, the DFT turns each of the eight samples and adds them. To compute bin 5, it turns the same eight samples by the same arrows, except that the odd ones come out flipped. So split the job in two. Add up the turned even samples once: call that the **even part**. Add up the turned odd samples once: the **odd part**. Then
+## Eight samples by hand
 
-bin 1 = even part + odd part, bin 5 = even part − odd part.
+Now let’s do bin 1 of an eight-sample block for real, and get bin 5 out of the same work. Take a recording you’ve met before, the clipped tone that your booster made back in lesson 1: 1, 1, 0, −1, −1, −1, 0, 1.
 
-Two bins for the price of one, plus an add and a subtract. The same holds for every pair of bins half a block apart: bins 0 and 4, 1 and 5, 2 and 6, 3 and 7.
+**The even samples** are 1, 0, −1, 0. From one of them to the next is two samples, so bin 1’s wheel moves a quarter turn: right, down, left, up. That’s a four-sample walk, the very one you did in lesson 12, and it ends 2 to the right.
 
-## Splitting eight samples by hand
+**The odd samples** are 1, −1, −1, 1. They’re two samples apart as well, so walk them the same way, starting from “right”. You end 2 to the right and 2 up.
 
-Let's do it with real numbers. Here's a recording of eight samples, a rough 1,000 Hz tone rounded to whole numbers:
-
-| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| recording | 1 | 1 | 0 | −1 | −1 | −1 | 0 | 1 |
-
-Split it into the even samples, 1, 0, −1, 0, and the odd samples, 1, −1, −1, 1. Here's the useful thing about the even samples: they are just a block of four. From one even sample to the next, bin 1's wheel turns back 90° (45° per sample, two samples per step). That's bin 1 of a four-sample DFT. So the even part is itself a smaller DFT:
-
-| even sample | wheel turned back | arrow |
-|---|---|---|
-| x[0] = 1 | 0° (right) | 1 to the right |
-| x[2] = 0 | 90° (down) | none |
-| x[4] = −1 | 180° (left) | the left arrow flipped: 1 to the right |
-| x[6] = 0 | 270° (up) | none |
-
-Even part: 2, pointing right.
-
-The odd samples each sit one sample later than an even one, so on each of them the full wheel has turned an extra 45°. So we treat them the same way. First compute the odd samples as a four-sample DFT, exactly like the even ones. Then turn that result back the extra 45° in one go.
-
-| odd sample | wheel turned back | arrow |
-|---|---|---|
-| x[1] = 1 | 0° (right) | 1 to the right |
-| x[3] = −1 | 90° (down) | the down arrow flipped: 1 up |
-| x[5] = −1 | 180° (left) | the left arrow flipped: 1 to the right |
-| x[7] = 1 | 270° (up) | 1 up |
-
-Laid tip to tail, that's 2 to the right and 2 up: an arrow of length √(2² + 2²) ≈ 2.83, pointing 45° up. Now turn it back the extra 45°, clockwise, and it points straight right, still 2.83 long.
-
-[[predict-bin5]]
-
-The figure walks the four odd arrows, turns the result, and lines it up with the even part.
+But that isn’t quite where they belong. Each odd sample arrives one sample after its even neighbor, and in that one sample bin 1’s wheel has turned back another 45°. It’s the same extra 45° for all four, so you don’t have to redo anything. Take the finished walk, and turn the whole of it back 45°, once.
 
 [[diagram:odd-walk]]
 
-So, with no other work:
+::: pencil
+The even part is 2 to the right. The odd part, after turning, is 2.83 to the right. Bin 5’s wheel agrees with bin 1’s on the even samples and points the opposite way on the odd ones. What are bin 1 and bin 5?
 
-- bin 1 = 2 + 2.83 = **4.83**
-- bin 5 = 2 − 2.83 = **−0.83**, an arrow of length 0.83 pointing left
+:::: answer Check your answer
+Bin 1 is even part plus odd part: 2 + 2.83 = **4.83**, pointing right. Bin 5’s wheel points the opposite way at every odd sample, so it’s even part minus odd part: 2 − 2.83 = **−0.83**, an arrow of length 0.83 pointing left.
+::::
+:::
 
-This little step deserves a name, because the whole fast method is built from it. A **butterfly** takes the odd result and turns it by one arrow of the test wheel. Then it adds the turned result to the even result for bin k, and subtracts it for bin k + N ÷ 2. That one turn is an arrow times an arrow, so a butterfly costs four multiplications. Drawn with the two results on the left and the two bins on the right, its crossing lines look a bit like a butterfly's wings. The figure writes the turn as W₈¹: W for the test wheel's arrow, 8 for the block length, and 1 for one step back, 45°. It also writes bin k as X[k], so X[1] is bin 1, and the even and odd parts for bin 1 as E[1] and O[1].
+One thing in there costs more than it looks. Making an arrow from a sample was two multiplications, because a sample is a plain number. Turning the odd part meant turning an arrow by another arrow, the wheel’s, and that mixes both parts of one with both parts of the other. It costs four.
+
+[[diagram:multiply-cost]]
+
+Still, you pay those four once, and the result serves two bins. The whole fast method is built from this little move, so let’s name it. A **butterfly** turns the odd part by one arrow of the test wheel, then adds it to the even part for bin k, and subtracts it for bin k + N ÷ 2. (N is still the block length.)
 
 [[diagram:butterfly]]
 
-The figure draws this butterfly with our numbers on it: 2 and 2.83 going in, 4.83 and −0.83 coming out.
+It isn’t special to bins 1 and 5, or to eight samples. **For any even N, bin k and the bin half a block further on are the sum and the difference of the same two things.** Written down, with X[k] for bin k’s arrow, E[k] and O[k] for the even and odd parts, and \(W_N^k\) for the test wheel’s arrow after k of its N-ths of a turn backward:
 
-Now go and play with it. Edit the recording, pick a bin, and before the lab shows you, predict its partner half a block away from the same even and odd parts. You're done when three of your predictions match the lab's slow DFT, the one that turns every sample for every bin.
+::: formula
+\[ \begin{aligned} \part{bin}{X[k]} &= \part{even}{E[k]} + \part{turned}{\part{wheel}{W_N^{k}}\, \part{odd}{O[k]}} \\ \part{partner}{X[k + N/2]} &= E[k] - W_N^{k}\, O[k] \end{aligned} \]
 
-[[lab]]
+```python
+import cmath
 
-## Again, and again
+N, k = 8, 1
+E = <<even|2>>
+O = <<odd|2 + 2j>>
+w = <<wheel|cmath.exp(-2j * cmath.pi * k / N)>>
+T = <<turned|w * O>>
+<<bin|print(round((E + T).real, 2))>>
+<<partner|print(round((E - T).real, 2))>>
+```
 
-So what did splitting save? The direct DFT of eight samples does 8 × 8 sample turns at two multiplications each: 128. After one split, we do two four-sample DFTs at 2 × 4 × 4 = 32 multiplications each. On top come four butterflies, the turn-add-subtract step that made bins 1 and 5, at four multiplications each: 32 + 32 + 16 = 80. Better, but not dramatic.
+```text
+4.83
+-0.83
+```
 
-Here's the move that makes it dramatic. A four-sample DFT is a DFT, so split it too, into its own even and odd samples. A two-sample DFT splits into two one-sample DFTs, and those cost nothing at all, because the DFT of a single sample is that sample. Keep splitting until there's nothing left to split. The figure splits eight samples all the way down to single samples, then builds them back up.
+- even: The even samples’ walk, added up once.
+  Here: 2 to the right.
+- odd: The odd samples’ walk, before its extra turn. In lesson 6’s notation, j means up.
+  Here: 2 right and 2 up.
+- wheel: The test wheel’s arrow, turned back k of the N places round the circle.
+  Here: one place of eight, so 45° back.
+- turned: One arrow times another. This is where the four multiplications go.
+  Here: 2.83, pointing right.
+- bin: Add, and you have bin k.
+  Here: bin 1.
+- partner: Subtract, and you have the bin half a block on.
+  Here: bin 5. No new multiplications at all.
+- all: Two bins from one even part, one odd part and one turn.
+:::
 
-[[diagram:split-tree]]
+::: fold Why it works for every even N and every k, in five steps
+**Statement.** Let N be even, and let E and O be the DFTs of the even-numbered and the odd-numbered samples, each N ÷ 2 long. Then for every k from 0 to N ÷ 2 − 1:
 
-What's left is only butterflies, arranged in columns. Each column is a **layer**: all the butterflies that combine small DFTs of one size into DFTs twice that size. For eight samples, the first layer turns eight single samples into four two-sample DFTs. The second turns those into two four-sample DFTs. The third turns those into the eight bins. Between the layers, the numbers sit in a list of eight places, and each place is a **position**.
+\[ X[k] = E[k] + W_N^{k} O[k], \qquad X[k + N/2] = E[k] - W_N^{k} O[k]. \]
 
-Why does every layer hold exactly N ÷ 2 butterflies? Each layer puts out N numbers in total: all the bins of all its DFTs, which together add up to N. Each butterfly puts out two of them. So a layer needs N ÷ 2 butterflies, four for eight samples. You can halve eight three times (8, 4, 2, 1), so there are three layers: 12 butterflies, 48 multiplications instead of 128. Here's the whole network. Each turn in it is labelled W₈ᵏ, the 8-sample test wheel's arrow after k steps back, k × 45°. And the inputs on the left come in a shuffled order; we'll see why in a moment.
+First the notation. Lesson 6 gave you \(e^{j\theta}\), the point at angle θ on the unit circle, with angles in radians: 2π is a full turn, so 45° is 2π ÷ 8. One N-th of a turn backward is \(W_N = e^{-j2\pi/N}\).
 
-[[diagram:butterfly-network]]
+[[diagram:back-wheel]]
 
-That method has a name. Split the DFT into even and odd samples again and again until only butterflies are left, and you have the **FFT**, the fast Fourier transform. It needs (N ÷ 2) × log₂ N butterflies, where log₂ N is the number of times you can halve N before you reach 1. At four multiplications each, that's 2 × N × log₂ N multiplications, against 2 × N × N for the direct DFT. For eight samples the gain is under three times. It grows quickly with N, as the next figure shows. Both its axes are on log scales: going up, each grid line is ten times the one below, and going right, N doubles at each tick. That's how 48 and 2 million fit on one picture. By 1,024 samples, the direct DFT needs about 2.1 million multiplications and the FFT 20,480, about a hundred times fewer. That's why the FFT is one of the most used algorithms ever written.
+*Proof.*
 
-[[diagram:growth]]
+::: steps
+The DFT is
+\[ X[k] = \sum_{n=0}^{N-1} x[n]\, W_N^{kn}. \]
+Why: it’s lesson 12’s walk, one arrow per sample.
 
-One side effect: look at which sample enters at each position of the first layer. For eight samples, positions 0 to 7 hold samples 0, 4, 2, 6, 1, 5, 3, 7. Write a position number in binary and read it backwards: position 1 is 001, backwards 100, which is 4. So position 1 holds sample 4. Every FFT program starts by shuffling its input into this bit-reversed order.
+Sort the terms into even samples, \(n = 2r\), and odd ones, \(n = 2r + 1\), where r runs from 0 to N ÷ 2 − 1:
+\[ X[k] = \sum_r x[2r]\, W_N^{2rk} + \sum_r x[2r+1]\, W_N^{(2r+1)k}. \]
+Why: every sample is one or the other, and order doesn’t matter in a sum.
 
-[[diagram:bit-reverse]]
+Take the extra turn out of the second sum:
+\[ X[k] = \sum_r x[2r]\, W_N^{2rk} + W_N^{k} \sum_r x[2r+1]\, W_N^{2rk}. \]
+Why: \(W_N^{(2r+1)k} = W_N^{2rk}\, W_N^{k}\), and \(W_N^{k}\) is the same in every term.
 
-## Making it fit on the chip
+Both sums are DFTs of half the length, so \(X[k] = E[k] + W_N^{k} O[k]\).
+Why: two places round an N-place circle are one place round an (N ÷ 2)-place circle, \(W_N^2 = W_{N/2}\).
 
-Now the real line, and first a catch. The FFT halves the block, then halves it again, all the way down to 1. That only works if N is a power of two. And 205 isn't: 205 = 5 × 41, so you can't even halve it once.
+Half a block further on, \(E\) and \(O\) come round again, and \(W_N^{k}\) flips: \(X[k + N/2] = E[k] - W_N^{k} O[k]\).
+Why: in an (N ÷ 2)-sample DFT, bin k + N ÷ 2 turns one whole extra circle per sample, so it equals bin k. And \(W_N^{k+N/2} = -W_N^{k}\), because N ÷ 2 places are half a circle.
+:::
 
-So the block length has to change. The nearest power of two above 205 is 256. Is that still a good detector? Check it the way the last lesson taught. Frequency resolution is 8,000 ÷ 256 = 31.25 Hz, finer than before, and the block lasts 32 ms, still inside the shortest key press, about 40 ms. The eight keypad tones land on:
+\(\blacksquare\)
 
-| tone (Hz) | bin at N = 256 | bin's tone (Hz) |
-|---|---|---|
-| 697 | 22 | 687.5 |
-| 770 | 25 | 781.25 |
-| 852 | 27 | 843.75 |
-| 941 | 30 | 937.5 |
-| 1,209 | 39 | 1,218.75 |
-| 1,336 | 43 | 1,343.75 |
-| 1,477 | 47 | 1,468.75 |
-| 1,633 | 52 | 1,625 |
-
-[[diagram:bins-256]]
-
-Eight different bins, with an empty bin between neighbors, as the figure shows. With the last lesson's 25% bar (a tone counts only if its bin scores at least 25% of what a perfect on-bin tone would), every key decodes at every phase we checked (the phase is where in its turn each tone's wheel starts): its own bins score at least 77%, and every rival scores at most 15%. The live line, though, sets its bar lower, at 12%, so that quieter callers still count. Keep that number in mind.
-
-Now count. The chip does a million multiplications a second, and 31.25 blocks arrive each second, so each block gets 32,000.
-
-Here's what splitting costs for 256 samples. Each small DFT left over costs 2 × size × size, and a one-sample DFT costs nothing. On top of that, every layer adds 128 butterflies at four multiplications each. The table counts both in multiplications per block, and "fits?" compares the total with 32,000.
-
-| splits | DFTs left | small DFTs | butterflies | total | fits? |
-|---|---|---|---|---|---|
-| 0 | 1 of 256 | 131,072 | 0 | 131,072 | no |
-| 1 | 2 of 128 | 65,536 | 512 | 66,048 | no |
-| 3 | 8 of 32 | 16,384 | 1,536 | 17,920 | yes |
-| 8 | 256 of 1 | 0 | 4,096 | 4,096 | yes |
-
-The row for no splits counts all 256 bins. A direct detector could skip the mirror bins and read only bins 0 to 128, which halves it to 66,048, still twice the budget. (FFT programs for real recordings play the same halving trick, so the comparison stays fair.)
-
-[[diagram:budget]]
-
-The figure plots every row from 0 to 8 splits against the 32,000 line. Two splits still miss it (33,792). Three splits get you under budget. All eight get you to 1,024 butterflies, 4,096 multiplications. Per second, the FFT needs 128,000, about an eighth of what the chip can do.
-
-## Why the split works
-
-The hand example split one block of eight and one pair of bins. Oppenheim and Schafer, in chapter 9, do the same split for every N that's a power of two and every bin at once, and it comes down to two lines. Write \(X[k]\) for bin k, \(E[k]\) and \(O[k]\) for the DFTs of the even and odd samples, each N ÷ 2 long, and \(W_N^k\) for the test wheel's arrow after k steps back:
-
-\[ X[k] = E[k] + W_N^{k} O[k] \]
-
-\[ X[k + N/2] = E[k] - W_N^{k} O[k] \]
-
-That's the general rule: compute E and O once, at half the size, and each turn \(W_N^k O[k]\) serves two bins, k and k + N ÷ 2. The book gets there from the DFT's formula in five steps; open them below if you want to see how.
-
-**Step one: the DFT.** First, lesson 6's notation, briefly. \(j\) is a quarter turn counter-clockwise, so \(j \times j = -1\). \(e^{j\theta}\) is the point at angle \(\theta\) on the unit circle, and angles are in radians, \(2\pi\) to the full turn. From the last lesson, with the test wheel \(W_N = e^{-j2\pi/N}\), one N-th of a turn clockwise:
-
-\[ X[k] = \sum_{n=0}^{N-1} x[n]\, W_N^{kn} \]
-
-**Step two: split the sum** into even samples, \(n = 2r\), and odd ones, \(n = 2r + 1\). Here r just counts the pairs, from 0 to N ÷ 2 − 1. Nothing has changed yet. We've only sorted the terms.
-
-\[ X[k] = \sum_{r=0}^{N/2-1} x[2r]\, W_N^{2rk} + \sum_{r=0}^{N/2-1} x[2r+1]\, W_N^{(2r+1)k} \]
-
-**Step three: pull out the extra turn.** Every odd term has one more step of the wheel, \(W_N^k\), the same for all of them, so it comes out of the sum:
-
-\[ X[k] = \sum_{r} x[2r]\, W_N^{2rk} + W_N^{k} \sum_{r} x[2r+1]\, W_N^{2rk} \]
-
-**Step four: two smaller DFTs.** Two steps of an N-sample wheel are one step of an (N ÷ 2)-sample wheel: \(W_N^2 = W_{N/2}\). So each sum is a DFT of half the length. Call them \(E[k]\) for the even samples and \(O[k]\) for the odd ones (the book writes \(G[k]\) and \(H[k]\)):
-
-\[ X[k] = E[k] + W_N^{k}\, O[k] \]
-
-**Step five: the butterfly.** This step needs one new fact: a DFT of N ÷ 2 samples repeats after N ÷ 2 bins. Bin k + N ÷ 2 of it turns back a whole extra turn per sample, and whole turns don't count, so it lands on bin k. The figure shows it for a four-sample wheel.
+Here’s that “comes round again” for a four-sample wheel:
 
 [[diagram:wrap-wheel]]
 
-So \(E[k + N/2] = E[k]\) and \(O[k + N/2] = O[k]\). And half a block more of turning is half a turn, which flips the arrow: \(W_N^{k + N/2} = -W_N^k\). Together:
+The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), does this in chapter 9. It writes G[k] and H[k] for our E[k] and O[k].
+:::
 
-\[ X[k] = E[k] + W_N^{k} O[k] \]
+## Now you split one
 
-\[ X[k + N/2] = E[k] - W_N^{k} O[k] \]
+Time to get your hands on the samples. Change the recording or pick a bin, and the lab walks the even and the odd samples for you, then asks for the partner bin before it shows it. Get three right, on three different recordings, and you’ve got the butterfly. (The last row of buttons counts what happens if you keep splitting, which is our next stop.)
 
-Those are the two lines from the top of this section.
+[[lab]]
 
-Now count butterflies. The two lines say an N-sample FFT is two half-size FFTs plus N ÷ 2 butterflies. So if it needs \(B(N)\), then \(B(N) = 2\,B(N/2) + N/2\), and a one-sample DFT needs none, \(B(1) = 0\). Each halving adds N ÷ 2, and there are log₂ N halvings, so
+## Why stop at one split?
 
-\[ B(N) = \tfrac{N}{2}\log_2 N \]
+Time to count what you’ve saved. Done the plain way, all eight bins of eight samples cost 8 bins × 8 samples × 2, or 128 multiplications.
 
-For 256 samples: 128 × 8 = 1,024.
+Split once, and you have two four-sample DFTs, one for the even samples and one for the odd ones, at 2 × 4 × 4 = 32 each. On top come four butterflies at 4 each. That’s 32 + 32 + 16 = 80. It’s better, but nothing to write home about.
 
-## Do you even need every bin?
+Now notice what those two smaller things are. A four-sample DFT is a DFT, so you can split it too. In fact you already have: that was 3, 2, 1, 1. It leaves two-sample DFTs, which split once more into single samples. And the DFT of one sample is that sample, so it costs nothing.
 
-Here's a twist. Decoding the key only reads eight bins. Computing those eight directly costs 2 × 8 × 205 = 3,280 multiplications, already cheaper than the 256-sample FFT's 4,096. Can a single bin be cheaper still?
+[[diagram:split-tree]]
 
-It can, with a filter you already know how to build. A quick reminder from lesson 6: a filter's H(z) is a fraction, and z⁻¹ means "one sample ago". The unit circle is the circle of radius 1 that the test wheel's tip traces. A **pole** is a point where the bottom of the fraction is zero; a pole on the unit circle makes the filter ring forever at that point's tone, which is why poles had to stay inside. A **zero** is where the top is zero, and it cancels a tone. Now break that rule on purpose. Put a pole right on the circle at bin k's point, call it p, and, because a real filter's poles come in mirror pairs, a second one at its mirror, p̄. For bin 20 at N = 205, the bin nearest 770 Hz, that point sits 360° × 20 ÷ 205 ≈ 35.1° up from the right.
+All that’s left is butterflies, in columns. A **layer** is all the butterflies that combine small DFTs of one size into DFTs twice that size. Between layers the numbers sit in N places, and each place is a **position**.
 
-Read as a program, the way lesson 6 read its feedback, that pole pair is one line. It uses the cosine, cos θ, which is the book's name for the left-right part of the arrow at angle θ:
+[[diagram:butterfly-network]]
 
-\[ s[n] = x[n] + 2\cos\!\left(\tfrac{2\pi k}{N}\right) s[n-1] - s[n-2] \]
+Every layer puts out N numbers, and each butterfly puts out two of them, so a layer is N ÷ 2 butterflies. And there are as many layers as times you can halve N before you reach 1, which mathematicians write log₂ N. For eight that’s three (8, 4, 2, 1), so 12 butterflies, 48 multiplications.
 
-The number in front of \(s[n-1]\) is twice the left-right part of p's arrow. For bin 20, 2 × cos 35.1° ≈ 1.636.
+This has a name you’ve surely heard. **When N is a power of two, split into even and odd samples again and again until only butterflies are left, and you have the FFT**, the fast Fourier transform. It takes (N ÷ 2) × log₂ N butterflies. We count four multiplications for every one, although real programs skip the turns by 0° and 90°, which are free.
 
-Multiply the two pole factors out and you get the bottom of H(z):
+::: pencil
+A block of 16 samples. How many layers, how many butterflies, and how many multiplications? Compare that with the plain DFT’s 2 × 16 × 16.
 
-\[ \left(1 - p\, z^{-1}\right)\left(1 - \bar p\, z^{-1}\right) = 1 - \left(p + \bar p\right) z^{-1} + p \bar p\, z^{-2} \]
+:::: answer Check your answer
+You can halve 16 four times, so four layers of 8 butterflies, 32 in all. That’s 128 multiplications, against 512.
+::::
+:::
 
-An arrow plus its mirror, \(p + \bar p\), keeps twice the left-right part, because the up-down parts cancel: that's the 1.636. And \(p \bar p\) multiplies two arrows of length 1 at opposite angles, so it points right with length 1. The bottom is \(1 - 1.636\, z^{-1} + z^{-2}\), which read as feedback is the line above.
+From under 3 times fewer at 8 samples to 4 times fewer at 16 isn’t thrilling yet. Let N grow, though.
 
-Feed it the key 5, the same test signal as last lesson: 770 Hz plus 1,336 Hz, each of height 1, both starting at the right of the wheel. The 770 Hz tone pushes this filter at almost exactly the speed it wants to ring. It's like pushing a swing at the right moment every time, and the ring grows steadily through the block. In the first ten samples it swings at most about 8.5 either side of zero. Around sample 100 it reaches about 90, and the last-but-one value is −158, a swing of 158. A tone at the wrong speed pushes against the swing as often as with it, and the ring stays small. The figure draws both rings side by side.
+[[diagram:growth]]
 
-[[diagram:goertzel-swing]]
+At 1,024 samples the plain DFT needs about 2.1 million multiplications and the FFT 20,480, about a hundred times fewer. That’s why the FFT turns up wherever there are signals. The best-known version is called [Cooley–Tukey](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm), after a paper from 1965, although Gauss had the idea around 1805 while working out the paths of asteroids.
 
-A pole on the circle rings forever, so this filter is not stable. It doesn't matter: we run it for one block, read the result, and start again from zero.
+::: fold Why the inputs in the network arrive shuffled
+Each split sends the even samples up and the odd ones down, so after all the splits the samples are in a new order: 0, 4, 2, 6, 1, 5, 3, 7. There’s a neat rule for it. Write a position in binary and read it backward. Position 1 is 001, backward 100, which is 4, so sample 4 goes to position 1. It’s called bit-reversed order.
 
-One last step turns the ring into the bin. Take the last output, and subtract the one before it, turned back by one step of the test wheel. The bars mean length: |X[k]| is the length of bin k's arrow, its match.
+[[diagram:bit-reverse]]
+:::
 
-\[ |X[k]| = \left| s[N-1] - W_N^{k}\, s[N-2] \right| \]
+## 205 won’t halve
 
-For key 5 and bin 20 that length is 91.8, 90% of the 102.5 a perfect on-bin tone would score (N ÷ 2), matching the DFT's answer to every printed digit. This is the **Goertzel** algorithm. It is a filter with a pole pair on the unit circle at one bin's point, run for N samples, whose last two outputs give that one bin.
+Back to your line, where there’s a catch. The FFT halves the block, halves it again, and goes on down to 1. Your block is 205 samples, and 205 = 5 × 41. You can’t halve it even once.
 
-The ring has both poles, the forward one at p and its mirror, and the DFT's walk wants only the forward one. That subtraction is a zero placed on the mirror pole, applied once at the end, because you only need the last output. With the mirror gone, what's left is a filter with one pole at p. Every input sample, once it arrives, turns forward by p's angle at each later sample, and the output adds them all tip to tail. At the end of the block, sample m has turned forward by N − 1 − m steps. That's the same as turning it back by m steps, as the DFT does, and then turning the whole walk forward by N − 1 steps. Turning a whole walk doesn't change its length.
+So the block has to change. The next power of two is 256. Would that still be a good detector? Lesson 12 tells you what to check. The bins move closer, to 8,000 ÷ 256 = 31.25 Hz apart, and the block lasts 32 ms, still shorter than the shortest key press, about 40 ms.
 
-For bin 20, the last two values are \(s[N-1] \approx -117.2\) and \(s[N-2] \approx -158.1\). Turned back 35.1°, the second becomes an arrow 129.3 to the left and 91.0 up. Subtract it from the first, tip to tail, and you land 12.2 to the right and 91.0 down: an arrow of length 91.8. The figure draws that subtraction.
+[[diagram:bins-256]]
 
-[[diagram:goertzel-final]]
+Every keypad tone has its own bin, with an empty one between neighbors. With lesson 12’s bar of 25%, all sixteen keys read correctly at every starting phase we tried, on a clean line at full strength, with the whole block inside the press. A key’s own two bins reach at least 77% of a full match, and no other keypad bin passes 15%.
 
-Why is Goertzel cheaper? The number in front of \(s[n-1]\) is a single ordinary number, not an arrow, so each sample costs one multiplication. In the final step, \(s[N-2]\) is an ordinary number too, so turning it into an arrow costs two. So:
+Now the budget. The chip does a million multiplications a second, and a 256-sample block lasts long enough for 32,000 of them. What does a block cost? Stop splitting wherever you like, and count two things:
 
-- Goertzel, 8 bins of 205 samples: 8 × (205 + 2) = **1,656**
-- direct DFT, the same 8 bins: **3,280**
-- FFT, 256 samples, all bins: **4,096**
+- every small DFT you haven’t split costs 2 × size × size (a one-sample one costs nothing),
+- every split you made added a layer of 128 butterflies, at 4 multiplications each.
 
-For the eight keypad bins, Goertzel wins. For the whole spectrum, the FFT wins easily. Where's the crossover? At 256 samples, Goertzel costs 258 multiplications a bin, and 4,096 ÷ 258 is about 16. Want fewer than about 16 bins? Use Goertzel. More? Use the FFT. The figure draws Goertzel's cost rising with the number of bins against the FFT's flat line.
+With no split at all, that’s 131,072. (A plain detector could skip the mirror bins and pay half, 66,048, which is still twice the budget.)
 
-[[diagram:crossover]]
+[[diagram:budget]]
 
-Real keypad detectors use Goertzel for exactly this reason. Your line needs the whole spectrum to reject voices, so it runs the FFT. Back to the bug.
+Two splits still miss, at 33,792. Three splits fit, at 17,920. Go all the way down and it’s 1,024 butterflies, 4,096 multiplications, about an eighth of what the chip can do.
 
-## Your turn
+## Make it keep up
 
-Now you make the detector fit. In the lab, the chip's budget is a dashed mark on a meter: 25,625 multiplications per block at 205 samples, 32,000 at 256. The meter is on a log scale, like the growth figure, so each labelled mark is ten times the one before. A caller is pressing keys, live, and the detector is falling behind. You have two controls, the block length and the number of splits, and a list of where the eight keypad tones land for the block you pick, so you can check the detector still tells them apart.
+Here’s your chip with a caller on the line, typing a code. You have the block length and the number of splits. The meter shows what one block costs, on a scale where each labelled mark is ten times the one before, and the dashed line is what the chip can do before the next block arrives.
 
-You're done when the meter stays inside the budget and the detector decodes the caller's digits as they press them, against the lab's 25% bar. Then, if you're curious, switch the detector to eight Goertzel filters and see what the same meter says.
+You’re done when the meter stays inside the line and the digits come out as the caller types them. Other exchanges, with faster and slower chips, are waiting after yours.
 
 [[lab-act2]]
 
-## What people get wrong
+::: broccoli
+Still past the line? Check the block length first, because 205 won’t split. Then count the two things in the list above for the number of splits you’re on.
+:::
 
-It's natural to think the FFT is a faster, rougher DFT. It isn't. It computes exactly the same N numbers, only in a smarter order. Run both on 256 random samples and they differ by about 0.000000000002, which is just rounding in the last digits. The bins are the same, and the frequency resolution is still 8,000 ÷ N. The FFT doesn't make your detector hear any better. It only makes it hear in time.
+::: questions
+**Did going fast cost us any accuracy?** No. The FFT isn’t a rougher DFT. It computes exactly the same N numbers in a smarter order. In one test on 256 random samples, the two differed by about 0.000000000002, which is rounding in the last digits.
+
+**Then does it hear any better?** No again. The bins are still 8,000 ÷ N apart. It only hears in time.
+:::
+
+## Do you even need every bin?
+
+A colleague has been watching. “Your first detector only ever looked at eight bins,” she says. “There are machines that only have to hear keys. Why should they pay for all of them?”
+
+They shouldn’t. Eight bins of 205 samples, walked the plain way, cost 3,280, which already beats the 4,096 of a 256-sample FFT. And a single bin can be had for about half of that walk, with a filter you nearly know how to build.
+
+Remember lesson 6. A **pole** is a point where the bottom of a filter’s H(z) is zero, and a pole right on the unit circle makes the filter ring forever at that point’s tone. That’s why you kept your poles inside. Now break the rule on purpose: put a pole exactly on bin k’s point, plus its mirror, as a real filter must. A tone near bin k pushes this filter at the very speed it wants to ring, like pushing a swing at the right moment every time, and the ring grows. A tone at another speed pushes against the swing as often as with it.
+
+The figure shows it for bin 20, the bin of 770 Hz, fed the key 5.
+
+[[diagram:goertzel-swing]]
+
+A filter like this isn’t stable, and here that doesn’t matter. Run it for one block, read it, and start again from zero. All you need are its last two outputs.
+
+::: formula
+\[ \begin{aligned} s[n] &= \part{new}{x[n]} + \part{cos}{2\cos(2\pi k / N)}\, \part{one}{s[n-1]} - \part{two}{s[n-2]} \\ |X[k]| &= \part{len}{\left| s[N-1] - \part{back}{W_N^{k}}\, s[N-2] \right|} \end{aligned} \]
+
+```python
+import cmath, math
+
+N, k = 205, 20
+step = 2 * math.pi * k / N
+c = <<cos|2 * math.cos(step)>>
+s1 = s2 = 0
+for n in range(N):
+    t = 2 * math.pi * n / 8000
+    x = <<new|math.cos(770 * t)>>
+    x <<new|+= math.cos(1336 * t)>>
+    s = <<new|x>> + c * <<one|s1>> - <<two|s2>>
+    s1, s2 = s, s1
+back = <<back|cmath.exp(-1j * step)>>
+print(round(<<len|abs(s1 - back * s2)>>, 1))
+```
+
+```text
+91.8
+```
+
+- new: The sample that just arrived.
+  Here: the key 5, 770 Hz plus 1,336 Hz.
+- cos: Twice the left-right position of the pole. It’s one ordinary number, worked out once.
+  Here: bin 20 sits 35.1° up, so it’s 1.636.
+- one: The output one sample ago, times that number. This is the only multiplication per sample.
+  Here: it grows as the ring builds up.
+- two: The output two samples ago, subtracted.
+  Here: adding and subtracting are free in our count.
+- back: After the last sample, one arrow of the test wheel.
+  Here: 35.1° backward.
+- len: Turn the second-to-last output by it, subtract from the last one, and take the length.
+  Here: 91.8, the same match the DFT gets for bin 20.
+- all: Ring for one block, then one small step turns the ring into the bin.
+:::
+
+That’s the [Goertzel algorithm](https://en.wikipedia.org/wiki/Goertzel_algorithm): a filter with a pole pair on the unit circle at one bin’s point, run for N samples, whose last two outputs give that one bin.
+
+::: fold Where the number 2 cos comes from
+Call the point of bin k on the unit circle p, and its mirror p̄. The bottom of H(z), with a pole at each, is
+
+\[ \left(1 - p\, z^{-1}\right)\left(1 - \bar p\, z^{-1}\right) = 1 - \left(p + \bar p\right) z^{-1} + p \bar p\, z^{-2} \]
+
+In \(p + \bar p\) the up parts cancel and the right parts double, giving \(2\cos\) of the angle. And \(p \bar p\) multiplies two arrows of length 1 at opposite angles, so it’s 1. The bottom is \(1 - 2\cos(2\pi k / N)\, z^{-1} + z^{-2}\). Read as feedback, the way lesson 6 read its notch, that’s the line s[n] above.
+:::
+
+::: fold Why the last two outputs give exactly the bin
+The ringing filter has two poles, p and its mirror, and the walk only wants p. Taking p × s[n − 1] away from s[n], once, puts a zero on the pole at p and leaves only the mirror. Taking p̄ × s[n − 1] away instead leaves only p. Our \(W_N^{k}\) is p̄.
+
+With just the pole at p left, every sample that arrives keeps turning forward by p’s angle at each later step, and the output is all of them added tip to tail. After the last sample, sample m has turned forward N − 1 − m times. That’s the same as turning it back m times, which is what the DFT does, and then turning the whole walk forward N − 1 times. Turning a whole walk doesn’t change its length.
+
+[[diagram:goertzel-final]]
+:::
+
+Count it. One multiplication per sample, because \(2\cos\) is an ordinary number and so is each output, plus two at the end to turn s[N − 2] into an arrow. Eight bins of 205 samples cost 8 × 207 = 1,656, about half the plain walk. (The lab’s detector switch, which appears once your line keeps up, shows it on the same meter.)
+
+It doesn’t beat the FFT for everything, though. Goertzel pays for each bin, and the FFT pays once for all of them.
+
+[[diagram:crossover]]
+
+At 256 samples the lines cross at about 16 bins. Below that, use Goertzel, and many keypad detectors do. Your line wants every bin, to throw out voices, so it runs the FFT.
 
 ## Recap
 
-- Cost is counted in **multiplications**: a sample turned into an arrow costs two, an arrow turned by an arrow costs four. The direct DFT costs 2 × N × N.
-- Bins half a block apart use the same arrows on the even samples and flipped arrows on the odd ones.
-- A **butterfly** turns the odd result by one arrow, then adds it to the even result for bin k and subtracts it for bin k + N ÷ 2.
-- The **FFT** splits the DFT into even and odd samples again and again: N ÷ 2 butterflies in each of log₂ N layers. For 256 samples that's 4,096 multiplications instead of 131,072. It needs N to be a power of two, and it gives exactly the DFT.
-- **Goertzel** is a filter with a pole pair on the unit circle at one bin's point. It costs one multiplication per sample per bin, and beats the FFT below about 16 bins.
+::: recap
+- Bins half a block apart share their work: the **even part** is the same for both, and the **odd part** only changes sign.
+- A **butterfly** turns the odd part by one arrow of the test wheel, then adds it for bin k and subtracts it for bin k + N ÷ 2.
+- The **FFT** splits all the way down: (N ÷ 2) × log₂ N butterflies. It needs N to be a power of two, and it gives exactly the DFT.
+- Your detector went from 205 samples to 256, and from 42,230 multiplications a block to 4,096.
+- **Goertzel** gets one bin from a ringing filter, and wins when you need only a few.
+:::
+
+## Before you go on, take a guess
+
+::: fold In an 8-sample block, bin 2’s even part is 3 to the right, and its turned odd part is 1 up. What are bins 2 and 6?
+Bin 2 is 3 right, 1 up. Bin 6 is 3 right, 1 down.
+:::
+
+::: fold You need 3 bins of a 256-sample block. FFT or Goertzel?
+Goertzel: 3 × 258 = 774 multiplications, against 4,096.
+:::
+
+::: fold Could you run an FFT on a block of 100 samples?
+Not this one. 100 halves to 50 and then to 25, and there it stops. You could split twice and do four plain 25-sample DFTs, which already saves a lot, but it isn’t butterflies all the way down. (There are FFTs for other lengths, built on the same idea with other split sizes.)
+:::
+
+## Can you spot the bug?
+
+A colleague writes her own FFT, and tests it on a steady signal. It passes.
+
+```python
+import cmath
+
+def fft(x):
+    N = len(x)
+    if N == 1:
+        return x
+    h = N // 2
+    E, O = fft(x[:h]), fft(x[h:])
+    w = -2j * cmath.pi / N
+    T = [cmath.exp(w * k) * O[k]
+         for k in range(h)]
+    return ([E[k] + T[k] for k in range(h)]
+          + [E[k] - T[k] for k in range(h)])
+
+X = fft([1] * 8)
+print([round(abs(v), 2) for v in X])
+```
+
+::: fold Show me
+It splits into the **first half and the second half**, `x[:h]` and `x[h:]`, when the butterfly needs the **even and odd samples**, `x[0::2]` and `x[1::2]`. A steady signal can’t tell the difference, because every sample looks like every other. So it prints 8 for bin 0 and nothing elsewhere, as it should. Feed it a tone and the bins come out wrong. Test a transform on something that changes, and compare it with the slow DFT.
+:::
+
+## Your turn
+
+1. Walk the recording 1, 4, 1, 2 for bins 0 and 2. Add the even part and the odd part only once.
+2. How many multiplications does an FFT of 2,048 samples need?
+3. Run the file you start with, from the top of this page. It dials a number and can’t keep up. Change two lines until it says done.
+
+::: fold Check your answers
+**The first one.** The even part is 1 + 1 = 2, the odd part is 4 + 2 = 6. Bin 0 is 8, and bin 2 is −4, so 4 to the left.
+
+**The second one.** 2,048 halves 11 times, so 1,024 × 11 butterflies, at 4 each: 45,056. The plain DFT would need more than 8 million.
+
+**The file.** It’s `N = 256`, and `SPLITS = 3` or more. Changing only `SPLITS` does nothing for 205 samples.
+:::
+
+::: fold Build it: your own FFT
+The whole method:
+
+```
+function fft(x):
+    if length(x) == 1:
+        return x
+    E = fft(even samples of x)
+    O = fft(odd samples of x)
+    for k from 0 to length(x) / 2 - 1:
+        T = wheel(k) * O[k]
+        X[k] = E[k] + T
+        X[k + length(x) / 2] = E[k] - T
+    return X
+```
+
+It costs (N ÷ 2) × log₂ N butterflies. Now write it in Python. The tests are the two bins you found by hand.
+
+```python
+import cmath
+
+def fft(x):
+    ...
+
+X = fft([1, 1, 0, -1, -1, -1, 0, 1])
+assert round(X[1].real, 2) == 4.83
+assert round(X[5].real, 2) == -0.83
+```
+:::
+
+::: fold One way to write it
+```python
+import cmath
+
+def fft(x):
+    N = len(x)
+    if N == 1:
+        return x
+    E, O = fft(x[0::2]), fft(x[1::2])
+    w = -2j * cmath.pi / N
+    T = [cmath.exp(w * k) * O[k]
+         for k in range(N // 2)]
+    return ([e + t for e, t in zip(E, T)]
+          + [e - t for e, t in zip(E, T)])
+
+X = fft([1, 1, 0, -1, -1, -1, 0, 1])
+print(round(X[1].real, 2))
+print(round(X[5].real, 2))
+```
+:::
 
 ## Next on the line
 
-The detector keeps up now, live, on the cheap chip, with the line's 12% bar. For a week, everything is fine. Then two new complaints arrive.
+The detector keeps up now, live, on the cheap chip. Before it goes out to every exchange, the operations team asks for one small change. Some of their callers are faint, so could the bar come down from 25% to 12%? It sounds harmless, and you say yes.
 
-Most presses of a loud 4 are thrown away, and the same goes for 5, 6 and B. Along with 770 Hz, the bin of a neighboring row clears the 12% bar: the 852 Hz row of 7, or the 697 Hz row of 1. To the detector it looks like two keys pressed at once. And on a long, faint rural line, keys arrive at a tenth of their usual strength. Their bins score about 8% to 10%, just under the bar, so the detector never hears them, while the spectrum screen shows them right there.
+For a week all is well. Then a loud 4 starts getting thrown away, because another row’s bin clears the new bar along with the 4’s own, and to your detector that’s two keys at once. On a long rural line, meanwhile, faint keys don’t get in at all, although you can see them plainly on a screen that plots every bin.
 
-Remember the spill from the last lesson, when 770 Hz landed between two bins? It's back, and this time it's costing keys. That's the next bug.
+You’ve met spill before, in lesson 12, and it seemed polite enough. How far can it really reach, and can you make it stop?

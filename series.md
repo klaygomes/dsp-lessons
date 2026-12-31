@@ -119,7 +119,7 @@ The course follows the book in order. Each lesson assumes only the lessons befor
 - bar: the match a bin must clear for its tone to count; a key counts only when exactly one row tone and exactly one column tone clear it (lesson 12)
 - multiplication: one number times another, the one cost unit the chip cares about; a sample turned into an arrow costs two, an arrow turned by an arrow costs four (lesson 13)
 - even part / odd part: the turned even samples added up once, and the turned odd samples added up once (lesson 13)
-- butterfly: takes the odd result and turns it by one arrow of the test wheel, then adds the turned result to the even result for bin k and subtracts it for bin k + N ÷ 2; four multiplications (lesson 13)
+- butterfly: turns the odd part by one arrow of the test wheel, then adds it to the even part for bin k and subtracts it for bin k + N ÷ 2; four multiplications (lesson 13)
 - layer: all the butterflies that combine small DFTs of one size into DFTs twice that size (lesson 13)
 - position: one of the N places the numbers sit in between layers (lesson 13)
 - FFT (fast Fourier transform): the DFT split into even and odd samples again and again until only butterflies are left; (N ÷ 2) × log₂ N butterflies (lesson 13)

@@ -42,7 +42,7 @@ export default k => {
   const keySwatch = cls => (x, y) => rect(x + 4, y - 7, 18, 14, { cls });
   const sub = (s, n) => s + String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join('');
   const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('');
-  const W8 = j => `W₈${sup(j)}`;
+  const W8 = j => `${j * 45}°`;
 
   const multiplyCost = L => {
     const ph = L.phone;
@@ -67,7 +67,7 @@ export default k => {
   const workGrid = L => {
     const ph = L.phone;
     const cw = ph ? 1.2 : 2.8, ch = ph ? 2.2 : 2.6;
-    const x0 = ph ? 40 : 70, y0 = ph ? 64 : 64, W = 205 * cw, H = 103 * ch, share = 25625 / 410;
+    const x0 = ph ? 48 : 70, y0 = ph ? 64 : 64, W = 205 * cw, H = 103 * ch, share = 25625 / 410;
     const tx = x0 + W + 8, msAt = ms => y0 + ms / 42.23 * H;
     const lines = [];
     for (let c = 10; c < 205; c += 10) lines.push(line(x0 + c * cw, y0, x0 + c * cw, y0 + H, { cls: 'l13-gridline' }));
@@ -85,13 +85,13 @@ export default k => {
       text(tx + 6, y0 + 4, ph ? '0' : '0 ms', { anchor: 'start', cls: 'k-tick' }),
       text(tx + 6, y0 + H + 4, ph ? '42.2' : '42.2 ms', { anchor: 'start', cls: 'k-tick' }),
       text(tx + 6, msAt(25.6) + 4, ph ? '25.6' : '25.6 ms', { anchor: 'start', cls: 'k-num' }),
-      text(ph ? tx + 6 : tx + 6, y0 - 10, ph ? 'ms' : 'chip time', { anchor: 'start', cls: 'k-tick' }),
+      text(ph ? tx + 6 : tx + 6, y0 - 10, ph ? 'ms' : 'time', { anchor: 'start', cls: 'k-tick' }),
       step(2, 'at 25.6 ms the next block arrives: the chip’s share of this block is 25,625 multiplications',
         g({ anim: { k: 'in', d: 4.2 } }, rect(x0, y0, W, share * ch, { cls: 'l13-budget' }),
-          masked(x0 + W / 2, y0 + share * ch / 2 + 5, ph ? 'the chip’s share: 25,625' : 'the chip’s share of one block: 25,625 multiplications', { cls: 'k-num', size: ph ? 11 : 12 }))),
+          masked(x0 + W / 2, y0 + share * ch / 2 + 5, ph ? 'the chip’s share: 25,625' : 'the chip’s share of one block: 25,625 multiplications', { cls: 'k-num', size: ph ? 11 : 12 })),
+        ph ? text(180, y0 + H + 58, 'dashed: what the chip can do per block', { cls: 'k-tick' }) : text(360, y0 + H + 58, 'dashed outline: what the chip can do before the next block arrives', { cls: 'k-tick' })),
       step(3, 'the bill: 42,230 needed, 25,625 available',
         g({ anim: { k: 'in', d: 5.4 } }, text(ph ? 180 : 360, y0 + H + 34, ph ? '42,230 needed, 25,625 available' : '42,230 needed, 25,625 available: about 61% of the grid', { cls: 'k-note' }))),
-      ph ? text(180, y0 + H + 58, 'dashed: what the chip can do per block', { cls: 'k-tick' }) : text(360, y0 + H + 58, 'dashed outline: what the chip can do before the next block arrives', { cls: 'k-tick' }),
     ];
   };
 
@@ -159,7 +159,7 @@ export default k => {
 
   const oddWalk = L => {
     const ph = L.phone, u = ph ? 46 : 46;
-    const pA = ph ? [60, 200] : [56, 270], pB = ph ? [60, 420] : [276, 230], pC = ph ? [20, 520] : [496, 0];
+    const pA = ph ? [60, 200] : [110, 270], pB = ph ? [60, 420] : [450, 230];
     const [ax, ay] = pA, [bx, by] = pB;
     const walk = [[1, 0, 'x[1]: 1 right'], [0, 1, 'x[3]: 1 up'], [1, 0, 'x[5]: 1 right'], [0, 1, 'x[7]: 1 up']];
     let px = ax, py = ay;
@@ -171,76 +171,58 @@ export default k => {
       return o;
     });
     const L2 = 2.828 * u;
-    const titleA = text(ph ? 20 : 24, ph ? 30 : 34, '1. the odd part, tip to tail', { anchor: 'start', cls: 'k-name' });
-    const titleB = text(ph ? 20 : 262, ph ? 270 : 34, '2. turned back the extra 45°', { anchor: 'start', cls: 'k-name' });
+    const titleA = text(ph ? 20 : 60, ph ? 30 : 34, '1. the odd part, tip to tail', { anchor: 'start', cls: 'k-name' });
+    const titleB = text(ph ? 20 : 420, ph ? 270 : 34, '2. turned back the extra 45°', { anchor: 'start', cls: 'k-name' });
     const A = [titleA,
-      text(ph ? 20 : 24, ph ? 50 : 54, 'each odd sample turned by the 4-sample wheel', { anchor: 'start', cls: 'k-tick' }),
+      text(ph ? 20 : 60, ph ? 50 : 54, 'each odd sample turned by the 4-sample wheel', { anchor: 'start', cls: 'k-tick' }),
       line(ax - 10, ay, ax + 2 * u + 30, ay, { cls: 'k-axis' }),
       step(1, 'the four odd arrows, right, up, right, up, laid tip to tail', g({}, steps)),
       step(2, 'they add up to 2 right and 2 up: length 2.83, pointing 45 degrees up',
         g({ anim: { k: 'in', d: 2.2 } }, vec(ax, ay, ax + 2 * u, ay - 2 * u, { tone: '', s: 10, cls: 'l13-thick' }),
-          text(ax + 2 * u, ay - 2 * u - 14, '2.83, 45° up', { cls: 'k-num' })))];
+          text(ax + 2 * u, ay - 2 * u - 14, '2.83, 45° up', { cls: 'k-num' })),
+        g({ anim: { k: 'in', d: 2.2 } }, vec(bx, by, bx + 2 * u, by - 2 * u, { tone: 'faint', s: 9 }),
+          text(bx + 2 * u + 6, by - 2 * u - 4, 'before', { anchor: 'start', cls: 'k-tick' })))];
     const B = [titleB,
       line(bx - 10, by, bx + L2 + 24, by, { cls: 'k-axis' }),
-      vec(bx, by, bx + 2 * u, by - 2 * u, { tone: 'faint', s: 9 }),
-      text(bx + 2 * u + 6, by - 2 * u - 4, 'before', { anchor: 'start', cls: 'k-tick' }),
-      arcArrow(bx, by, 2.2 * u, -43, -3, { tone: 'soft' }),
-      text(...at(bx, by, 2.2 * u + 12, -26), '45° back', { anchor: 'start', cls: 'k-tick' }),
       step(3, 'the odd part turns back 45 degrees and points straight right, still 2.83 long',
-        g({ anim: { k: 'turn', r0: '-45deg', steps: 8, d: 3.2, len: 1.2 }, style: `transform-origin:${bx}px ${by}px` }, vec(bx, by, bx + L2, by, { s: 10 }))),
-      text(bx + L2, by + 20, '2.83 right', { anchor: 'end', cls: 'k-num' })];
-    const cx0 = pC[0], cy0 = pC[1];
-    const scale = ph ? 46 : 28, X = v => cx0 + (ph ? 60 : 40) + v * scale;
-    const row = (y, label, sign, n, tone) => g({},
-      text(X(-1) - 0, y - 18, label, { anchor: 'start', cls: tone ? 'k-num-accent' : 'k-num' }),
-      vec(X(0), y, X(2), y, { s: 8, tone: 'soft-solid' }),
-      vec(X(2), y + 6, X(2 + sign * 2.828), y + 6, { s: 9, tone }),
-      circle(X(n), y + 6, 4, { cls: tone ? 'l13-mk-accent' : 'l13-mk' }));
-    const yC1 = ph ? cy0 + 100 : 120, yC2 = ph ? cy0 + 170 : 200, yAx = ph ? cy0 + 216 : 250;
-    const C = [text(cx0 + 2, ph ? cy0 + 26 : 34, '3. add to the even part,', { anchor: 'start', cls: 'k-name' }), text(cx0 + 2, ph ? cy0 + 46 : 54, 'and subtract from it', { anchor: 'start', cls: 'k-name' }),
-      line(X(-1), yAx, X(5), yAx, { cls: 'k-axis' }),
-      [-1, 0, 2, 4, 5].map(v => g({}, line(X(v), yAx - 4, X(v), yAx + 4, { cls: 'k-axis' }), text(X(v), yAx + 18, v < 0 ? `${M}1` : String(v), { cls: 'k-tick' }))),
-      step(4, 'bin 1 = 2 + 2.83 = 4.83', g({ anim: { k: 'in', d: 4.6 } }, row(yC1, 'bin 1 = 2 + 2.83 = 4.83', 1, 4.828, ''))),
-      step(5, 'bin 5 = 2 − 2.83 = −0.83', g({ anim: { k: 'in', d: 5.6 } }, row(yC2, `bin 5 = 2 ${M} 2.83 = ${M}0.83`, -1, -0.828, 'accent'))),
-      text(X(1), yC1 + 24, 'even part: 2', { cls: 'k-tick' })];
-    return [A, B, C];
+        g({ anim: { k: 'turn', r0: '-45deg', steps: 8, d: 3.2, len: 1.2 }, style: `transform-origin:${bx}px ${by}px` }, vec(bx, by, bx + L2, by, { s: 10 })),
+        arcArrow(bx, by, 2.2 * u, -43, -3, { tone: 'soft' }),
+        text(...at(bx, by, 2.2 * u + 12, -26), '45° back', { anchor: 'start', cls: 'k-tick' }),
+        text(bx + L2, by + 20, '2.83 right', { anchor: 'end', cls: 'k-num' }))];
+    return [A, B];
   };
 
   const butterfly = L => {
     if (L.phone) {
-      const xa = 90, xb = 270, yIn = 90, yT = 170, yX = 230, yOut = 330;
+      const xa = 90, xb = 270, yT = 170, yX = 230, yOut = 330;
       return [
-        text(xa, 40, 'E[1] = 2', { cls: 'k-num' }), text(xa, 58, 'even part', { cls: 'k-tick' }),
-        text(xb, 40, 'O[1] = 2.83', { cls: 'k-num' }), text(xb, 58, '45° up, odd part', { cls: 'k-tick' }),
-        line(xa, 70, xa, yX, { cls: 'k-line' }), line(xb, 70, xb, yT - 24, { cls: 'k-line' }),
+        text(xa, 46, 'even part', { cls: 'k-num' }), text(xb, 46, 'odd part', { cls: 'k-num' }),
+        line(xa, 62, xa, yX, { cls: 'k-line' }), line(xb, 62, xb, yT - 24, { cls: 'k-line' }),
         line(xb, yT + 24, xb, yX, { cls: 'k-line' }),
-        box(xb - 50, yT - 24, 100, 48, { name: `× ${W8(1)}`, sub: 'turn back 45°' }),
-        text(xb + 8, yX - 14, '2.83 right', { anchor: 'start', cls: 'k-tick' }),
+        box(xb - 56, yT - 24, 112, 48, { name: 'turn', sub: 'wheel’s arrow' }),
         line(xa, yX, xa, yOut - 50, { cls: 'k-line' }), line(xb, yX, xb, yOut - 50, { cls: 'k-line' }),
         line(xa, yX, xb, yOut - 50, { cls: 'k-line' }), line(xb, yX, xa, yOut - 50, { cls: 'k-line' }),
         circle(xa, yOut - 36, 14, { cls: 'l13-node' }), text(xa, yOut - 31, '+', { cls: 'k-name' }),
         circle(xb, yOut - 36, 14, { cls: 'l13-node' }), text(xb, yOut - 31, M, { cls: 'k-name' }),
         arrow(L.slug, [[xa, yOut - 22], [xa, yOut + 6]]), arrow(L.slug, [[xb, yOut - 22], [xb, yOut + 6]], { tone: 'accent' }),
-        text(xa, yOut + 26, 'X[1] = 4.83', { cls: 'k-num' }), text(xb, yOut + 26, `X[5] = ${M}0.83`, { cls: 'k-num-accent' }),
-        text(xa, yOut + 44, 'bin 1', { cls: 'k-tick' }), text(xb, yOut + 44, 'bin 5', { cls: 'k-tick' }),
-        text(180, yOut + 84, '4 multiplications: the one turn', { cls: 'k-note' }),
+        text(xa, yOut + 28, 'bin k', { cls: 'k-num' }), text(xb, yOut + 28, 'bin k + N ÷ 2', { cls: 'k-num-accent' }),
+        text(180, yOut + 76, '4 multiplications: the one turn', { cls: 'k-note' }),
       ];
     }
-    const yT = 96, yB = 216, x0 = 230, xt = 300, xc = 440, xd = 570, xo = 600;
+    const yT = 76, yB = 196, x0 = 190, xt = 300, xc = 440, xd = 550, xo = 580;
     return [
-      text(30, yT - 4, 'E[1] = 2', { anchor: 'start', cls: 'k-num' }), text(30, yT + 14, 'even part', { anchor: 'start', cls: 'k-tick' }),
-      text(30, yB - 4, 'O[1] = 2.83, 45° up', { anchor: 'start', cls: 'k-num' }), text(30, yB + 14, 'odd part', { anchor: 'start', cls: 'k-tick' }),
+      text(60, yT + 4, 'even part', { anchor: 'start', cls: 'k-num' }),
+      text(60, yB + 4, 'odd part', { anchor: 'start', cls: 'k-num' }),
       line(x0 - 30, yT, xc, yT, { cls: 'k-line' }), line(x0 - 30, yB, xt - 60, yB, { cls: 'k-line' }), line(xt + 60, yB, xc, yB, { cls: 'k-line' }),
-      box(xt - 60, yB - 24, 120, 48, { name: `× ${W8(1)}`, sub: 'turn back 45°' }),
-      text((xt + 60 + xc) / 2, yB - 10, '2.83 right', { cls: 'k-tick' }),
+      box(xt - 60, yB - 24, 120, 48, { name: 'turn', sub: 'wheel’s arrow' }),
       line(xc, yT, xd - 14, yT, { cls: 'k-line' }), line(xc, yB, xd - 14, yB, { cls: 'k-line' }),
       line(xc, yT, xd - 14, yB, { cls: 'k-line' }), line(xc, yB, xd - 14, yT, { cls: 'k-line' }),
       circle(xd, yT, 14, { cls: 'l13-node' }), text(xd, yT + 5, '+', { cls: 'k-name' }),
       circle(xd, yB, 14, { cls: 'l13-node' }), text(xd, yB + 5, M, { cls: 'k-name' }),
       arrow(L.slug, [[xd + 14, yT], [xo + 8, yT]]), arrow(L.slug, [[xd + 14, yB], [xo + 8, yB]], { tone: 'accent' }),
-      text(xo + 14, yT + 4, 'X[1] = 4.83', { anchor: 'start', cls: 'k-num' }), text(xo + 14, yT + 22, 'bin 1', { anchor: 'start', cls: 'k-tick' }),
-      text(xo + 14, yB + 4, `X[5] = ${M}0.83`, { anchor: 'start', cls: 'k-num-accent' }), text(xo + 14, yB + 22, 'bin 5', { anchor: 'start', cls: 'k-tick' }),
-      text(360, 290, 'one turn, four multiplications, shared by two bins', { cls: 'k-note' }),
+      text(xo + 14, yT + 4, 'bin k', { anchor: 'start', cls: 'k-num' }),
+      text(xo + 14, yB + 4, 'bin k + N ÷ 2', { anchor: 'start', cls: 'k-num-accent' }),
+      text(360, 264, 'one turn, four multiplications, shared by two bins', { cls: 'k-note' }),
     ];
   };
 
@@ -278,8 +260,8 @@ export default k => {
       step(4, 'all the way to single samples: 48, all of it butterflies', g({ anim: { k: 'in', d: 3 } }, links(2), drawLevel(3), countAt(3))),
       step(5, 'rebuilding upward, three layers of butterflies',
         g({ anim: { k: 'in', d: 4.2 } }, arrow(L.slug, [[ax, ys[3] + 24], [ax, ys[0] + 4]]),
-          ph ? '' : [1, 2, 3].map(l => text(ax + 10, (ys[4 - l] + ys[3 - l] + 28) / 2 + 4, `layer ${l}`, { anchor: 'start', cls: 'k-tick' })))),
-      ph ? text(180, 430, 'arrow: the butterflies build back up', { cls: 'k-tick' }) : text(290, 372, 'arrow: three layers of butterflies build the bins back up', { cls: 'k-tick' }),
+          ph ? '' : [1, 2, 3].map(l => text(ax + 10, (ys[4 - l] + ys[3 - l] + 28) / 2 + 4, `layer ${l}`, { anchor: 'start', cls: 'k-tick' })),
+          ph ? text(180, 430, 'arrow: the butterflies build back up', { cls: 'k-tick' }) : text(290, 372, 'arrow: three layers of butterflies build the bins back up', { cls: 'k-tick' }))),
     ];
   };
 
@@ -319,13 +301,13 @@ export default k => {
     if (ph) {
       out.push(text(14, 30, 'position', { anchor: 'start', cls: 'k-tick' }));
       [1, 2, 3].forEach(l => { const y = (lay(l - 1) + lay(l)) / 2; out.push(text(6, y - 4, 'layer', { anchor: 'start', cls: 'k-tick' }), text(6, y + 10, String(l), { anchor: 'start', cls: 'k-tick' })); });
-      out.push(text(180, 600, 'inputs in a shuffled order, explained below', { cls: 'k-tick' }), text(180, 618, 'W₈ᵏ: the wheel’s arrow, k × 45° back; −: subtract', { cls: 'k-tick' }), text(180, 636, 'thickest lines: the bin 1 / bin 5 butterfly', { cls: 'k-tick' }));
+      out.push(text(180, 600, 'inputs in a shuffled order', { cls: 'k-tick' }), text(180, 618, 'degrees: turn back this far; −: subtract', { cls: 'k-tick' }), text(180, 636, 'thickest lines: the bin 1 / bin 5 butterfly', { cls: 'k-tick' }));
     } else {
-      out.push(text(26, 40, 'position', { cls: 'k-tick' }));
+      out.push(text(6, 40, 'position', { anchor: 'start', cls: 'k-tick' }));
       [1, 2, 3].forEach(l => out.push(text((lay(l - 1) + lay(l)) / 2, 40, `layer ${l}`, { cls: 'k-name' })));
       out.push(text(lay(0) - 12, 40, 'input', { anchor: 'end', cls: 'k-tick' }), text(lay(3) + 12, 40, 'bin', { anchor: 'start', cls: 'k-tick' }));
-      out.push(text(360, 384, 'W₈ᵏ: the 8-sample wheel’s arrow, k × 45° back · −: subtract this leg', { cls: 'k-tick' }),
-        text(360, 404, 'inputs in a shuffled order, explained below · thick: the bin 1 / bin 5 butterfly', { cls: 'k-tick' }));
+      out.push(text(360, 384, 'degrees: how far that leg is turned back · −: subtract this leg', { cls: 'k-tick' }),
+        text(360, 404, 'inputs in a shuffled order · thick: the bin 1 / bin 5 butterfly', { cls: 'k-tick' }));
     }
     return out;
   };
@@ -345,7 +327,7 @@ export default k => {
     };
     return [
       axes(P, { yTicks: yT, xTicks: xT, zero: false, grid: true }),
-      text(P.x0, 26, ph ? 'multiplications per block (log, from 10)' : 'multiplications per block (log scale, from 10)', { anchor: 'start', cls: 'k-tick' }),
+      text(P.x0, 26, ph ? 'multiplications (log, from 10)' : 'multiplications per block (log scale, from 10)', { anchor: 'start', cls: 'k-tick' }),
       text(P.x1, P.y1 + 36, ph ? 'N, samples (log, from 8)' : 'N, samples per block (log scale, from 8)', { anchor: 'end', cls: 'k-tick' }),
       poly(dir), Ns.map(n => marker('circle', P.X(n), P.Y(dir(n)))),
       polyF, Ns.map(n => marker('square', P.X(n), P.Y(fft(n)), 'accent')),
@@ -372,7 +354,7 @@ export default k => {
     if (ph) out.push(text(180, 400, 'position 1 is 001; backwards, 100 is 4', { cls: 'k-tick' }), text(180, 418, 'so sample 4 enters at position 1', { cls: 'k-tick' }));
     else out.push(text(lx - 46, y(8) + 6, 'n', { anchor: 'end', cls: 'k-tick' }), text(lx, y(8) + 6, 'binary', { anchor: 'end', cls: 'k-tick' }),
       text(rx, y(8) + 6, 'binary', { anchor: 'start', cls: 'k-tick' }), text(rx + 46, y(8) + 6, 'p', { anchor: 'start', cls: 'k-tick' }),
-      text(360, y(8) + 34, 'each sample goes to the position whose bits are its own, read backwards: 100 (sample 4) to 001 (position 1)', { cls: 'k-tick' }));
+      text(360, y(8) + 34, 'bits read backwards: sample 4 (100) goes to position 1 (001)', { cls: 'k-tick' }));
     return out;
   };
 
@@ -476,7 +458,7 @@ export default k => {
         out.push(step(k * 2 + 1, `bin ${k}: ${k * 90} degrees back per sample`, g({ anim: { k: 'in', d: k * 0.8, len: 0.6 } }, text(90, y - 64, `bin ${k}`, { cls: 'k-name' }), text(90, y + 70, sub(k), { cls: 'k-tick' }), wheel(k, 90, y, 32))),
           step(k * 2 + 2, `bin ${k + 4}: ${(k + 4) * 90} degrees, lands on bin ${k}`, g({ anim: { k: 'in', d: 3.4 + k * 0.8, len: 0.6 } }, text(270, y - 64, `bin ${k + 4}`, { cls: 'k-name' }), text(270, y + 70, sub(k + 4), { cls: 'k-tick' }), wheel(k + 4, 270, y, 32), text(180, y + 5, '=', { cls: 'k-name' }))));
       });
-      out.push(text(180, 716, 'a 4-sample wheel; numbers: which samples point there', { cls: 'k-tick' }));
+      out.push(text(180, 716, 'numbers: which samples point there', { cls: 'k-tick' }));
       return out;
     }
     range(0, 7).forEach(k => {
@@ -507,7 +489,7 @@ export default k => {
       circle(cx, cy, R, { cls: 'k-wheel', fill: 'none' }),
       step(1, 'poles at bin 20’s point, 35.1 degrees up, and at its mirror',
         g({ anim: { k: 'in', d: 0 } }, cross(px, py), cross(qx, qy),
-          text(px + 4, py - 12, 'p: 35.1° up', { anchor: 'start', cls: 'k-num' }), text(qx + 4, qy + 22, 'p̄: its mirror', { anchor: 'start', cls: 'k-num' }))),
+          text(px + 4, py - 12, 'p: 35.1° up', { anchor: 'start', cls: 'k-num' }), text(qx + 4, qy + 22, 'its mirror', { anchor: 'start', cls: 'k-num' }))),
       step(2, 'p plus its mirror: the up-down parts cancel, leaving 1.636 on the horizontal axis',
         g({ anim: { k: 'in', d: 1 } }, vec(cx, cy, px, py, { tone: 'soft-solid', s: 8 }), vec(px, py, px + (qx - cx), py + (qy - cy), { tone: 'soft-solid', s: 8 }),
           vec(cx, cy + 3, cx + 2 * R * Math.cos(rad(th)), cy + 3, { s: 9 }),
@@ -625,7 +607,7 @@ export default k => {
 .k-fig .l13-dots-edge { fill: none; stroke: var(--ink); stroke-width: 1.2; }
 .k-fig .l13-pole { stroke: var(--ink); stroke-width: 2.2; }`;
 
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, css: CSS, eyebrow: 'Lesson 13 · the FFT', body: (kk, L) => body(L) });
+  const fig = (name, size, title, desc, caption, body, notes) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps: notes ? notes.length : 0, ...(notes && { notes }), css: CSS, eyebrow: 'Lesson 13 · the FFT', body: (kk, L) => body(L) });
 
   return [
     fig('multiply-cost', [300, 500], 'What a multiplication buys',
@@ -633,25 +615,25 @@ export default k => {
       'Each tile is one multiplication. A sample into an arrow costs two; an arrow turned by an arrow costs four.', multiplyCost),
     fig('work-grid', [440, 400], 'The bill for one block',
       'A grid of 103 bins by 205 samples, each cell two multiplications, 42,230 in all; by the time the next block arrives after 25.6 ms the chip has done 25,625 of them, about 61%, outlined.',
-      'One row per bin, one column per sample. The dashed outline is what the chip finishes before the next block arrives: 25,625 of the 42,230 multiplications.', workGrid, 3),
+      'One row per bin, one column per sample. The dashed outline is what the chip finishes before the next block arrives: 25,625 of the 42,230 multiplications.', workGrid, ['Each cell of the grid is one sample turned into an arrow: 103 rows of 205.', 'When the next block arrives, the chip has only got as far as the dashed line.', '42,230 needed, 25,625 available.']),
     fig('back-wheel', [330, 470], 'Turning back, in degrees and radians',
       'Turned back, clockwise, from the right: 90 degrees points down, 180 left, 270 up; in radians π/2, π and 3π/2, with 360 degrees equal to 2π and 45 degrees equal to 2π ÷ 8.',
       'Back means clockwise. Each turn is written in degrees and in radians, where a full turn is 2π.', backWheel),
     fig('shared-arrows', [310, 560], 'Bins 1 and 5 share their arrows',
       'At each of samples 0 to 7, bin 1’s test wheel and bin 5’s: on the even samples the two arrows are identical, on the odd samples they point opposite ways.',
-      'Bin 1 against bin 5, sample by sample. Even samples: the same arrow. Odd samples: flipped, half a turn apart.', sharedArrows, 8),
-    fig('odd-walk', [300, 780], 'The odd part, by hand',
-      'The four odd arrows, right, up, right, up, add to 2.83 at 45 degrees up; turned back 45 degrees it points right; added to the even part 2 it gives bin 1 = 4.83, subtracted it gives bin 5 = −0.83.',
-      'In order: 1, the odd part laid tip to tail; 2, turned back the extra 45°; 3, added to the even part for bin 1 and subtracted for bin 5.', oddWalk, 5),
-    fig('butterfly', [310, 470], 'One butterfly',
-      'E[1] = 2 and O[1] = 2.83 at 45 degrees enter on the left; the odd leg is turned back 45 degrees by W₈¹ to 2.83 right; the crossing lines add it for X[1] = 4.83 and subtract it for X[5] = −0.83.',
-      'The even and odd results come in, the odd one is turned, and the crossing lines add it for bin 1 and subtract it for bin 5. X[k] means bin k.', butterfly),
+      'Bin 1 against bin 5, sample by sample. Even samples: the same arrow. Odd samples: flipped, half a turn apart.', sharedArrows, ['Sample 0: both wheels point right.', 'Sample 1: opposite ways.', 'Sample 2: both point down.', 'Sample 3: opposite again.', 'Sample 4: the same.', 'Sample 5: opposite.', 'Sample 6: the same.', 'Sample 7: opposite. Even samples agree, odd ones are flipped.']),
+    fig('odd-walk', [300, 500], 'The odd part, by hand',
+      'The four odd arrows, right, up, right, up, add to an arrow of length 2.83 at 45 degrees up; turned back 45 degrees it points straight right.',
+      'The odd part laid tip to tail, then turned back the extra 45°.', oddWalk, ['The four odd samples, tip to tail: right, up, right, up.', 'Together they make an arrow of length 2.83, 45° up.', 'Turn it back 45°, once. It now points straight right.']),
+    fig('butterfly', [290, 440], 'One butterfly',
+      'The even part and the odd part enter; the odd one is turned by one arrow of the test wheel; crossing lines add it to the even part for bin k and subtract it for bin k + N ÷ 2.',
+      'The odd part is turned once. The crossing lines add it for bin k and subtract it for the bin half a block on.', butterfly),
     fig('split-tree', [390, 450], 'Splitting all the way down',
       'An 8-sample block splits into even and odd samples, then again, down to single samples; the multiplications fall from 128 for the direct DFT to 80 after one split, 64 after two and 48 all the way, where only butterflies are left.',
-      'Each level splits every block into its even and odd samples. The numbers count the multiplications if you stop splitting at that level.', splitTree, 5),
+      'Each level splits every block into its even and odd samples. The numbers count the multiplications if you stop splitting at that level.', splitTree, ['Eight samples, the plain DFT: 128 multiplications.', 'Split once into even and odd samples: 80.', 'Split again: 64.', 'All the way down to single samples: 48, all of it butterflies.', 'Now build back up, three layers of butterflies.']),
     fig('butterfly-network', [420, 650], 'The 8-sample FFT',
-      'Three layers of four butterflies; the inputs enter at positions 0 to 7 in bit-reversed order, x[0], x[4], x[2], x[6], x[1], x[5], x[3], x[7]; each turn is labelled W₈ᵏ, and the bins X[0] to X[7] come out in order; the butterfly making bins 1 and 5 is highlighted.',
-      'Read from the inputs to the bins: three layers of four butterflies, each turn labelled with the arrow it turns by. The thick butterfly is the one you computed by hand.', network),
+      'Three layers of four butterflies; the inputs enter at positions 0 to 7 in a shuffled order, x[0], x[4], x[2], x[6], x[1], x[5], x[3], x[7]; each turn is labelled with its angle, and the bins X[0] to X[7] come out in order; the butterfly making bins 1 and 5 is highlighted.',
+      'Read from the inputs to the bins: three layers of four butterflies. Each angle says how far that leg is turned back. The thick butterfly makes bins 1 and 5.', network),
     fig('growth', [390, 400], 'The FFT’s gain grows with N',
       'On log scales, the direct DFT’s 2N² multiplications climb from 128 at N = 8 to 2,097,152 at 1,024, while the FFT’s 2N log₂ N climbs from 48 to 20,480: 2.7 times fewer at 8, 32 at 256, 102 at 1,024.',
       'Both axes are on log scales: going up, each grid line is ten times the one below; going right, N doubles at each tick. The gap between the lines is how many times fewer multiplications the FFT needs.', growth),
@@ -666,10 +648,10 @@ export default k => {
       'Each bar is one choice of splits, on an ordinary axis from 0. Solid bars fit under the chip’s budget, hollow ones do not; the dotted part of each bar is the butterflies, which stay small.', budget),
     fig('wrap-wheel', [472, 736], 'A 4-sample DFT repeats after 4 bins',
       'For a 4-sample wheel, bins 0 to 3 turn back 0, 90, 180 and 270 degrees per sample; bins 4 to 7 turn back a full turn more, so their four sample arrows land exactly on those of bins 0 to 3.',
-      'Bin k turns back k × 90° per sample. Bins 4 to 7 add a full turn, which does not count, so each lands on the bin four below it.', wrapWheel, 8),
+      'Bin k turns back k × 90° per sample. Bins 4 to 7 add a full turn, which does not count, so each lands on the bin four below it.', wrapWheel, ['Bin 0: all four arrows point right.', 'Bin 1: a quarter circle back per sample.', 'Bin 2: half a circle per sample.', 'Bin 3: three quarters.', 'Bin 4: a full circle extra, so the arrows of bin 0.', 'Bin 5: the arrows of bin 1.', 'Bin 6: the arrows of bin 2.', 'Bin 7: the arrows of bin 3. The wheel has nothing new to offer.']),
     fig('goertzel-swing', [400, 680], 'Goertzel’s filter, pushed in time',
       'A pole pair on the unit circle at 35.1 degrees and its mirror, whose sum is 1.636 on the horizontal axis; fed key 5, the filter’s output swings to about −8.5 in the first ten samples, 90 around sample 100 and −158 near the end, while 1,336 Hz alone stays small.',
-      'The pole pair and their sum, 2 × cos 35.1°, then the filter’s output, growing like a swing pushed in time, against a tone at the wrong speed.', goertzelSwing, 4),
+      'The pole pair on the circle, and the filter’s output, growing like a swing pushed in time.', goertzelSwing, ['The two poles sit on the unit circle, at bin 20’s point and its mirror.', 'The pole plus its mirror: the up parts cancel, leaving 1.636.', 'Key 5 pushes in time, and the ring grows to 158.', 'A tone at the wrong speed stays small.']),
     fig('goertzel-final', [380, 480], 'The last step of Goertzel',
       'The last output, −117.2, lies on the horizontal axis; the one before, −158.1, turned back 35.1 degrees, becomes the arrow −129.3 right, 91.0 up; subtracting it tip to tail lands at 12.2 right, 91.0 down, an arrow of length 91.8: the match of bin 20.',
       'Take the last output, subtract the one before it turned back one step of the test wheel, and the length of the result is the bin’s match.', goertzelFinal),
