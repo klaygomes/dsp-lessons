@@ -6,7 +6,7 @@
   const fmtR = r => { const s = r.toFixed(3); return s.endsWith('0') ? s.slice(0, -1) : s; };
   const pct = g => `${Math.round(g * 100)}%`;
   const pctVs = g => (g < 0.9 && g >= 0.895 ? `${num(Math.floor(g * 1000) / 10, 1)}%` : pct(g));
-  const msVs = (ms, limit) => (ms > limit && ms < limit + 0.05 ? num(ms, 2) : msText(ms));
+  const msVs = (ms, limit) => (ms > limit && ms < limit + 0.05 ? num(ms, 3) : msText(ms));
   const decayN = r => Math.log(0.01) / Math.log(r);
   const decayMs = r => decayN(r) / 8;
   const samplesText = n => (n < 100 ? num(n, 1) : num(Math.round(n)));
@@ -169,21 +169,20 @@
       pen.line(pts, c.ink, 2);
       const g = gainAt(r, tf);
       pen.dot(Fx(tf), Gy(g), 5, g >= 0.9 ? c.input : c.accent);
-      const Tx = ms => B.x + ms / 30 * B.w, By = bw => B.y + B.h - bw / 600 * B.h;
+      const Tx = ms => B.x + ms / 30 * B.w, By = bw => B.y + B.h - bw / 900 * B.h;
       pen.text('bandwidth, Hz, against decay time', B.x, B.y - 10, { align: 'left', color: c.soft, size: 11 });
       pen.line([[B.x, By(0)], [B.x + B.w, By(0)]], c.soft, 1);
       pen.line([[B.x, B.y], [B.x, By(0)]], c.soft, 1);
       [0, 10, 20, 30].forEach(ms => pen.text(ms === 30 ? '30 ms' : String(ms), Tx(ms), By(0) + 16, { color: c.soft, size: 10, align: ms === 30 ? 'right' : 'center' }));
-      [0, 300, 600].forEach(bw => pen.text(String(bw), B.x - 6, By(bw) + 4, { align: 'right', color: c.soft, size: 10 }));
-      const cur = []; for (let rr = 0.79; rr <= 0.9805; rr += 0.0025) cur.push([Tx(decayMs(rr)), By(bandwidth(rr))]);
+      [0, 300, 600, 900].forEach(bw => pen.text(String(bw), B.x - 6, By(bw) + 4, { align: 'right', color: c.soft, size: 10 }));
+      const cur = []; for (let rr = 0.7; rr <= 0.9805; rr += 0.0025) cur.push([Tx(decayMs(rr)), By(bandwidth(rr))]);
       pen.line(cur, c.ink, 1.5);
       const xl = Tx(S.limitMs), yl = By(bandwidth(S.lo));
       pen.line([[xl, B.y], [xl, By(0)]], c.soft, 1.5, [2, 3]);
       pen.line([[B.x, yl], [B.x + B.w, yl]], c.soft, 1.5, [2, 3]);
       pen.text(`${S.limitMs} ms`, xl + 4, B.y + 10, { align: 'left', color: c.soft, size: 10 });
       pen.text(`${hz(S.tone)} Hz at 90%`, B.x + B.w, yl - 6, { align: 'right', color: c.soft, size: 10 });
-      const dx = Math.min(Tx(decayMs(r)), B.x + B.w - 6), dy = By(Math.min(bandwidth(r), 640));
-      pen.dot(dx, dy, 6, c.input);
+      if (decayMs(r) <= 30) pen.dot(Tx(decayMs(r)), By(bandwidth(r)), 6, c.input);
       if (decayMs(r) > 30) pen.text(`your notch: ${msText(decayMs(r))} ms, off the plot →`, B.x + B.w, B.y + 26, { align: 'right', color: c.soft, size: 10 });
     };
 
@@ -199,11 +198,11 @@
       const r = state.r, d = decayMs(r), swings = Math.round(d * 2);
       if (r < 0.8 - 1e-9) return `Gone in ${msText(d)} ms, about ${swings} swings. Hardly a tink at all. The catch is out of sight here: this notch is very wide.`;
       if (r < 0.9 - 1e-9) return `Down to 1% in ${msText(d)} ms, about ${swings} swings of 2,000 Hz. Quicker than your line’s notch, and you pay for it in width.`;
-      if (Math.abs(r - 0.9) < 1e-9) return 'This is what’s running on your line: 43.7 samples, 5.5 ms, about 11 swings of 2,000 Hz. Meet the tink.';
-      if (r < 0.98 - 1e-9) return `Closer to the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms, about ${swings} swings. The bell is getting comfortable.`;
-      if (Math.abs(r - 0.98) < 1e-9) return 'Lesson 6’s free upgrade: 228 samples, 28.5 ms, about 57 swings. A proper little bell after every click.';
-      if (r < 0.995 - 1e-9) return `Nearly on the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms. The clock man would charge you for this one.`;
-      return `The end of the slider: ${samplesText(decayN(r))} samples, ${msText(d)} ms. That’s no tink, that’s a doorbell. On the circle itself, at 1, it would never stop.`;
+      if (Math.abs(r - 0.9) < 1e-9) return 'This is what’s running on your line: 43.7 samples, 5.5 ms, about 11 swings of 2,000 Hz. That’s your tink, measured.';
+      if (r < 0.98 - 1e-9) return `Closer to the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms, about ${swings} swings. It’s getting comfortable.`;
+      if (Math.abs(r - 0.98) < 1e-9) return 'Lesson 6’s free upgrade: 228 samples, 28.5 ms, about 57 swings. Far longer than your tink, after every click.';
+      if (r < 0.995 - 1e-9) return `Nearly on the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms. The clock man would bill you by the hour.`;
+      return `The end of the slider: ${samplesText(decayN(r))} samples, ${msText(d)} ms. That’s a long time to hum one note. On the circle itself, at 1, it would never stop.`;
     }
     function pinText() {
       const p = state.pinned, r = state.r;
@@ -222,12 +221,15 @@
         if (ringOk) state.seenRing = true;
         if (toneOk) state.seenTone = true;
         const both = state.seenRing && state.seenTone;
-        if (both && !state.compromise) { state.compromise = true; askCompromise(); requestAnimationFrame(() => { $('ask').querySelector('.k-q')?.scrollIntoView({ block: 'nearest' }); $('ask').querySelector('button:not(:disabled)')?.focus(); }); }
+        const justAsked = both && !state.compromise;
+        if (justAsked) { state.compromise = true; askCompromise(); requestAnimationFrame(() => { $('ask').querySelector('.k-q')?.scrollIntoView({ block: 'nearest' }); $('ask').querySelector('button:not(:disabled)')?.focus(); }); }
         let msg;
         if (ringOk && !toneOk) msg = `The ring is under 1% in ${msVs(d, S.limitMs)} ms, inside the panel’s 4 ms, but ${tone} keeps only ${pctVs(g)}. The notch is too wide for the voice. Move the poles toward the circle and watch the decay time.`;
         else if (toneOk && !ringOk) msg = `${tone} keeps ${pctVs(g)}, but the ring lasts ${msVs(d, S.limitMs)} ms, past the panel’s 4 ms. Move the poles away from the circle and watch ${tone}.`;
         else msg = `Neither request is met here: the ring lasts ${msVs(d, S.limitMs)} ms, over 4 ms, and ${tone} keeps only ${pctVs(g)}.`;
-        if (both) msg += ' You have now tried both ends of the slider. Decide what to take to the support lead.';
+        if (justAsked) msg += ' You’ve now met each request on its own, and never both. The lab has a new question for you, at the top.';
+        else if (!state.seenRing) msg += ' Find a setting where the ring passes, too.';
+        else if (!state.seenTone) msg += ' Find a setting where 1,800 Hz passes, too.';
         return msg;
       }
       if (!ringOk && !toneOk) return `The ring lasts ${msVs(d, S.limitMs)} ms and ${tone} keeps only ${pctVs(g)}.`;
@@ -265,13 +267,13 @@
         radius.disabled = !state.unlocked;
         host.querySelectorAll('[data-nudge]').forEach(b => { b.disabled = !state.unlocked; });
         $('task-text').textContent = state.phase === 'a'
-          ? 'The support lead asks for two things: the ring under 1% within 4 ms, and 1,800 Hz kept at 90% or more. Try to meet both.'
+          ? 'The support lead asks for two things: the ring under 1% within 4 ms, and 1,800 Hz kept at 90% or more. Try to meet both. If you can’t, pass each one at least once, and see what happens.'
           : CASES[state.caseIx].text;
-        setMeter(meters.decay, d, { limit: S.limitMs, ok: d <= S.limitMs + 1e-9, text: `${msText(d)} ms${d > 10 ? ', past the bar' : ''}` });
+        setMeter(meters.decay, d, { limit: S.limitMs, ok: d <= S.limitMs + 1e-9, text: `${msVs(d, S.limitMs)} ms${d > 10 ? ', past the bar' : ''}` });
                 meters.tone.querySelector('span').textContent = `Gain at ${hz(S.tone)} Hz`;
         setMeter(meters.tone, gT, { limit: 0.9, ok: gT >= 0.9, text: pctVs(gT) });
         setMeter(meters.w, 0, { text: '0%, removed', ok: true });
-        $('result').textContent = `radius ${fmtR(r)} · decay ${msText(d)} ms · bandwidth ${hz(bandwidth(r))} Hz · ${hz(S.tone)} Hz at ${pctVs(gT)}`;
+        $('result').textContent = `radius ${fmtR(r)} · decay ${msVs(d, S.limitMs)} ms · bandwidth ${hz(bandwidth(r))} Hz · ${hz(S.tone)} Hz at ${pctVs(gT)}`;
         $('why').textContent = state.unlocked ? fixMessage() : 'Answer the question above, and the slider is yours.';
         $('another').hidden = !state.solved;
         if (state.solved && state.caseIx === 0) document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }));
@@ -303,13 +305,13 @@
       }
       $('ask').replaceChildren();
       K.ask($('ask'), {
-        question: 'Before you touch the slider: 1,800 Hz is 200 Hz from the whine, so the bandwidth can be at most about 200 Hz. What decay time does the curve force?',
-        options: [['2', 'About 2 ms, well under 4 ms'], ['4', 'About 4 ms, right at the limit'], ['7', 'About 7 ms, nearly twice the limit']], right: '7',
+        question: 'Before you touch the slider: 1,800 Hz is 200 Hz from the whine, and keeping it at 90% takes a bandwidth of 195 Hz or less. What decay time does the curve force?',
+        options: [['2', 'About 2 ms, well under 4 ms'], ['4', 'About 4 ms, right at the limit'], ['7', 'About 7.5 ms, nearly twice the limit']], right: '7',
         hints: {
-          2: 'A narrow notch means a long ring. Bandwidth × decay time stays near 1.46: divide 1.46 by 200 Hz.',
-          4: 'A 4 ms ring needs a bandwidth of 1.46 ÷ 0.004 s = 365 Hz. 200 Hz is narrower, so the ring is longer.',
+          2: 'A narrow notch means a long ring. Bandwidth × decay time stays near 1.46: divide 1.46 by 195 Hz.',
+          4: 'A 4 ms ring needs a bandwidth of 1.46 ÷ 0.004 s = 365 Hz. 195 Hz is narrower, so the ring is longer.',
         },
-        explain: '1.46 ÷ 200 Hz is 0.0073 s, 7.3 ms, nearly twice the panel\u2019s limit. Try to meet both anyway: the slider is yours.',
+        explain: '1.46 ÷ 195 Hz is 0.0075 s, 7.5 ms, nearly twice the panel\u2019s limit. Try to meet both anyway: the slider is yours.',
         onSolved: () => { state.unlocked = true; render(); }, focusAfter: () => radius,
       });
     }
@@ -454,10 +456,10 @@
     }
     $('f').addEventListener('input', () => { state.f = Number($('f').value); render(); });
     K.ask($('ask'), {
-      question: 'At 1,800 Hz the ring’s arrow is 0.63 long and the click’s is 1.12. How long is what’s left?',
+      question: 'At 1,800 Hz the ring’s arrow is 0.625 long and the click’s is 1.117. How long is what’s left?',
       options: [['size', 'About 0.49'], ['more', 'About 0.83'], ['sum', 'About 1.75']], right: 'more',
       hints: {
-        size: 'That’s 1.12 − 0.63, which would be right if both arrows pointed the same way. Look at them.',
+        size: 'That’s 1.117 − 0.625, which would be right if both arrows pointed the same way. Look at them.',
         sum: 'That would take a ring arrow pointing exactly backwards, and then minus would add. It isn’t.',
       },
       explain: 'The ring’s arrow leans away, so taking it off costs the click much less than its full length. Now drag the tone.',

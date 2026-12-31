@@ -85,3 +85,4 @@ Where this list and the sections above disagree, this list holds. `1-coverage.md
 - Approximations: 4.6 / (1 − r) is 11%, 5%, 2.5%, 1% too long and (1 − r) × 8,000 / π is 7%, 4%, 2.4%, 1% too narrow at r = 0.8, 0.9, 0.95, 0.98.
 - Product: 1.42 to 1.47 for r of 0.8 or more.
 - Labs: `lab` (decay), `arrows-lab` (new: click arrow minus ring arrow), `lab-act2` (fix). `predict-ring` is now a `::: guess`. Animations are stepped figures.
+- Lab 2 asks for the decay time at a 195 Hz bandwidth (7.5 ms). The meter figure shows real sizes: the click 100%, what follows it 90% at 2,000 Hz and under 10% at the ends.

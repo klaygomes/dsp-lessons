@@ -92,25 +92,24 @@ export default k => {
   const meter = L => {
     const ph = L.phone;
     const [A, B] = ph
-      ? [plot({ x: 40, y: 70, w: 290, h: 120, xs: [0, 4000], ys: [0, 1.15] }), plot({ x: 40, y: 290, w: 290, h: 120, xs: [0, 4000], ys: [0, 1.15] })]
-      : [plot({ x: 60, y: 70, w: 270, h: 150, xs: [0, 4000], ys: [0, 1.15] }), plot({ x: 410, y: 70, w: 270, h: 150, xs: [0, 4000], ys: [0, 1.15] })];
-    const flat = 0.3, peak = f => peakAt(f) / 1.1173 * 0.95;
-    const ticks = [[0, '0'], [2000, '2,000'], [4000, '4,000 Hz']];
-    const fillPath = P => {
-      const pts = range(0, 240).map(i => [P.X(4000 * i / 240), P.Y(peak(4000 * i / 240))]);
-      return path(`M${r2(P.x0)} ${r2(P.Y(0))}` + pts.map(([x, y]) => `L${r2(x)} ${r2(y)}`).join('') + `L${r2(P.x1)} ${r2(P.Y(0))}Z`, { fill: `url(#${L.slug}-hatch)`, cls: 'r7-hatch-line' });
+      ? [plot({ x: 48, y: 70, w: 282, h: 120, xs: [0, 4000], ys: [0, 1.15] }), plot({ x: 48, y: 290, w: 282, h: 120, xs: [0, 4000], ys: [0, 1.15] })]
+      : [plot({ x: 60, y: 70, w: 270, h: 150, xs: [0, 4000], ys: [0, 1.15] }), plot({ x: 420, y: 70, w: 270, h: 150, xs: [0, 4000], ys: [0, 1.15] })];
+    const after = f => {
+      const w = 2 * Math.PI * f / FS, re = 1 + 0.81 * Math.cos(2 * w), im = -0.81 * Math.sin(2 * w), d = re * re + im * im;
+      const nr = 0.905 * (1 + Math.cos(2 * w)), ni = -0.905 * Math.sin(2 * w);
+      return Math.hypot((nr * re + ni * im) / d - 0.905, (ni * re - nr * im) / d);
     };
-    const spikeL = B.X(1650), spikeR = B.X(2350);
+    const ticks = [[0, '0'], [2000, '2,000'], [4000, '4,000 Hz']];
+    const pts = range(0, 240).map(i => [B.X(4000 * i / 240), B.Y(after(4000 * i / 240))]);
     return [
-      [A, B].map(P => g({}, axes(P, { xTicks: ticks, yTicks: [[0, '0']], zero: false }), text(P.x0, P.y0 - 10, 'strength, from 0', { anchor: 'start', cls: 'k-tick' }))),
-      text(A.x0, A.y0 - 34, 'what a click should look like', { anchor: 'start', cls: 'k-name' }),
-      text(B.x0, B.y0 - 34, 'what the meter showed', { anchor: 'start', cls: 'k-name' }),
-      line(A.x0, A.Y(flat), A.x1, A.Y(flat), { cls: 'k-curve-soft' }),
-      line(B.x0, B.Y(flat), spikeL, B.Y(flat), { cls: 'k-curve-soft' }), line(spikeR, B.Y(flat), B.x1, B.Y(flat), { cls: 'k-curve-soft' }),
-      fillPath(B),
-      text(B.X(2260), B.Y(0.84), 'one thin spike', { anchor: 'start', cls: 'k-note-accent' }),
-      ph ? keyRow(30, 470, [['k-curve-soft', 'a click: every tone a little'], ['hatch', 'the ring left after the click']], { cols: 1, slug: L.slug })
-        : keyRow(80, 282, [['k-curve-soft', 'a click: every tone a little'], ['hatch', 'the ring left after the click, at 2,000 Hz']], { dx: 280, slug: L.slug }),
+      [A, B].map(P => g({}, axes(P, { xTicks: ticks, yTicks: [[1, '100%'], [0, '0']], zero: false }), text(P.x0 - 40, P.y0 - 12, 'size, as a share of the click', { anchor: 'start', cls: 'k-tick' }))),
+      text(A.x0 - 40, A.y0 - 34, 'the click going in', { anchor: 'start', cls: 'k-name' }),
+      text(B.x0 - 40, B.y0 - 34, 'what comes out just after it', { anchor: 'start', cls: 'k-name' }),
+      line(A.x0, A.Y(1), A.x1, A.Y(1), { cls: 'k-curve-soft' }),
+      path(`M${r2(B.x0)} ${r2(B.Y(0))}` + pts.map(([x, y]) => `L${r2(x)} ${r2(y)}`).join('') + `L${r2(B.x1)} ${r2(B.Y(0))}Z`, { fill: `url(#${L.slug}-hatch)`, cls: 'r7-hatch-line' }),
+      text(B.X(2250), B.Y(0.8), 'a sharp spike', { anchor: 'start', cls: 'k-note-accent' }),
+      ph ? keyRow(30, 470, [['k-curve-soft', 'the click: every tone alike'], ['hatch', 'what is left after the click']], { cols: 1, slug: L.slug })
+        : keyRow(80, 282, [['k-curve-soft', 'the click: every tone alike'], ['hatch', 'what is left after the click']], { dx: 300, slug: L.slug }),
     ];
   };
 
@@ -288,12 +287,12 @@ export default k => {
         g({ anim: { k: 'in', d: 2.4, len: 0.6 } }, rect(A.X(1.5), A.y0 - 6, A.X(last + 0.5) - A.X(1.5), B.y1 - A.y0 + 12, { cls: 'r7-plate' }),
           text(ph ? A.X(1.6) : A.X(1.7), B.y1 + 50, ph ? 'shaded: x[n] + x[n − 2] = 0' : 'shaded: the zero pair cancels the input here, x[n] + x[n − 2] = 0', { anchor: 'start', cls: 'k-label' }))),
       [0, 2].map(n => line(A.X(n), A.y0 - 6, A.X(n), C.y1, { cls: 'k-grid' })),
-      axes(A, { xTicks: [] }), axes(B, { xTicks: nTicks }), axes(C, { xTicks: nTicks }),
-      lab(A, ph ? 'x[n]' : 'x[n], whine'), lab(B, 'x[n − 2]'), lab(C, ph ? 'y[n]' : 'y[n], out'),
+      axes(A, { xTicks: nTicks }),
+      lab(A, ph ? 'x[n]' : 'x[n], whine'),
       step(1, 'the whine switches on at n = 0: 1, 0, −1, 0, with silence before',
         drawRow(A, x, { skip: [0] }), g({}, stems(A, [[0, 1]], { cls: 'k-stem-accent', dot: 4.5 }))),
       step(2, 'the same stream two samples later, x[n − 2], has nothing under n = 0',
-        g({ anim: { k: 'in', d: 1.2, len: 0.6 } }, drawRow(B, n => x(n - 2))),
+        g({ anim: { k: 'in', d: 1.2, len: 0.6 } }, axes(B, { xTicks: nTicks }), lab(B, 'x[n − 2]'), drawRow(B, n => x(n - 2))),
         g({ anim: { k: 'in', d: 1.8, len: 0.6 } }, k.arrow(L.slug, [[A.X(0), A.Y(0) + 6], [A.X(0), B.Y(0) - 10]], { tone: 'accent' }),
           circle(B.X(0), B.Y(0), 6, { cls: 'k-ring-missing' }),
           text(A.X(0) - 10, (A.Y(0) + B.Y(0)) / 2 + 6, ph ? 'no partner' : 'nothing to cancel', { anchor: 'end', cls: 'k-note-accent' }))),
@@ -302,7 +301,7 @@ export default k => {
           curve(C, n => 0.905 * 0.9 ** n, { from: 0, to: last, cls: 'r7-env' }), curve(C, n => -0.905 * 0.9 ** n, { from: 2, to: last, cls: 'r7-env' }),
           text(C.x1, C.y0 - 16, ph ? 'dashed: × 0.81 every 2 samples' : 'the whine leaks out and fades. Dashed: × 0.9 per sample, × 0.81 every 2', { anchor: 'end', cls: 'k-label' }))),
       step(4, 'the output: 0.905, −0.733, 0.594, −0.481, shrinking by 0.81 every two samples',
-        g({}, range(0, last).map(n => g({ anim: { k: 'in', d: 3.2 + n * 0.12, len: 0.25 } }, Math.abs(y[n]) < 1e-9 ? zeroDots(C, [n]) : stems(C, [[n, y[n]]], { dot: 3.5 })))),
+        g({}, axes(C, { xTicks: nTicks }), lab(C, ph ? 'y[n]' : 'y[n], out'), range(0, last).map(n => g({ anim: { k: 'in', d: 3.2 + n * 0.12, len: 0.25 } }, Math.abs(y[n]) < 1e-9 ? zeroDots(C, [n]) : stems(C, [[n, y[n]]], { dot: 3.5 })))),
         g({ anim: { k: 'in', d: 3.4, len: 0.5 } }, text(C.X(0) + 8, C.Y(0.905) - 2, '0.905', { anchor: 'start', cls: 'k-num' }), text(C.X(2) + 8, C.Y(-0.733) + 12, `${M}0.733`, { anchor: 'start', cls: 'k-num' }))),
     ];
   };
@@ -334,8 +333,8 @@ export default k => {
     const P = ph ? plot({ x: 56, y: 56, w: 284, h: 230, xs: [0, 30], ys: [0, 600] }) : plot({ x: 90, y: 50, w: 590, h: 240, xs: [0, 30], ys: [0, 600] });
     const rs = range(0, 200).map(i => 0.8 + 0.18 * i / 200);
     const pt = r => [P.X(decayN(r) / 8), P.Y(bandwidth(r))];
-    const dots = [0.8, 0.85, 0.9, 0.95, 0.98];
-    const place = { 0.8: [10, -2, 'start'], 0.85: [10, -2, 'start'], 0.9: [10, -8, 'start'], 0.95: [6, -12, 'start'], 0.98: [0, -14, 'middle'] };
+    const dots = [0.8, 0.85, 0.9];
+    const place = { 0.8: [10, -2, 'start'], 0.85: [10, -2, 'start'], 0.9: [10, -8, 'start'] };
     return [
       axes(P, { yTicks: [[600, '600'], [400, '400'], [200, '200'], [0, '0']], xTicks: [[0, '0'], [10, '10'], [20, '20'], [30, '30 ms']], zero: false, grid: true }),
       text(P.x0 - (ph ? 46 : 60), P.y0 - 20, 'bandwidth, Hz, from 0', { anchor: 'start', cls: 'k-tick' }),
@@ -344,8 +343,8 @@ export default k => {
       dots.map(r => { const [x, y] = pt(r), [dx, dy, a] = place[r]; return g({}, mark('circle', x, y, { size: 5 }), text(x + dx, y + dy, fmt(r), { anchor: a, cls: 'k-num' })); }),
       text(P.X(ph ? 8 : 9), P.Y(500), ph ? 'bandwidth (Hz) × decay (s)' : 'from radius 0.80 up: bandwidth (Hz) × decay time (s) ≈ 1.46', { anchor: 'start', cls: ph ? 'k-label' : 'k-note' }),
       ph ? text(P.X(8), P.Y(500) + 18, '≈ 1.46, from radius 0.80 up', { anchor: 'start', cls: 'k-label' }) : '',
-      text(P.X(ph ? 8 : 12), P.Y(ph ? 390 : 420), ph ? '0.90: 266 × 0.00546 = 1.45' : 'at 0.90: 266 Hz × 0.00546 s = 1.45', { anchor: 'start', cls: 'k-num' }),
-      text(P.X(ph ? 8 : 12), P.Y(ph ? 340 : 370), ph ? 'labels: pole radius' : 'dots are labeled with the pole radius', { anchor: 'start', cls: 'k-tick' }),
+      text(P.X(ph ? 8 : 12), P.Y(ph ? 340 : 440), ph ? '0.90: 266 × 0.00546 = 1.45' : 'at 0.90: 266 Hz × 0.00546 s = 1.45', { anchor: 'start', cls: 'k-num' }),
+      text(P.X(ph ? 11 : 12), P.Y(ph ? 235 : 370), ph ? 'labels: pole radius' : 'dots are labeled with the pole radius', { anchor: 'start', cls: 'k-tick' }),
     ];
   };
 
@@ -382,42 +381,43 @@ export default k => {
     const cl = n => (n ? 0 : 1.1173), h = n => cl(n) - spPlot(n);
     const spPlot = n => 0.2123 * (n % 2 ? 0 : (-0.81) ** (n / 2));
     const layout = ph
-      ? i => ({ t: plot({ x: 40, y: 92 + i * 220, w: 130, h: 110, xs: [-0.6, tN + 0.6], ys }), f: plot({ x: 206, y: 92 + i * 220, w: 128, h: 110, xs: [0, 4000], ys: [0, 1.25] }) })
+      ? i => ({ t: plot({ x: 56, y: 88 + i * 175, w: 270, h: 100, xs: [-0.6, tN + 0.6], ys }), f: plot({ x: 56, y: 660 + i * 175, w: 270, h: 100, xs: [0, 4000], ys: [0, 1.25] }) })
       : i => ({ t: plot({ x: 70 + i * 225, y: 80, w: 175, h: 110, xs: [-0.6, tN + 0.6], ys }), f: plot({ x: 70 + i * 225, y: 280, w: 175, h: 110, xs: [0, 4000], ys: [0, 1.25] }) });
     const L0 = layout(0), L1 = layout(1), L2 = layout(2);
     const tStems = (P, fn, o = {}) => g({}, zeroDots(P, range(0, tN).filter(n => Math.abs(fn(n)) < 1e-9), 1.8), stems(P, range(0, tN).map(n => [n, fn(n)]).filter(([, v]) => Math.abs(v) > 1e-9), { dot: 3, ...o }));
-    const fx = ph ? [[0, '0'], [2000, '2,000'], [4000, '4,000']] : [[0, '0'], [2000, '2,000'], [4000, '4,000']];
+    const fx = [[0, '0'], [2000, '2,000'], [4000, '4,000']];
     const hatchPeak = P => {
       const pts = range(0, 200).map(i => [P.X(4000 * i / 200), P.Y(peakAt(4000 * i / 200))]);
       return path(`M${r2(P.x0)} ${r2(P.Y(0))}` + pts.map(([x, y]) => `L${r2(x)} ${r2(y)}`).join('') + `L${r2(P.x1)} ${r2(P.Y(0))}Z`, { fill: `url(#${L.slug}-hatch)`, cls: 'r7-hatch-line' });
     };
-    const titles = ph ? ['the click, × 1.117', 'the spiral, × 0.212', 'the notch'] : ['the click, × 1.117', 'the spiral, × 0.212', 'the notch'];
-    const tt = (Lx, s) => text(ph ? 20 : Lx.t.x0, ph ? Lx.t.y0 - 34 : Lx.t.y0 - 30, s, { anchor: 'start', cls: 'k-name' });
-    const ops = ph ? [] : [[L0.t.x1 + 25, L0.t.Y(0.4), '−'], [L1.t.x1 + 25, L1.t.Y(0.4), '=']];
+    const head = (Lx, s) => text(ph ? 20 : Lx.t.x0, Lx.t.y0 - (ph ? 18 : 30), s, { anchor: 'start', cls: 'k-name' });
+    const fHead = (Lx, s) => (ph ? text(20, Lx.f.y0 - 18, s, { anchor: 'start', cls: 'k-name' }) : '');
+    const tAxes = (Lx, i) => axes(Lx.t, { xTicks: [[0, 'n = 0'], [12, '12']], yTicks: i === 0 || ph ? [[1, '1']] : [] });
+    const fAxes = Lx => axes(Lx.f, { xTicks: fx, yTicks: [[1.1173, '1.117'], [0, '0']], zero: false });
+    const op = (Lx, s) => text(ph ? 20 : Lx.t.x0 - 25, ph ? Lx.t.y0 - 44 : Lx.t.Y(0.4) + 8, s, { anchor: ph ? 'start' : 'middle', cls: 'r7-op' });
     return [
-      ph ? g({}, text(L0.t.x0, 40, 'in time, n', { anchor: 'start', cls: 'k-label' }), text(L0.f.x0, 40, 'in tones, Hz', { anchor: 'start', cls: 'k-label' }))
-        : g({}, text(20, L0.t.y0 - 52, 'in time: samples n = 0 to 12', { anchor: 'start', cls: 'k-label' }), text(20, L0.f.y0 - 52, 'in tones, 0 to 4,000 Hz: the arrows subtract, not these heights', { anchor: 'start', cls: 'k-label' })),
-      [L0, L1, L2].map((Lx, i) => g({}, tt(Lx, titles[i]),
-        axes(Lx.t, { xTicks: [[0, '0'], [12, '12']], yTicks: i === 0 ? [[1, '1']] : [] }),
-        axes(Lx.f, { xTicks: fx, yTicks: i === 0 ? [[1.1173, '1.117'], [0, '0']] : [[1.1173, '1.117']], zero: false }))),
-      ops.map(([x, y, s]) => text(x, y + 8, s, { cls: 'r7-op' })),
-      ph ? g({}, text(20, L1.t.y0 - 52, '−', { anchor: 'start', cls: 'r7-op' }), text(20, L2.t.y0 - 52, '=', { anchor: 'start', cls: 'r7-op' })) : '',
-      step(1, 'in time: the click of 1.117 at n = 0, and the spiral scaled by 0.212',
-        tStems(L0.t, cl), tStems(L1.t, spPlot, { cls: 'k-stem-accent' })),
-      step(2, 'subtracting gives the notch’s impulse response: 0.905, 0, 0.172, 0, −0.139',
-        g({ anim: { k: 'in', d: 1, len: 0.6 } }, tStems(L2.t, h))),
-      step(3, 'in tones: the click is a flat line at 1.117; the spiral is a narrow peak that reaches 1.117 at 2,000 Hz',
-        g({ anim: { k: 'in', d: 1.8, len: 0.6 } }, line(L0.f.x0, L0.f.Y(1.1173), L0.f.x1, L0.f.Y(1.1173), { cls: 'k-curve' })),
-        g({ anim: { k: 'in', d: 2.3, len: 0.6 } }, hatchPeak(L1.f))),
-      step(4, 'at 2,000 Hz the peak is as tall as the flat line, so the two cancel',
-        g({ anim: { k: 'in', d: 3.1, len: 0.6 } }, line(L2.f.x0, L2.f.Y(1.1173), L2.f.x1, L2.f.Y(1.1173), { cls: 'r7-softline' }),
-          text(L2.f.X(2000) + 10, L2.f.Y(0.62), '1.117', { anchor: 'start', cls: 'k-num' }), text(L2.f.X(2000) + 10, L2.f.Y(0.62) + 15, '− 1.117', { anchor: 'start', cls: 'k-num' }))),
-      step(5, 'what is left is the notch: 1 at 0 Hz, 0 at 2,000 Hz',
-        g({ anim: { k: 'in', d: 4.4, len: 0.6 } }, curve(L2.f, f => gainAt(0.9, f), { cls: 'k-curve', n: 400 }),
-          circle(L2.f.X(2000), L2.f.Y(0), 4.5, { cls: 'r7-m-hollow' }),
+      ph ? g({}, text(20, 26, 'in time: subtract sample by sample', { anchor: 'start', cls: 'k-label' }),
+          text(20, 586, 'in tones, 0 to 4,000 Hz', { anchor: 'start', cls: 'k-label' }),
+          text(20, 606, 'the arrows subtract, not these heights', { anchor: 'start', cls: 'k-note-accent' }))
+        : g({}, text(20, L0.t.y0 - 52, 'in time: samples n = 0 to 12, subtracted one by one', { anchor: 'start', cls: 'k-label' }),
+          text(20, L0.f.y0 - 52, 'in tones, 0 to 4,000 Hz: the arrows subtract, not these heights', { anchor: 'start', cls: 'k-label' })),
+      step(1, 'the click of 1.117: one sample in time, a flat line in tones',
+        g({}, head(L0, ph ? 'the click, × 1.117' : 'the click, × 1.117'), tAxes(L0, 0), tStems(L0.t, cl)),
+        g({}, fHead(L0, 'the click'), fAxes(L0), line(L0.f.x0, L0.f.Y(1.1173), L0.f.x1, L0.f.Y(1.1173), { cls: 'k-curve' }))),
+      step(2, 'the spiral scaled by 0.212: a fading shadow in time, a narrow peak in tones',
+        g({ anim: { k: 'in', d: 1, len: 0.6 } }, head(L1, 'the spiral, × 0.212'), tAxes(L1, 1), tStems(L1.t, spPlot, { cls: 'k-stem-accent' })),
+        g({ anim: { k: 'in', d: 1.4, len: 0.6 } }, fHead(L1, 'the ring'), fAxes(L1), hatchPeak(L1.f))),
+      step(3, 'the notch: in time the click minus the spiral, in tones what is left',
+        g({ anim: { k: 'in', d: 2.4, len: 0.6 } }, op(L1, '−'), op(L2, '='), head(L2, 'the notch'), tAxes(L2, 2), tStems(L2.t, h)),
+        g({ anim: { k: 'in', d: 2.8, len: 0.6 } }, fHead(L2, 'the notch'), fAxes(L2),
+          line(L2.f.x0, L2.f.Y(1.1173), L2.f.x1, L2.f.Y(1.1173), { cls: 'r7-softline' }),
+          curve(L2.f, f => gainAt(0.9, f), { cls: 'k-curve', n: 400 }))),
+      step(4, 'at 2,000 Hz the two arrows are the same, so nothing is left',
+        g({ anim: { k: 'in', d: 4, len: 0.6 } }, circle(L2.f.X(2000), L2.f.Y(0), 4.5, { cls: 'r7-m-hollow' }),
+          text(L2.f.X(2000) + 10, L2.f.Y(0.62), '1.117', { anchor: 'start', cls: 'k-num' }), text(L2.f.X(2000) + 10, L2.f.Y(0.62) + 15, '− 1.117', { anchor: 'start', cls: 'k-num' }),
           text(L2.f.X(2000) + 10, L2.f.Y(0.62) + 30, '= 0', { anchor: 'start', cls: 'k-num' }))),
-      ph ? keyRow(30, 730, [['hatch', 'the spiral’s peak, made by feedback'], ['r7-softline', 'the click’s flat line'], ['k-curve', 'the notch: click minus spiral']], { cols: 1, slug: L.slug })
-        : keyRow(70, 450, [['hatch', 'the spiral’s peak, made by feedback'], ['r7-softline', 'the click’s flat line'], ['stem', 'the spiral, in time', { cls: 'k-stem-accent', mcls: 'k-stem-accent-dot' }], ['k-curve', 'the notch']], { dx: 330, cols: 2, slug: L.slug }),
+      ph ? keyRow(30, 1140, [['hatch', 'the ring’s size, made by feedback'], ['r7-softline', 'the click’s flat line'], ['k-curve', 'the notch']], { cols: 1, slug: L.slug })
+        : keyRow(70, 450, [['hatch', 'the ring’s size, made by feedback'], ['r7-softline', 'the click’s flat line'], ['stem', 'the spiral, in time', { cls: 'k-stem-accent', mcls: 'k-stem-accent-dot' }], ['k-curve', 'the notch']], { dx: 330, cols: 2, slug: L.slug }),
     ];
   };
 
@@ -563,8 +563,8 @@ export default k => {
 
   return [
     fig('meter', [310, 510], 'The meter after the click',
-      'Two frequency-meter panels from 0 to 4,000 Hz: a click should light every tone a little, a flat line; the meter showed one thin hatched spike at 2,000 Hz, made by the notch.',
-      'A click should light every tone a little. Right after it, the meter showed one thin spike, at the one tone the notch removes.', meter),
+      'Two frequency-meter panels from 0 to 4,000 Hz. The click going in is a flat line at 100%. What comes out just after it is a sharp hatched spike, 90% at 2,000 Hz, falling to under 10% at both ends.',
+      'The click holds every tone alike. What is left sounding after it is mostly one tone, the very one the notch removes.', meter),
     fig('split-zero', [380, 440], 'Sample 0 is the click plus the ring',
       'At n = 0 the output 0.905 is the click passing through, 1.117, minus a hatched piece of 0.212 hanging down from its top, the start of the ring. From n = 2 the samples 0.172, −0.139 and 0.113 are the ring alone.',
       'The first output sample is two things added: the click passing straight through and the very start of the ring. After that, only the ring is left.', splitZero),
@@ -587,19 +587,19 @@ export default k => {
       'The notch’s gain from 1,500 to 2,500 Hz at radius 0.90 (solid) and 0.98 (dotted); it crosses 71% at 1,867 and 2,133 Hz, 266 Hz apart, and at 1,974.3 and 2,025.7 Hz, 51 Hz apart.',
       'The bandwidth is the distance between the two tones where the notch passes 71%. Poles closer to the circle make it narrower.', bandwidthFig),
     fig('trade-off', [340, 340], 'Every notch sits on one curve',
-      'Bandwidth in Hz against decay time in ms for this notch: one falling curve, with pole radii 0.80, 0.85, 0.90, 0.95 and 0.98 marked from short and wide to long and narrow; bandwidth times decay time is between 1.42 and 1.47 from radius 0.80 up.',
+      'Bandwidth in Hz against decay time in ms for this notch: one falling curve, with pole radii 0.80, 0.85 and 0.90 marked, running from short and wide toward long and narrow; bandwidth times decay time is between 1.42 and 1.47 from radius 0.80 up.',
       'Pick a pole radius and you pick a point on this curve. A short ring means a wide notch, a narrow notch means a long ring.', tradeOff),
     fig('half-turn', [360, 360], 'Two samples back: half a turn, a little farther out',
       'On the spiral at radius 0.9, the dot two samples back sits at 0.81 on the left, shadow −0.81; at sample n it is half a turn later at 0.656 on the right, so the new shadow is the old one times −0.81.',
       'Two samples is half a turn, which flips the shadow’s sign, and two shrinks of 0.9, which is 0.81. Together: × −0.81, exactly the feedback rule.', halfTurn, ['Two samples ago the dot was on the left: shadow −0.81.', 'Now it’s half a turn on, and two shrinks closer in.', 'So the new shadow is the old one × −0.81.']),
-    fig('click-minus-ring', [500, 800], 'The notch is a click minus a ring',
+    fig('click-minus-ring', [500, 1200], 'The notch is a click minus a ring',
       'In time, a click of 1.117 minus the spiral scaled by 0.212 gives the notch’s answer 0.905, 0, 0.172. In tones, a flat line at 1.117 minus a narrow hatched peak reaching 1.117 at 2,000 Hz leaves the notch, which dips to 0 at 2,000 Hz.',
-      'In time, the click minus the ring, sample by sample. In tones, the ring is big only near 2,000 Hz; there it takes away everything, arrow from arrow.', clickMinusRing, ['A click of 1.117, and the spiral’s shadow times 0.212.', 'Take one from the other, sample by sample: the notch.', 'Tone by tone: the click is flat, the ring is one narrow peak.', 'At 2,000 Hz the two arrows are the same, so they cancel.', 'What’s left, over all the tones, is the notch.']),
+      'In time, the click minus the ring, sample by sample. In tones, the ring is big only near 2,000 Hz; there it takes away everything, arrow from arrow.', clickMinusRing, ['The click: one sample in time, the same size at every tone.', 'The ring: a shadow in time, one narrow peak in tones.', 'The click minus the ring is the notch.', 'At 2,000 Hz the two arrows are identical, so nothing is left.']),
     fig('triangle', [340, 740], 'Near the top, a right triangle',
       'Zoomed in at the top of the unit circle: the zero on the rim, the pole 1 − r below it and a tone a small arc a away make a right triangle; when a equals 1 − r the legs are equal and the ratio is 71%. Inset: the bottom zero and pole, about 2 and 1.9 away, together with the 0 Hz comparison give about 0.95.',
       'Near the whine only two distances matter: to the top zero, about a, and to the top pole, the triangle’s long side.', triangle),
     fig('drift', [480, 610], 'Telling close tones apart takes time',
-      'Two wheels, 2,000 Hz and 2,050 Hz, start together; seen every 20 samples, the 2,050 Hz dot gains 45 degrees each time and is 180 degrees ahead at sample 80, 10 ms. Their shadows over 20 ms start in step and are opposite at 10 ms.',
+      'Two wheels, 2,000 Hz and 2,050 Hz, start together; seen every 20 samples, the 2,050 Hz dot gains 45 degrees each time and is 180 degrees ahead at sample 80, 10 ms. Their shadows, in two windows of 1 ms each, are in step at the start and opposite around 10 ms.',
       'Two tones 50 Hz apart look alike at first. Only after 10 ms are they half a cycle apart.', drift, ['Both dots start at the right.', 'By sample 20 the 2,050 Hz dot is 45° ahead.', 'At 40, a quarter turn ahead.', 'At 60, 135° ahead.', 'At sample 80, after 10 ms, they’re opposite.', 'Their shadows: in step at first, opposite at 10 ms.']),
     fig('ninety', [350, 390], 'Where the notch gets back to 90%',
       'The notch at radius 0.90 from 1,500 to 2,500 Hz, with lines at 71% and 90%: the bandwidth is 266 Hz, and the gain is back at 90% at 1,728 Hz, 272 Hz from the whine, about one bandwidth.',

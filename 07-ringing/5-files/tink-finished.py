@@ -57,8 +57,10 @@ def save(name, samples):
 def report(r):
     ring, voice = decay_ms(r), passes(1500, r)
     print(f"pole radius: {r}")
-    print(f"ring down to 1% after {ring:.1f} ms (limit 4)")
-    print(f"1,500 Hz passes {100 * voice:.0f}% (need 90)")
+    ms = 3 if 4 < ring < 4.05 else 1
+    pct = 1 if 0.895 <= voice < 0.9 else 0
+    print(f"ring down to 1% after {ring:.{ms}f} ms (limit 4)")
+    print(f"1,500 Hz passes {100 * voice:.{pct}f}% (need 90)")
     print("done!" if ring <= 4 and voice >= 0.9 else "not yet")
     save("call.wav", notch(call(), r))
 

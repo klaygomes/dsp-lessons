@@ -13,15 +13,17 @@ out[n] = 0.905 * (x[n] + x[n - 2])
 
 A zero pair sits on the whine, at the top of the unit circle, and a pole pair sits right beside it at radius 0.9.
 
-So you record a call as it connects. Every call on your line starts with a click: a relay closes, and for one sample the line jumps and drops back. A click has a little of every tone in it, so on the frequency meter, the display from lesson 5, it ought to be a flat line. You point the meter at the moment just *after* the click.
+So you record a call as it connects. Every call on your line starts with a click: a relay closes, and for one sample the line jumps and drops back. A click has a little of every tone in it, all in equal amounts. Once it’s over, there should be nothing left to hear.
+
+You have the frequency meter from lesson 5. There it measured steady tones. Today you let it listen to one short moment, what comes out just *after* the click.
 
 [[diagram:meter]]
 
-One thin spike, at exactly 2,000 Hz. Something is left sounding after the click, the little bell in the tickets, and from here on we’ll call that leftover sound the **ring**.
+Not nothing. A sharp spike at exactly 2,000 Hz, on a low floor. Something is left sounding after the click, the little bell in the tickets, and from here on we’ll call that leftover sound the **ring**.
 
-Read that again. The filter whose entire job is to remove 2,000 Hz is **making** a 2,000 Hz sound. It looks like the most embarrassing kind of bug, the one where the code does the opposite of its name. It isn’t one. By the end of today you’ll know why a notch this narrow can’t live without its little bell, and you’ll get to choose how long the bell lasts.
+Read that again. The filter whose entire job is to remove 2,000 Hz is **making** a 2,000 Hz sound. It looks like the most embarrassing kind of bug, the one where the code does the opposite of its name. It isn’t one. By the end of today you’ll know why a notch this narrow can’t live without that leftover, and you’ll get to choose how long it lasts.
 
-## One click in, and it won’t shut up
+## One click, sample by sample
 
 The clock man can’t help you with the code, but lesson 2 can. Send one click through the notch, a single sample of 1 and then zeros, and write down everything that comes back: the impulse response.
 
@@ -60,7 +62,7 @@ And the sizes? From n = 4 on, the input side is silent, so each output is −0.8
 
 You’ve seen this pattern before. In lesson 6 you took the point p = 0.9j, multiplied it by itself again and again, and watched it walk a spiral toward the center: a quarter turn and a shrink to 0.9 at every step.
 
-What you hear is that spiral from the side. Drop a line from the dot straight down, or up, to the horizontal axis. Where it lands is the dot’s **shadow**, its left-right position. You’ve been reading samples off wheels that way since lesson 3, and now the wheel is shrinking under the dot. For a dot at angle θ and distance R from the center, the shadow is R cos θ.
+What you hear is that spiral from the side. Drop a line from the dot straight down, or up, to the horizontal axis. Where it lands is the dot’s **shadow**, its left-right position. You’ve been reading samples off wheels that way since lesson 3, and now the wheel is shrinking under the dot. For a dot at angle θ and distance R from the center, the shadow is R cos θ. It also explains the empty samples: on every other step your dot is straight above or below the center, so its shadow reads zero, however big the spiral still is.
 
 [[diagram:spiral]]
 
@@ -98,6 +100,8 @@ So the new shadow is the old one times −0.9 × 0.9, which is −0.81. That’s
 The lists that obey it are exactly \(y[n] = A\, r^n \cos(\theta n + \varphi)\), one for each size A and start angle φ.
 
 For your notch θ is a quarter turn, so cos θ is 0 and the rule is \(y[n] = -r^2 y[n-2]\).
+
+Here \(e^{j\theta}\) is the point on the unit circle at angle θ, that is, cos θ + j sin θ.
 
 *Proof.* Let \(p = r e^{j\theta}\) be the pole and \(\bar p\) its mirror.
 
@@ -154,11 +158,11 @@ Now, remember where lesson 6 left you? Poles at 0.98 looked like a free upgrade:
 | 0.98 | 228 | 28.5 |
 | 0.99 | 458 | 57.3 |
 
-So 0.98 would have turned your tink into a small dinner bell. And look at the pattern in the gap between pole and circle, 1 − r. From 0.90 to 0.95 the gap halves, from 0.10 to 0.05, and the decay time grows 2.06 times. From 0.98 to 0.99 it halves again, and the time grows 2.01 times. **Halve the gap, and the ring lasts about twice as long**, and the closer to the circle, the closer to exactly twice.
+So 0.98 would have turned your tink into a small dinner bell. And look at the pattern in the gap between pole and circle, 1 − r. From 0.90 to 0.95 the gap halves, from 0.10 to 0.05, and the decay time grows 2.05 times. From 0.98 to 0.99 it halves again, and the time grows 2.01 times. **Halve the gap, and the ring lasts about twice as long**, and the closer to the circle, the closer to exactly twice.
 
 [[diagram:pole-gaps]]
 
-## The whine rings it too
+## When the whine switches on
 
 The click isn’t your only suspect. The leaking chip powers up along with the call, so its whine doesn’t fade in politely. It starts, bang, at n = 0, with silence before it: 1, 0, −1, 0, and so on.
 
@@ -200,12 +204,12 @@ The two halves of your rule don’t see it the same way.
 **The feedback side:** When I’ve forgotten how it began. Give me 5.5 milliseconds.
 :::
 
-That’s what **settles** has meant all along. A notch doesn’t remove its tone from the first sample. It lets the start through and fades it out, over the decay time.
+So this is what “once it has settled” was quietly skipping, every time you read it. A notch doesn’t remove its tone from the first sample. It lets the start through and fades it out, over the decay time.
 
-So which of the two is the tink in the tickets, the click or the whine switching on? Both. They arrive together, ring at the same pitch and fade at the same rate, so the meter shows one spike. The whine’s ring starts at 0.905 of the whine’s own size, which sounds like a lot, but the whine is a faint hum next to the click. (On the line the two rings add, and depending on where the whine is in its swing when it starts, that can make the tink a bit bigger or smaller.) The good news is that one knob shortens both.
+So which of the two is the tink in the tickets, the click or the whine switching on? Both. They arrive together, ring at the same pitch and fade at the same rate, so the meter shows one spike. When the whine starts at a peak, as here, its ring starts at 0.905 of the whine’s own size. That sounds like a lot, but the whine is a faint hum next to the click. (On the line the two rings add, and depending on where the whine is in its swing when it starts, that can make the tink a bit bigger or smaller.) The good news is that one knob shortens both.
 
 ::: fold What if the whine starts at another point of its swing?
-A 2,000 Hz tone of any start angle begins with two samples, say a and b, and then repeats a, b, −a, −b. Neither a nor b has a partner two samples back. The input side passes 0.905a and 0.905b, and is zero from n = 2 on. The loop then keeps −0.81 of each every two samples. So the even outputs are 0.905a times (−0.81), over and over, and the odd ones are 0.905b likewise. Together that’s a spiral’s shadow again, 0.905 times the whine’s size, whatever the start angle.
+A 2,000 Hz tone of any start angle begins with two samples, say a and b, and then repeats a, b, −a, −b. Neither a nor b has a partner two samples back. The input side passes 0.905a and 0.905b, and is zero from n = 2 on. The loop then keeps −0.81 of each every two samples. So the even outputs start at 0.905a and the odd ones at 0.905b, and each set is multiplied by −0.81 again and again. Together that’s a spiral’s shadow once more. Its size needs one bit of care: the odd samples start one step late, after the spiral has already shrunk by 0.9 once. So the size is \(0.905\sqrt{a^2 + (b/0.9)^2}\). For a whine of size 1 that’s between 0.905 and 1.006, depending on where in its swing it starts.
 :::
 
 ::: /guess
@@ -229,11 +233,9 @@ Now put the two numbers side by side, with the decay time in seconds. Hz means �
 | 0.80 | 550 | 0.00258 | 1.42 |
 | 0.85 | 407 | 0.00354 | 1.44 |
 | 0.90 | 266 | 0.00546 | 1.45 |
-| 0.95 | 130 | 0.01122 | 1.46 |
-| 0.98 | 51.4 | 0.02849 | 1.46 |
 | 0.99 | 25.6 | 0.05728 | 1.47 |
 
-Look at that last column. It hardly moves! The width changes more than twentyfold, the time changes to match, and for this notch with a radius of 0.8 or more the product stays between 1.42 and 1.47. A notch five times narrower rings about five times longer.
+Look at that last column. It hardly moves! The width changes more than twentyfold, the time changes to match, and for this notch with a radius of 0.8 or more the product stays between 1.42 and 1.47. A notch ten times narrower rings about ten times longer.
 
 [[diagram:trade-off]]
 
@@ -249,7 +251,7 @@ Bandwidth times decay time is about 1.46. You don’t get to choose both, only w
 
 ## The ring is the notch
 
-Two things still smell like magic. Why 1.46? And how can a filter that removes 2,000 Hz produce 2,000 Hz? Let’s take the second one, because its answer is lovely.
+Two questions are left. Why 1.46? And how can a filter that removes 2,000 Hz produce 2,000 Hz? Let’s take the second one, because its answer is lovely.
 
 You found that the notch answers a click with a click plus a spiral. You can write H(z) that way, too:
 
@@ -284,17 +286,23 @@ Why: 0.905 ÷ 0.81 = 1.11728, and 1.11728 − 0.905 = 0.21228.
 That’s the whole split. \(\blacksquare\) The books call it a [partial fraction expansion](https://en.wikipedia.org/wiki/Partial_fraction_decomposition): one fraction rewritten as a sum of simpler ones.
 :::
 
-Now listen to it tone by tone. For a tone, each part is an arrow: it scales the tone and turns it. The click’s arrow is always 1.1173, pointing right. The ring’s arrow is \(0.2123 \div (1 + 0.81 z^{-2})\), and it changes with the tone. What comes out of the notch is the first arrow **minus** the second. Guess what that leaves, then drag the tone around.
+Until now, “ring” has meant a sound that fades. But the thing that makes it, the loop, is a filter like any other, and you can feed it something that doesn’t stop. Give it a steady tone. Its poles are inside the circle, so it settles, and out comes the same tone, scaled and turned. For a steady tone, the loop has an arrow of its own.
+
+How long is it? Remember lesson 6’s swing. At 2,000 Hz every push lands in step with the ringing that’s already there, and they pile up as far as the fading lets them, to 5.3 times the input. At 0 Hz the pushes take turns helping and hindering, and 0.55 times is all you get. Multiply by 0.2123, and that’s the **ring’s arrow**: 1.117 long at 2,000 Hz, 0.117 at 0 Hz.
+
+In a formula it’s \(0.2123 \div (1 + 0.81 z^{-2})\). The click’s arrow is always 1.1173, pointing right, and what comes out of the notch is that arrow **minus** the ring’s. Guess what’s left, then drag the tone around.
 
 [[arrows-lab]]
 
-Did you catch it? Arrows don’t subtract like sizes. Away from the whine the ring’s arrow is small and points off at its own angle, so it takes very little. As you near 2,000 Hz it grows, swings round, and lines up with the click’s arrow. At 2,000 Hz exactly, z is a quarter turn, so \(z^{-2}\) is a half turn, −1. The ring’s arrow is then 0.2123 ÷ 0.19 = 1.117, the same length and the same direction as the click’s. One minus the other is nothing.
+Did you catch it? Arrows don’t subtract like sizes. Far from the whine the ring’s arrow is short, and takes very little. (At 0 and 4,000 Hz it lies right along the click’s arrow, and in between it leans off at an angle.) As you near 2,000 Hz it grows, swings round, and lines up with the click’s arrow. At 2,000 Hz exactly, z is a quarter turn, so \(z^{-2}\) is a half turn, −1. The ring’s arrow is then 0.2123 ÷ 0.19 = 1.117, the same length and the same direction as the click’s. One minus the other is nothing.
 
 [[diagram:click-minus-ring]]
 
-**The ring isn’t a side effect of the notch. The ring is how the notch removes 2,000 Hz.** To bite out a narrow stretch of tones, this filter subtracts something that’s big only in that stretch. And something that’s big only in a narrow stretch is a ring that lasts a long time.
+**The ring isn’t a side effect of the notch. The ring is how the notch removes 2,000 Hz.** To bite out a narrow stretch of tones, the loop has to be big at 2,000 Hz and already small a little way off.
 
-So a steady whine and your notch’s ring are locked in a permanent standoff, one exactly cancelling the passing-through of the other. You hear nothing. Then something sudden happens, a click, or the whine switching on, and for a few milliseconds the two haven’t found each other yet.
+And that’s why the ring is long. What comes out of the loop now is every past input added up, each one weighed by the ring (lesson 2’s convolution). So the ring is the loop’s memory. Now take 2,000 and 2,050 Hz: they stay nearly twins for a while, and need 10 milliseconds to fall half a cycle apart. A loop that forgot everything after half a millisecond would only ever see stretches where the two look alike, so it would have to answer them alike. To treat them differently, it has to remember long enough to notice the difference. Whatever remembers long, rings long.
+
+So while a steady whine plays, the ring’s arrow takes away exactly what the click’s arrow lets through, and you hear nothing. Then something sudden happens, a click, or the whine switching on. For a few milliseconds the balance is off, and you hear it.
 
 ## Why you can’t have both
 
@@ -314,6 +322,8 @@ The rule’s ratio, distance to the zero over distance to the pole, is then
 
 \[ \frac{a}{\sqrt{a^2 + (1-r)^2}} \]
 
+Lesson 6’s rule also compares with the same number for 0 Hz. That, together with the two far-away points, only multiplies this ratio by about 0.95 at radius 0.9 (the figure shows the sum), so we treat it as 1.
+
 When a = 1 − r, the two short sides are equal, and the ratio is 1 ÷ √2, our 71%. So the edges of the notch sit about 1 − r radians on each side of the whine. The full width is 2(1 − r) radians, and since 2π radians is 8,000 Hz, that’s
 
 \[ \text{bandwidth} \approx (1 - r) \times \frac{8000}{\pi} \text{ Hz.} \]
@@ -327,7 +337,7 @@ At 0.9 that says 255 Hz, against the true 266.
 The gap cancels, the 8,000 cancels, and 4.6 ÷ π is 1.46. No radius and no sampling rate left!
 
 ::: cauliflower
-Those were two approximations, and the next line says how good they are, where the far-away zero and pole went, and what the width is exactly. The bell can be fixed without it.
+Those were two approximations, and the next line says how good they are, where the far-away zero and pole went, and what the width is exactly. The tink can be fixed without it.
 :::
 
 ::: fold How good the two approximations are, and the exact width
@@ -344,7 +354,7 @@ Both errors shrink toward nothing as r nears 1, at about half the gap. They also
 
 **The exact width.** For this notch, with its zeros at 2,000 Hz, there’s no need to approximate at all.
 
-*Proof.* Let \(z = e^{j\omega}\) and \(C = \cos 2\omega\).
+*Proof.* Let \(z = e^{j\omega}\), the point on the unit circle at angle ω, and let \(C = \cos 2\omega\).
 
 ::: steps
 The size of the gain, squared, is
@@ -366,17 +376,17 @@ Why: with t = tan(Δ/2), cos Δ is (1 − t²) ÷ (1 + t²), and \(t = (1-r^2)/(
 So the bandwidth is exactly \(\frac{8000}{\pi}\arctan\frac{1 - r^2}{1 + r^2}\) Hz. \(\blacksquare\) At r = 0.9 it gives 266.3, and at r = 0 it gives the sock’s 2,000.
 :::
 
-This isn’t only a quirk of your two lines of code. Think what you’re asking. To remove 2,000 Hz and leave 2,050 Hz nearly alone, a filter has to tell them apart, and two tones that close look like twins for a long while.
+And it isn’t a quirk of your two lines of code. Here are those twins, 2,000 and 2,050 Hz, side by side.
 
 [[diagram:drift]]
 
-With your kind of notch, keeping 2,050 Hz at 90% takes poles at about 0.981, and a ring of 30 ms. Engineers measure this kind of sharpness with a number called the [Q factor](https://en.wikipedia.org/wiki/Q_factor), and the rule of thumb is the same everywhere: the purer the pitch a thing picks out, the longer it rings. A good bell is very sure of its note, and in no hurry to finish it.
+With your kind of notch, keeping 2,050 Hz at 90% takes poles at about 0.981, and a ring of 30 ms. Engineers measure this kind of sharpness with a number called the [Q factor](https://en.wikipedia.org/wiki/Q_factor), and the rule of thumb is the same everywhere: the more exactly something picks out one note, the longer it takes to stop sounding it. A good bell is very sure of its note, and in no hurry to finish it. A clap is the opposite: a jumble of pitches, over in an instant.
 
 ## Two requests from the support lead
 
 The support lead has been collecting tickets, and now she’s collecting demands. “Get rid of the tink. Our listening panel says that if the ring is under 1% within 4 ms, it disappears into the relay click and nobody hears a pitch. And while you’re in there, make the voice crisper: keep 1,800 Hz at 90% or more.”
 
-One ring limit, one voice limit, one knob. The curve talks about bandwidth, which is measured at 71%, and her request talks about 90%. So you need one more bridge: how far from the whine does a tone climb back to 90%?
+One ring limit, one voice limit, one knob. The curve talks about bandwidth, which is measured at 71%, and her request talks about 90%. So you need one more number: how far from the whine does a tone climb back to 90%?
 
 [[diagram:ninety]]
 
@@ -390,15 +400,15 @@ The lab has your notch on the curve, and meters for the three things she cares a
 
 [[lab-act2]]
 
-You show the lead the curve. 1,800 Hz at 90% costs about 7.5 ms of ring, nearly twice what the panel allows, and no amount of typing will move the curve. She looks at it for a long while. “Fine,” she says. “Keep 1,500 Hz at 90%, and the ring under 4 ms.” Now that one can be done. Do it in the lab, with the whine still at 0%.
-
-[[diagram:radius-strip]]
+You show the lead the curve. 1,800 Hz at 90% costs about 7.5 ms of ring, nearly twice what the panel allows, and no setting of your one knob gets you off the curve. She looks at it for a long while. “Fine,” she says. “Keep 1,500 Hz at 90%, and the ring under 4 ms.” Now that one can be done. Do it in the lab, with the whine still at 0%.
 
 ::: broccoli
 Can’t get all three meters to pass? A long ring means the poles are too close to the circle. A weak voice means they’re too far from it. And the whine meter isn’t your problem: the zeros never move.
 :::
 
-Any radius from 0.816 up to just under 0.866 does it. You ship 0.85: the ring is under 1% in 3.5 ms, and 1,500 Hz keeps 93%.
+[[diagram:radius-strip]]
+
+Any radius from 0.816 up to just under 0.866 does it. You ship 0.85: the ring is under 1% in 3.5 ms, and 1,500 Hz keeps 93%. The tink is still there, but now it’s over before anybody can tell what note it was, tucked inside the relay’s click.
 
 It’s tempting to think a filter that removes 2,000 Hz can’t also produce it, so the tink must be a glitch that some patch will squash. You’ve just seen why there’s nothing to patch. The ring is the half of the notch that does the removing. What you can choose is how long it lasts, and the price of a short one is a wide notch.
 
@@ -457,7 +467,7 @@ It prints `1`. Sample 1 is 0, which is certainly under 1% of anything, but the r
 
 **The file.** Compare yours with the finished one. It uses 0.85.
 
-**The third one.** 0.5 at n = 0, then nothing for good. (At other start angles it’s the first two samples, each halved.) No bell, because there’s no feedback. And no narrow notch either.
+**The third one.** 0.5 at n = 0, then nothing for good. (At other start angles it’s the first two samples, each halved.) Nothing rings, because there’s no feedback. And no narrow notch either.
 :::
 
 ::: fold Build it: measure the width of any notch
@@ -468,23 +478,27 @@ function passes(hz):
     z = the point for hz on the unit circle
     return size of H(z)
 
-low, high = 0, 2000
-repeat 30 times:
-    middle = (low + high) / 2
-    if passes(middle) > 0.7071:
-        low = middle
-    else:
-        high = middle
-lower_edge = low
+function edge(low, high, falling):
+    repeat 30 times:
+        middle = (low + high) / 2
+        above = passes(middle) > sqrt(0.5)
+        if above == falling:
+            low = middle
+        else:
+            high = middle
+    return low
+
+lower = edge(0, 2000, true)
+upper = edge(2000, 4000, false)
 ```
 
-Thirty halvings of a 2,000 Hz stretch pin the edge to about two millionths of a hertz, for thirty evaluations of H. A sweep in 0.01 Hz steps would need 200,000. The upper edge is the same search from 2,000 to 4,000.
+Thirty halvings of a 2,000 Hz stretch pin the edge to about two millionths of a hertz, for thirty evaluations of H. A sweep in 0.01 Hz steps would need 200,000. Below the whine the gain falls as the tone rises, and above it the gain climbs, so the second search has to keep the other half.
 
 The challenge: write it, run it at r = 0.9, and get 266.3 Hz. Then check it against the arctangent in the fold about exact widths.
 :::
 
 ## Next on the line
 
-The tink is still there, but now it’s over before anybody can tell what note it was, tucked inside the relay’s click. The clock man calls back to say your telephone has stopped striking.
+The clock man calls back: your telephone has stopped striking one.
 
 Then a business customer plugs a fax machine into your line. The fax fails. You test every tone its modem sends: all of them arrive, all of them loud enough, not one removed. And yet the crisp little bursts come out at the far end smeared into each other. Nothing is too quiet. Some of it is too **late**, and not every tone by the same amount.
