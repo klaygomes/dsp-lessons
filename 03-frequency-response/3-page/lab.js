@@ -59,9 +59,6 @@
     };
     let queued = false;
     new ResizeObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; s.fit(); }); }).observe(canvas);
-    const recolor = () => { s.c = K.colors(); s.redraw(); };
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
-    new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     s.fit();
     return s;
   }

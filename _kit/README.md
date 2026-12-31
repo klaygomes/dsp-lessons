@@ -39,7 +39,7 @@ flowchart LR
 | `course.py` | Reads the course plan and the terms; names the parts of the course. |
 | `markup.py` | Small HTML token helpers. |
 | `index.py` | Writes the course home and the search index. Run it after titles or lesson text change. |
-| `check_look.mjs` | Opens built pages in headless Chrome at 1280 and 390 px, light and dark. |
+| `check_look.mjs` | Opens built pages in headless Chrome at 1280 and 390 px. The pages are always light. |
 | `check_terms.py` | Terms without a tip, tips in the wrong place, broken links; lists mentions of later lessons as notes. |
 | `demo/moments/` | A sample lesson with every block, a stepped figure and a small lab. |
 
@@ -250,7 +250,7 @@ const voice = Kit.wav(window.LESSON_CALL);
 const sizes = Kit.tones(block, 8000);
 ```
 
-`stage` redraws on resize and theme change and reads colors from the tokens. `player` upsamples to 48,000 samples per second itself (`forSpeaker`: zeros, then a windowed sinc with 320 weights per phase, or 64 for recordings over two seconds, which leaves the lesson's own samples exactly as they were), because browsers interpolate an 8,000 Hz buffer so coarsely that images above 4,000 Hz stay audible; it loops, and `refresh` restarts at the same offset. Starting any player stops every other player on the page. Start it only from a click. `Kit.loop(root, tick)` gives a 30 fps loop that stops off screen, when the tab is hidden and under reduced motion.
+`stage` redraws on resize and reads colors from the tokens. `player` upsamples to 48,000 samples per second itself (`forSpeaker`: zeros, then a windowed sinc with 320 weights per phase, or 64 for recordings over two seconds, which leaves the lesson's own samples exactly as they were), because browsers interpolate an 8,000 Hz buffer so coarsely that images above 4,000 Hz stay audible; it loops, and `refresh` restarts at the same offset. Starting any player stops every other player on the page. Start it only from a click. `Kit.loop(root, tick)` gives a 30 fps loop that stops off screen, when the tab is hidden and under reduced motion.
 
 ## Checks
 

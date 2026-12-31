@@ -64,8 +64,6 @@ export function themeCss(scope, mode) {
   }
   return [
     `${scope}{${declarations({ ...SHARED, ...LIGHT })};color-scheme:light;color:var(--anatomy-text);font-family:var(--tb-sans)}`,
-    `@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ${scope}{${declarations(DARK)};color-scheme:dark}}`,
-    `:root[data-theme="dark"] ${scope}{${declarations(DARK)};color-scheme:dark}`,
     `${scope} *{box-sizing:border-box}`,
     parts(scope),
     `${scope} .iso-stage{outline:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;border-radius:2px}`,

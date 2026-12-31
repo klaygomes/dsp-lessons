@@ -20,8 +20,8 @@ flowchart LR
 |---|---|---|
 | Meaning | `--accent`, `--accent-ink`, `--accent-soft`, `--input`, `--input-soft`, `--ok`, `--ok-soft` | `--input` (blue) is what the reader controls, `--accent` (amber) is the result to notice and any wrong value, `--ok` (green) is a solved state only. Captions and lab texts name these hues, so keep amber amber, blue blue and green green |
 | Page | `--paper`, `--panel` (figures, labs), `--paper-2`, `--ink`, `--ink-soft`, `--rule`, `--selection` | inside a figure or lab `--paper` is the panel colour |
-| Course identity | `--brand`, `--brand-2`, `--lilac`, `--magenta`, `--yellow`, `--brand-fill`, `--tone-*` | taken from the STM32 course; `--brand-fill` is a background, `--brand` is text. Never use them to mean something inside a figure. The dark theme repeats the colour tokens at the bottom of the file |
-| Code | `--code-bg`, `--code-text`, `--code-keyword`, `--code-string`, `--code-number`, `--code-function`, `--code-call`, `--code-builtin`, `--code-comment` (each 4.5:1 or better on `--code-bg` in both themes) | recolour syntax highlighting; the panel is dark in both themes; `_kit/highlight.py` tags Python with the standard library tokenizer and pseudocode by keyword |
+| Course identity | `--brand`, `--brand-2`, `--lilac`, `--magenta`, `--yellow`, `--brand-fill`, `--tone-*` | taken from the STM32 course; `--brand-fill` is a background, `--brand` is text. Never use them to mean something inside a figure. The pages are always light, as in the STM32 course |
+| Code | `--code-bg`, `--code-text`, `--code-keyword`, `--code-string`, `--code-number`, `--code-function`, `--code-call`, `--code-builtin`, `--code-comment` (each 4.5:1 or better on `--code-bg`) | recolour syntax highlighting; the panel is dark; `_kit/highlight.py` tags Python with the standard library tokenizer and pseudocode by keyword |
 | Formula steps | `--ink-faded`, `--code-faded` (everything but the current piece), `--lit`, `--lit-edge`, `--code-lit` (the current piece) | recolour the formula that is read step by step |
 | Fonts | `--font-body` (Literata), `--font-title` and `--font-ui` (Rubik), `--font-mono` (JetBrains Mono), `--font-math`; the `@font-face` rules at the top load them from `site/fonts/` | swap a family: change the file, the rule and the token together |
 | Weights | `--weight-regular`, `--weight-medium`, `--weight-bold`, `--weight-title` | |
@@ -31,6 +31,10 @@ flowchart LR
 | Layout | `--layout-measure` and `--layout-breakout` (both 760 px: text, figures and labs share one column), `--layout-side`, `--layout-onpage`, `--layout-bar` | change the column or the side columns |
 | Lines and corners | `--line-hair`, `--line-strong`, `--line-mark`, `--focus-ring`, `--radius-sm`, `--radius` | |
 | Motion | `--motion-step` (one figure animation step) | |
+
+## The STM32 course is the reference
+
+All the courses share one look: fonts, sizes, weights, colors, and layout are measured on the live STM32 pages (computed styles at 1280 and 390 px). Change them there first, then here. Only code and tables are smaller on a phone here, so that their lines fit.
 
 ## Phone
 

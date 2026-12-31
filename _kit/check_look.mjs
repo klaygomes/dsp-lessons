@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHROME = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(path => path && existsSync(path));
 const SCREENS = { desktop: 1280, phone: 390 };
-const THEMES = ['light', 'dark'];
+const THEMES = ['light'];
 const TABS = Number(process.env.TABS || 8);
 
 const listing = process.argv.includes('--formulas');
@@ -215,5 +215,5 @@ if (listing) {
   await new Promise(done => process.stdout.write(JSON.stringify(found), done));
   process.exit(0);
 }
-console.log(problems.sort().join('\n') || `The look holds on ${pages.length} pages, at ${Object.values(SCREENS).join(' and ')} px, light and dark.`);
+console.log(problems.sort().join('\n') || `The look holds on ${pages.length} pages, at ${Object.values(SCREENS).join(' and ')} px.`);
 process.exit(problems.length ? 1 : 0);

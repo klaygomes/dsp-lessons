@@ -36,7 +36,7 @@ def topbar(root):
 <button type="button" class="bar-button menu-button" aria-controls="site-side" aria-expanded="false" aria-label="All lessons"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <a class="brand" href="{root}/index.html"><img src="{root}/site/art/romanesco.webp" alt="" width="40" height="40"><span>{course.NAME}</span></a>
 <div class="bar-links"><a href="{root}/glossary.html">Glossary</a><a href="https://www.estacouveflor.com/stm32-lessons/">STM32, step by step</a><a href="https://www.estacouveflor.com/">Esta couve flor</a></div>
-<button type="button" class="bar-button search-button" data-root="{root}" aria-label="Search the course"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+<button type="button" class="bar-button search-button" data-root="{root}" aria-label="Search the course"><svg viewBox="2 2 20 20" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
 </nav>
 """
 
@@ -108,8 +108,8 @@ def wrap(page, root, number, entries):
         where = " <span aria-hidden=\"true\">›</span> ".join(
             f"<span>{html.escape(x)}</span>" for x in (part_of(number), topic_of(number)) if x)
     else:
-        where = f"<span>{course.NAME}</span>"
-    crumbs = f'<nav class="crumbs" aria-label="Where you are">{where}</nav>'
+        where = ""
+    crumbs = f'<nav class="crumbs" aria-label="Where you are">{where}</nav>' if where else ""
     inner = page[start + len('<div class="wrap">'):end]
     inner = re.sub(r'[ \t]*<nav class="crumbs".*?</nav>\n?', "", inner, count=1, flags=re.S)
     inner = inner.replace(header.group(0), "", 1)
