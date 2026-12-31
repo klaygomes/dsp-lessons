@@ -86,6 +86,23 @@ E ligue o contraste. Duas frases curtas em paralelo ("Quem fala baixo... Quem fa
 
 A regra vale para o texto, as figuras, os laboratórios, as dicas e a página inicial.
 
+## Regra: frase inteira, ligada à seguinte
+
+O inglês junta frases curtas e deixa quem lê completar o resto. Em português isso soa picado. Antes de entregar, leia cada frase curta e cada frase que começa com "E", e confira três coisas.
+
+- **Tem sujeito?** Diga quem ou o que fez aquilo. "Esse sistema entrou no ar", e não "Entrou no ar", quando a frase anterior falava de várias coisas.
+- **Está ligada à outra?** Se uma frase contradiz, explica ou completa a anterior, escreva o "mas", o "porque", o "então" ou o "além disso". Não deixe a ligação por conta de quem lê.
+- **O "E" no começo faz falta?** Quase nunca faz. Ele fica em uma ou outra pergunta ("E uma voz?"), não em todo parágrafo.
+
+| Evite | Escreva |
+|---|---|
+| "Entrou no ar na semana passada. E as reclamações já chegaram." | "Esse sistema entrou no ar na semana passada, mas as reclamações já começaram a chegar." (correção do dono) |
+| "É verdade. Debaixo da voz tem um som arranhado." | "...porque é verdade: debaixo da voz tem um som arranhado." |
+| "Perfeito? Por um dia, mais ou menos." | "Parece perfeito, mas só dura mais ou menos um dia." |
+| "Mais repetições, som mais agudo." | "Quanto mais repetições, mais agudo o som." |
+
+Uma frase curta continua valendo quando ela é o ponto alto do trecho, no máximo uma vez a cada poucos parágrafos.
+
 ## O que não muda
 
 - Fatos, contas, fórmulas, ordem das seções, figuras, laboratórios, exercícios e links. Nada se perde.

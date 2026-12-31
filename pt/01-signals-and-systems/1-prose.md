@@ -2,11 +2,11 @@
 
 ## O chefe que fala dentro de uma vuvuzela
 
-Parabéns, agora você cuida de uma linha telefônica! Ela transforma a voz em números, manda os números para o outro lado do país e, na outra ponta, transforma tudo em voz de novo. Entrou no ar na semana passada. E as reclamações já chegaram.
+Parabéns, agora você cuida de uma linha telefônica! Ela transforma a voz em números, manda os números para o outro lado do país e, na outra ponta, transforma tudo em voz de novo. Esse sistema entrou no ar na semana passada, mas as reclamações já começaram a chegar.
 
-Dá para separar as reclamações em dois montes. Quem fala baixo está feliz: “Dá para ouvir direitinho.” Quem fala alto, não: “Tem um zumbido áspero, rachado, em cima da minha voz.” E aí tem esta aqui: “Meu chefe parece que está gritando dentro de uma vuvuzela.”
+Dá para separar as reclamações em dois montes. Quem fala baixo está feliz: “Dá para ouvir direitinho.” Já quem fala alto reclama: “Tem um zumbido áspero, rachado, em cima da minha voz.” E tem uma que resume tudo: “Meu chefe parece que está gritando dentro de uma vuvuzela.”
 
-Então você põe para tocar a gravação de alguém que fala alto, e faz uma careta. É verdade. Debaixo da voz tem um som arranhado, como um alto-falante barato que alguém aumentou demais.
+Então você põe para tocar a gravação de alguém que fala alto, e faz uma careta, porque é verdade: debaixo da voz tem um som arranhado, como um alto-falante barato que alguém aumentou demais.
 
 Estranho, não é? A sua linha roda exatamente o mesmo código para todo mundo. Ela não sabe quem está gritando. Quem fala mais alto devia sair mais alto, e pronto! Por que ela transformaria uma pessoa em vuvuzela?
 
@@ -16,17 +16,17 @@ Este curso tem dezesseis bugs como este esperando por você, e este é o primeir
 
 Quando você fala, você empurra o ar. Um microfone sente esses empurrões e transforma tudo numa tensão que sobe e desce do mesmo jeito. A sua linha mede essa tensão 8.000 vezes por segundo, e a cada vez anota um número. Um número desses se chama **amostra**: uma medida do som num instante.
 
-E é só isso que passa pelo fio. Não tem voz, não tem chefe, só uma lista muito comprida de números.
+É só isso que passa pelo fio: não tem voz nem chefe, só uma lista muito comprida de números.
 
 [[diagram:samples]]
 
-Avance pela figura passo a passo e guarde o último quadro na cabeça: as amostras são pontos em cima de uma onda lisa, e a onda continua existindo entre um ponto e outro. Isso vai salvar você ainda hoje.
+Avance pela figura passo a passo e guarde o último quadro na cabeça: as amostras são pontos em cima de uma onda lisa, e a onda continua existindo entre um ponto e outro. Você vai precisar dessa imagem daqui a pouco.
 
 Uma lista de números assim, um para cada instante, se chama **sinal**. A gente escreve x[n] para o número que está na posição n. Então x[0] é a primeira amostra, x[1] é a seguinte, e um segundo de ligação vai de x[0] até x[7999]. (Quem programa se sente em casa. É um vetor (*array*), e ainda por cima começa no zero.)
 
-Só que a voz é uma coisa complicada. A gente queria algo mais simples para fazer experiências, e o som mais simples que existe é o de um diapasão. Um som assim se chama **tom**: uma onda constante, que se repete num ritmo fixo. A gente conta as repetições por segundo em hertz (Hz), e esse número é a frequência do tom. O ouvido percebe a frequência como a **altura** do som. Mais repetições, som mais agudo.
+Só que a voz é uma coisa complicada. A gente queria algo mais simples para fazer experiências, e o som mais simples que existe é o de um diapasão. Um som assim se chama **tom**: uma onda constante, que se repete num ritmo fixo. A gente conta as repetições por segundo em hertz (Hz), e esse número é a frequência do tom. O ouvido percebe a frequência como a **altura** do som. Quanto mais repetições, mais agudo o som.
 
-E de onde saem os números de um tom? Do cosseno, aquela onda das aulas de matemática. Comece num ângulo de 0° e, a cada amostra, avance
+De onde saem os números de um tom? Eles saem do cosseno, aquela onda das aulas de matemática. Comece num ângulo de 0° e, a cada amostra, avance
 
 \[ 360° \times \text{a frequência do tom em Hz} \div 8{.}000. \]
 
@@ -65,7 +65,7 @@ Entre o microfone e o ouvido lá na outra ponta, os seus números passam por uma
 
 “Multiplique cada amostra por 4” é um sistema. “Tire a média entre cada amostra e a anterior” é um sistema, e “espere 2.000 amostras e só então envie” também é. A sua linha inteira é um sistema, feito de outros menores.
 
-Nas fórmulas, o sistema se chama T, e a saída dele é y[n] = T{x[n]}. Parece mais importante do que é. T é a regra, x entra e y sai.
+Nas fórmulas, o sistema se chama T, e a saída dele é y[n] = T{x[n]}. A notação parece mais importante do que é: T é a regra, x entra e y sai.
 
 Uma dessas caixas fabrica a vuvuzela. De qual você desconfiaria primeiro?
 
@@ -77,7 +77,7 @@ O microfone de um telefone barato entrega números miudinhos. O maior que as sua
 output[n] = 4 * input[n]
 ```
 
-Só que ele não é o último a mexer no número. Logo atrás vem o chip que precisa guardar o resultado como um número inteiro de 16 bits. E os números inteiros de 16 bits acabam em algum lugar. O maior representa +1, e o menor, −1. (Para ser bem chato: o maior é um tiquinho menor que +1. Vamos chamar de 1.)
+Só que ele não é o último a mexer no número. Logo atrás vem o chip que precisa guardar o resultado como um número inteiro de 16 bits. Só que os números inteiros de 16 bits têm um máximo e um mínimo. O maior representa +1, e o menor, −1. (Para ser bem chato: o maior é um tiquinho menor que +1. Vamos chamar de 1.)
 
 ::: talk
 **Amplificador:** Toma, este aqui é 1,41.
@@ -107,7 +107,7 @@ Vamos mandar os dois pelo amplificador, amostra por amostra. Primeiro o de quem 
 | × 4 | 0,80 | 0,57 | 0,00 | −0,57 | −0,80 | −0,57 | 0,00 | 0,57 |
 | guardado | 0,80 | 0,57 | 0,00 | −0,57 | −0,80 | −0,57 | 0,00 | 0,57 |
 
-Nada sai do intervalo, então o chip não tem o que cortar. É o mesmo tom, quatro vezes maior. Uma beleza. E agora o chefe:
+Nada sai do intervalo, então o chip não tem o que cortar. É o mesmo tom, só que quatro vezes maior, uma beleza. Agora é a vez do chefe:
 
 | n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
@@ -147,13 +147,13 @@ Então o que é? Aí vem a surpresa: são *dois* tons. A lista achatada é exata
 | 0 | 1,207 | 0,207 | 1,00 |
 | 1 | 0,854 | −0,146 | 1,00 |
 
-E aqui estão as oito de uma vez:
+Aqui estão as oito amostras de uma vez:
 
 [[diagram:two-tones]]
 
 (Como é que uma das partes pode ser 1,207, se o chip para no 1? É que o tom pequeno puxa para baixo justamente onde o grande ia passar do ponto.)
 
-Está aí a sua vuvuzela. Ninguém falou nada em 3.000 Hz naquele telefone. Foi o amplificador que fabricou esse tom, do nada, com mais ou menos um sexto do tamanho da própria voz. E quem fala baixo nunca encosta no limite, por isso nunca ganha esse tom de brinde.
+Está aí a sua vuvuzela. Ninguém falou nada em 3.000 Hz naquele telefone. Foi o amplificador que fabricou esse tom, do nada, com mais ou menos um sexto do tamanho da própria voz. Já a voz de quem fala baixo nunca encosta no limite, por isso nunca ganha esse tom de brinde.
 
 Agora vá ouvir o amplificador com os seus próprios ouvidos. Aumente a voz de quem está falando, um pouquinho de cada vez, e ache o ponto onde o zumbido começa.
 
@@ -201,7 +201,7 @@ Leia como dois caminhos para casa. No da esquerda, você multiplica e soma prime
 
 [[diagram:superposition]]
 
-E o amplificador, cumpre essa promessa? Dê 0,2 para ele, e ele anota 0,8. Dobre para 0,4, e ele devia anotar 1,6. Mas anota 1. Então não cumpre. O amplificador de verdade não é linear. Ele só se comporta como o ×4 linear enquanto as saídas ficam dentro do intervalo.
+E o amplificador, cumpre essa promessa? Dê 0,2 para ele, e ele anota 0,8. Dobre para 0,4, e ele devia anotar 1,6, mas anota 1. Então ele não cumpre a promessa: o amplificador de verdade não é linear. Ele só se comporta como o ×4 linear enquanto as saídas ficam dentro do intervalo.
 
 **A segunda promessa é sobre esperar.** Mande a mesma coisa mais tarde, e sai a mesma coisa, só que com o mesmo atraso. Um sistema assim se chama **invariante no tempo**: a regra dele vale do mesmo jeito em qualquer instante. Se x[n] dá y[n], então, para todo número inteiro \(n_0\):
 
@@ -232,7 +232,7 @@ Duas pessoas que falam baixo dividem um viva-voz, uma com um tom de 1.000 Hz, a 
 
 [[diagram:speakerphone]]
 
-Não vai, não. Cada voz passa bem sozinha, mas as duas juntas fazem zumbido. E tem uma armadilha danada aí. Você podia testar o amplificador com cem pessoas falando baixo, uma depois da outra, e ele ia passar cem vezes. Aí você pensa: “Então é linear!” Não é. Ser linear é uma promessa sobre *somas*, para *toda* entrada, e você não testou soma nenhuma.
+Não vai, não. Cada voz passa bem sozinha, mas as duas juntas fazem zumbido. Aí tem uma armadilha danada. Você podia testar o amplificador com cem pessoas falando baixo, uma depois da outra, e ele ia passar cem vezes. Aí você pensa: “Então é linear!” Não é. Ser linear é uma promessa sobre *somas*, para *toda* entrada, e você não testou soma nenhuma.
 
 ### O suavizador
 
@@ -242,7 +242,7 @@ Ele devolve a média de cada amostra com a anterior:
 output[n] = (input[n] + input[n - 1]) / 2
 ```
 
-Dobre tudo, e a média dobra. Some dois sinais, e as médias deles se somam. Então ele é linear. E faz a mesma coisa em qualquer n, então é invariante no tempo. As duas promessas cumpridas! Mas olhe o que ele faz com o nosso tom. (A primeira casa está vazia porque não existia amostra antes da ligação.)
+Dobre tudo, e a média dobra. Some dois sinais, e as médias deles se somam. Então o suavizador é linear. Ele também faz a mesma coisa em qualquer n, então é invariante no tempo. São as duas promessas cumpridas! Mas olhe o que ele faz com o nosso tom. (A primeira casa está vazia porque não existia amostra antes da ligação.)
 
 | n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -273,23 +273,23 @@ Este é educado. Ele não começa no volume máximo, vai aumentando ao longo das
 output[n] = min(n / 8.0, 1.0) * input[n]
 ```
 
-Cada amostra só é multiplicada por um número próprio. Então, se você dobra a entrada, a saída dobra, e se soma duas entradas, as saídas se somam. É linear. Mas a amostra 1 é multiplicada por 1/8, e a amostra 8, por 1. Faz diferença *quando* você fala, então ele não é invariante no tempo. O nosso tom sai como 0, 0,09, 0, −0,27, −0,50, −0,44, 0, 0,62, 1,00. Em n = 1, a soma dos vizinhos dá 0, mas 1,414 × 0,09 dá 0,13. Não é um tom puro.
+Cada amostra só é multiplicada por um número próprio. Então, se você dobra a entrada, a saída dobra, e se soma duas entradas, as saídas se somam. Então o fade-in é linear. Mas a amostra 1 é multiplicada por 1/8, e a amostra 8, por 1. Faz diferença *quando* você fala, então ele não é invariante no tempo. O nosso tom sai como 0, 0,09, 0, −0,27, −0,50, −0,44, 0, 0,62, 1,00. Em n = 1, a soma dos vizinhos dá 0, mas 1,414 × 0,09 dá 0,13, então a saída não é um tom puro.
 
 [[diagram:fader]]
 
 ### Somar uma constante
 
-“Some 0,1 a cada amostra.” Parece inofensivo, e até cumpre a promessa sobre esperar. Mas tem uma pergunta rápida que desmascara essa regra: o que sai se você mandar silêncio? Multiplique uma entrada qualquer por 0, e um sistema linear é obrigado a entregar a saída dela vezes 0. Então, num sistema linear, **entrou silêncio, sai silêncio**. Este aqui transforma silêncio em 0,1, 0,1, 0,1. Não é linear.
+“Some 0,1 a cada amostra.” Essa regra parece inofensiva, e até cumpre a promessa sobre esperar. Mas uma pergunta rápida mostra o defeito dela: o que sai se você mandar silêncio? Multiplique uma entrada qualquer por 0, e um sistema linear é obrigado a entregar a saída dela vezes 0. Então, num sistema linear, **entrou silêncio, sai silêncio**. Este aqui transforma silêncio em 0,1, 0,1, 0,1, então não é linear.
 
 [[diagram:constant]]
 
-Ele levanta a onda inteira para fora da linha do zero. E uma constante também é um tom, se você pensar bem, um tom muito preguiçoso: 0 Hz. E esse tom também ninguém falou.
+Ele levanta a onda inteira para fora da linha do zero. Se você pensar bem, uma constante também é um tom, só que muito preguiçoso: 0 Hz. Esse tom também ninguém falou.
 
-São quatro caixas, então, e só a que cumpriu as *duas* promessas deixou o nosso tom em paz. É sorte? Ou é lei?
+São quatro caixas, então, e só a que cumpriu as *duas* promessas deixou o nosso tom em paz. Isso é sorte ou é lei?
 
 ## Não é que não faça, é que não consegue
 
-É lei! E isso é uma ótima notícia, porque quer dizer que você não precisa testar um sistema com todos os tons do mundo. **Mande um tom para um sistema LTI, espere assentar, e sai um tom da mesma altura. Ele pode sair maior ou menor, pode até sumir, e pode sair deslocado. Mas nunca vem acompanhado de um tom novo.**
+É lei, e isso é uma ótima notícia, porque quer dizer que você não precisa testar um sistema com todos os tons do mundo. **Mande um tom para um sistema LTI, espere assentar, e sai um tom da mesma altura. Ele pode sair maior ou menor, pode até sumir, e pode sair deslocado. Mas nunca vem acompanhado de um tom novo.**
 
 A prova é um pequeno truque de mágica, e funciona assim. (Imagine um tom que está tocando desde sempre, então não existe um começo para atrapalhar. Uma ligação de verdade começa em algum momento, e as primeiras amostras podem ser diferentes, como a casa vazia do suavizador. Depois disso o sistema assenta, e a lei vale. Existem umas poucas caixas esquisitas que nunca assentam, como uma que vai somando tudo o que já ouviu na vida. O termo para pesquisar é [estabilidade](https://en.wikipedia.org/wiki/BIBO_stability). As nossas caixas de hoje não têm esse problema.)
 
@@ -299,7 +299,7 @@ Agora mande esse silêncio pelo sistema. Entrou silêncio, sai silêncio. Só qu
 
 [[diagram:proof]]
 
-Mas três cópias da *saída* somando zero são a regra dos vizinhos outra vez, com o mesmo 1,414. Então a saída passa no teste de um tom de 1.000 Hz.
+Mas três cópias da *saída* somando zero são a regra dos vizinhos outra vez, com o mesmo 1,414. Quer dizer que a saída passa no teste de um tom de 1.000 Hz.
 
 Será que tudo o que passa no teste precisa mesmo ser um tom? Precisa, e essa é a segunda metade do truque. Se você conhece duas amostras seguidas, a regra entrega a próxima, depois a outra, como dominós caindo:
 
@@ -373,9 +373,9 @@ Why: os dominós. Duas amostras determinam todas as outras. \(\blacksquare\)
 
 Agora você sabe o que deu errado. Enquanto as saídas ficam dentro do intervalo, o amplificador se comporta como o ×4 linear, e esse não consegue inventar nada. Quando uma saída passa do limite, a proteção acaba.
 
-E onde é que os tons novos vão parar? Com um tom só, eles são surpreendentemente arrumadinhos. A nossa lista cortada continua se repetindo a cada 8 amostras. Para caber num padrão desses, um tom precisa completar um número inteiro de voltas nessas 8 amostras. Por isso os novos ficam em múltiplos inteiros da altura original: três vezes, cinco vezes, e assim por diante. Eles têm nome: [harmônicos](https://en.wikipedia.org/wiki/Harmonic). (A ideia de que toda lista que se repete é feita de tons assim é a série de Fourier outra vez, então por hoje fica na base da confiança.)
+Mas onde é que os tons novos vão parar? Com um tom só, eles são surpreendentemente arrumadinhos. A nossa lista cortada continua se repetindo a cada 8 amostras. Para caber num padrão desses, um tom precisa completar um número inteiro de voltas nessas 8 amostras. Por isso os novos ficam em múltiplos inteiros da altura original: três vezes, cinco vezes, e assim por diante. Esses tons se chamam [harmônicos](https://en.wikipedia.org/wiki/Harmonic). (A ideia de que toda lista que se repete é feita de tons assim é a série de Fourier outra vez, então por hoje fica na base da confiança.)
 
-Por que não duas e quatro vezes? Olhe a lista mais uma vez. Depois de meia volta, quatro amostras, ela virou de ponta-cabeça: 1, 1, 0 se transformou em −1, −1, 0. Então todo tom que está ali dentro tem que virar de ponta-cabeça nessas quatro amostras também. O tom com o triplo da frequência dá uma volta e meia, então vira. O do dobro dá exatamente uma volta inteira, e está de novo onde estava. Ele não pode estar ali.
+Por que não duas e quatro vezes? Olhe a lista mais uma vez. Depois de meia volta, quatro amostras, ela virou de ponta-cabeça: 1, 1, 0 se transformou em −1, −1, 0. Então todo tom que está ali dentro tem que virar de ponta-cabeça nessas quatro amostras também. O tom com o triplo da frequência dá uma volta e meia, então vira. O do dobro dá exatamente uma volta inteira, e volta para onde estava, sem virar. Por isso o tom do dobro não pode estar ali.
 
 E cadê o de cinco vezes, o de 5.000 Hz? A linha acaba em 4.000 Hz, mas o tom não desaparece. Ele avança 225° por amostra, e isso cai nos mesmos lugares que 135° andando para trás. Então, nas amostras, ele fica exatamente com a cara de um tom de 3.000 Hz, e se esconde ali. (Isso se chama [aliasing](https://en.wikipedia.org/wiki/Aliasing), e mais para a frente ganha uma lição só para ele.) É por isso que o tom de 1.000 Hz parecia ter dado um tom novo só.
 
@@ -401,7 +401,7 @@ Agora tem até um *abaixo* das duas vozes. Essa bagunça se chama [intermodulaç
 
 [[diagram:buzz-bars]]
 
-E agora vem a parte triste. Digamos que uma gravação cortada tenha um tom de 1.500 Hz. Foi a pessoa que falou isso, ou foi o amplificador que fabricou?
+Agora vem a parte triste. Digamos que uma gravação cortada tenha um tom de 1.500 Hz. Foi a pessoa que falou isso, ou foi o amplificador que fabricou?
 
 [[diagram:tangled]]
 
@@ -413,7 +413,7 @@ Então vamos impedir isso. Mantenha toda saída dentro do intervalo, e o amplifi
 
 Então, quanto é o certo? O viva-voz mostrou para onde olhar. Não é a *pessoa* que fala mais alto, é a maior entrada que o amplificador chega a ver, somas incluídas. Na sua linha, isso é 0,5.
 
-Você podia escolher ×2, e o 0,5 cai exatamente no 1. Perfeito? Por um dia, mais ou menos. Aí alguém liga com 0,51, e a vuvuzela volta. Por isso é costume deixar um espaço sobrando lá em cima, para quem falar mais alto do que todo mundo que você já mediu. Isso se chama [folga](https://en.wikipedia.org/wiki/Headroom_%28audio_signal_processing%29) (*headroom*). Vamos segurar o maior pico em 0,8, um quinto abaixo do limite. Então o amplificador fica com 0,8 ÷ 0,5 = 1,6. E aí alguém pode chegar a 0,625 antes de qualquer corte, um quarto acima da maior entrada que você já mediu.
+Você podia escolher ×2, e o 0,5 cai exatamente no 1. Parece perfeito, mas só dura mais ou menos um dia. Aí alguém liga com 0,51, e a vuvuzela volta. Por isso é costume deixar um espaço sobrando lá em cima, para quem falar mais alto do que todo mundo que você já mediu. Isso se chama [folga](https://en.wikipedia.org/wiki/Headroom_%28audio_signal_processing%29) (*headroom*). Vamos segurar o maior pico em 0,8, um quinto abaixo do limite. Então o amplificador fica com 0,8 ÷ 0,5 = 1,6. E aí alguém pode chegar a 0,625 antes de qualquer corte, um quarto acima da maior entrada que você já mediu.
 
 [[diagram:fix]]
 
@@ -426,7 +426,7 @@ Você termina quando o medidor marcar 0% para os três e ainda der para ouvir be
 
 [[lab-act2]]
 
-Você vai notar que isso não sai de graça. Com ×1,6, a voz de quem fala baixo sai com 0,32 em vez de 0,80, e a da dupla do viva-voz, com 0,64. O áudio de todo mundo fica mais baixo, mas fica limpo. E o que está baixo dá para aumentar na outra ponta. Um zumbido não dá para tirar.
+Você vai notar que isso não sai de graça. Com ×1,6, a voz de quem fala baixo sai com 0,32 em vez de 0,80, e a da dupla do viva-voz, com 0,64. O áudio de todo mundo fica mais baixo, mas fica limpo. O que está baixo dá para aumentar na outra ponta, mas um zumbido não dá para tirar.
 
 ::: broccoli
 Continua zumbindo? Então toque os três de novo e fique de olho no medidor. O último que ainda zumbe é o que manda no ajuste do amplificador, e nem sempre é quem você imagina.
@@ -457,7 +457,7 @@ Não. No pior caso, as duas chegam ao pico no mesmo instante, e isso dá 0,24. Q
 :::
 
 ::: fold Uma caixa multiplica cada amostra por ela mesma. Você manda um tom de 1.000 Hz de tamanho 1. O que você ouve?
-2.000 Hz! E nem sinal dos 1.000. O quadrado de um cosseno é ½ mais meio cosseno que gira duas vezes mais depressa. Então sai um tom de 2.000 Hz de tamanho 0,5 e uma constante de 0,5, que é 0 Hz, e essa não dá para ouvir. Elevar ao quadrado não é linear, então vale tudo.
+Você ouve 2.000 Hz, e nem sombra dos 1.000! O quadrado de um cosseno é ½ mais meio cosseno que gira duas vezes mais depressa. Então sai um tom de 2.000 Hz de tamanho 0,5 e uma constante de 0,5, que é 0 Hz, e essa não dá para ouvir. Elevar ao quadrado não é linear, então vale tudo.
 :::
 
 ## Achou o bug?
@@ -488,7 +488,7 @@ O programa imprime `True`, e não devia. Faltam duas coisas.
 
 Todas as ligações do teste são baixas demais. A mais alta chega a 0,12. Dobrada, dá 0,24, e vezes 4 dá 0,96, então nada chega perto do limite. Acrescente uma ligação que tenha um 0,2, e o teste diz `False`.
 
-E ele nunca soma duas ligações. Dobrar é só metade da promessa. Uma caixa que devolve o maior valor entre cada amostra e a anterior passa em qualquer teste de dobrar que você inventar, e mesmo assim não é linear.
+Além disso, o teste nunca soma duas ligações. Dobrar é só metade da promessa. Uma caixa que devolve o maior valor entre cada amostra e a anterior passa em qualquer teste de dobrar que você inventar, e mesmo assim não é linear.
 
 Nenhuma lista de exemplos consegue provar que um sistema é linear, porque a promessa é sobre *toda* entrada. Um teste desses só consegue pegar um mentiroso.
 :::
@@ -500,7 +500,7 @@ Nenhuma lista de exemplos consegue provar que um sistema é linear, porque a pro
 3. Aqui vai uma caixa nova: `output[n] = input[n] - input[n - 1]`. Ela é LTI? Depois mande para ela uma constante e, em seguida, o nosso tom de 1.000 Hz. O que acontece com cada um?
 
 ::: fold Confira as respostas
-**A primeira** cumpre as duas promessas. Ela não muda número nenhum, então soma continua soma e dobro continua dobro. E atrasa tudo em 2.000 amostras, não importa quando você começa.
+**A primeira** cumpre as duas promessas. Ela não muda número nenhum, então soma continua soma e dobro continua dobro. Ela também atrasa tudo em 2.000 amostras, não importa quando você começa.
 
 **Na segunda**, compare o seu programa com o arquivo final. A maior entrada é 0,50, então o amplificador fica com ×1,6.
 
@@ -509,10 +509,10 @@ Nenhuma lista de exemplos consegue provar que um sistema é linear, porque a pro
 
 ## Na próxima ligação
 
-O zumbido sumiu. O chefe voltou a falar como gente, pelo menos no telefone.
+O zumbido sumiu, e o chefe voltou a falar como gente, pelo menos no telefone.
 
-O sossego dura um dia. Aí chega um chamado novo, e este é meio assombrado: “Estou me ouvindo. Cada palavra que eu falo volta para mim, fraquinha, mais ou menos um quarto de segundo depois.”
+Mas o sossego só dura um dia. Aí chega um chamado novo, meio assombrado: “Estou me ouvindo. Cada palavra que eu falo volta para mim, fraquinha, mais ou menos um quarto de segundo depois.”
 
-Então você liga para uma linha de teste e diz “alô”. E lá vem: “...alô”. É a sua própria voz, como se você estivesse num cânion.
+Então você liga para uma linha de teste e diz “alô”. Um instante depois, a linha responde: “...alô”. É a sua própria voz, como se você estivesse num cânion.
 
-Em algum lugar por aí, um pedaço da sua voz dá meia-volta e retorna. Você não tem como ver onde. Mas agora a sua linha cumpre as duas promessas, desde que ninguém a empurre além do limite. E é só disso que você precisa para pegar um eco, com um único estalo.
+Em algum lugar por aí, um pedaço da sua voz dá meia-volta e volta, só que você não tem como ver onde. Mas agora a sua linha cumpre as duas promessas, desde que ninguém a empurre além do limite, e é só disso que você precisa para pegar um eco, com um único estalo.

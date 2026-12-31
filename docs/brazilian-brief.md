@@ -12,6 +12,6 @@ You write only in `pt/{FOLDER}/`. Never edit the English lesson, `_kit/`, `site/
 3. Decimal comma in prose, tables, captions, figure labels, and formulas (`0{,}71`, `8{.}000`). Code and program output stay as they are. Labs keep the kit's number helpers (`K.fmt` and so on): the kit prints them the Portuguese way. If a lab formats a number by hand (`toFixed`, `toLocaleString`), tell the lead where.
 4. No film, no link to one, no sentence that needs one.
 5. Links to other lessons keep the form of the English text.
-6. Read the Portuguese alone, top to bottom, twice: once for sentences that sound translated, once for sentences that perform instead of talk. Check every “sai”, “cabe”, and “é cortado” against the rule “diga o que sai, não quem fala”, in the figures and labs too. Then compare facts, numbers, and conditions with the English, line by line.
+6. Read the Portuguese alone, top to bottom, twice: once for sentences that sound translated, once for sentences that perform instead of talk. Check every “sai”, “cabe”, and “é cortado” against the rule “diga o que sai, não quem fala”, in the figures and labs too. Check every short sentence and every sentence that starts with “E” against “frase inteira, ligada à seguinte”. Then compare facts, numbers, and conditions with the English, line by line.
 
 Report: new nicknames and terms that belong in the vocabulary table, terms from `terms.yml` that this lesson introduces with a Portuguese name, plural forms, and tip for each, places where the English is wrong or unclear, and numbers formatted by hand.

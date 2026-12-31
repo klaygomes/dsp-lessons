@@ -13,7 +13,7 @@ ok = page.build(
          "note": "Este trecho conta o resultado da sua aposta, então abre junto com o de cima."},
         {"section": "turn-it-down", "from": "Então, quanto é o certo?", "through": 'id="figure-fix"', "unlock": "own-line",
          "note": "Aqui a gente faz a conta do ajuste para a sua linha. Primeiro tente achar por conta própria, no laboratório logo abaixo. Depois este trecho abre."},
-        {"section": "turn-it-down", "from": "Você vai notar que isso não sai de graça", "through": "Um zumbido não dá para tirar", "unlock": "own-line", "auto": True,
+        {"section": "turn-it-down", "from": "Você vai notar que isso não sai de graça", "through": "mas um zumbido não dá para tirar", "unlock": "own-line", "auto": True,
          "note": "Falta dizer uma coisa sobre o seu conserto. Este trecho abre quando a sua linha estiver limpa."},
     ],
 )
