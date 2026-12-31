@@ -18,13 +18,13 @@ Every point of the first version, and where it went.
 | new | The hum’s six-sample cycle checked by hand | added | Fold |
 | Big numbers | Recipes, three feedback sides, product lines, input side, 0.94177, 2.8021, pile-up, numbers lose meaning | kept | Where the big numbers come from; arithmetic in a fold, with the three factors 0.98022, 0.98020, 0.98019 |
 | Crowded poles | Rule, crowd figure, 0.56, 22, 11, 0.5, directions, push figure, 0.3 to 0.65 against 0.10 to 0.14 | kept | Poles that stand too close |
-| Crowded poles | “Straight lines don’t hold for moves this big” | added proof | The distances change as the pole moves: 0.0216 ÷ 0.152 = 0.142 |
-| new | Two small equations, one nudge | added | Poles that stand too close, as a guess |
+| Crowded poles | “Straight lines don’t hold for moves this big” | added proof | The distances change as the pole moves: 0.02158 ÷ 0.152 = 0.142, in a fold |
+| new | Two small equations, one nudge | added | Poles that stand too close, worked by hand, the second as a guess |
 | Derivation | Positive powers, factors, lift by ε, crossing slides (tangent figure), product of arrows | moved, added proof | Fold “Where the rule comes from”: an exact identity replaces the picture-only step |
 | Derivation | Hand computation of the top pole’s pushes | moved | Fold “The three pushes on the top pole” |
 | Fix | Second-order section, lesson 6 and 8 examples, 1,900 build, program, section figure, cascade, cascade figure | kept | Give every pair its own room; figure stepped, three steps |
 | Fix | Same filter on paper | added proof | Fold |
-| Fix | Factors apart, 1/128 alternative, rounded table, pole table, 0.0037, zeros, 119/128, 99.5 / 95.3 / 99.85 | kept | Same; the alternative is in the questions |
+| Fix | Factors apart, 1/128 alternative, rounded table, pole table, 0.0037, zeros, 119/128, 99.5 / 95.3 / 99.85 | kept | Same; the alternative is in the questions, now with the 7.4% it lets through (the old text said it works) |
 | Fix | Order and headroom; “about twice its size” | corrected | Fold: the worst case is nearly 2.5 times |
 | More bits | Bits figure, table, ring on the circle, zeros at 9 bits, 14 bits, cost | kept | Would more bits save it?; “two of them wander off” at 14 bits is corrected (all pairs move) |
 | Your turn | Act 2 lab and its conditions | kept | Put the cascade on the chip |

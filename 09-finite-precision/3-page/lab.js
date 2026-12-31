@@ -263,6 +263,17 @@
       return { f0: c - span / 2, f1: c + span / 2, minor, major, spec: spectrumOf(st.caseIx) };
     };
     const specStage = act2 ? K.stage($('spec-stage'), s => specDraw(s, specView()), { height: w => (w < 560 ? 180 : 200) }) : null;
+    function centreOnPeak() {
+      const v = specView(), sp = v.spec;
+      if (sp.maxIn(v.f0, v.f1) > 0.3) return;
+      const now = (v.f0 + v.f1) / 2;
+      let best = null;
+      for (let f = 1000.5; f < 2999.5; f += 0.5) {
+        const y = sp.size(f);
+        if (y > 0.3 && y >= sp.size(f - 0.5) && y > sp.size(f + 0.5) && (best === null || Math.abs(f - now) < Math.abs(best - now))) best = f;
+      }
+      if (best !== null) spec.centre = Math.round(best / 5) * 5;
+    }
     function renderSpec() {
       const v = specView(), span = v.f1 - v.f0, grain = span / 20;
       host.querySelectorAll('[data-span]').forEach((b, i) => b.setAttribute('aria-pressed', String(i === spec.spanIx)));
@@ -321,7 +332,7 @@
       if (d >= 32) return `${head} Still the same 0.8125 as at 1/128: poles at ${fmt(a.r, 4)}, out by 0.0014, and 0 Hz at ${pct1(g0)}. A pole pair on its own hardly notices.`;
       if (d === 16) return `${head} The 0.905 rounds down to 0.875, so 0 Hz drops to ${pct1(g0)}, but 0.81 still lands on 0.8125: the poles stay at ${fmt(a.r, 4)}.`;
       if (d === 8 || d === 4) return `${head} Now 0.81 rounds down to 0.75, so the poles move in, to ${fmt(a.r, 3)}. Inside means stable: the notch just gets wider, and 1,900 Hz drops to ${pct(a.g(1900))}. ${d === 4 ? `The 0.905 rounds up to 1, so 0 Hz is at ${pct1(g0)}.` : ''}`;
-      return `${head} 0.81 rounds up to 1: the poles land exactly on the circle at 2,000 Hz, on top of the zeros. It never goes past the rim, but on the rim is no notch at all: zero and pole cancel, and the filter passes every tone at 100%, the whine included. The loop inside the program now has its poles on the circle, so it isn’t stable: rounding noise that gets in there never drains away.`;
+      return `${head} 0.81 rounds up to 1: the poles land exactly on the circle at 2,000 Hz, on top of the zeros. It never goes past the circle, but with the poles on it there’s no notch at all: zero and pole cancel, and the filter passes every tone at 100%, the whine included. The loop inside the program now has its poles on the circle, so it isn’t stable: rounding noise that gets in there never drains away.`;
     }
 
     function act2Feedback(cz) {
@@ -362,8 +373,8 @@
         const j = free.reduce((b, i) => (Math.abs(zeroTone(i) - f) < Math.abs(zeroTone(b) - f) ? i : b), free[0]), off = zeroTone(j) - f, dir = off < 0 ? 'low' : 'high';
         const by = Math.abs(off) < 15 ? `a few hertz too ${dir}` : Math.abs(off) < 60 ? `tens of hertz too ${dir}` : `far too ${dir}`;
         const typed = st.secs[j].f, landed = Math.round(zeroTone(j));
-        const where = typed === landed ? `you typed ${hz(typed)} Hz, and the chip puts its zeros there` : `you typed ${hz(typed)} Hz, and the chip rounds that to ${hz(landed)} Hz`;
-        return { ok: false, msg: `The ${name} whine gets through at ${pct(gW[w])}: no section sits on it. The nearest free one is section ${j + 1}: ${where}, ${by}. Zoom in on that peak of the chart and read it again.` };
+        const where = typed === landed ? `its zeros are at ${hz(landed)} Hz, where you put them` : `the chip has rounded your ${hz(typed)} Hz, so its zeros are at ${hz(landed)} Hz`;
+        return { ok: false, msg: `The ${name} whine gets through at ${pct(gW[w])}: no section sits on it. The closest free one is section ${j + 1}: ${where}. That is ${by} for this whine. Zoom in on its peak in the chart and read the pitch again.` };
       }
       const v = gainOf(cz.cas.B, cz.cas.A, 1500);
       if (v < 0.95) {
@@ -419,9 +430,12 @@
         $('compare').hidden = !st.pinned; $('key-pin').hidden = !st.pinned;
         if (st.pinned) {
           const p = st.pinned, rim = r => r >= 1 - 1e-9;
+          const percent = f => `from ${pct1(p.g(f))} to ${pct1(a.g(f))}`;
+          const moved = a.r > p.r + 1e-9 ? 'The poles moved out.' : a.r < p.r - 1e-9 ? 'The poles moved in.' : 'The pole radius is the same.';
+          const volume = near(a.g(0), 1, 5e-4) && near(p.g(0), 1, 5e-4) ? '' : ` The volume changed too: 0 Hz went ${percent(0)}.`;
           const change = rim(a.r) && !rim(p.r) ? 'The poles moved out onto the circle, on top of the zeros: the notch is gone, and every tone passes at 100%, the whine at 2,000 Hz included.'
             : rim(p.r) && !rim(a.r) ? 'The poles moved back inside the circle, off the zeros: the notch is back, and the whine at 2,000 Hz is removed again.'
-            : a.r > p.r + 1e-9 ? 'The poles moved out: a narrower notch.' : a.r < p.r - 1e-9 ? 'The poles moved in: a wider notch, so the voice beside it loses more.' : 'Same pole radius: only the volume changed.';
+            : `${moved} The voice at 1,500 Hz went ${percent(1500)}.${volume}`;
           $('compare').textContent = p.den === a.den ? `Pinned step 1/${p.den}. Move the step to compare.` : `Pinned step 1/${p.den}: poles ${fmt(p.r, 4)}, 1,900 Hz ${pct1(p.g(1900))}. Now step 1/${a.den}: poles ${fmt(a.r, 4)}, 1,900 Hz ${pct1(a.g(1900))}. ${change}`;
         }
         $('stage').setAttribute('aria-label', st.revealed ? `Unit circle and gain. On the chip at step 1/${a.den} the poles sit at radius ${fmt(a.r, 4)}, laptop 0.9.` : 'Unit circle with lesson 6’s notch on the laptop, and its gain from 0 to 4,000 Hz.');
@@ -434,7 +448,7 @@
           const m = act2Multi(), outs = m.poles.filter(z => onRim(z) && z[1] >= 0), radii = [...new Set(outs.map(z => fmt(radius(z), 4)))];
           const pairs = outs.length === 1 ? 'one pole pair lands' : `${outs.length === 2 ? 'two' : outs.length === 3 ? 'three' : outs.length} pole pairs land`;
           $('result').textContent = `multiplied-out rule · biggest coefficient ${fmt(Math.max(...m.cm.L.A.map(Math.abs)), 4)} forces step 1/${m.cm.den} · largest chip pole ${fmt(m.rmax, 4)}`;
-          $('why').textContent = outs.length ? `On the chip, ${pairs} on or outside the circle, at radius ${joinList(radii)}: one click grows until it pins at the limits, as the output strip shows. Play the call to hear the hum build. Then rebuild it as a cascade.` : 'All the chip poles are inside the circle.';
+          $('why').textContent = outs.length ? `On the chip, ${pairs} on or outside the circle, at radius ${joinList(radii)}: one click grows until it pins at the limits, as the output strip shows. Play the call to hear the hum (the player fades it in, to spare your ears). Then rebuild it as a cascade.` : 'All the chip poles are inside the circle.';
           K.meter($('meter'), pinnedShare(), { max: 1 });
         } else {
           const cz = act2Cascade(), fb = act2Feedback(cz);
@@ -457,6 +471,7 @@
           });
           if (st.solved && !wasSolved) document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }));
         }
+        host.querySelector('[data-k="key-ldash"]').hidden = st.form !== 'multi';
         $('another').hidden = !st.solved;
         $('stage').setAttribute('aria-label', `Top of the unit circle, gain from 1,000 to 3,000 Hz, and the chip's output after one click, for the ${st.form === 'multi' ? 'multiplied-out rule' : 'cascade'}.`);
         renderSpec();
@@ -508,10 +523,10 @@
     function buildAsks() {
       if (!act2) {
         K.ask($('ask'), {
-          question: 'Lesson 6’s notch has its poles at 0.9. Make the chip’s step coarser and coarser. At which step do the poles first reach the rim, on it or past it?',
+          question: 'Lesson 6’s notch has its poles at 0.9. Make the chip’s step coarser and coarser. At which step do the poles first reach the circle, on it or past it?',
           options: [['64', 'At 1/64'], ['16', 'At 1/16'], ['4', 'At 1/4'], ['2', 'At 1/2'], ['never', 'At no step']], right: '2',
           hints: { 64: 'At 1/64, 0.81 × 64 = 51.84, stored as 52. What is 52/64, and its square root?', 16: 'At 1/16, 0.81 × 16 = 12.96, stored as 13. What is 13/16, and its square root?', 4: 'At 1/4, 0.81 × 4 = 3.24 rounds down to 3. Does a smaller number move the poles in or out?', never: 'Rounding can go up as well as down. For each step, which whole number of steps is nearest to 0.81, and where does that put the poles?' },
-          explain: 'Rounding 0.81 to a coarser step mostly lands it on 0.8125 or 0.75, both inside. Only at 1/2 does it round up to 1, and that puts the poles exactly on the rim, on top of the zeros. They never go past it. The step is yours: try every one.',
+          explain: 'Rounding 0.81 to a coarser step mostly lands it on 0.8125 or 0.75, both inside. Only at 1/2 does it round up to 1, and that puts the poles exactly on the circle, on top of the zeros. They never go past it. The step is yours: try every one.',
           reveal: 'Skip: show me', solved: st.revealed ? 'right' : null,
           onSolved: () => { st.revealed = true; host.querySelectorAll('[data-k="ask"] button.quiet').forEach(b => { b.disabled = true; }); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); render(); }, focusAfter: () => $('step'),
         });
@@ -525,7 +540,7 @@
         question: 'Before you build: each section’s pole radius starts at 0.85, and you will slide it anywhere from 0.80 up to 1. What will its pole on the chip do?',
         options: [['smooth', 'Follow the slider smoothly'], ['jumps', 'Hop between a few fixed radii'], ['drag', 'Pull the other poles along with it']], right: 'jumps',
         hints: { smooth: 'The chip stores the section’s r² as a whole number of 64ths. What happens to that stored number when the slider moves only a little?', drag: 'Which numbers does one section’s radius change? Does any other section store them?' },
-        explain: 'The chip stores r² as a whole number of 64ths, so while the slider moves the chip pole stays put, then hops to the next radius the chip can store. When you build the cascade, watch the circle and the chip line under each section while you slide.',
+        explain: 'The chip stores r² as a whole number of 64ths, so the chip pole keeps its radius until that number changes, then hops to the next one. The other stored number follows the slider too, so away from 2,000 Hz the pole also takes small hops in angle while its radius stays. Watch the chip line under each section while you slide.',
         onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => host.querySelector('[data-form="cascade"]'),
       });
     }
@@ -542,7 +557,7 @@
       $('step').addEventListener('input', () => { st.stepIx = Number($('step').value); render(); });
       $('pin').addEventListener('click', () => { const a = act1State(); st.pinned = { den: a.den, r: a.r, g: a.g, poles: a.chipPoles }; render(); });
     } else {
-      host.querySelectorAll('[data-span]').forEach((btn, i) => btn.addEventListener('click', () => { spec.spanIx = i; renderSpec(); }));
+      host.querySelectorAll('[data-span]').forEach((btn, i) => btn.addEventListener('click', () => { spec.spanIx = i; centreOnPeak(); renderSpec(); }));
       $('centre').addEventListener('input', () => { spec.centre = Number($('centre').value); renderSpec(); });
       $('spec-stage').addEventListener('click', e => {
         const v = specView(), r = $('spec-stage').getBoundingClientRect(), gx = 40, gw = r.width - 66;

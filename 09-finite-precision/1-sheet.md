@@ -75,3 +75,6 @@ Where this section and the text above disagree, this one holds.
 - Rounding: only coefficients are rounded in every number; samples and sums are kept at 16 bits. With samples rounded to the nearest 16-bit value, a simulated cascade keeps at most 11/32,768 ringing after a click. With 8-bit samples it keeps up to 9/128.
 - The hum's cycle 1, 0, −1, 0, 0.05, 0 is exact (checked with fractions).
 - Lab: each step and section also shows a line of code; section tones are limited to 200 to 3,800 Hz.
+- Folding each volume factor into its section (step 1/128) is stable (poles 0.9803) but does not fix the bug: the outer zeros round to 1,898 and 2,102 Hz, and 1,900 and 2,100 Hz come out at 7.4%. The factor is kept apart for that reason.
+- A lone pair shrinks errors only well away from 0 and 4,000 Hz. At 200 Hz and radius 0.98 the multiplier is about 3.3.
+- "Poles that stand too close" works x(x − 2) and x(x − 0.1), each plus 0.0021, as move × distance = nudge; the reader does the second.
