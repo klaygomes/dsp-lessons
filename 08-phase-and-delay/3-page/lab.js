@@ -367,7 +367,7 @@
         : state.a > amax ? `The angle is off: at ${hz(state.a)} Hz the bump sits too high for this fax. Move it down.` : '';
       if (radius || angle) return `${[radius, angle].filter(Boolean).join(' ')} ${nums}`;
       const [tr, ta] = nearest(C);
-      return `Almost: both knobs are in the right neighborhood. ${nums} Nudge the pole toward radius ${fmt(tr)} and ${hz(ta)} Hz.`;
+      return `Each knob is in a range that can work, but the two don’t fit together yet. ${nums} Move the pole toward radius ${fmt(tr)} and ${hz(ta)} Hz.`;
     }
 
     function render() {

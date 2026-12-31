@@ -2,7 +2,7 @@
 
 ## A fax that never gets through
 
-The *tink* is fixed, and the next ticket is about a fax machine. A notary’s office has been trying to send one page all morning. They’ve tried seventeen times, and every time the machine prints a slip that says ERROR.
+Nobody hears the *tink* anymore, and the next ticket is about a fax machine. A notary’s office has been trying to send one page all morning. They’ve tried seventeen times, and every time the machine prints a slip that says ERROR.
 
 Your first thought is probably the notch again. You moved its poles in to 0.85, so it’s wider than it was. Maybe it removes some of the tones the fax needs? They lie between 1,000 and 1,800 Hz, so you send them through one by one. They all arrive: 1,000 Hz at 98.7% of its size, 1,500 Hz at 93%, and even 1,800 Hz, the one closest to the notch, at 70%. That’s plenty for a fax machine, so the sizes aren’t the problem.
 
@@ -57,7 +57,7 @@ Now an old friend, lesson 6’s average, `(input[n] + input[n - 1]) / 2`. You re
 Plot either filter’s phase against the tone and you get a straight line through zero. That has a name. A filter with **linear phase** has a phase that grows in proportion to the tone, and that’s the same as saying it delays every tone by the same number of samples. It may still change sizes (the average certainly does), but it never pulls tones apart in time. A fax would have nothing to complain about.
 
 ::: cauliflower
-One footnote, which you can skip for now. Where a filter’s gain passes through zero, its phase can jump by 180°: the tone comes out upside down from there on. A straight line with such jumps still counts as linear phase, because the delay on both sides is the same.
+One footnote, which you can skip for now. Where a filter’s gain passes through zero, its phase can jump by 180°: the tone comes out upside down from there on. A straight line with such jumps still counts as linear phase, because the pieces on both sides climb equally steeply. (Why that’s what counts comes further down.)
 :::
 
 ## The phase, read off the lines
@@ -293,7 +293,7 @@ A plain number can stretch a dot but not turn it, so the output trails by exactl
 
 The catch is the sizes. That little filter keeps 71% of 1,000 Hz, 38% of 1,500 Hz and 16% of 1,800 Hz. The fax would be perfectly punctual and nearly mute.
 
-A symmetric filter can cut a gap as narrow as you like, but only by getting longer. Here’s one design that keeps every tone up to 1,800 Hz at 91% or better: 49 weights, a wait minus a gently tapered band-pass. Its middle sits 24 samples back, so it holds the whole call back 3 ms. About half of the weights are zero, and equal pairs can be added before multiplying, but that’s still 13 multiplications per sample, against your notch’s 2. (Other designs trade length for evenness.)
+A symmetric filter can cut a gap as narrow as you like, but only by getting longer. Here’s one design that keeps every tone up to 1,800 Hz at 91% or better: 49 weights. Its middle sits 24 samples back, so it holds the whole call back 3 ms. Even written cleverly it takes 13 multiplications per sample, against your notch’s 2. (Other designs trade length for evenness.)
 
 So: keep the cheap notch, and repair only its timing?
 
@@ -435,7 +435,7 @@ A print shop down the road has been watching. Their fax is older and talks from 
 [[lab-act2]]
 
 ::: broccoli
-Page still garbled? Read the message under the plot: it says which of the two is off, the angle, the radius or both. The angle says where the bump sits, and the radius how tall it is.
+Page still garbled? Read the message under the plot: it says whether the angle or the radius is off, or that the two don’t fit together yet. The angle says where the bump sits, and the radius how tall it is.
 :::
 
 ## The earliest a filter can be
