@@ -54,7 +54,7 @@ How many degrees does a 500 Hz tone step per sample? And after how many samples 
 Because a voice turns out to be many tones of different pitches, all added together. That’s a big claim, and you’ll see it with your own eyes later on. For today, please take it on trust. (If you can’t wait, the magic word is [Fourier series](https://en.wikipedia.org/wiki/Fourier_series).)
 
 **Can the line carry any tone I like?**
-No, only the ones below 4,000 Hz, half of the 8,000 samples per second. That limit is called the [Nyquist frequency](https://en.wikipedia.org/wiki/Nyquist_frequency), and it’ll cause you some trouble of its own later on.
+No, only up to 4,000 Hz, half of the 8,000 samples per second, and right at the limit it’s already a bit shaky. That limit is called the [Nyquist frequency](https://en.wikipedia.org/wiki/Nyquist_frequency), and it’ll cause you some trouble of its own later on.
 :::
 
 ## A box with one job
@@ -155,7 +155,7 @@ And here are all eight at once:
 
 There’s your kazoo. Nobody said 3,000 Hz into that phone. The booster made it, out of thin air, about a sixth as big as the voice itself. And the quiet caller never touches the edge, so the quiet caller never gets one.
 
-Now go and listen to it. Make the caller louder, bit by bit, and find the spot where it starts.
+Now go and listen to the booster yourself. Make the caller louder, bit by bit, and find the spot where it starts.
 
 [[lab]]
 
@@ -237,7 +237,7 @@ It’s the same wave, only a bit smaller, and half a sample late. Its top is at 
 
 ### The fader
 
-This one is polite. It turns the volume up slowly over the first 8 samples of a call:
+This one is polite. It doesn’t start at full volume, it turns it up over the first 8 samples of a call:
 
 ```
 output[n] = min(n / 8.0, 1.0) * input[n]
@@ -259,7 +259,7 @@ So four boxes, and only the one that kept *both* promises left our tone alone. I
 
 ## Can’t, not just doesn’t
 
-It’s a law! And that’s good news, because it means you don’t have to test a system with every tone in the world. **Send a tone into an LTI system, let it settle, and the same pitch comes out. It may be bigger or smaller, and it may be shifted. But it’s never joined by a new one.**
+It’s a law! And that’s good news, because it means you don’t have to test a system with every tone in the world. **Send a tone into an LTI system, let it settle, and the same pitch comes out. It may be bigger or smaller, or even gone, and it may be shifted. But it’s never joined by a new one.**
 
 The proof is a small magic trick, and it goes like this. (Imagine a tone that has been playing forever, so there’s no beginning that could disturb us. A real call does begin somewhere, and the first samples can be different, like the smoother’s empty cell. After that, the system settles, and the law holds. There are a few odd boxes that never settle, such as one that keeps a running total of everything it has ever heard. The word to look for is [stability](https://en.wikipedia.org/wiki/BIBO_stability). Our boxes today are all fine.)
 
@@ -414,7 +414,7 @@ Inside the line, you can. Many audio programs calculate with floating-point numb
 - A **signal** is a list of numbers, one per moment. Each of them is a **sample**, and your line takes 8,000 per second.
 - A **system** is a rule: a signal goes in, and a signal comes out.
 - **Linear** is the promise about adding, for every input, sums included. **Time-invariant** is the promise about waiting.
-- A tone that goes into an LTI system comes out with the same pitch. Its size and its start may change, but no new pitch joins it.
+- Send a tone into an LTI system, let it settle, and the same pitch comes out. Its size and its start may change, it may even vanish, but no new pitch joins it.
 - The real booster is not linear. Size it for the loudest input, sums included, and leave some headroom, for somebody louder than anyone so far.
 :::
 
@@ -472,7 +472,7 @@ No list of examples can ever prove that a system is linear, because the promise 
 
 **For the second one**, compare your program with the finished file. The loudest input is 0.50, so the booster gets ×1.6.
 
-**The third one** is LTI, for the same reasons as the smoother. A constant minus itself is 0, so it swallows the constant completely. The 1,000 Hz tone gets through, as a 1,000 Hz tone, of course, at about 0.77 of its size. So this little line can take a 0 Hz tone out of a call and leave the voice in, only a bit thinner. Remember the box that added 0.1? Here’s its cure.
+**The third one** is LTI, for the same reasons as the smoother. A constant minus itself is 0, so it swallows the constant completely. The 1,000 Hz tone gets through, as a 1,000 Hz tone, of course, at about 0.77 of its size. So this little line takes a 0 Hz tone out of a call, completely. Remember the box that added 0.1? Here’s a cure. It’s a rough one, though: a 200 Hz tone comes out at only 0.16 of its size, so a voice gets thin. You’ll do better later on.
 :::
 
 ## Next on the line

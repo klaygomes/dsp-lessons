@@ -4,27 +4,50 @@ Shared figure primitives and the page build for every lesson in this series. Not
 
 ```mermaid
 flowchart LR
-  P[1-prose.md] --> B[page.py]
-  F[2-figures/figures.mjs] --> BF[build-figures.mjs] --> H[2-figures/NAME.html + index.json] --> B
-  S[3-page/shell.html, lab.html, lab-act2.html, lab.js] --> B
-  B --> SRC[3-page.src.html] --> M[math.mjs] --> OUT[3-page.html + lesson.css]
+  P[1-prose.md] --> MO[moments.py] --> PR[prose.py] --> B[page.py]
+  F[2-figures/figures.mjs] --> BF[build-figures.mjs] --> H[NAME.html + index.json] --> B
+  S[3-page/shell.html, lab.html, lab.js] --> B
+  B --> BL[blocks.py, terms.py] --> CH[chrome.py] --> M[math.mjs] --> OUT[3-page.html]
+  SM[series.md] --> CH
+  SM --> IX[index.py] --> HOME[index.html]
+  IX --> SE[search.py] --> IDX[site/search-index.js]
+  TY[terms.yml] --> BL
 ```
+
+`prose.py` and `math.mjs` come from the klay-learning-ladder skill and are never edited from here.
 
 ## Files
 
 | File | Job |
 |---|---|
 | `fig.mjs` | SVG primitives as pure functions returning strings. Runs in node (figures) and in the browser (labs that want SVG). |
-| `fig.css` | Figure styles, the CSS-only motion classes and the wide/phone switch. Colors come only from the `lesson.css` tokens. |
-| `theme.css` | Layout and type tokens (fonts, type scale, spacing, widths, radii, surfaces) plus the base rules that read them. Linked, not inlined, by the index and every lesson page, so editing a token restyles the whole site without a rebuild. Light mode overrides the neutrals from `lesson.css` with one OKLCH ramp at hue 60 (the coral accent's warm side, at low chroma), with lightness spaced evenly from page to ink; teal is darkened to L 0.51 so its text passes 4.5:1 on panels. Accents and dark mode stay in `lesson.css`. |
-| `page.css` | Page components shared by every lesson: prose blocks, tables with an edge shadow while they scroll sideways, aligned equations, questions with a tick on the right answer, meters, the locked working. |
-| `page.js` | Page runtime: holds each animated figure at its first frame until it is on screen, plays it once, adds "Replay"; unlocks the working when a lab reports it is solved, after which its button shows and hides it. Plays nothing under reduced motion. |
+| `fig.css` | Figure styles, the CSS-only motion classes and the wide/phone switch. Colours come only from the series `tokens.css`. |
+| `page.css` | Page components shared by every lesson: prose blocks, tables, questions, meters, the locked working. |
+| `page.js` | Page runtime: holds each animated figure at its first frame until it is on screen, plays it once, adds "Replay"; unlocks the working when a lab reports it is solved. Plays nothing under reduced motion. |
 | `lab.js` | `window.Kit` for labs: prediction questions, meters, canvas stage, pen, 30 fps loop, WAV parser, 8,000 samples/s player, tone sizes from a block of samples. |
 | `build-figures.mjs` | Writes `NAME.html` (wide) and `NAME.phone.html` (phone) per figure, each a standalone diagram that passes diagram-design's `self_check.py` and `verify-geometry.py`, plus `index.json` with captions. |
-| `page.py` | Builds the page and runs the build checks. Replaces the shell's `<p class="topic">` with the course masthead (with a Video pill once the lesson is marked `video ready` and `4-video/final.mp4` exists) and adds the previous/next pager before `<footer>`, taking the next lesson's teaser from the footer's "Next lesson: X, where Y." line. |
-| `glossary.py` | Writes `glossary.html` from the Glossary list in `series.md`: terms A to Z, each with its definition and a link to the lesson that introduces it, plus a filter box. `index.py` runs it, so `python3 _kit/index.py` rebuilds both. |
-| `course.py` | Reads the lesson table in `series.md`; shared by `page.py` and `index.py`. |
-| `demo/` | One figure using the primitives lesson 1 does not: wheel, tip-to-tail arrows, gain curve. |
+| `page.py` | Builds the page and runs the build checks. |
+| `moments.py` | Turns the `:::` blocks of the lesson text into HTML. |
+| `blocks.py` | Finds statements, proofs and program output, and links mentions of earlier lessons. |
+| `glossary.py` | Writes `glossary.html` from the Glossary list in `series.md`. |
+| `check_goals.py` | Checks that the sections named in `goals.yml` exist. |
+| `terms.py` | Marks term mentions from `terms.yml` and lists the symbol tips of a page. |
+| `chrome.py` | Top bar, chapter list, banner, page contents, previous and next, and the closing credit to the book (chapter number from the lesson number). |
+| `course.py` | Reads the course plan and the terms; names the parts of the course. |
+| `markup.py` | Small HTML token helpers. |
+| `index.py` | Writes the course home and the search index. Run it after titles or lesson text change. |
+| `check_look.mjs` | Opens built pages in headless Chrome at 1280 and 390 px, light and dark. |
+| `check_terms.py` | Terms without a tip, tips in the wrong place, broken links; lists mentions of later lessons as notes. |
+| `demo/moments/` | A sample lesson with every block, a stepped figure and a small lab. |
+
+## Building
+
+The build uses `prose.py` and `math.mjs` of the `klay-learning-ladder` skill (dotfiles repository, `claude/skills/`), and KaTeX 0.19.1.
+
+| Variable | Points to | Default |
+|---|---|---|
+| `LADDER_SKILL` | the skill's folder | `~/.claude/skills/klay-learning-ladder` |
+| `LEARNING_LADDER_HOME` | a folder with `node/package.json` and `node/node_modules/katex` | `~/.local/share/klay-learning-ladder` |
 
 ## A lesson's folder
 
@@ -36,6 +59,7 @@ NN-slug/
   3-page/lab.html            one file per non-figure slot, named after the slot
   3-page/lab.js              the lab's own script
   3-page/build.py            three lines, below
+  5-files/NAME-start.py      the program a reader starts with, and NAME-finished.py; linked at the top of the page
 ```
 
 ```python
@@ -55,9 +79,34 @@ sys.exit(0 if ok else 1)
 
 `more=[{"section", "from", "through", "button"}]` folds the blocks of a section, from the one containing `from` through the one containing `through`, into a closed `<details>` whose summary is `button` (default "Show more"). Use it for a side derivation the main thread can skip; unlike `working`, it is always open to click. `still_text={moving: resting}` swaps a prose phrase such as "watch the figure build" for its still wording under reduced motion. `append` adds `3-page/NAME.html` at the end of a section, for a mini-lab that must come after the terms it uses. `working` locks the blocks of a section, from the one containing `from` through the one containing `through`, behind "Show the working" until a lab fires `document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }))`. Use it whenever the prose works out a lab question's answer above the lab, and list every block that gives the answer away, including ones after the lab. Several entries can share one `unlock` key. Optional keys: `button`, the locked button's label (default "Show the working (opens after the lab)"), and `opened`, the note shown once it unlocks (default "You have fixed it, so this part is open to read."); set both when a question, not a fix, opens the box.
 
-Run `python3 3-page/build.py`. It rebuilds the figures, fills the slots, renders the math, keeps a comma, period, colon, semicolon, question mark, exclamation mark or closing parenthesis on the same line as the inline maths before it (`page.js` lets them part when the maths alone is wider than its line), copies `lesson.css` next to the page and prints any problem: an em dash, an unfilled slot or directive, a duplicate id, a script that does not parse, a slot with no file. Exit code 1 means a problem.
+Run `python3 3-page/build.py`. It rebuilds the figures, fills the slots, renders the math, copies `lesson.css` next to the page and prints any problem: an em dash, an unfilled slot or directive, a duplicate id, a script that does not parse, a slot with no file. Exit code 1 means a problem.
 
 Shell directives: `<!--BODY-->` the prose, `<!--KIT:fig.css-->`, `<!--KIT:page.css-->`, `<!--KIT:lab.js-->`, `<!--KIT:page.js-->` kit files, `<!--FILE:lab.js-->` a file in `3-page/`, `<!--BASE64:call-8k.wav-->` a file as base64. The shell has no doctype; the build adds `<!doctype html>` and `<html lang="en">` so the page opens from disk.
+
+## Blocks in the lesson text
+
+The writer's syntax and when to use each block are in `docs/style.md`. An unknown, unclosed or empty block stops the build with the file and line.
+
+| Block | Notes |
+|---|---|
+| `::: talk`, `questions`, `pencil`, `think`, `recap` | `:::: answer TITLE` belongs inside `pencil`. |
+| `::: romanesco`, `broccoli`, `cauliflower` | The cast. |
+| `::: guess` | A question, two to five options as `- label: reaction` with `+` instead of `-` on the right one (the label ends at the first `: `), then optionally a line with `---` and the reveal. A later `::: /guess` in the same section also holds back everything in between. Uses `Kit.ask`, so the shell needs `lab.js` and `page.js`. Without them (plain text, no JavaScript) and in print, all of it shows. |
+| `::: fold Title` | A closed `<details>`. May hold anything, other blocks included, but no `##` heading and no other fold. Opens when a link or a search result points inside it, and prints open. |
+| `::: steps` | Numbered steps; each step ends with a `Why: ...` line. For proofs; may sit between `*Proof.*` and `\blacksquare`. |
+
+`[text](#figure-NAME)` and `[text](https://...)` become links. Pointing at a figure link shows the figure.
+
+Found without any mark in the text:
+
+- A paragraph starting with `**Theorem`, `**Proposition`, `**Lemma`, `**Corollary`, `**Definition`, `**Claim` or `**Fact` is a statement. It takes the following formulas and lists until it ends a sentence.
+- `*Proof` up to `\blacksquare` or `\square` is a proof.
+- A bare or `text` fence is program output when the paragraph before it says it prints, and it does not look like pseudocode. Everything else stays on the dark code panel.
+- "lesson N" for an earlier lesson links to it.
+
+## Terms
+
+See `docs/terms.instructions.md`. Words are marked at build time (`terms.py`); symbols and sequences of symbols in the browser (`site/site.js`), on the rendered formula.
 
 ## Figures
 
@@ -81,6 +130,16 @@ Then `node _kit/build-figures.mjs NN-slug/2-figures/figures.mjs [name]`.
 
 Primitives: `plot` (data to pixels), `axes`, `band`, `curve`, `stems`, `bars`, `gainCurve`, `wheel` (unit circle with a dot turning counter-clockwise `stepDeg` per sample), `vectors` (arrows tip to tail), `arrow` (orthogonal connector), `legend` (a horizontal or stacked key), `box`, `text`, `masked` (text on a paper plate), `check`, `cross`, `line`, `rect`, `circle`, `path`, `g`, `step`. Helpers: `fmt` (true minus sign), `hz`, `deg`, `cosd`, `sind`, `range`.
 
+### Step by step instead of an animation
+
+Give a figure `notes`, one short sentence per `k.step`:
+
+```js
+{ name: 'clip', steps: 3, notes: ['The quiet caller fits.', 'The loud one does not.', 'So it gets cut.'], ... }
+```
+
+The page shows Back and Next (arrow keys too) instead of playing the animation. Without JavaScript the finished picture and the numbered sentences show.
+
 ## Visual code
 
 Every lesson uses the same marks for the same meaning, so a reader who learned them once can read every figure.
@@ -89,8 +148,9 @@ Every lesson uses the same marks for the same meaning, so a reader who learned t
 |---|---|---|
 | ink, solid | the signal or the value as it is | |
 | `-soft`, dashed | context: the input, a reference, what was asked for | the result |
-| `-input` (teal) | what the reader controls in a lab, or a given starting value | decoration |
-| `-accent` (coral) | the one result to notice: the cut sample, the new tone | more than two things per figure |
+| `-input` (blue) | what the reader controls in a lab, or a given starting value | decoration |
+| `-accent` (amber) | the one result to notice: the cut sample, the new tone | more than two things per figure |
+| `-ok` (green) | a solved state: the truth, the fixed result | a value that is merely large |
 | hatching | made by the system, not in the input | a tone the caller said, headroom, a highlight |
 | tinted row or panel | the answer among options | a control |
 | tick and cross | a rule passes or fails | alone: always with a word or number |
@@ -100,7 +160,7 @@ Every lesson uses the same marks for the same meaning, so a reader who learned t
 - A static figure never looks like a control: no slider tracks, handles or button-shaped boxes. Show a setting as a label and value.
 - When the prose says a figure does something ("the curve fades"), the animation does exactly that.
 - Series never differ by color alone: each gets its own marker shape and line style, and every figure still reads in grayscale.
-- One meaning per mark across the lesson; say in a label or legend what dashed means. Coral is never also "the problem".
+- One meaning per mark across the lesson; say in a label or legend what dashed means. Amber marks the result to notice and wrong values; success is green, never amber.
 - One precision per quantity across all figures and the page, matching the prose (a gain is 0.70 or 70% everywhere, not both).
 - Labels never sit on lines; legends draw marks exactly as plotted; every axis states its unit and where it starts.
 - At most about seven primary elements; split a figure that carries two ideas. Use the lesson's defined words, not synonyms.
@@ -124,6 +184,30 @@ Any element can take `anim: { k, d, len, ...vars }`: `k` is `in`, `fade` (from `
 
 ## Labs
 
+### Code that follows a control
+
+```js
+const code = Kit.code(root.querySelector('[data-code]'), 'm = {m}\nH = "{h}"');
+code({ m: 20, h: 'one feature' });
+```
+
+The element is any empty `<pre>`. The values that a control set are highlighted.
+
+### Controls and readouts that wait
+
+```html
+<div data-after="guess">...</div>
+```
+
+```js
+const show = Kit.hold(root);
+show('guess');
+```
+
+`Kit.hold` hides every `[data-after]` under `root`. Without JavaScript they stay visible.
+
+### Canvas and audio
+
 ```js
 const stage = Kit.stage(canvas, s => { s.pen.line(pts, s.c.ink, 1.5); }, { height: w => (w < 560 ? 320 : 260) });
 const audio = Kit.player({ rate: 8000, gain: 0.3, onChange: on => { play.textContent = on ? 'Stop' : 'Play'; } });
@@ -134,6 +218,25 @@ const sizes = Kit.tones(block, 8000);
 ```
 
 `stage` redraws on resize and theme change and reads colors from the tokens. `player` builds an `AudioBuffer` at the lesson's rate, so no node resamples the lesson's own arithmetic; it loops, and `refresh` restarts at the same offset. Starting any player stops every other player on the page. Start it only from a click. `Kit.loop(root, tick)` gives a 30 fps loop that stops off screen, when the tab is hidden and under reduced motion.
+
+## Checks
+
+```sh
+python3 _kit/check_terms.py
+node _kit/check_look.mjs
+node _kit/check_look.mjs NN-slug/3-page/3-page.html
+```
+
+`check_look.mjs` fails on sideways scrolling, blocks off the column, uneven space between blocks, overlapping or cut off text in figures, a tip that leaves the screen, and console errors.
+
+## Site files
+
+| File | Job |
+|---|---|
+| `site/site.css` | Layout and components shared by all pages. Values come from `tokens.css`. |
+| `site/site.js` | Chapter drawer, page contents, search, tips, previews, folds. |
+| `site/search-index.js` | Written by `index.py`. Loaded the first time search opens, so it works from disk and on GitHub Pages. |
+| `site/fonts/`, `site/art/` | Fonts and the characters. See `NOTICE`. |
 
 ## Credits
 

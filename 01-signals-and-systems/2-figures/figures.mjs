@@ -22,7 +22,7 @@ export default k => {
     return [
       axes(P, { yTicks: [[1, '+1'], [-1, `${M}1`]], xTicks: [] }),
       step(1, 'the smooth voltage from the microphone',
-        g({ cls: 'k-ghost', anim: { k: 'flash', d: 0, len: 6.6 } }, curve(P, v, { anim: { k: 'draw', d: 0, len: 2 } }))),
+        g({ cls: 'k-ghost k-hold', anim: { k: 'flash', d: 0, len: 6.6 } }, curve(P, v, { anim: { k: 'draw', d: 0, len: 2 } }))),
       step(2, 'one measurement every 1/8,000 of a second',
         g({}, dots.map((n, i) => g({ anim: { k: 'in', d: stick(i), len: 0.6 } }, stems(P, [[n, v(n)]], { dot: 5 })))),
         g({ anim: { k: 'in', d: 2.3 } }, line(P.X(0), 258, P.X(1), 258, { cls: 'k-axis' }), line(P.X(0), 252, P.X(0), 264, { cls: 'k-axis' }), line(P.X(1), 252, P.X(1), 264, { cls: 'k-axis' }),
@@ -385,7 +385,7 @@ export default k => {
     return [
       chart(56, L.phone ? 'before the booster: 500 Hz at 0.5' : 'before the booster: the 500 Hz voice, size 0.5, one tone', [[500, 0.5, '0.50']]),
       chart(56 + s, L.phone ? '500 Hz at 0.5, × 4, clipped' : 'the 500 Hz voice, size 0.5, × 4 and clipped', [[500, 1.212, '1.212'], [1500, 0.266, '0.266', 1], [2500, 0.059, '0.059', 1], [3500, 0.005, '', 1]]),
-      chart(56 + 2 * s, L.phone ? '1,000 + 1,500 Hz, × 4, clipped' : '1,000 Hz and 1,500 Hz, 0.25 each, × 4 and clipped', [[500, 0.085, '0.085', 1], [1000, 0.748, '0.748'], [1500, 0.721, '0.721'], [2000, 0.125, '0.125', 1], [2500, 0.029, '', 1], [3500, 0.165, '0.165', 1], [4000, 0.130, '0.130', 1]]),
+      chart(56 + 2 * s, L.phone ? '1,000 + 1,500 Hz, × 4, clipped' : '1,000 Hz and 1,500 Hz, 0.25 each, × 4 and clipped', [[500, 0.085, '0.085', 1], [1000, 0.748, L.phone ? '0.75' : '0.748'], [1500, 0.721, L.phone ? '0.72' : '0.721'], [2000, 0.125, '0.125', 1], [2500, 0.029, '', 1], [3500, 0.165, L.phone ? '0.17' : '0.165', 1], [4000, 0.130, L.phone ? '0.13' : '0.130', 1]]),
       L.phone ? legend(L.slug, 30, 556, [['bar', 'a tone the caller said'], ['hatch', 'made by clipping']], { cols: 1, dy: 22 })
         : legend(L.slug, 140, 512, [['bar', 'a tone the caller said'], ['hatch', 'a new tone, made by clipping']], { dx: 260 }),
       text(L.W / 2, L.H - 8, 'bars smaller than 0.05 are left without a number', { cls: 'k-tick' }),

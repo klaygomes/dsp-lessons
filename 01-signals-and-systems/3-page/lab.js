@@ -180,7 +180,7 @@
       if (explore) {
         const v = exploreView();
         $('size').value = state.size; $('size-out').textContent = fmt(state.size);
-        $('size').disabled = !state.revealed; $('pin').disabled = !state.revealed; $('play').disabled = !state.revealed;
+        $('size').disabled = !state.revealed; $('pin').disabled = !state.revealed; $('play').disabled = !state.revealed; $('ideal').disabled = !state.revealed;
         host.querySelectorAll('[data-tone]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tone === String(state.tone))));
         const what = state.tone === 'voice' ? 'the recorded voice' : `${hz(state.tone)} Hz`;
         if (state.revealed) {
