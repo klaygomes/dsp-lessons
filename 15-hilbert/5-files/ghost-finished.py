@@ -11,7 +11,7 @@ import wave
 
 METHOD = "shifter"  # "multiply" or "shifter"
 LENGTH = 35  # coefficients: 7, 11, 15, ... 63
-DELAY = 17  # samples the plain path waits
+DELAY = 17  # samples the cosine path waits
 SHIFT = 300  # Hz
 RATE = 8000
 

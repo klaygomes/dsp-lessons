@@ -288,7 +288,7 @@ Why: \(\sin 0 = 0\), and \(\sin(-x) = -\sin x\).
 
 There are two snags, and you’ve met both before. The list never ends, since 2 ÷ (πn) shrinks but never reaches zero. And it has values at negative n, which in a filter means using samples that haven’t arrived yet. Lesson 10’s cure works here too. Keep n from −15 to 15, which is 31 coefficients, fade them out with a window, and hand the whole list over 15 samples late so that nothing comes from the future.
 
-For the window we’ll use lesson 14’s Hann with N = 32. Its first weight is zero, so dropping it leaves exactly 31, with the middle at n = 0. That’s why a 16 shows up below. (With N = 31 you’d get slightly different numbers.)
+For the window we’ll use lesson 14’s Hann for a block of N = 32. Its first weight is zero, so dropping it leaves exactly 31, with the middle at n = 0. That’s why a 16 shows up below. (Putting 31 into lesson 14’s formula gives slightly different weights.)
 
 ::: formula
 \[ \part{new}{\text{new}[n]} = \part{ideal}{\frac{2}{\pi n}} \times \part{weight}{\left(\tfrac12 + \tfrac12\cos\part{angle}{\frac{\pi n}{16}}\right)} \]
@@ -420,7 +420,7 @@ What do the reporters gain from 35 coefficients instead of 31? By ear, next to n
 
 ::: recap
 - A real tone is two half-size arrows: a top arrow, and a mirror arrow that’s a **negative tone**.
-- Multiplying a call by a tone turns all arrows the same way, so every tone gets a wanted copy above it and a ghost below. The copies overlap, and no filter can separate them.
+- Multiplying a call by a tone gives every tone in it a wanted copy above and a ghost below. The ghost comes from the call’s own mirror arrows, which slow down where the top arrows speed up. The copies overlap, and no filter can separate them.
 - The **analytic signal**, \(x + j\hat x\), has no mirror arrows. The **Hilbert transformer** makes \(\hat x\) by turning every positive tone back a quarter turn and every negative tone forward.
 - **Single sideband**, \(x\cos\omega_0 n - \hat x\sin\omega_0 n\), shifts the voice with one copy and no ghost.
 - A real Hilbert transformer is cut and windowed, so it’s only nearly right, and it answers late: the cosine path must wait for it.

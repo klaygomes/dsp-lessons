@@ -142,7 +142,7 @@ export default k => {
     const frame = (n, last) => {
       const h = r / 2, a = 45 * n, [tx, ty] = pt(cx, cy, h, a), [mx, my] = pt(cx, cy, h, -a), sx = cx + h * cosd(a);
       const num = n === 0 ? text(cx + h + 18, cy - 8, '0', { anchor: 'start', cls: 'k-tick' })
-        : g({}, text(...pt(cx, cy, h + 14, a).map((v, i) => v + (i ? 4 : 0)), String(n), { cls: 'k-tick' }), text(...pt(cx, cy, h + 14, -a).map((v, i) => v + (i ? 4 : 0)), String(n), { cls: 'k-tick' }));
+        : g({}, text(...pt(cx, cy, h + 14, a).map((v, i) => v + (i ? 4 : 0)), `n = ${n}`, { anchor: 'start', cls: 'k-tick' }), text(...pt(cx, cy, h + 14, -a).map((v, i) => v + (i ? 4 : 0)), `n = ${n}`, { anchor: 'start', cls: 'k-tick' }));
       const body = g({}, n ? line(tx, ty, sx, cy, { cls: 'k-guide' }) : '', n ? line(mx, my, sx, cy, { cls: 'k-guide' }) : '',
         polar(cx, cy, h, a, 'top'), polar(cx, cy, h, -a, 'mirror'), sq(sx, cy), num);
       return g({ anim: { k: 'in', d: n * 1.3, len: 0.5 } }, last ? body : g({ cls: 'k-faint', anim: { k: 'fade', o0: 1, d: (n + 1) * 1.3, len: 0.5 } }, body));
@@ -402,7 +402,7 @@ export default k => {
       text(P.X(2000), P.Y(-1) + 22, 'a quarter turn back', { cls: 'k-label' }),
       text(P.X(0) + 10, P.Y(0.62), 'the jump at 0 Hz', { anchor: 'start', cls: 'k-label' }),
       ph ? g({}, keyLine(20, 318, 'dashed', 'what the ideal asks for', { w: 26 }), keyLine(20, 340, 'curve', 'a real 31-coefficient filter', { w: 26 }))
-        : g({}, keyLine(110, 312, 'dashed', 'what the ideal Hilbert transformer asks for', { w: 26 }), keyLine(110, 336, 'curve', 'a real 31-coefficient filter: the jump smoothed over 0 to 300 Hz', { w: 26 })),
+        : g({}, keyLine(110, 312, 'dashed', 'what the ideal Hilbert transformer asks for', { w: 26 }), keyLine(110, 336, 'curve', 'a real 31-coefficient filter: the jump becomes a slope', { w: 26 })),
     ];
   };
 
@@ -478,8 +478,8 @@ export default k => {
       step(1, 'the top arrow: 1 plus the late Hilbert arrow, length 1.85',
         g({ anim: { k: 'in', d: 0, len: 1 } }, draw(top[0], top[1], 45, 'top', 'top: length 1.85', '', 'k-num'))),
       step(2, 'the mirror arrow: 1 minus the late arrow no longer cancels, length 0.77, a 41% ghost',
-        g({ anim: { k: 'in', d: 1.3, len: 1 } }, draw(mir[0], mir[1], 135, 'res', 'mirror: 0.77, not 0', ph ? '' : 'ghost 0.77 ÷ 1.85 = 41%', 'k-num-accent'),
-          ph ? text(180, 186, 'ghost: 0.77 ÷ 1.85 = 41%', { cls: 'k-label' }) : '')),
+        g({ anim: { k: 'in', d: 1.3, len: 1 } }, draw(mir[0], mir[1], 135, 'res', 'mirror: 0.77, not 0', ph ? '' : 'ghost 0.77 ÷ 1.85, about 41%', 'k-num-accent'),
+          ph ? text(180, 186, 'ghost: 0.77 ÷ 1.85, about 41%', { cls: 'k-label' }) : '')),
       text(P.x0 - 30, P.y0 - 22, ph ? 'ghost with no delay box' : 'the ghost with no delay box, 0 to 4,000 Hz', { anchor: 'start', cls: 'k-name' }),
       axes(P, { xTicks: hzTicks(ph ? [0, 2000, 4000] : [0, 1000, 2000, 3000, 4000]), yTicks: [[0, '0%'], [1, '100%'], [2, '200%'], [3, '300%']] }),
       line(P.x0, P.Y(0.05), P.x1, P.Y(0.05), { cls: 'h-ref' }),
@@ -545,13 +545,13 @@ export default k => {
       'The analytic signal of one tone is the dot: its left-right part is the cosine you store, its up-down part the sine you need. That sine is the left-right part of the dot a quarter turn behind.', analytic),
     fig('hilbert', [380, 930], 'Two quarter turns cancel the mirror',
       'Three steps for a cosine’s two half-size arrows: the Hilbert transformer turns the top arrow a quarter turn clockwise and the mirror a quarter turn counter-clockwise, keeping them mirror images; times j turns both a quarter turn counter-clockwise; placed tip to tail on the original arrows, the top arrow reaches twice as far, doubled, and the mirror arrow comes back to the centre, cancelled.',
-      'Follow the mirror arrow: the filter turns it a quarter turn forward, j turns it another, and it ends exactly opposite where it started. Added to the original, it cancels; the top arrow doubles.', hilbert, ["The filter turns the top arrow back and the mirror forward.", "Times j turns both a quarter turn forward, next to the originals.", "Added up, the top arrow doubles and the mirror is gone."]),
+      'Sample 1 of a 1,000 Hz tone, with the half arrows 45° above and below the line. Follow the mirror arrow: the filter turns it a quarter turn forward, j turns it another, and it ends exactly opposite where it started. Added to the original, it cancels; the top arrow doubles.', hilbert, ["The filter turns the top arrow back and the mirror forward.", "Times j turns both a quarter turn forward, next to the originals.", "Added up, the top arrow doubles and the mirror is gone."]),
     fig('delay-vs-quarter-turn', [450, 530], 'A delay is not a quarter turn',
       'A 2-sample delay puts 500 Hz 45 degrees behind, 1,000 Hz 90 degrees and 2,000 Hz 180 degrees; the Hilbert transformer puts all three 90 degrees behind.',
       'Top row: a delay turns each tone in proportion to its pitch. Bottom row: the Hilbert transformer turns every tone by the same quarter turn.', delayVsQuarter),
     fig('shifter', [300, 400], 'The single-sideband shifter',
       'The call x[n] splits into two paths. The cosine path delays it D = 15 samples and multiplies by cos 300 Hz; the Hilbert path runs the 31-coefficient Hilbert transformer and multiplies x̂[n] by sin 300 Hz. The second is subtracted from the first to give y[n].',
-      'Two multiplications and a subtraction per sample, on top of the Hilbert transformer’s own 16 with 31 coefficients. The delay box keeps the cosine path in step.', shifter),
+      'Two multiplications and a subtraction per sample, on top of the 16 multiplications of a 31-coefficient Hilbert transformer. The delay box keeps the cosine path in step.', shifter),
     fig('sideband', [350, 380], 'Single sideband keeps one copy',
       'Around the 1,000 Hz call tone, a plain multiplication by the 300 Hz shift makes two half-size sidebands: the upper at 1,300 Hz and the lower at 700 Hz. Single sideband keeps the upper one and removes the lower one.',
       'A plain multiplication makes both sidebands. Single sideband keeps the upper one, 1,300 Hz, and removes the lower one, the ghost.', sideband),

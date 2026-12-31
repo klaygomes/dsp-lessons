@@ -211,6 +211,7 @@
     if (s > 0 && s < f) return `The top arrow speeds up to ${degText(top)} per sample: the wanted copy. The mirror arrow slows to ${degText(mir)}, and its shadow, the ghost, sounds at ${hzOf(f - s)}.${end}${voice}`;
     if (s === f) return `The mirror arrow stops dead, so the ghost is a 0 Hz tone, a steady offset.${end}${voice}`;
     if (s > f) return `The mirror arrow slowed through zero and now turns counter-clockwise, ${degText(mir)} per sample. Its shadow still sounds: the ghost is at ${hzOf(s - f)}.${end}${voice}`;
+    if (a1.mode === 'tone') return `A tone of −${hzOf(s)} has the same samples as one of +${hzOf(s)}, so these are the same two copies as before. The one you want is now the lower one, at ${hzOf(f + s)}, and the ghost is at ${hzOf(f - s)}.${end}${voice}`;
     const wantedPart = crossed || `The top arrow now turns ${degText(top)} per sample: the wanted copy, ${hzOf(f + s)}.`;
     return `A negative shift adds a clockwise turn to every arrow. ${wantedPart} The mirror speeds up to ${degText(mir)}, so the ghost is at ${hzOf(f - s)}. “Wanted” still means the copy made from the top arrow.${end}${voice}`;
   }
@@ -220,7 +221,8 @@
     const pg = ghostOf(p.bars), ng = ghostOf(o.bars);
     let tail;
     if (p.tone === a1.tone && p.shift === a1.shift && p.mode !== a1.mode && p.mode !== 'analytic' && a1.mode !== 'analytic') tail = 'Same two shadows either way: on the line, one arrow and a tone multiplier are the same.';
-    else if (!ng && pg) tail = 'Now no ghost at all: with the mirror arrows gone, nothing slows down.';
+    else if (!ng && !pg) tail = a1.mode === 'analytic' ? 'One copy, the shift away from the call tone, and no ghost.' : 'No shift now, so there’s only the call itself.';
+    else if (!ng && pg) tail = a1.mode === 'analytic' ? 'Now no ghost at all: with the mirror arrows gone, nothing slows down.' : 'No shift now, so there’s only the call itself.';
     else if (ng && !pg) tail = p.mode === 'analytic' ? 'The ghost is back: the mirror arrows are back.' : 'The ghost appeared because the shift moved off zero.';
     else if (ng && pg && p.tone === a1.tone && Math.abs(p.shift) <= p.tone && Math.abs(a1.shift) <= a1.tone) tail = `The ghost moved from ${hz(pg.f)} to ${hz(ng.f)} Hz as the wanted copy moved the other way: they always sit either side of the call tone, ${hz(Math.abs(2 * a1.shift))} Hz apart now.`;
     else if (Math.abs(a1.shift) <= a1.tone) tail = 'The wanted copy and the ghost sit the shift above and below the call tone.';
@@ -294,7 +296,7 @@
       none: 'The call still carries its mirror arrows, whichever way you shift. What does −13.5° per sample do to −45°?',
       '400': 'Each copy moves by the shift once, not twice. Follow the mirror arrow: −45° per sample, then 13.5° more clockwise.',
     },
-    explain: 'A shift of −300 Hz turns every arrow 13.5° per sample further clockwise. The top arrow slows to +31.5°, the wanted copy at 700 Hz. The mirror arrow speeds up to −58.5°, −1,300 Hz, and its shadow sounds at 1,300 Hz: the ghost is now above. The controls are yours.',
+    explain: 'Take the arrow that turns −300 Hz. It adds 13.5° clockwise per sample to every arrow of the call. The top arrow slows to +31.5°, the wanted copy at 700 Hz. The mirror arrow speeds up to −58.5°, −1,300 Hz, and its shadow sounds at 1,300 Hz: the ghost is now above. The controls are yours.',
     onSolved: () => { a1.revealed = true; a1.shift = -300; hold1('go'); a1Render(); stage1.resize(); },
     focusAfter: () => $('a1-shift'),
   });
@@ -383,7 +385,7 @@
     } else if (!a2.win) {
       parts.push(e.pass
         ? `Paths in step, and under the target with ${where} at worst, but with no window it takes ${a2.N} coefficients. The Hann window gets there with fewer: switch it on and find the shortest.`
-        : `Paths in step, but no window: the ripple of a list cut with no window,, lesson 10’s Gibbs phenomenon, leaves a ghost of ${where}.`);
+        : `Paths in step, but no window: the list is cut off sharply, and its ripple (lesson 10’s Gibbs phenomenon) leaves a ghost of ${where}. ${a2.N < e.shortest ? 'It’s also too short, so it needs more coefficients as well as the window.' : 'Switch the window on.'}`);
     } else if (!e.pass) {
       parts.push(`Paths in step. The ghost is ${where}${wv.f === cs.lo ? ', right at the bottom of the band' : ''}, over the ${pctT(cs)} target: this Hilbert transformer is too short, so its transition band still reaches into the voice. Make it longer, and keep the delay box in step.`);
     } else if (a2.N > e.shortest) {
