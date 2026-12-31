@@ -109,7 +109,7 @@ The top of the fraction, 1 − z⁻¹, and the bottom, 1 + z⁻¹, both point at
 - The top is now an arrow minus its mirror. It stands upright, 2 sin 67.5° = 1.8478 long.
 - The bottom is an arrow plus its mirror. It lies flat, 2 cos 67.5° = 0.7654 long.
 
-So top ÷ bottom is j × 1.8478 ÷ 0.7654, which is j × 2.4142, and s = j × 38,627. Divide by 2π and your copy, at 3,000 Hz, is looking up 6,148 Hz. The manual’s formula gives 29.2% there, exactly what the technician measured on your copy.
+So top ÷ bottom is j × 1.8478 ÷ 0.7654, which is j × 2.4142, and s = j × 38,627. Divide by 2π and your copy, at 3,000 Hz, is looking up 6,148 Hz. The manual’s formula gives 29.2% there, exactly what the technician measured on your copy (it’s under the first figure).
 
 That 2.4142 has a name. Put a dot on the wheel at 67.5° and divide its height by its left-right position, sine over cosine, and you get the **tan** of 67.5°. Nothing in those moves was special to 135°. At any tone f, z is \(e^{j\omega}\), where \(\omega = 2\pi f / 8000\) is the angle per sample, and top ÷ bottom comes out as j × tan(ω/2).
 
@@ -256,7 +256,7 @@ So you design an analog filter with its cutoff at 10,607 Hz, far above anything 
 
 ## From one number to a program
 
-A cutoff is still not something a chip can run, so let’s finish the job. Written with s, the exchange’s kind of filter looks like this, where \(\Omega_c\) is the cutoff counted in radians per second, 2π × the cutoff in hertz:
+A cutoff is still not something a chip can run, so let’s finish the job. Written with s, the exchange’s kind of filter looks like this, where \(\Omega_c\) is the cutoff counted in radians per second, 2π × the cutoff in hertz. (Ω is a capital omega. It counts radians per second, where lesson 6’s small ω counts them per sample.)
 
 \[ H(s) = \frac{\Omega_c^2}{s^2 + \sqrt{2}\,\Omega_c\, s + \Omega_c^2} \]
 
@@ -331,14 +331,15 @@ The top, (1 + z⁻¹)², is zero at z = −1, and twice over. That’s a double 
 :::
 
 ::: fold Why a stable circuit gives a stable program
-[[diagram:zplane]]
-
 **What we show.** An analog filter rings in shapes \(e^{st}\), one for each pole s, a value that makes the bottom of H(s) zero. With s = a + jb, that’s an arrow turning b radians a second whose length is \(e^{at}\). It dies out only if a is negative. Take a filter whose top has no higher power of s than its bottom, as here. If every analog pole has a negative a, then every digital pole has size below 1.
 
 *Proof.*
 
 ::: steps
-The digital bottom is zero where the recipe’s s is an analog pole: s = K (z − 1) / (z + 1).
+At z = −1 the recipe’s fraction has no value, so look at that point by itself: it isn’t a pole.
+Why: close to z = −1, s is huge. With no higher power of s on top than underneath, H(s) doesn’t grow when s does.
+
+At every other point, the digital bottom is zero where the recipe’s s is an analog pole: s = K (z − 1) / (z + 1).
 Why: the digital formula is the analog one with that put in place of s.
 
 Solving for z gives z = (K + s) / (K − s).
@@ -353,7 +354,9 @@ Why: s is left of the line halfway between the two points.
 
 \(\blacksquare\)
 
-For your prewarped filter the analog poles are at −47,125 ± 47,125j. The two distances are 56,476 and 78,775, and their ratio is 0.717.
+For your prewarped filter the analog poles are at −47,125 ± 47,125j. The two distances are 56,476 and 78,775, and their ratio is 0.717. The script’s copy had its poles further in still. Here’s where they sit:
+
+[[diagram:zplane]]
 :::
 
 ## The exchange across town
@@ -377,7 +380,7 @@ That’s what your boss will ask about your own line, so let’s have the answer
 
 [[diagram:overlay]]
 
-Not quite the same. Your new copy agrees with the exchange at 0 Hz and at the cutoff. In between it passes a little more, never by more than 1.6 dB, which is a factor of about 1.2 in gain, with the widest gap near 3,030 Hz. Above the cutoff it passes less, down to nothing at 4,000 Hz, in the stretch from 3,400 to 4,000 Hz that lesson 10 left empty.
+Not quite the same. Your new copy agrees with the exchange at 0 Hz and at the cutoff. In between it passes a little more, never by more than 1.6 dB, which is a factor of about 1.2 in gain, with the widest gap near 3,030 Hz. Above the cutoff it passes less, down to nothing at 4,000 Hz, in the stretch from 3,400 to 4,000 Hz that phone systems leave empty anyway (lesson 10).
 
 It’s flatter because the squeeze is uneven. At 2,000 Hz the copy looks up 2,546 Hz in its prototype, which is only 0.24 of that prototype’s 10,607 Hz cutoff, where hardly anything is lost yet. The exchange at 2,000 Hz is already at 0.59 of its own 3,400. Above the cutoff it’s the other way round, so there the copy falls more steeply.
 

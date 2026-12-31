@@ -220,7 +220,7 @@ export default k => {
       g({ anim: { k: 'in', d: len + 0.5, len: 0.6 } },
         circle(aliasX, aliasY, 9, { cls: 'b11-zero', style: 'fill:none' }),
         text(cl[0], cl[1] + 46, '5,000 Hz lands on 3,000 Hz: an alias', { cls: 'k-note' }),
-        ['each ring is one 4,000 Hz lap:', 'inner ring: 0 to 4,000 Hz', 'middle ring: 4,000 to 8,000 Hz', 'outer ring: 8,000 to 12,000 Hz']
+        ['each ring is one 4,000 Hz lap:', 'inner ring: 0 to 4,000 Hz', 'middle ring: back, 4,000 to 8,000', 'outer ring: 8,000 to 12,000 Hz']
           .map((t, i) => text(cl[0], cl[1] + 68 + 14 * i, t, { cls: 'k-tick' })),
         text(cr[0], cr[1] + 62, 'the whole ruler fits: nothing wraps', { cls: 'k-note-accent' })),
       text(L.W / 2, ph ? cr[1] + 84 : cr[1] + 128, ph ? 'numbers on the ticks: analog F in Hz' : 'numbers on the ticks: analog F in Hz; under the line: the digital tones', { cls: 'k-tick' }),
@@ -290,7 +290,7 @@ export default k => {
   };
 
   const arrows = L => {
-    const ph = L.phone, th = 50;
+    const ph = L.phone, th = 67.5;
     const [cx, cy, R] = ph ? [150, 196, 82] : [176, 196, 92];
     const tip = a => [cx + R * cosd(a), cy - R * sind(a)];
     const [ax, ay] = tip(th), [mx, my] = tip(-th);
@@ -300,24 +300,18 @@ export default k => {
     return [
       circle(cx, cy, R, { cls: 'b11-rim', style: 'stroke:var(--ink-soft);stroke-width:1' }),
       line(cx - R - 18, cy, cx + 2 * R + 16, cy, { cls: 'k-axis' }), line(cx, cy + R + 14, cx, cy - 2 * R - 6, { cls: 'k-axis' }),
-      step(1, 'the arrow at angle theta and its mirror at minus theta turn opposite ways, theta reaching 50 degrees',
+      step(1, 'the arrow at angle theta and its mirror at minus theta turn opposite ways, theta reaching 67.5 degrees',
         g({ anim: { k: 'turn', r0: '30deg', steps: 30, len: 2 }, style: origin }, vec(cx, cy, ax, ay, 'b11-vec', 'b11-head-ink')),
         g({ anim: { k: 'turn', r0: '-30deg', steps: 30, len: 2 }, style: origin }, vec(cx, cy, mx, my, 'b11-vec', 'b11-head-ink'))),
       sup(ax + 6, ay - 4, 'e', 'jθ'),
       sup(mx + 6, my + 20, 'e', '−jθ'),
-      text(cx + 30, cy - 8, 'θ = 50°', { anchor: 'start', cls: 'k-label' }),
-      step(2, 'their sum lies flat: 2 cos theta, 1.29',
+      text(cx + R + 8, cy - 8, 'θ = 67.5°', { anchor: 'start', cls: 'k-label' }),
+      step(2, 'their sum lies flat: 2 cos theta, 0.77',
         g({ anim: { k: 'scale', sx: r2(2 * cosd(20) / (2 * cosd(th))), d: 0, len: 2 }, style: origin }, line(cx, cy, sumX, cy, { cls: 'b11-vec-accent', 'marker-end': `url(#${L.slug}-arrow-accent)` })),
-        g({ anim: { k: 'in', d: 2, len: 0.4 } }, line(ax, ay, sumX, cy, { cls: 'b11-ref k-faint' }))),
-      step(3, 'their difference points straight up: 2j sin theta, length 1.53',
+        g({ anim: { k: 'in', d: 2, len: 0.4 } }, line(ax, ay, sumX, cy, { cls: 'b11-ref k-faint' }),text(sumX - 4, cy + 20, '0.77', { anchor: 'middle', cls: 'k-num-accent' }),`<text x="${lines[0][0]}" y="${lines[0][1]}" text-anchor="start" class="k-math">e<tspan dy="-8" font-size="13">jθ</tspan><tspan dy="8"> + e</tspan><tspan dy="-8" font-size="13">−jθ</tspan><tspan dy="8"> = 2 cos θ</tspan></text>`,text(lines[0][0], lines[0][1] + 22, ph ? 'lies flat: 2 cos 67.5° = 0.77' : 'plus: lies flat, 2 cos 67.5° = 0.77', { anchor: 'start', cls: 'k-label' }))),
+      step(3, 'their difference points straight up: 2j sin theta, length 1.85',
         g({ anim: { k: 'scale', sy: r2(sind(20) / sind(th)), d: 0, len: 2 }, style: origin }, line(cx, cy, cx, difY, { cls: 'b11-vec-accent', 'marker-end': `url(#${L.slug}-arrow-accent)` })),
-        g({ anim: { k: 'in', d: 2, len: 0.4 } }, line(ax, ay, cx, difY, { cls: 'b11-ref k-faint' }))),
-      text(sumX - 4, cy + 20, '1.29', { anchor: 'middle', cls: 'k-num-accent' }),
-      text(cx + 8, difY + 4, '1.53', { anchor: 'start', cls: 'k-num-accent' }),
-      `<text x="${lines[0][0]}" y="${lines[0][1]}" text-anchor="start" class="k-math">e<tspan dy="-8" font-size="13">jθ</tspan><tspan dy="8"> + e</tspan><tspan dy="-8" font-size="13">−jθ</tspan><tspan dy="8"> = 2 cos θ</tspan></text>`,
-      text(lines[0][0], lines[0][1] + 22, ph ? 'lies flat: 2 cos 50° = 1.29' : 'plus: lies flat, 2 cos 50° = 1.29', { anchor: 'start', cls: 'k-label' }),
-      `<text x="${lines[1][0]}" y="${lines[1][1]}" text-anchor="start" class="k-math">e<tspan dy="-8" font-size="13">jθ</tspan><tspan dy="8"> − e</tspan><tspan dy="-8" font-size="13">−jθ</tspan><tspan dy="8"> = 2j sin θ</tspan></text>`,
-      text(lines[1][0], lines[1][1] + 22, ph ? 'points straight up: 2 sin 50° = 1.53' : 'minus: points straight up, 2 sin 50° = 1.53', { anchor: 'start', cls: 'k-label' }),
+        g({ anim: { k: 'in', d: 2, len: 0.4 } }, line(ax, ay, cx, difY, { cls: 'b11-ref k-faint' }),text(cx + 8, difY + 4, '1.85', { anchor: 'start', cls: 'k-num-accent' }),`<text x="${lines[1][0]}" y="${lines[1][1]}" text-anchor="start" class="k-math">e<tspan dy="-8" font-size="13">jθ</tspan><tspan dy="8"> − e</tspan><tspan dy="-8" font-size="13">−jθ</tspan><tspan dy="8"> = 2j sin θ</tspan></text>`,text(lines[1][0], lines[1][1] + 22, ph ? 'points straight up: 2 sin 67.5° = 1.85' : 'minus: points straight up, 2 sin 67.5° = 1.85', { anchor: 'start', cls: 'k-label' }))),
     ];
   };
 
@@ -565,7 +559,7 @@ export default k => {
   return [
     fig('overlay-bug', [380, 440], 'The copy falls apart up high',
       'Gain from 0 to 4,000 Hz: the old exchange, solid with circles, crosses 71% at 3,400 Hz; your copy, dashed with squares, crosses it at 2,363 Hz; at 3,400 Hz they pass 70.7% and 10.2%.',
-      'The technician’s two columns as curves. Low tones match; the higher the tone, the further the copy falls below the exchange.', overlayBug),
+      'What the technician measured. At 1,000 Hz the two agree, 99.6% and 99.5%. At 3,000 Hz the exchange passes 78.9%, and your copy only 29.2%.', overlayBug),
     fig('analog', [420, 440], 'Analog and digital filters',
       'Top: a smooth voltage flows through an analog filter of capacitors and coils, and its frequency axis runs on forever. Bottom: samples, 8,000 a second, tick through a digital filter, and its frequency axis stops at 4,000 Hz.',
       'An analog filter works on the voltage itself, every instant, and has a response at every frequency. A digital filter works on samples and stops at 4,000 Hz.', frozen(analog)),
@@ -582,7 +576,7 @@ export default k => {
       'Digital tone f against analog frequency F from 0 to 20,000 Hz: the curve hugs the line f = F at first, then flattens under 4,000 Hz. Read up and across, 3,400 Hz lands on 2,363 Hz.',
       'Read up from the analog axis, then across, to find where a frequency lands.', warping),
     fig('arrows', [300, 440], 'An arrow and its mirror',
-      'An arrow at 50 degrees and its mirror at minus 50 degrees on the unit circle: their sum lies flat, 2 cos 50° = 1.29; their difference points straight up, 2 sin 50° = 1.53.',
+      'An arrow at 67.5 degrees and its mirror at minus 67.5 degrees on the unit circle: their sum lies flat, 2 cos 67.5° = 0.77; their difference points straight up, 2 sin 67.5° = 1.85.',
       'Add an arrow and its mirror and the up-down parts cancel. Subtract them and the left-right parts cancel.', arrows, ['An arrow and its mirror sit at the same angle above and below.', 'Add them and you get a flat arrow.', 'Subtract them and you get an upright one.']),
     fig('two-radians', [320, 340], 'Two kinds of radian',
       'Two axes: ω in radians per sample runs from 0 to π (0 to 4,000 Hz) and stops; Ω in radians per second runs from 0 on forever. 3,400 Hz sits at 0.85π on the first and at 21,363 on the second.',

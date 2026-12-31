@@ -164,7 +164,7 @@
       const width = (t, size, weight = 400) => { s.ctx.font = `${weight} ${size}px "Geist Mono", ui-monospace, monospace`; return s.ctx.measureText(t).width; };
       const [tx, ty] = onCircle(G, f, 18), right = f < 2000, landLab = `f = ${hz(f)}`, landW = width(landLab, 12, 500);
       const tight = !right && tx - 2 < 10 + landW;
-      if (tight) pen.text(landLab, 4, ly - 12, { color: c.accentInk, size: 12, align: 'left', weight: 500 });
+      if (tight) pen.text(landLab, 4, f > 3800 ? ly + 24 : ly - 12, { color: c.accentInk, size: 12, align: 'left', weight: 500 });
       else pen.text(landLab, right ? Math.min(tx + 2, w - 4 - landW) : tx - 2, ty + (f > 3900 ? -6 : 4), { color: c.accentInk, size: 12, align: right ? 'left' : 'right', weight: 500 });
       const fLab = `F = ${hz(F)}`, fHalf = width(fLab, 11, 500) / 2, fx = Math.max(4 + fHalf, Math.min(w - 4 - fHalf, xm));
       pen.text(fLab, fx, G.rulerY - 20, { color: c.input, size: 11, weight: 500 });
@@ -232,7 +232,7 @@
       if (F < 700) return `Low frequencies barely move: ${hz(F)} Hz lands ${Math.round(-d) === 0 ? 'on itself, to the nearest hertz' : `only ${hz(-d)} Hz lower`}. Down here the copy is almost exact.`;
       if (F < 2600) return `The squeeze starts to show: ${hz(F)} Hz lands ${hz(-d)} Hz lower, at ${hz(f)} Hz.`;
       if (Math.abs(F - 3400) < 0.5) return `The exchange’s cutoff, 3,400 Hz, lands on 2,363 Hz. That’s the bug: your copy passes the exchange’s 70.7% at 2,363 Hz, where the exchange itself still passes ${pc(exg(f, 3400))}.`;
-      if (F <= 4000) return `Deep in the squeeze: ${hz(F)} Hz lands ${hz(-d)} Hz lower. This is where the exchange’s cutoff lives, so this is where the copy goes wrong.`;
+      if (F <= 4000) return `Deep in the squeeze: ${hz(F)} Hz lands ${hz(-d)} Hz lower. The exchange’s cutoff, 3,400 Hz, is in this stretch too, and that’s how it ended up so low.`;
       if (F < 10000) return `Beyond the wall: your line could never carry ${hz(F)} Hz, but the squeeze still finds it a spot, at ${hz(f)} Hz.`;
       if (F < 20000) return `Far beyond your line, and it still gets a spot, at ${hz(f)} Hz. Everything from 10,000 Hz up shares the last 635 Hz.`;
       if (F >= RULER_MAX - 0.5) return 'The end of this ruler, 100,000 Hz, lands at 3,935 Hz. A million would land at 3,994 Hz, and infinity exactly on 4,000 Hz.';
