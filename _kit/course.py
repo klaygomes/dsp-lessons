@@ -117,7 +117,23 @@ def original(lesson):
     return ROOT / lesson.name
 
 
-def terms(path=HOME / "terms.yml"):
+def pieces(name):
+    """The course's file and, in the Brazilian edition, the same file of each released lesson."""
+    own = [folder(n) for _, numbers in PARTS for n in numbers] if words.LANG != "en" else []
+    return [path for home in (HOME, *own) if home and (path := home / name).exists()]
+
+
+def terms(path=None):
+    found = {}
+    for file in [path] if path else pieces("terms.yml"):
+        for name, entry in read_terms(file).items():
+            if name in found:
+                raise SystemExit(f"{file}: {name} is in another lesson already")
+            found[name] = entry
+    return found
+
+
+def read_terms(path):
     found, name = {}, None
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.lstrip().startswith("#"):

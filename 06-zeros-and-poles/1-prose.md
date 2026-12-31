@@ -376,7 +376,7 @@ There are two odd numbers in there. The 0.81 is 0.9 × 0.9, and the 0.905 sets t
 
 Feedback needs two more words about the start. With feedback, a trace of the start stays in the loop, smaller and smaller. So *settled* now means that it has become too small to matter, and that can take a while: about 50 samples for this filter.
 
-And where does the loop begin? To compute out[0], the program asks for out[−2]. We say the filter **starts at rest**: every input and every output before n = 0 is 0.
+And where does the loop begin? To compute `out[0]`, the program asks for `out[−2]`. We say the filter **starts at rest**: every input and every output before n = 0 is 0.
 
 [[diagram:feedback]]
 

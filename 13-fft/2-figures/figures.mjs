@@ -633,7 +633,7 @@ export default k => {
       'An 8-sample block splits into even and odd samples, then again, down to single samples; the multiplications fall from 128 for the direct DFT to 80 after one split, 64 after two and 48 all the way, where only butterflies are left.',
       'Each level splits every block into its even and odd samples. The numbers count the multiplications if you stop splitting at that level.', splitTree, ['Eight samples, the plain DFT: 128 multiplications.', 'Split once into even and odd samples: 80.', 'Split again: 64.', 'All the way down to single samples: 48, all of it butterflies.', 'Now build back up, three layers of butterflies.']),
     fig('butterfly-network', [420, 650], 'The 8-sample FFT',
-      'Three layers of four butterflies; the inputs enter at from a shuffled order of inputs, x[0], x[4], x[2], x[6], x[1], x[5], x[3], x[7]; each turn is labelled with its angle, and the bins X[0] to X[7] come out in order; the butterfly making bins 1 and 5 is highlighted.',
+      'Three layers of four butterflies; the inputs enter in a shuffled order, x[0], x[4], x[2], x[6], x[1], x[5], x[3], x[7]; each turn is labelled with its angle, and the bins X[0] to X[7] come out in order; the butterfly making bins 1 and 5 is highlighted.',
       'Read from the inputs to the bins: three layers of four butterflies. An angle means that input is turned back that far before it is added and subtracted; no angle means no turn. The thick butterfly makes bins 1 and 5.', network),
     fig('growth', [390, 400], 'The FFT’s gain grows with N',
       'On log scales, the direct DFT’s 2N² multiplications climb from 128 at N = 8 to 2,097,152 at 1,024, while the FFT’s 2N log₂ N climbs from 48 to 20,480: 2.7 times fewer at 8, 32 at 256, 102 at 1,024.',

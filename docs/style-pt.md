@@ -64,6 +64,7 @@ Abra com o problema de quem lê, em frases ligadas umas às outras. O modelo em 
 | "troca o sinal" (mais por menos) | "troca mais por menos": aqui "sinal" é outra coisa |
 | lista de decimais: "0, 0,09, 0, −0,27" | separe com ponto e vírgula: "0; 0,09; 0; −0,27" |
 | "espere assentar" (*settle*) | "espere estabilizar" |
+| a pessoa, "o corte", "a linha" com dois sentidos na mesma lição | "linha" é a do telefone e a do código; o resto é eixo, fileira, curva. "Corte" sozinho é o *clipping* |
 | "somam nada", "sobra exatamente nada" | "somam zero", "não sobra nada" |
 | "acontece que..." (*it turns out*) em toda virada | "no fim das contas", "a resposta é que", ou direto o fato |
 
@@ -173,6 +174,8 @@ Os três vegetais se chamam romanesco, brócolis e couve-flor.
 | feedback | realimentação | feedback |
 | stable | estável | |
 | bandwidth, band | largura de banda, faixa | |
+| to settle | estabilizar | assentar |
+| sin | sen (no texto e nas fórmulas; no código, `sin`) | |
 | ringing, decay time | "fica soando" (*ringing*); tempo de decaimento | anelamento |
 | linear phase, minimum phase | fase linear, fase mínima | |
 | coefficient, quantization | coeficiente, quantização | |
@@ -239,7 +242,12 @@ Estes nomes aparecem em mais de uma lição. Use exatamente estes.
 | 10 | taper; ripple; decibel | janela suave, suavizar as pontas; ondulação; decibel |
 | 11 | exchange (telephone) | central |
 | 12 | key, keypad; test tone, test wheel | tecla, teclado; tom de teste, roda de teste |
-| 12 | match; block; spill; bar | semelhança; bloco; respingo; a barra |
+| 12 | match; block; spill; bar | semelhança; bloco; respingo; nota de corte |
+| 12 | the walk (samples laid tip to tail) | a caminhada (também nas lições 13 e 14) |
+| 12 | keypad row, column | fileira, coluna ("linha" é a do telefone) |
+| 9 | exchange; multiplied-out rule | central; regra expandida |
+| 10 | wiggle, hump, cliff | ondinha, corcova, paredão |
+| 14, 15 | tip line | disque-denúncia |
 | 13 | even part, odd part; layer | parte par, parte ímpar; camada |
 | 14 | chain, mirror chain, leftover arrow | corrente, corrente espelhada, seta que sobra |
 | 15 | negative tone; to shift | tom negativo; deslocar |

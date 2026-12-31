@@ -6,7 +6,7 @@ amostra:
   tip: "Uma medida do som num instante. A sua linha tira 8.000 por segundo."
 sinal:
   also: [sinais]
-  not: ["troca o sinal", "Signal Processing"]
+  not: ["Signal Processing", "troca o sinal", "sinal de menos", "sinal de mais", "sinal trocado", "sinais trocados", "mesmo sinal", "sinal contrário", "sinal oposto", "sinais opostos", "sinal negativo", "sinal positivo", "muda de sinal", "mudar de sinal", "mudam de sinal", "trocar o sinal", "trocam de sinal", "troca de sinal", "o sinal de"]
   kind: idea
   lesson: 1
   tip: "Uma lista de números, um para cada instante. Uma ligação inteira é um sinal comprido."
@@ -18,11 +18,13 @@ tom:
 altura:
   also: [alturas]
   not: ["altura da curva"]
+  only: ["1", "2", "3", "4", "5"]
   kind: idea
   lesson: 1
   tip: "Se o tom soa grave ou agudo. Depende da frequência, contada em hertz (Hz), as repetições por segundo."
 sistema:
   also: [sistemas]
+  not: ["sistema telefônico", "sistemas telefônicos"]
   kind: idea
   lesson: 1
   tip: "Qualquer regra que recebe um sinal e devolve outro."
@@ -45,11 +47,13 @@ viva-voz:
   tip: "Um microfone, várias pessoas. As vozes já chegam somadas."
 corte:
   also: [cortes, corta, cortam, cortado, cortada, cortados, cortadas]
+  only: ["1"]
   kind: line
   lesson: 1
   tip: "O chip não guarda nada fora de −1 a +1, então anota o limite no lugar. E não avisa ninguém."
 folga:
   also: [folgas]
+  only: ["1"]
   kind: line
   lesson: 1
   tip: "Espaço que você deixa vazio de propósito, para quem falar mais alto do que todo mundo que você já mediu."
@@ -59,6 +63,7 @@ regra dos vizinhos:
   tip: "Num tom, some a amostra de antes com a de depois, e o resultado é a do meio vezes um número fixo. Para 1.000 Hz, esse número é 1,414."
 linear:
   also: [lineares, linearidade]
+  not: ["fase linear", "fases lineares"]
   kind: idea
   lesson: 1
   tip: "Dobre a entrada, e a saída dobra. Some duas entradas, e as saídas se somam. Vale para toda entrada, somas incluídas."

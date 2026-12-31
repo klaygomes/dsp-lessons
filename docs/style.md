@@ -177,5 +177,5 @@ The STM32 course colors what's inside the chip and what's on the board. Here the
 | Math: x[n], n = 0, H(z), 0.8 ÷ 0.5 = 1.6 | Plain text, or `\(...\)` when it needs typesetting. The kit finds the plain ones (`_kit/expressions.py`) | Purple on lilac |
 | A name or line from a program: `input[n]`, `True` | Between backticks | Dark green on light green |
 
-One symbol is math even when a program has a variable of the same name. Use backticks only when the reader should look at the code. Headings, buttons, links, and labs are left alone. In tables, plain sums stay unmarked.
+One symbol is math even when a program has a variable of the same name. Use backticks only when the reader should look at the code. Headings, buttons, links, and labs are left alone. In tables, plain sums stay unmarked. So do formulas made of words, such as “tone ÷ 8,000”. A letter that is a symbol in one lesson only (`s` in lesson 11) is listed in `IN_LESSON`.
 

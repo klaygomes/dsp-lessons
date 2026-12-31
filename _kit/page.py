@@ -303,7 +303,7 @@ def build(lesson, figures=True, drop_heading=None, append=None, working=None, st
     root = chrome.relative_root(here)
     entries = chrome.contents(body)
     body = blocks.finish(body, number, root)
-    body = expressions.mark(body)
+    body = expressions.mark(body, number)
     body = terms.mark(body, number)
     body = contents(lead(body, files(lesson)), entries)
     body = highlight.highlight(body)

@@ -546,7 +546,7 @@ export default k => {
       body: (k, L) => unspin(L) },
     { name: 'mirror-arrows', w: 720, h: 450, phone: { w: 360, h: 444 }, steps: 4, notes: ["At sample 0 both half arrows point right, and they land on 1.", "One sample later each has turned 45°, in opposite directions.", "At sample 2 they point up and down, and land on 0.", "Sample after sample, the landing spots trace the cosine."], css: CSS,
       title: 'A real tone is two half arrows',
-      desc: 'Three moments of a 1,000 Hz tone, n = 0, 1 and 2, slower than the 2,000 Hz tone around it so the turns are easy to follow. A forward half arrow turns 45 degrees counter-clockwise a sample, and its mirror half arrow, laid at its tip, turns 45 degrees clockwise. Together they always land on the horizontal line, at 1.00, 0.71 and 0.00, which are the samples of the cosine plotted below.',
+      desc: 'Three moments of a 1,000 Hz tone, n = 0, 1 and 2, slower than the 2,000 Hz tone of the text, so the turns are easy to follow. A forward half arrow turns 45 degrees counter-clockwise a sample, and its mirror half arrow, laid at its tip, turns 45 degrees clockwise. Together they always land on the horizontal line, at 1.00, 0.71 and 0.00, which are the samples of the cosine plotted below.',
       caption: 'A 1,000 Hz tone, 45° a sample. Each moment shows the forward half arrow (solid) and its mirror half (dotted) laid tip to tail. They always land on the horizontal line, and the spot where they land is the sample: 1.00, 0.71, 0.00, tracing the cosine below.',
       body: (k, L) => mirrorArrows(L) },
     { name: 'polygon', w: 720, h: 360, phone: { w: 360, h: 640 }, css: CSS,

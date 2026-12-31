@@ -22,6 +22,7 @@ def plain(term):
 def entries():
     text = (ROOT / "series.md").read_text(encoding="utf-8")
     block = re.search(r"^## Glossary\n(.*?)(?=^## )", text, re.S | re.M).group(1)
+    block += "\n".join(path.read_text(encoding="utf-8") for path in course.pieces("glossary.md"))
     out = []
     for line in block.splitlines():
         m = re.match(r"- (.+?): (.+)$", line)
