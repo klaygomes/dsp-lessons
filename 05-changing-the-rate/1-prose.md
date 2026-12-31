@@ -70,12 +70,12 @@ You know it from lessons 3 and 4: a tone is a dot turning counter-clockwise, and
 
 The 8,000 in there is the sampling rate. Look twice as often, and the dot gets only half as far between two looks. So on the wideband line a tone turns 360° × tone ÷ 16,000 per sample.
 
-| tone | at 8,000/s | at 16,000/s |
+| tone (Hz) | at 8,000/s | at 16,000/s |
 |---|---|---|
-| 1,000 Hz | 45° | 22.5° |
-| 4,000 Hz | 180°, a flip | 90° |
-| 7,000 Hz | 315° | 157.5° |
-| 8,000 Hz | 360° | 180°, a flip |
+| 1,000 | 45° | 22.5° |
+| 4,000 | 180°, a flip | 90° |
+| 7,000 | 315° | 157.5° |
+| 8,000 | 360° | 180°, a flip |
 
 Read the 7,000 Hz row. On your line it goes most of the way round, lands where 45° backwards would, and passes for 1,000 Hz: lesson 4’s alias. On the wideband line it turns less than half a turn, so there it’s a perfectly honest tone of its own. The limit has moved up to 8,000 Hz.
 
@@ -132,7 +132,7 @@ Two predictions stand between you and the slider. Everything you need is in the 
 
 ## The mirror at 4,000 Hz
 
-So where will the ghost be, for any tone on your line? The wheel argument never cared which one you picked, anywhere from 0 to 4,000 Hz. If your tone turns φ degrees per sample on the wideband line, the ghost turns 180° − φ, a flip minus your turn. On that line 180° means 8,000 Hz. So the ghost is always at **8,000 minus your tone**.
+So where will the ghost be, for any tone on your line? The wheel argument never cared which one you picked, anywhere from 0 to 4,000 Hz. Call your tone’s turn per sample on the wideband line φ. (Lesson 3 used that letter for the phase. Today it’s the turn.) Then the ghost turns 180° − φ, a flip minus your turn. On that line 180° means 8,000 Hz. So the ghost is always at **8,000 minus your tone**.
 
 Now the ghost gets its proper name. An **image** is a copy of a tone that upsampling creates at the mirror pitch, 8,000 Hz minus the tone. The ghost is Mum’s image, and from here on we’ll use both words for it. Your tone and its image each come out at half your tone’s size.
 
@@ -208,13 +208,15 @@ The middle arrow is 1 long. The two arrows of 0.5 sit one turn φ ahead of it an
 At 1,000 Hz, φ = 22.5° and cos φ = 0.92, so the arrows add up to 1 + 0.92 = 1.92. At 7,000 Hz, cos 157.5° = −0.92, so it’s 0.08.
 :::
 
+The same three arrows work for any tone: the average’s gain is **1 + cos φ**.
+
 Remember that the zeros had already halved both. So the hum ends up at 0.96 of its size on your line, and the ghost at 0.04. All that for adding two neighbors and halving! Here’s what the same filter leaves of every other tone:
 
 [[diagram:average-gain]]
 
 ::: /guess
 
-The same three arrows work for any tone: the average’s gain is **1 + cos φ**. It’s near 2 for low tones and near 0 close to 8,000 Hz, so it’s a low-pass filter all right. But don’t ship it yet. Try 3,000 Hz, up where lesson 3’s consonants keep their crisp edges. It turns 67.5°: the voice keeps 69%, and its image at 5,000 Hz gets 31%, almost half as big as the tone itself.
+So the average is a low-pass filter all right: near 2 for low tones, near 0 close to 8,000 Hz. But don’t ship it yet. Try 3,000 Hz, up where lesson 3’s consonants keep their crisp edges. It turns 67.5°: the voice keeps 69%, and its image at 5,000 Hz gets 31%, almost half as big as the tone itself.
 
 The trouble is distance. 1,000 Hz and its image are 6,000 Hz apart, and a lazy slope can tell them apart. 3,000 and 5,000 are only 2,000 apart. The top of the voice, 3,400 Hz, is just 1,200 from its image at 4,600. To split those, the gain has to fall off a cliff at 4,000, and the average only strolls downhill.
 
@@ -242,14 +244,14 @@ On the wideband line, 6,000 Hz turns 135° per sample. From one kept sample to t
 |---|---|---|---|---|---|
 | kept | 1 | 0 | −1 | 0 | 1 |
 
-It’s lesson 4’s fold. And nothing shrinks on the way: the hiss arrives at full size, right in the middle of the voice.
+It’s lesson 4’s fold: a tone between 4,000 and 8,000 Hz is stored as 8,000 minus itself, with its start angle flipped. And nothing shrinks on the way: the hiss arrives at full size, right in the middle of the voice.
 :::
 
 [[diagram:downsample]]
 
 ::: /guess
 
-The rule is the fold you already own, on the same mirror at 4,000 Hz. Keeping every other sample doubles each tone’s turn and leaves its start where it was. So a tone below 4,000 Hz arrives as itself. A tone between 4,000 and 8,000 Hz is stored as 8,000 minus itself, at full size, with its start angle flipped. (At exactly 4,000 Hz you’re on lesson 4’s knife edge, where the size depends on the start.)
+The rule is the fold you already own, on the same mirror at 4,000 Hz. Keeping every other sample doubles each tone’s turn and leaves its start where it was. So everything lesson 4 said about folding holds here, word for word: where a tone lands, its size, its flipped start, and the knife edge at exactly 4,000 Hz.
 
 And what about lesson 1’s promises? Ask them with the smallest signal there is. Feed “keep every other” a single click at m = 0: the click is kept, and out it comes. Now send the same click one sample later, at m = 1. It’s dropped. Out comes nothing at all.
 
@@ -261,7 +263,7 @@ So the bridge needs a low-pass filter on the way down too. Should it sit before 
 
 Two jobs wait in the lab. First a warm-up from the bridge team, a small gateway with its own spec. Then your own bridge, with a recorded call in each direction: your colleague going up, and a wideband caller with plenty of “s” coming down.
 
-In each direction you pick the filter: none, the neighbor average, or one from the shelf. There’s also one with 47 weights, which the bridge chip can’t afford. Its budget is 31 weights per output sample. Going down, you also choose where the filter sits.
+In each direction you pick the filter: none, the neighbor average, or one from the shelf. There’s also one with 47 weights, which the bridge chip can’t afford. Its budget is 31 weights per output sample, because its program works through every single one. (There’s a smarter way, at the end of this page.) Going down, you also choose where the filter sits.
 
 The meter gives each tone’s size at the output as a share of its size on the line it came from. You’re done when both directions meet this:
 
@@ -298,7 +300,7 @@ And here’s your 31-weight filter, laid over the spec.
 ::: fold The overshoot and the ripple are the same number
 Did you notice 107.3% for the voice and 7.3% for the image, going up, and the same pair again going down? For these half-band filters, with a gain of 2 after the zeros, what’s left of a tone and what’s left of its image always add up to exactly 100%. (Count a size as negative when the filter turns the tone upside down.) The average shows it: 96% and 4%, or 69% and 31%.
 
-So at 3,400 Hz the 31-weight filter gives 107.3%, and at its image, 4,600 Hz, it gives −7.3%. The meter drops the minus sign. Here’s why the sum is fixed: the filter leaves your samples exactly as they were. Your tone at half size plus its image at half size made those samples. So after filtering, the tone and the image must still add up to them.
+So at 3,400 Hz the 31-weight filter gives 107.3%, and at its image, 4,600 Hz, it gives −7.3%. The meter drops the minus sign. Here’s why the sum is fixed: the filter leaves your samples exactly as they were. Your tone at half size plus its image at half size made those samples. So after filtering, the tone and the image must still add up to them. (Going down, it’s the same filter with half the gain, and nothing was halved before it. So the two numbers come out the same.)
 :::
 
 ## “So it’s wideband now?”
@@ -314,7 +316,7 @@ Put two zeros after every sample and you have 24,000 a second, with a limit of 1
 
 [[diagram:triple]]
 
-In general, for a tone between 0 and 4,000 Hz, upsampling by L leaves your tone at 1/L of its size and adds L − 1 images, found at your tone’s distance either side of 8,000, 16,000 and so on, up to the new limit. The low-pass filter still has its cliff at 4,000 Hz, and now needs a gain of L.
+In general, for a tone strictly between 0 and 4,000 Hz, upsampling by L leaves your tone at 1/L of its size and adds L − 1 images, found at your tone’s distance either side of 8,000, 16,000 and so on, up to the new limit. The low-pass filter still has its cliff at 4,000 Hz, and now needs a gain of L.
 
 At 24,000 samples a second, 1,000 Hz turns 15° per sample, 7,000 Hz turns 105° and 9,000 Hz turns 135°. Take a third of each:
 
@@ -342,7 +344,7 @@ With one zero, why no image at 9,000 Hz? At 16,000 a second, 9,000 is above the 
 - Upsampling gives each tone half its size plus an **image** of the same size at 8,000 Hz minus the tone, mirrored at 4,000.
 - Downsampling folds a tone between 4,000 and 8,000 Hz onto that same mirror, at full size.
 - Going up: zeros, then a low-pass filter with gain 2. Going down: a low-pass filter with gain 1, then drop. Both cut at 4,000 Hz.
-- The nearer a tone is to 4,000 Hz, the nearer its mirror, and the longer the filter must be.
+- The nearer a tone is to 4,000 Hz, the nearer its image, and the longer the filter must be.
 :::
 
 ## Before you go on, take a guess

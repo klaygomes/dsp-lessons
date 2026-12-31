@@ -308,7 +308,7 @@
 
     const code = K.code(host.querySelector('[data-k="code"]'), '{lines}');
     function codeText() {
-      if (explore) return `hum = ${st.f}  # Hz\nwide = put_zeros(tone(hum))`;
+      if (explore) return `hum = ${st.f}  # Hz\nwide = put_zeros(tone(hum, 8000, 8000))`;
       const { len, place } = st[st.dir];
       if (st.dir === 'up') return len ? `wide = put_zeros(voice)\nout = low_pass(wide,\n               weights=${len}, gain=2)` : 'out = put_zeros(voice)';
       if (!len) return 'out = wide[::2]';
@@ -327,7 +327,6 @@
         $('why').textContent = exploreWhy();
         $('compare').hidden = !st.pinned; $('key-pin').hidden = !st.pinned;
         if (st.pinned) $('compare').textContent = pinCompare();
-        $('source').setAttribute('aria-pressed', String(st.source));
         $('source').textContent = st.source ? 'Hear the wideband side' : 'Hear your line instead';
         $('stage').setAttribute('aria-label', `Two wheels, the output with a zero in every other slot, and a frequency meter: the ${hz(st.f)} Hz hum ${st.f === 4000 ? 'and its ghost land on one tone at 4,000 Hz, full size' : st.f === 0 ? 'becomes half at 0 Hz and half at 8,000 Hz' : `at 50% and a ghost at ${hz(8000 - st.f)} Hz at 50%`}.`);
       } else {
@@ -351,7 +350,6 @@
         $('another').textContent = st.caseIx === 0 ? 'Next: your own bridge' : 'Back to the gateway';
         $('zone-key').textContent = `the gap, ${hz(cs.vhi)} to ${hz(8000 - cs.vhi)} Hz: voice ends, ${st.dir === 'up' ? 'image' : 'alias'} starts`;
         $('source').textContent = st.source ? 'Hear the bridge output' : st.dir === 'up' ? 'Hear the call as sent, 8,000/s' : 'Hear the call as sent, 16,000/s';
-        $('source').setAttribute('aria-pressed', String(st.source));
         if (st.solved && st.caseIx === 1 && !st.announced) { st.announced = true; document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' })); }
         $('stage').setAttribute('aria-label', `Going ${st.dir}: ${lenName(cfg.len)}${st.dir === 'down' && cfg.len ? `, ${cfg.place} keep every other` : ''}. ${cv}. ${ci}.`);
       }
