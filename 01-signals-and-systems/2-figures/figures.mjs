@@ -113,8 +113,8 @@ export default k => {
 
   const neighbor = (L) => {
     const panel = (x0, y0, title, vals, ok) => {
-      const P = plot({ x: x0 + 34, y: y0 + 40, w: 150, h: 150, xs: [-0.5, 2.5], ys: [0, 1.6] });
-      const Y = P.Y, bx = x0 + 206, sx = x0 + 294, bw = 22, sum = vals[0] + vals[2], scaled = 1.414 * vals[1];
+      const P = plot({ x: x0 + 34, y: y0 + 40, w: 130, h: 150, xs: [-0.5, 2.5], ys: [0, 1.6] });
+      const Y = P.Y, bx = x0 + 194, sx = x0 + 292, bw = 22, sum = vals[0] + vals[2], scaled = 1.414 * vals[1];
       return g({},
         text(x0 + 170, y0 + 10, title, { cls: 'k-name' }),
         rect(P.X(1) - 18, P.y0 - 4, 36, P.y1 - P.y0 + 4, { cls: 'k-band', rx: 3 }),
@@ -126,7 +126,7 @@ export default k => {
         rect(sx - bw / 2, Y(scaled), bw, Y(0) - Y(scaled), { cls: ok ? 'k-bar' : 'k-bar-accent' }),
         text(sx, Y(scaled) - 10, fmt(scaled, ok ? 2 : 3), { cls: ok ? 'k-num' : 'k-num-accent' }),
         line(bx - 16, Y(sum), sx + 16, Y(sum), { cls: 'k-guide' }),
-        text(bx, P.y1 + 18, 'x[0] + x[2]', { cls: 'k-tick' }), text(sx, P.y1 + 18, '1.414 × x[1]', { cls: 'k-tick' }),
+        text(bx, P.y1 + 18, 'neighbors', { cls: 'k-tick' }), text(sx, P.y1 + 18, '1.414 × x[1]', { cls: 'k-tick' }),
         text(bx, P.y1 + 34, `${fmt(vals[0])} + ${fmt(vals[2])}`, { cls: 'k-tick' }),
         ok ? check(x0 + 110, P.y1 + 66) : cross(x0 + 110, P.y1 + 66),
         text(x0 + 124, P.y1 + 70, ok ? '1.00 = 1.00: match' : '1.00 against 1.414: no match', { anchor: 'start', cls: 'k-label' }));
@@ -354,6 +354,9 @@ export default k => {
     const lab = n => text(P.X(n), y(n) >= 0 ? P.Y(y(n)) - 12 : P.Y(y(n)) + 22, fmt(y(n), 3), { cls: n <= 2 ? 'k-num-input' : (L.phone ? 'k-tick' : 'k-num'), style: L.phone ? 'font-size:9.5px' : undefined, ...(L.phone && (n === 4 || n === 5) ? { x: P.X(n) + (n === 4 ? -6 : 6), anchor: n === 4 ? 'end' : 'start', y: P.Y(y(n)) + 4 } : {}) });
     const link = (n, cls) => g({ cls }, [n - 1, n - 2].map(p => line(P.X(p), P.Y(y(p)), P.X(n), P.Y(y(n)), { cls: 'k-arrow k-accent' })));
     const groups = [[3, 4], [5, 6], [7, 8]];
+    const sum = g({},
+      line(P.X(3), P.Y(y(3)) + 28, P.X(3), P.y1 + 4, { cls: 'k-guide' }), line(P.X(3), P.y1 + 24, P.X(3), P.y1 + 34, { cls: 'k-guide' }),
+      text(L.phone ? L.W / 2 : P.X(3) - 6, P.y1 + 46, '1.414 × 0.354 − 0.854 ≈ −0.35', { anchor: L.phone ? 'middle' : 'start', cls: 'k-tick' }));
     return [
       axes(P, { xTicks: ns(1, 8).map(n => [n, n === 1 ? 'n = 1' : String(n)]) }),
       text(L.W / 2, 30, L.phone ? 'new dot = 1.414 × latest − one before' : 'each new dot = 1.414 × the latest − the one before', { cls: 'k-note' }),
@@ -366,9 +369,7 @@ export default k => {
           return g({},
             g({ cls: n === 3 ? '' : 'k-ghost', 'aria-hidden': 'true', anim: { k: n === 3 ? 'in' : 'flash', d, len: n === 3 ? 0.6 : 0.9 } }, link(n)),
             g({ anim: { k: 'in', d: d + 0.3, len: 0.5 } }, stems(P, [[n, y(n)]], { dot: 5 }), lab(n)));
-        }))),
-      line(P.X(3), P.Y(y(3)) + 28, P.X(3), P.y1 + 4, { cls: 'k-guide' }), line(P.X(3), P.y1 + 24, P.X(3), P.y1 + 34, { cls: 'k-guide' }),
-      text(L.phone ? L.W / 2 : P.X(3) - 6, P.y1 + 46, '1.414 × 0.354 − 0.854 = −0.354', { anchor: L.phone ? 'middle' : 'start', cls: 'k-tick' }),
+        }), i ? '' : sum)),
     ];
   };
 
@@ -504,7 +505,7 @@ export default k => {
       'Add 0.1 to every sample and the centre line moves up. That constant is a 0 Hz tone that was never in the call.', constant),
     fig('proof', [480, 490], 'Why an LTI system keeps the tone',
       'Three copies of the tone, shifted and scaled, add to silence; through T each becomes the same copy of y (time-invariance) and their silent sum becomes the same sum of y, which is silence too (linearity), so y obeys the tone’s neighbor rule.',
-      'Read down each column: three copies that add to zero. Time-invariance carries each row through T, linearity carries the sum, so y obeys the same neighbor rule and is the same tone.', proof),
+      'On the left, three copies of the tone add up to nothing. T keeps both promises, so on the right, its three outputs add up to nothing as well.', proof),
     fig('chain', [320, 320], 'Two numbers fix the whole list',
       `Starting from 0.854 and 0.354, each new dot is 1.414 times the latest minus the one before, giving ${M}0.354, ${M}0.854, ${M}0.854, ${M}0.354, 0.354, 0.854.`,
       'Like falling dominoes: each new dot is built from the two before it, so the two seeds decide the rest. The arrows show the first one built.', chain, [
@@ -514,11 +515,11 @@ export default k => {
       'And so on, forever.',
     ]),
     fig('buzz-bars', [540, 610], 'Clipping makes new tones',
-      'The clean 500 Hz voice is one bar; clipped, it gains bars at 1,500, 2,500 and 3,500 Hz; two tones clipped together gain new bars between and above them, at 500, 2,000, 3,500 and 4,000 Hz.',
+      'The clean 500 Hz voice is one bar; clipped, it gains bars at 1,500, 2,500 and 3,500 Hz; two tones clipped together gain new bars below and above them, at 500, 2,000, 3,500 and 4,000 Hz.',
       'Tone sizes from 0 to 4,000 Hz. Solid bars were in the call; hatched bars were made by clipping.', buzzBars),
     fig('tangled', [270, 270], 'A made tone looks like a said one',
       'A 1,500 Hz tone said by the caller and a 1,500 Hz tone made by clipping are the same bar; nothing in the samples tells them apart.',
-      'Once the buzz is in the samples, it is just another tone. The hatching in the chart above is ours; the samples carry none.', tangled),
+      'Once the buzz is in the samples, it’s just another tone. In the chart above, we striped the new ones for you. Samples don’t come with stripes.', tangled),
     fig('fix', [520, 540], 'Sizing the booster',
       'At times 4 the loud caller and the speakerphone pair cross the edge; at times 2 the loud caller sits exactly on it with no margin; at times 1.6 the loud caller peaks at 0.80, the pair at 0.64 and the quiet caller at 0.32, leaving headroom from 0.8 to 1.',
       'Three settings for the booster, three callers each. Only × 1.6, the shaded row, keeps every caller in the band with room to spare.', fix),

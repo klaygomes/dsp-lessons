@@ -9,7 +9,7 @@ ok = page.build(
     working=[
         {"section": "meet-the-booster", "from": "Let’s send both of them through", "through": "only when somebody’s loud", "unlock": "predict-clean", "auto": True,
          "note": "Place your bet above, and you’ll see both callers here, sample by sample."},
-        {"section": "is-that-still-the-same-tone", "from": "Look at the boss’s last row again", "through": "so the quiet caller never gets one", "unlock": "predict-clean", "auto": True,
+        {"section": "is-it-still-the-same-tone", "from": "Look at the boss’s last row again", "through": "so the quiet caller never gets one", "unlock": "predict-clean", "auto": True,
          "note": "This part gives your bet away, so it opens together with the one above."},
         {"section": "turn-it-down", "from": "So how much is right?", "through": 'id="figure-fix"', "unlock": "own-line",
          "note": "Here we work out the setting for your own line. Try to find it yourself first, in the lab below. Then this opens."},

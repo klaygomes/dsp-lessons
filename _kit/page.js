@@ -33,7 +33,10 @@
     controls.append(back, count, next, note);
     let at = 0;
     const show = () => {
-      figs.forEach(fig => fig.querySelectorAll('[data-motion-item]').forEach(item => item.classList.toggle('k-unseen', Number(item.dataset.step) > at + 1)));
+      figs.forEach(fig => fig.querySelectorAll('[data-motion-item]').forEach(item => {
+        item.classList.toggle('k-unseen', Number(item.dataset.step) > at + 1);
+        item.classList.toggle('k-current', Number(item.dataset.step) === at + 1);
+      }));
       note.innerHTML = notes[at];
       count.textContent = `${at + 1} of ${notes.length}`;
       back.setAttribute('aria-disabled', String(at === 0));

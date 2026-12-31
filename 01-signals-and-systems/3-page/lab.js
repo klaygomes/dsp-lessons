@@ -128,7 +128,7 @@
     function exploreWhy(v) {
       const s = state.size, voice = state.tone === 'voice', peak = 4 * s;
       if (near(s, 0)) return 'Silence in, silence out: nothing to clip, and the buzz meter reads 0%.';
-      if (s < 0.25 - 1e-9) return `4 × ${fmt(s)} = ${fmt(peak)}, inside the range. Nothing clips, so the booster acts like the linear ×4${voice ? '' : ': every sample passes the neighbor rule'}, and the buzz meter reads 0%.`;
+      if (s < 0.25 - 1e-9) return `4 × ${fmt(s)} = ${fmt(peak)}, inside the range. Nothing clips, so the booster acts like a plain ×4${voice ? '' : ': every sample passes the neighbor rule'}, and the buzz meter reads 0%.`;
       if (near(s, 0.25)) return '4 × 0.25 = 1.00: the top sample lands exactly on the edge. Nothing is cut yet, and the buzz meter reads 0%, but there is no margin at all.';
       if (voice) return `${near(s, 0.5) ? 'The loudest test call. ' : ''}4 × ${fmt(s)} = ${fmt(peak)}, past the edge. Every peak of the voice above the range is flattened to the edge, and the flattening is heard as buzz: ${pctText(v.buzz)} of the voice.`;
       if (near(s, 0.5) && state.tone === 1000) return `The loudest test call: 4 × 0.50 = 2.00, twice the edge. The stored list is 1, 1, 0, ${MINUS}1, ${MINUS}1, ${MINUS}1, 0, 1: a 1,000 Hz tone of size 1.207 minus a 3,000 Hz tone of size 0.207. That 3,000 Hz tone is the buzz, about a sixth of the voice.`;
@@ -142,9 +142,10 @@
       if (p.tone === now.tone && near(p.size, now.size)) return `Pinned ${name(p)}. Move the slider to compare.`;
       let tail;
       if (p.buzz < 0.005 && v.buzz < 0.005) tail = 'Both stay inside the range: no buzz either way.';
-      else if (p.tone === 'voice' || now.tone === 'voice') tail = 'The meter gives the new tones’ share of the voice. Much of a voice sits in quieter tones that clip less, so its share can come out smaller, but its new tones scatter all over the band, between its own, and the ear hears that as rougher.';
+      else if (p.tone !== now.tone && (p.tone === 'voice' || now.tone === 'voice')) tail = 'A voice only touches the edge now and then, at its peaks, so don’t compare the two numbers directly. A voice’s new tones land all over the place, and the ear hears that as rougher.';
       else if (p.tone !== now.tone) tail = 'Different pitch, different new tones: clipping puts them at three, five, seven times the pitch, folded below 4,000 Hz.';
-      else tail = `${p.size > now.size ? 'The pinned caller' : 'The caller now'} is louder, so more of each peak is cut off, and the buzz is bigger.`;
+      else if (Math.abs(p.buzz - v.buzz) < 0.005) tail = 'The same buzz: what the chip stores hardly changes between these two.';
+      else tail = `${p.buzz > v.buzz ? 'With the pinned caller' : 'Now'}, more is cut off, and the buzz is bigger.`;
       return `Pinned ${name(p)}: buzz ${pctText(p.buzz)}. Now ${name(now)}: buzz ${pctText(v.buzz)}. ${tail}`;
     }
     function fixMessage(cols) {
@@ -160,8 +161,8 @@
       if (near(loudest, 1)) return 'Exactly on the edge: buzz 0%, but no margin at all. The first caller a hair louder clips again. Keep the loudest peak at 0.8, a fifth below the edge.';
       const shownPeak = Math.round(loudest * 100) / 100;
       if (loudest > 0.8 + 1e-9) return `No buzz, but the loudest input peaks at ${fmt(shownPeak)}: only ${fmt(1 - shownPeak)} is left before the edge. Keep the loudest peak at 0.8, a fifth below the edge.`;
-      if (!near(g, target) && loudest >= 0.7) return `Clean, but a little more headroom than the rule asks: the loudest input is at ${f2(loudest)}, short of 0.8, and the quiet caller is down at ${f2(cols[1].peak)}. Turn the booster up a little.`;
-      if (!near(g, target)) return `Clean, with lots of headroom, but quieter than it needs to be: the quiet caller is down at ${f2(cols[1].peak)}. Turn the booster up until the loudest input lands at 0.8.`;
+      if (!near(g, target) && loudest >= 0.7) return `Clean, but with a little more room than we need: the loudest input is at ${f2(loudest)}, short of 0.8, and the quiet caller is down at ${f2(cols[1].peak)}. Turn the booster up a little.`;
+      if (!near(g, target)) return `Clean, with lots of room at the top, but quieter than it needs to be: the quiet caller is down at ${f2(cols[1].peak)}. Turn the booster up until the loudest input lands at 0.8.`;
       state.solved = true;
       if (state.caseIx === 1) return 'Fixed. The loud caller peaks at 0.80, the speakerphone pair at 0.64 and the quiet caller at 0.32, and the buzz meter reads 0% for all three. A caller can now reach 0.625 before anything clips, a quarter louder than the loudest you have seen. Loud callers sound like loud people again.';
       const top = cols.reduce((b, col, i) => (col.peak > cols[b].peak ? i : b), 0);
@@ -172,7 +173,7 @@
       if (!audio.playing) return 'Not playing. Press Play to hear the booster’s output.';
       const what = explore ? (state.tone === 'voice' ? 'the recorded voice' : `the ${hz(state.tone)} Hz tone`) + ` at ${fmt(state.size)}` : `the ${CALLER_NAMES[state.caller]} at ×${state.gain.toFixed(1)}`;
       const clips = explore ? (state.tone === 'voice' ? state.size > 0.25 + 1e-9 : 4 * state.size > 1 + 1e-9) : fixView()[state.caller].peak > 1 + 1e-9;
-      return state.ideal ? `Playing ${what} through an ideal ×${explore ? 4 : state.gain.toFixed(1)} with no clipping, turned down to fit your speaker.` : `Playing ${what} as the chip stores it: ${clips ? 'clipped at the edge, listen for the buzz' : 'nothing is clipped, so no buzz'}.`;
+      return state.ideal ? `Playing ${what} through an ideal ×${explore ? 4 : state.gain.toFixed(1)} with no clipping${clips ? ', turned down to fit your speaker' : ''}.` : `Playing ${what} as the chip stores it: ${clips ? 'clipped at the edge, listen for the buzz' : 'nothing is clipped, so no buzz'}.`;
     }
 
     function render() {
@@ -251,7 +252,7 @@
           hints: { '0.1': 'At 0.1, ×4 gives 0.40. Is that past the edge at 1?', '0.5': 'The edge is at 1. Which size, times 4, lands exactly on 1?' },
           explain: 'Times 4, 0.25 lands exactly on 1.00, the edge. Any louder and the top samples cross it. The plot and the slider are yours now.',
           reveal: 'Skip: show me', solved: state.revealed ? 'right' : null,
-          onSolved: () => { state.revealed = true; render(); }, focusAfter: () => $('size'),
+          onSolved: () => { state.revealed = true; render(); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-clean' })); }, focusAfter: () => $('size'),
         });
         return;
       }
@@ -321,7 +322,7 @@
       why: 'The smoother is linear and time-invariant. Its output is the same 1,000 Hz tone, size 0.92, half a sample late, and every sample passes the neighbor rule, so the buzz meter reads 0%. (The tone has been playing forever here, so n = 0 has an input[−1].)' },
     fader: { rule: 'output[n] = min(n / 8.0, 1.0) * input[n]', run: x => n => Math.min(n / 8, 1) * x(n), moves: true,
       hint: 'Look at what it multiplies sample 1 by, and sample 8. Does it treat every moment the same?',
-      why: 'The fader is linear but not time-invariant: its ramp over the first 8 samples bends the tone. At n = 1 the neighbors sum to 0, but 1.414 × 0.09 is 0.13, so the rule fails and the meter moves. (It reads high because it sees only 16 samples, half of them fade-in; on a real call the fade is a brief click.)' },
+      why: 'The fader is linear but not time-invariant: its ramp over the first 8 samples bends the tone. At n = 1 the neighbors sum to 0, but 1.414 × 0.09 is 0.13, so the rule fails and the meter moves. (It reads high because it sees only 16 samples, half of them fade-in; on a real call, the fade is over after a thousandth of a second.)' },
     add: { rule: 'output[n] = input[n] + 0.1', run: x => n => x(n) + 0.1, moves: true,
       hint: 'Feed it silence. What comes out?',
       why: 'Adding 0.1 is not linear: silence would come out as 0.1. The lift is a constant, a 0 Hz tone of size 0.1 that nobody said, so the buzz meter reads 10%.' },
