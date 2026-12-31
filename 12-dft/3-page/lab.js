@@ -36,25 +36,25 @@
   const turnsText = k => `${k} turn${k === 1 ? '' : 's'}`;
 
   const CASES = [
-    { limitMs: 40, lo: 60, hi: 100, text: 'A customer is keying in a four-digit account number. The presses arrive at different loudness, so their bins will not all score what the key 5 did. Set the block length N so the eight keypad tones land on eight different bins with room between them. Then read each press: pick the row bin and the column bin that clear the 25% bar.' },
-    { limitMs: 25, lo: 34, hi: 70, text: 'Another exchange joins your line. Its keypads send presses as short as 25 ms, so a block must fit inside 25 ms. Find a block length that still gives every tone its own bin with room around it, then read the number.' },
-    { limitMs: 40, lo: 60, hi: 100, text: 'Back on your own line: a new caller with a new account number, and presses at new loudness. Set N and read it.' },
+    { limitMs: 40, lo: 60, hi: 100, text: 'A caller is keying in a four-digit account number, and each block starts when a press does. First find a block length N that gives all eight keypad tones their own bin, with room between them. Then read each press by picking the row bin and the column bin that clear the 25% bar.' },
+    { limitMs: 25, lo: 34, hi: 70, text: 'Here’s a second exchange, and its keypads are in a hurry: a press can be as short as 25 ms, so your block has to fit inside that. Can you still give every tone room of its own? Find N, then read the number.' },
+    { limitMs: 40, lo: 60, hi: 100, text: 'You’re back on your own line, with a new caller, a new account number and new loudness. Set N and read it.' },
   ];
 
   function status(N, c) {
     const rb = ROWS.map(f => nearBin(f, N)), cb = COLS.map(f => nearBin(f, N));
     const groups = [[ROWS, rb], [COLS, cb]];
-    if (N > c.limitMs * 8) return { kind: 'long', rb, cb, text: `A block of ${N} samples lasts ${ms(N)}, longer than the shortest press this line must catch (${c.limitMs} ms). A quick press would end before the block fills. Shorten the block.` };
+    if (N > c.limitMs * 8) return { kind: 'long', rb, cb, text: `A block of ${N} samples lasts ${ms(N)}, longer than the shortest press this line must catch (${c.limitMs} ms). A quick press would be over before the block fills, so shorten it.` };
     const shared = [];
     groups.forEach(([tones, bins]) => {
       const byBin = {};
       bins.forEach((b, i) => (byBin[b] = byBin[b] || []).push(tones[i]));
       Object.entries(byBin).forEach(([b, fs]) => { if (fs.length > 1) shared.push(`${joinList(fs.map(hz))} Hz ${fs.length > 2 ? 'all ' : ''}share bin ${b}`); });
     });
-    if (shared.length) return { kind: 'collide', rb, cb, text: `Too short: ${joinList(shared)}, so the detector cannot tell those keys apart. Lengthen the block.` };
+    if (shared.length) return { kind: 'collide', rb, cb, text: `Too short: ${joinList(shared)}, so the detector can’t tell those keys apart. Try a longer block.` };
     const tight = [];
     groups.forEach(([tones, bins]) => bins.forEach((b, i) => { if (i < 3 && bins[i + 1] - b === 1) tight.push(`${hz(tones[i])} and ${hz(tones[i + 1])} Hz sit in neighboring bins ${b} and ${b + 1}`); }));
-    if (tight.length) return { kind: 'tight', rb, cb, tight, text: `Closer. Every tone has its own bin now, but ${joinList(tight.slice(0, 2))}${tight.length > 2 ? ', among others,' : ''} with no empty bin between. Spill from one tone can lift its neighbor's bin over the bar.` };
+    if (tight.length) return { kind: 'tight', rb, cb, tight, text: `You’re closer. Every tone has its own bin now, but ${joinList(tight.slice(0, 2))}${tight.length > 2 ? ', among others,' : ''} with no empty bin between, so spill from one tone can lift its neighbor’s bin over the bar.` };
     return { kind: 'good', rb, cb, text: `Every keypad tone has its own bin with an empty bin on each side, and a block lasts ${ms(N)}, inside the shortest press (${c.limitMs} ms).` };
   }
 
@@ -88,6 +88,9 @@
     host.querySelectorAll('[data-k]').forEach(el => { el.id = uid + el.dataset.k; });
     host.querySelectorAll('[data-for]').forEach(el => { el.htmlFor = uid + el.dataset.for; });
     const explore = mode === 'explore';
+    const code = K.code($('code'), explore
+      ? ['tone, N, k = {f}, {N}, {k}', 'late = math.radians({p})', 'x = [math.cos(2 * math.pi * tone * n', '     / 8000 - late) for n in range(N)]']
+      : ['N = {N}', 'k = round(770 * N / 8000)  # bin {b}']);
     const st = explore
       ? { f: 2000, phase: 180, N: 8, k: 2, revealed: false, barsOn: false, stage: 0, pinned: null }
       : { caseIx: 0, N: 40, block: 0, row: null, col: null, decoded: [null, null, null, null], unlocked: false, solved: false, announced: false, fb: '', c: null };
@@ -217,23 +220,25 @@
       const dir = st.phase === 0 ? 'to the right' : `where the tone's dot started, ${phaseText(st.phase)}`;
       if (whole && mT === st.k && x0()) return `Every sample is 0: ${st.f === 0 ? 'the dot never turns, and it sits at' : 'the dot flips between'} ${st.phase === 90 ? 'the bottom' : 'the top'}${st.f === 0 ? '' : ` and ${st.phase === 90 ? 'the top' : 'the bottom'}`} of the wheel, where the left-right shadow is zero. There is nothing to pile up, so the match is 0.00.`;
       if (whole && mT === st.k && (mT === 0 || mT === N / 2)) return `${st.f === 0 ? '0 Hz never turns' : `${hz(st.f)} Hz flips every sample`}: it is its own mirror, so both halves pile up, and the match reaches N = ${N} when the tone starts at the right or the left. Here it is ${fmt(m)}.`;
-      if (whole && mT === st.k) return `The tone makes exactly ${turnsText(mT)} in ${N} samples, like the test wheel, so the forward half's ${N} half arrows all point the same way and pile up to N ÷ 2 = ${fmt(N / 2, N % 2 ? 1 : 0)}. The mirror half curls back to the start. The match arrow points ${dir}.`;
+      if (whole && mT === st.k) return `The tone makes exactly ${turnsText(mT)} in ${N} samples, like the test wheel. So the forward half’s ${N} little arrows all point the same way and pile up to N ÷ 2 = ${fmt(N / 2, N % 2 ? 1 : 0)}, while the mirror half goes nowhere. The match arrow points ${dir}.`;
       if (whole) return `The tone makes ${turnsText(mT)} in the block and the test wheel ${turnsText(st.k)}: a whole number of turns of difference, so the walk closes and the match is 0.00.`;
-      return `The tone makes ${turns.toFixed(2)} turns in ${N} samples, not a whole number, so no test wheel matches it exactly. The walk neither piles up fully nor closes: match ${fmt(m)}.`;
+      return `The tone makes ${turns.toFixed(2)} turns in ${N} samples, which isn’t a whole number, so no test wheel matches it exactly. ${m < 0.005 ? 'With this start, the walk still happens to come home.' : `This walk ends ${fmt(m)} from where it began.`}`;
     }
 
     function pinCompare(m) {
       const p = st.pinned, d = `${hz(p.f)} Hz, N = ${p.N}, ${turnsText(p.k)}`;
       if (p.f === st.f && p.N === st.N && p.k === st.k && p.phase === st.phase) return `Pinned ${d}: match ${fmt(p.m)}. Move a control to compare.`;
       let tail = '';
-      if (p.f === st.f && p.N === st.N && p.k === st.k) tail = 'Same tone, another start: the walk turns, and its length stays.';
-      else if (p.f === st.f && p.N !== st.N) tail = 'A longer block gives the forward half more arrows to pile up, so a matching wheel scores more.';
-      else if (p.N === st.N && p.k !== st.k) tail = 'Same block, another test wheel: only a wheel making the tone’s own number of turns piles up.';
+      const t = st.f * st.N / FS, fits = Math.abs(t - Math.round(t)) < 1e-9, hit = fits && Math.round(t) === st.k && st.k > 0 && st.k < st.N / 2;
+      if (p.f === st.f && p.N === st.N && p.k === st.k) tail = fits && st.k > 0 && st.k < st.N / 2 ? 'Same tone, another start: the walk turns, and its length stays.' : 'Same tone, another start.';
+      else if (p.f === st.f && st.N > p.N && hit) tail = 'A longer block gives the forward half more arrows to pile up, so the matching wheel gets more.';
+      else if (p.N === st.N && p.k !== st.k) tail = 'Same block, another test wheel. Only a wheel making the tone’s own number of turns piles up fully.';
       return `Pinned ${d}: match ${fmt(p.m)}. Now ${hz(st.f)} Hz, N = ${st.N}, ${turnsText(st.k)}: match ${fmt(m)}. ${tail}`;
     }
 
     function renderExplore() {
       const x = signal(), [re, im] = dft(x, st.k), m = Math.hypot(re, im), on = st.revealed;
+      code({ f: st.f, N: st.N, k: st.k, p: st.phase });
       ['tone', 'phase', 'n', 'n-down', 'n-up', 'k', 'pin', 'play'].forEach(k => { $(k).disabled = !on; });
       $('tone').value = st.f; $('tone-out').textContent = `${hz(st.f)} Hz`;
       $('phase').value = st.phase; $('phase-out').textContent = phaseText(st.phase);
@@ -241,7 +246,7 @@
       $('k').max = Math.floor(st.N / 2); $('k').value = st.k;
       $('k-out').textContent = `${turnsText(st.k)} in the block, ${hz(st.k * FS / st.N)} Hz`;
       $('bars').hidden = !st.barsOn; $('bars-note').hidden = !st.barsOn;
-      $('bars-note').textContent = `Bars: one for each test wheel that makes a whole number of turns in the block, from 0 up to N ÷ 2. The next section, "Which test wheels?", says why these wheels.${st.stage >= 3 ? ' When a tone falls between two wheels, its match spreads over its neighbors; lesson 14 is about that spreading.' : ''}`;
+      $('bars-note').textContent = `This chart is the DFT: one match for each bin from 0 up to N ÷ 2.${st.stage >= 3 ? ' A tone between two bins spreads over its neighbors, and the next section puts that to work.' : ''}`;
       $('key').innerHTML = keyHtml();
       if (on) {
         $('result').textContent = `left-right ${fmt(re)} · up-down ${fmt(im)} · match `;
@@ -300,7 +305,7 @@
       }
       const key = KEYS[i][j];
       if (ss.kind === 'tight') { st.fb = `This press would read ${key}, but only by luck: ${ss.tight[0]}. With no empty bin between them, the next caller's press can push two rows or two columns over the bar. Make room for an empty bin, then read it again.`; return; }
-      if (key !== p.d) { st.fb = `That reads ${key}, but the bars say otherwise for this press: check which ${i !== p.i ? 'row' : 'column'} bin is tallest.`; return; }
+      if (key !== p.d) { st.fb = `That reads ${key}, but the chart says otherwise for this press: check which ${i !== p.i ? 'row' : 'column'} bin is tallest.`; return; }
       st.decoded[st.block / 2] = key;
       st.fb = `Press ${st.block / 2 + 1} reads ${key}: row ${hz(ROWS[i])} Hz (bin ${ss.rb[i]}, ${pct(rs[i])}) and column ${hz(COLS[j])} Hz (bin ${ss.cb[j]}, ${pct(cs[j])}).`;
       if (st.decoded.every(Boolean)) {
@@ -312,6 +317,7 @@
 
     function renderFix() {
       const ss = st0(), N = st.N;
+      code({ N, b: nearBin(770, N) });
       $('task-text').textContent = st.c.text;
       ['n', 'n-down', 'n-up', 'play'].forEach(k => { $(k).disabled = !st.unlocked; });
       $('n').value = N; $('n-out').textContent = `N = ${N} · bins ${apart(N)} apart · a block lasts ${ms(N)}`;
@@ -364,26 +370,26 @@
     function buildAsks() {
       if (explore) {
         if (!$('ask').childElementCount) K.ask($('ask'), {
-          question: 'This recording is the 2,000 Hz tone started half a turn behind, at the left: −1, 0, 1, 0, and so on. Against the 2,000 Hz test wheel, with N = 8, what is the match?',
-          options: [['0', '0: it hides'], ['-4', `${MINUS}4`], ['4', '4'], ['8', '8']], right: '4',
-          hints: { 0: 'It hid at a quarter turn because every product had a zero in it. Here the samples line up with the test tone, only flipped. Do the products cancel?', '-4': `${MINUS}4 is the left-right sum. The match is the length of the walk, and a length is never negative.`, 8: '8 = N is what 0 Hz and 4,000 Hz score, where both halves pile up. A 2,000 Hz tone has a mirror half that curls back to the start.' },
-          explain: `The walk is 4 long and points left: the left-right sum is ${MINUS}4, the up-down sum 0, and the match is 4. The arrow points where the dot started. The controls are yours now.`,
+          question: 'Here’s the 2,000 Hz tone started half a turn behind: −1, 0, 1, 0, and so on. Walk its 8 samples against the 2,000 Hz test wheel. Where do you end up?',
+          options: [['right', '4 steps to the right'], ['left', '4 steps to the left'], ['up', '4 steps up'], ['home', 'back at the start']], right: 'left',
+          hints: { right: 'At sample 0 the wheel points right and the sample is −1. Which way do you step?', up: 'Up and down steps come from samples 1, 3, 5 and 7. What are those samples?', home: 'Take the first four samples one at a time. Do any of your steps undo each other?' },
+          explain: `Every step goes left, so the left-right sum is ${MINUS}4 and the up-down sum 0. The match is 4, because a distance is never negative. The controls are yours now.`,
           reveal: 'Skip: show me',
           onSolved: () => { st.revealed = true; st.stage = 1; buildAsks(); render(); }, focusAfter: () => $('tone'),
         });
         if (st.stage >= 1 && !$('ask2').childElementCount) K.ask($('ask2'), {
-          question: 'Next: keep this 2,000 Hz tone, but take N = 16 samples. Which test wheel piles up, and how long is its walk?',
-          options: [['2-4', 'the 2-turn wheel, 4'], ['4-4', 'the 4-turn wheel, 4'], ['4-8', 'the 4-turn wheel, 8'], ['2-8', 'the 2-turn wheel, 8']], right: '4-8',
-          hints: { '2-4': 'A 2,000 Hz tone turns 90° a sample. How many whole turns is that in 16 samples?', '4-4': 'Right wheel. Now count the forward half’s arrows: 16 of them, each 0.5 long.', '2-8': 'The length is right. Count the tone’s turns in 16 samples again, at 90° a sample.' },
-          explain: 'In 16 samples the tone makes 4 whole turns, so the 4-turn wheel (still 2,000 Hz) piles up the forward half’s 16 half arrows to 8, which is N ÷ 2. Check it: drag the block length to N = 16, with the tone at 2,000 Hz and the test wheel on 4 turns. The bars below show the match against each test wheel that makes a whole number of turns in the block, all at once.',
+          question: 'Keep this tone, but listen twice as long: N = 16. What’s the match against the 2,000 Hz wheel now?',
+          options: [['0', '0'], ['4', 'still 4'], ['8', '8'], ['16', '16']], right: '8',
+          hints: { 0: 'The tone still makes a whole number of turns, and so does the wheel. Do they turn at different speeds?', 4: 'The walk has twice as many samples in it now. Do the new ones step the same way?', 16: 'Count the steps: only every other sample is more than zero.' },
+          explain: 'Twice as many samples, all stepping the same way, so the walk is 8 long, which is N ÷ 2. Check it: drag the block length to N = 16 with the tone at 2,000 Hz, and the test wheel follows to 4 turns. The chart below shows every bin at once.',
           reveal: 'Skip: show me',
           onSolved: () => { Object.assign(st, { barsOn: true, stage: 2 }); render(); }, focusAfter: () => $('n'),
         });
         if (st.stage >= 2 && st.saw16 && !$('ask3').childElementCount) K.ask($('ask3'), {
-          question: 'Last one: you will set N back to 8 and slide the tone from 2,000 to 2,500 Hz. Before you move them, what happens to the bars?',
-          options: [['moves', 'The tall bar moves, the others stay 0'], ['same', 'The tall bar stays, the others stay 0'], ['spread', 'The tall bar shrinks, the others grow'], ['vanish', 'The tall bar vanishes, the others stay 0']], right: 'spread',
-          hints: { moves: 'With N = 8 the wheels make whole turns: 0, 1,000, 2,000, 3,000 and 4,000 Hz. Is there a 2,500 Hz wheel?', same: '2,500 Hz makes 2.5 turns in 8 samples. Does the forward half still line up with the 2-turn wheel?', vanish: 'The tone is still there at full height. Can every walk close when no wheel matches its turns?' },
-          explain: 'No wheel makes 2.5 turns in 8 samples, so no walk piles up fully and none closes. Now set N = 8 and the tone to 2,500 Hz, and read the bars for the wheels at 0 to 4,000 Hz.',
+          question: 'One more. You’ll set N back to 8 and slide the tone from 2,000 to 1,500 Hz, halfway between two bins. Before you do, what happens to the matches in the chart?',
+          options: [['moves', 'The big one moves, the others stay 0'], ['same', 'The big one stays put, the others stay 0'], ['spread', 'The big one shrinks, the others grow'], ['vanish', 'The big one vanishes, the others stay 0']], right: 'spread',
+          hints: { moves: 'With N = 8 the bins sit at 0, 1,000, 2,000, 3,000 and 4,000 Hz. Is there one at 1,500?', same: '1,500 Hz makes one and a half turns in 8 samples. Does its walk against the 2,000 Hz wheel still go one way?', vanish: 'The tone is still there at full height. Can every walk close when no wheel makes its number of turns?' },
+          explain: 'No wheel makes one and a half turns in 8 samples, so no walk piles up fully and none closes. Now set N = 8 and the tone to 1,500 Hz, and read the chart.',
           reveal: 'Skip: show me',
           onSolved: () => { st.stage = 3; render(); }, focusAfter: () => $('n'),
         });
@@ -393,10 +399,10 @@
       if (st.c.ix !== 0) { st.unlocked = true; return; }
       if (st.unlocked) return;
       K.ask($('ask2'), {
-        question: 'Before you touch N: a longer block separates close tones better. So why not take the longest block the slider allows, N = 400?',
+        question: 'Before you touch N: a longer block separates close tones better. So why not take the longest one the slider allows, N = 400?',
         options: [['press', 'A block would outlast the shortest key press'], ['limit', 'Its bins would run past 4,000 Hz'], ['collide', 'The tones would land on shared bins again'], ['nothing', 'No reason: longer is always better']], right: 'press',
         hints: { limit: 'A longer block packs the bins closer together between 0 Hz and the limit. Does it add any above it?', collide: 'A longer block puts the bins closer together. Can two tones end up nearer to the same bin?', nothing: 'How long do 400 samples last at 8,000 samples a second? Compare that with how long a key is held.' },
-        explain: '400 samples last 400 ÷ 8,000 = 50 ms, and a quick press can be over in about 40 ms, before the block fills. So the block must be long enough to separate the tones and short enough to fit inside a press. N is yours: find a length that does both.',
+        explain: '400 samples last 400 ÷ 8,000 = 50 ms, and a quick press can be over in about 40 ms. So the block has to be long enough to separate the tones and short enough to fit inside a press. Find a length that does both.',
         onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => $('n'),
       });
     }
@@ -440,14 +446,6 @@
     render();
     return { stop: () => audio.stop() };
   }
-
-  K.ask(document.getElementById('predict-sum'), {
-    question: 'Your guess: what does the 1,000 Hz test tone score against this recording?',
-    options: [['4', '4'], ['2', '2'], ['0', '0'], ['neg', 'below 0']], right: '0',
-    hints: { 4: 'The recording holds one tone, at 2,000 Hz. Does a 1,000 Hz copy agree with it at every sample?', 2: 'The recording is +1 at samples 0 and 4. What is the 1,000 Hz test tone at sample 4?', neg: 'Count the positive and negative products. Does either side win?' },
-    explain: 'Exactly 0. The table below shows each product.',
-    onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-sum' })),
-  });
 
   const act1 = mount(document.getElementById('lab'), 'explore');
   document.getElementById('start-act2').addEventListener('click', () => {

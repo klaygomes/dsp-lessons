@@ -1086,3 +1086,84 @@ prewarping:
   lesson: 11
   only: ["11"]
   tip: "The shape of an analog filter’s ringing: a spinning arrow that shrinks or grows."
+DTMF:
+  also: [dual-tone multi-frequency]
+  kind: idea
+  lesson: 12
+  tip: "The keypad’s two-tone scheme: a key plays the tone of its row and the tone of its column together."
+test tone:
+  also: [test tones]
+  kind: idea
+  lesson: 12
+  only: ["12"]
+  tip: "Your own copy of the tone you’re looking for, multiplied with the recording sample by sample and added up."
+test wheel:
+  also: [test wheels]
+  kind: idea
+  lesson: 12
+  tip: "A wheel turning backward, clockwise, at the speed of the tone you’re asking about."
+match:
+  kind: idea
+  lesson: 12
+  only: ["12", "13", "14"]
+  not: [matches, matched, matching]
+  tip: "Lay each sample along the test wheel, tip to tail. The match is how far you end up from the start."
+block:
+  kind: idea
+  lesson: 12
+  only: ["12", "13", "14"]
+  tip: "The samples you test together. Its length is N."
+bin:
+  kind: idea
+  lesson: 12
+  tip: "A numbered slot: bin k uses the wheel that makes k turns in the block, at k × 8,000 ÷ N Hz."
+DFT:
+  also: [discrete Fourier transform]
+  kind: idea
+  lesson: 12
+  tip: "The list of the matches of all N bins, one for each."
+frequency resolution:
+  kind: idea
+  lesson: 12
+  tip: "The spacing between neighboring bins, 8,000 ÷ N Hz."
+spill:
+  kind: idea
+  lesson: 12
+  only: ["12"]
+  tip: "The part of a tone that shows up in bins it isn’t sitting on."
+bar:
+  kind: idea
+  lesson: 12
+  only: ["12", "13", "14"]
+  not: [tall bar, bar chart]
+  tip: "The share a bin must clear for its tone to count."
+"formula 280":
+  tex: e^{-j 2\pi k n / N}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "Bin k’s test wheel at sample n: an arrow of length 1, turned backward k × n N-ths of a full turn."
+"formula 281":
+  tex: W_N = e^{-j 2\pi / N}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "“W sub N”: the arrow that turns one N-th of a full turn backward."
+"formula 282":
+  tex: x[n]\, W_N^{kn}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "Sample n laid along bin k’s test wheel."
+"formula 283":
+  tex: x[n]\, z^{-n}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "Sample n times z to the minus n. Add these up over the recording to get its z-transform."
+"formula 284":
+  tex: z = e^{j 2\pi k / N}
+  kind: symbol
+  lesson: 12
+  only: ["12"]
+  tip: "The point on the unit circle k N-ths of the way round from 0 Hz."

@@ -2,11 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which Key Did They Press?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="lesson.css">
-<link rel="stylesheet" href="../../_kit/theme.css">
 <style>
 <!--KIT:fig.css-->
 <!--KIT:page.css-->
@@ -34,24 +31,18 @@
 .lab .l12-timeline button.l12-done::after { content: "\00a0\2713"; color: var(--input); }
 table.worked:has(thead th:nth-child(9)) :is(th, td):not(:first-child) { width: 9%; }
 .act2 { display: grid; }
-.k-inline-ask { border-left: 3px solid var(--input); padding-left: 16px; }
 @media (max-width: 520px) { .lab .l12-picks .row button { font-size: 13px; padding: 9px 9px; } }
 </style>
 
 <div class="wrap">
   <header>
-    <p class="topic">Discrete-Time Signal Processing · lesson 12 · chapter 8</p>
     <h1>Which Key Did They Press?</h1>
-    <p class="question">A customer on the support line presses a key. The line never sees the key, only 8,000 samples a second of a short beep. Which key was it?</p>
+    <p class="question">A customer presses a key, and all your line gets is a list of samples. How do you ask that list which two tones are inside?</p>
   </header>
 
 <!--BODY-->
 
-  <footer>
-    <span>Source: Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989, chapter 8.</span>
-    <span>Next lesson: the FFT, where the key detector is too slow to run live on the chip.</span>
-    <span>Lab drawing adapted from the Sample Hold Ladder study in the <a href="https://github.com/kaganin/iwrzwr-visual-archive">iwrzwr visual archive</a> (MIT).</span>
-  </footer>
+  <footer></footer>
 </div>
 
 <script>

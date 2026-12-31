@@ -87,7 +87,7 @@ export default k => {
       : [{ x: 56, y: 30, w: 272, h: 54, gap: 90 }, { x: 412, y: 30, w: 272, h: 54, gap: 90 }];
     const out = [];
     cols.forEach((col, ci) => {
-      const G = geo[ci], d0 = ci ? 5.2 : 1, prods = rec.map((v, n) => v * col.t[n]);
+      const G = geo[ci], prods = rec.map((v, n) => v * col.t[n]);
       const P = i => plot({ x: G.x, y: G.y + 34 + i * G.gap, w: G.w, h: G.h, xs: [-0.5, 7.5], ys: [-1.3, 1.3] });
       const [A, B, C] = [P(0), P(1), P(2)];
       const label = (Q, s) => text(Q.x0, Q.y0 - 6, s, { anchor: 'start', cls: 'k-label' });
@@ -103,13 +103,10 @@ export default k => {
       let run = 0;
       const sums = prods.map(v => (run += v));
       const sumY = C.y1 + 40;
-      out.push(step(ci ? 5 : 2, `the products drop in one by one: ${prods.map(v => fmt(v, 0)).join(', ')}`,
-        prods.map((v, n) => g({ anim: { k: 'in', d: d0 + n * 0.42, len: 0.35 } }, g({ anim: { k: 'move', dy: -18, d: d0 + n * 0.42, len: 0.5 } },
-          stems(C, [[n, v]], Math.abs(v) < 1e-9 ? { dot: 2.5 } : { dot: 4.5, hollow: v < 0 }))))));
-      out.push(step(ci ? 6 : 3, `the running sum ticks up to ${fmt(sums[7], 0)}`,
-        sums.map((s, n) => g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: d0 + n * 0.42, len: 0.42 } },
-          text(C.x1, sumY, `running sum ${fmt(s, 0)}`, { anchor: 'end', cls: 'k-num' }))),
-        g({ anim: { k: 'in', d: d0 + 3.4, len: 0.6 } }, text(C.x1, sumY, `sum ${fmt(sums[7], 0)}`, { anchor: 'end', cls: ci ? 'k-name' : 'k-name-accent' }))));
+      out.push(step(ci ? 5 : 2, `the products: ${prods.map(v => fmt(v, 0)).join(', ')}`,
+        prods.map((v, n) => stems(C, [[n, v]], Math.abs(v) < 1e-9 ? { dot: 2.5 } : { dot: 4.5, hollow: v < 0 }))));
+      out.push(step(ci ? 6 : 3, `the sum is ${fmt(sums[7], 0)}`,
+        text(C.x1, sumY, `sum ${fmt(sums[7], 0)}`, { anchor: 'end', cls: ci ? 'k-name' : 'k-name-accent' })));
     });
     const legendY = L.phone ? 666 : 380, lx = L.phone ? 50 : 56, dy = 26;
     const stemMark = (x, y, cls, hollow) => g({}, line(x + 10, y + 6, x + 10, y - 8, { cls }), circle(x + 10, y - 8, 4.5, { cls: cls === 'k-stem' ? `k-stem-dot${hollow ? ' k-hollow' : ''}` : 'k-stem-soft-dot' }));
@@ -162,8 +159,6 @@ export default k => {
     const o = [P.X(0), P.Y(0)], u = P.w / 6;
     const at = (a, r = 4) => [P.X(r * cosd(a)), P.Y(r * sind(a))];
     const dotAt = a => [W.cx + W.R * cosd(a), W.cy - W.R * sind(a)];
-    const turn = (cx, cy) => ({ k: 'turn', r0: '-90deg', steps: 19, d: 1, len: 3, style: `transform-origin:${cx}px ${cy}px` });
-    const spin = (cx, cy, ...kids) => { const { style, ...anim } = turn(cx, cy); return g({ anim, style }, ...kids); };
     const [gx, gy] = at(-45), [fx, fy] = at(-90), [ex, ey] = at(0);
     const radius = path(`M${r2(at(8)[0])} ${r2(at(8)[1])}A${4 * u} ${4 * u} 0 0 1 ${r2(at(-90)[0])} ${r2(at(-90)[1])}`, { cls: 'l12-ref' });
     return [
@@ -173,20 +168,20 @@ export default k => {
         rim(W.cx, W.cy, W.R),
         circle(...dotAt(0), 5, { cls: 'l12-ring-soft' }), circle(...dotAt(-45), 5, { cls: 'l12-ring-soft' }),
         arc(L.slug, W.cx, W.cy, W.R + 16, 4, -84, 'soft'),
-        text(...[W.cx + (W.R + 30) * cosd(-40), W.cy + (W.R + 30) * sind(40) + 4], 'slides', { anchor: 'start', cls: 'k-tick' }),
+        text(...[W.cx + (W.R + 30) * cosd(-40), W.cy + (W.R + 30) * sind(40) + 4], 'later start', { anchor: 'start', cls: 'k-tick' }),
         line(P.X(-1), o[1], P.X(5), o[1], { cls: 'k-axis' }), line(o[0], P.Y(1), o[0], P.Y(-4.3), { cls: 'k-axis' }),
-        text(P.X(1.3), o[1] - 10, 'left-right sum', { cls: 'k-tick' }),
+        text(P.X(0.2), o[1] - 10, 'left-right', { anchor: 'start', cls: 'k-tick' }),
         text(o[0], P.Y(1) - 8, 'up-down sum', { cls: 'k-tick' }),
         radius,
         g({ cls: 'k-faint' }, vec(L.slug, ...o, ex, ey, 'ink'), vec(L.slug, ...o, gx, gy, 'ink')),
         line(o[0], o[1], gx, o[1], { cls: 'l12-ref' }), line(gx, o[1], gx, gy, { cls: 'l12-ref' }),
         text(ex - 4, ey - 10, '(4, 0)', { anchor: 'end', cls: 'k-tick' }),
         text(gx + 10, gy + 4, `(2.83, ${M}2.83)`, { anchor: 'start', cls: 'k-tick' })),
-      step(2, 'the starting point slides from the right to the bottom, and the arrow swings with it, its length fixed at 4',
-        spin(W.cx, W.cy, line(W.cx, W.cy, ...dotAt(-90), { cls: 'l12-vec-thin' }), circle(...dotAt(-90), 7, { cls: 'l12-dot-accent' })),
-        spin(o[0], o[1], vec(L.slug, ...o, fx, fy, 'accent'))),
+      step(2, 'the start at the bottom, and the arrow that goes with it',
+        line(W.cx, W.cy, ...dotAt(-90), { cls: 'l12-vec-thin' }), circle(...dotAt(-90), 7, { cls: 'l12-dot-accent' }),
+        vec(L.slug, ...o, fx, fy, 'accent')),
       step(3, 'every arrow has length 4 and points where the dot started',
-        g({ anim: { k: 'in', d: 4.1 } },
+        g({},
           text(fx, fy + 28, `(0, ${M}4)`, { cls: 'k-num-accent' }),
           text(L.phone ? 180 : (P.x0 + P.x1) / 2, P.y1 + 40, 'length 4 every time', { cls: 'k-note-accent' }),
           text(L.phone ? 180 : (P.x0 + P.x1) / 2, P.y1 + 60, 'dashed: the circle of radius 4', { cls: 'k-tick' }))),
@@ -219,11 +214,11 @@ export default k => {
     ];
   };
 
-  const walk = (slug, x0, y0, steps, scale, kind, d0, gap) => {
+  const walk = (slug, x0, y0, steps, scale, kind) => {
     let x = x0, y = y0;
-    return steps.map(([dx, dy], i) => {
+    return steps.map(([dx, dy]) => {
       const x1 = x + dx * scale, y1 = y - dy * scale;
-      const el = g(d0 === null ? {} : { anim: { k: 'in', d: d0 + i * gap, len: 0.35 } }, vec(slug, x, y, x1, y1, kind));
+      const el = vec(slug, x, y, x1, y1, kind);
       [x, y] = [x1, y1];
       return el;
     });
@@ -239,7 +234,7 @@ export default k => {
     const octStart = [C.cx - s * half / 2, C.cy + s * half / 2 / Math.tan(Math.PI / 8)];
     const zig = range(0, 7).map(n => {
       const y = B.y + n * 9, right = n % 2 === 0, x0 = right ? B.x : B.x + s * half;
-      return g({ anim: { k: 'in', d: 3.4 + n * 0.25, len: 0.3 } }, vec(L.slug, x0, y, right ? x0 + s * half : B.x, y, 'thin'));
+      return g({}, vec(L.slug, x0, y, right ? x0 + s * half : B.x, y, 'thin'));
     });
     const fan = (x, y) => g({},
       circle(x, y, 3, { cls: 'l12-dot-soft' }),
@@ -250,41 +245,41 @@ export default k => {
       heads(L.slug),
       text(A.tx, A.ty, L.phone ? "test wheel at the tone's speed" : "test wheel at the tone's speed, 2,000 Hz", { anchor: 'start', cls: 'k-name' }),
       text(A.tx, A.ty + 20, 'forward half: eight arrows of 0.5 pile up', { anchor: 'start', cls: 'k-label' }),
-      step(1, 'the forward half arrows, turned back by the test wheel, all point right and pile up', walk(L.slug, A.x, A.y, fwd, s, 'ink', 0.2, 0.3)),
+      step(1, 'the forward half arrows, turned back by the test wheel, all point right and pile up', walk(L.slug, A.x, A.y, fwd, s, 'ink')),
       step(2, 'the walk is 4 long: the match',
-        g({ anim: { k: 'in', d: 2.8, len: 0.5 } }, vec(L.slug, A.x, A.y + 22, endX, A.y + 22, 'accent'),
+        g({}, vec(L.slug, A.x, A.y + 22, endX, A.y + 22, 'accent'),
           text((A.x + endX) / 2, A.y + 44, 'match 4 (N ÷ 2)', { cls: 'k-num-accent' }),
           L.phone ? g({}, fan(262, 330), text(262, 372, 'a fan under a strobe', { cls: 'l12-small' }))
             : g({}, fan(endX + 40, A.y + 4), text(endX + 40, A.y + 40, 'a fan under a strobe', { cls: 'l12-small' })))),
       text(B.x, B.ty, L.phone ? 'mirror half: turns 180° a sample' : 'mirror half: turns 180° a sample against it', { anchor: 'start', cls: 'k-label' }),
       step(3, 'the mirror half goes right, then back, and ends where it started', zig,
-        g({ anim: { k: 'in', d: 5.4 } }, text(B.x + s * half + 16, B.y + 36, 'ends where it started: 0', { anchor: 'start', cls: 'k-tick' }))),
+        g({}, text(B.x + s * half + 16, B.y + 36, 'ends where it started: 0', { anchor: 'start', cls: 'k-tick' }))),
       text(C.tx, C.ty, L.phone ? 'test wheel at 1,000 Hz' : 'test wheel at 1,000 Hz', { anchor: 'start', cls: 'k-name' }),
       text(C.tx, C.ty + 20, 'forward half: turns 45° a sample', { anchor: 'start', cls: 'k-label' }),
-      step(4, 'at a different speed the arrows curl back to the start', walk(L.slug, octStart[0], octStart[1], oct, s, 'ink', 6, 0.3),
-        g({ anim: { k: 'in', d: 8.4 } }, circle(octStart[0], octStart[1], 5, { cls: 'l12-ring' }),
+      step(4, 'at a different speed the arrows curl back to the start', walk(L.slug, octStart[0], octStart[1], oct, s, 'ink'),
+        g({}, circle(octStart[0], octStart[1], 5, { cls: 'l12-ring' }),
           text(C.cx, octStart[1] + 26, 'curls back to the start: match 0', { cls: 'k-num' }))),
       L.phone ? g({}, text(180, 668, 'each arrow: a half arrow of the tone,', { cls: 'k-tick' }), text(180, 686, 'turned back by the test wheel', { cls: 'k-tick' }))
         : text(360, 340, 'each arrow: a half arrow of the tone, turned back by the test wheel', { cls: 'k-tick' }),
-      text(L.phone ? 180 : 360, L.phone ? 710 : 366, 'match = length of the walk', { cls: 'k-note-accent' }),
+      text(L.phone ? 180 : 360, L.phone ? 710 : 366, 'match = from start to end', { cls: 'k-note-accent' }),
     ];
   };
 
   const mirrorArrows = L => {
     const R = L.phone ? 46 : 74, cy = L.phone ? 96 : 130, xs = L.phone ? [62, 180, 298] : [130, 360, 590];
     const ang = [0, 45, 90];
-    const panel = (i, d) => {
+    const panel = i => {
       const cx = xs[i], th = ang[i], h = R / 2;
       const tip = [cx + h * cosd(th), cy - h * sind(th)], end = [tip[0] + h * cosd(-th), tip[1] - h * sind(-th)];
       const off = th === 90 ? 6 : 0;
-      const inner = g(th ? { anim: { k: 'turn', r0: `${-2 * th}deg`, steps: 14, d, len: 1.6 }, style: `transform-origin:${r2(tip[0])}px ${r2(tip[1])}px` } : {},
+      const inner = g({},
         vec(L.slug, tip[0] + off, tip[1], end[0] + off, end[1], 'mirror'), circle(...end, 5, { cls: 'l12-dot-accent' }));
-      const outer = g(th ? { anim: { k: 'turn', r0: `${th}deg`, steps: 14, d, len: 1.6 }, style: `transform-origin:${cx}px ${cy}px` } : {},
+      const outer = g({},
         vec(L.slug, cx, cy, ...tip, 'ink'), inner);
       return { outer, cx, th };
     };
     const P = L.phone ? plot({ x: 40, y: 214, w: 290, h: 110, xs: [-0.4, 7.6], ys: [-1.2, 1.2] }) : plot({ x: 70, y: 262, w: 600, h: 120, xs: [-0.4, 7.6], ys: [-1.2, 1.2] });
-    const panels = [0, 1, 2].map(i => panel(i, i === 1 ? 1 : 2.8));
+    const panels = [0, 1, 2].map(i => panel(i));
     return [
       heads(L.slug),
       text(L.phone ? 180 : 360, L.phone ? 12 : 16, L.phone ? 'a 1,000 Hz tone: 45° a sample' : 'a 1,000 Hz tone: each half arrow turns 45° a sample', { cls: 'k-label' }),
@@ -294,7 +289,7 @@ export default k => {
       step(2, 'at n = 1 the forward arrow turns 45 degrees counter-clockwise and its mirror 45 degrees clockwise; their sum slides left to 0.71', panels[1].outer),
       step(3, 'at n = 2 they turn to 90 degrees each way; the sum slides to 0', panels[2].outer),
       step(4, 'the sums, sample by sample, trace the cosine',
-        g({ anim: { k: 'in', d: 4.6 } },
+        g({},
           xs.map((cx, i) => text(cx, cy + R + 24, fmt(cosd(ang[i])), { cls: 'k-num-accent' })),
           axes(P, { yTicks: [[1, '1'], [-1, `${M}1`]], xTicks: range(0, 7).map(n => [n, n ? String(n) : 'n = 0']) }),
           curve(P, t => cosd(45 * t), { cls: 'k-curve-soft' }),
@@ -323,13 +318,13 @@ export default k => {
       heads(L.slug),
       text(C.cx, L.phone ? 24 : 34, L.phone ? '2,000 Hz tone, 1,000 Hz test wheel' : '2,000 Hz against the 1,000 Hz wheel', { cls: 'k-name' }),
       text(C.cx, L.phone ? 44 : 54, 'forward half: eight arrows, 45° apart', { cls: 'k-label' }),
-      walk(L.slug, start[0], start[1], oct, s, 'ink', null),
+      walk(L.slug, start[0], start[1], oct, s, 'ink'),
       circle(start[0], start[1], 7, { cls: 'l12-ring' }),
       text(start[0] - 14, start[1] + 22, 'start = end', { anchor: 'end', cls: 'k-num' }),
       text(C.cx, start[1] + (L.phone ? 50 : 52), 'one whole turn of difference: back to the start', { cls: 'k-note-accent' }),
       text(B.tx, B.ty, L.phone ? '2,500 Hz tone, 2,000 Hz test wheel' : '2,500 Hz against the 2,000 Hz wheel', { cls: 'k-name' }),
       text(B.tx, B.ty + 20, 'all eight samples, tip to tail', { cls: 'k-label' }),
-      walk(L.slug, B.x, B.y, arrows.filter(([dx, dy]) => Math.hypot(dx, dy) > 1e-6), s2, 'thin', null),
+      walk(L.slug, B.x, B.y, arrows.filter(([dx, dy]) => Math.hypot(dx, dy) > 1e-6), s2, 'thin'),
       vec(L.slug, B.x, B.y, B.x + end[0] * s2, B.y - end[1] * s2, 'accent'),
       circle(B.x, B.y, 4, { cls: 'l12-dot' }),
       text(B.tx, B.ty + (L.phone ? 236 : 270), `not a whole number of turns: match ${fmt(match)}`, { cls: 'k-num-accent' }),
@@ -354,8 +349,8 @@ export default k => {
           text(cx, cy + R + 22, `${hz(kk * 1000)} Hz`, { cls: 'k-num' }),
           circle(cx, cy, R, { cls: 'l12-rim' }), labels);
       })),
-      step(2, 'the dots step together, one stop per sample, and every wheel is back at the start at sample 8', pos.map(([cx, cy], kk) =>
-        g(kk ? { anim: { k: 'turn', r0: `${-kk * 360}deg`, steps: 9, d: 1, len: 6 }, style: `transform-origin:${cx}px ${cy}px` } : {},
+      step(2, 'at sample 8 every wheel is back at the start', pos.map(([cx, cy]) =>
+        g({},
           circle(cx + R, cy, 6, { cls: 'l12-dot-accent' })))),
       text(L.phone ? 180 : 360, L.phone ? 358 : 202, L.phone ? 'numbers: the sample at each stop' : 'numbers: the sample that lands on each stop. The dot: sample 8, back at the start', { cls: 'k-tick' }),
       L.phone ? text(180, 378, 'the dot: sample 8, back at the start', { cls: 'k-tick' }) : '',
@@ -389,7 +384,7 @@ export default k => {
       circle(...top, 6, { cls: 'l12-dot-accent' }),
       text(W.cx + (W.R + 22) * cosd(-45), W.cy + (W.R + 22) * sind(45) + 14, 'back 270°', { anchor: 'start', cls: 'k-num' }),
       text(W.cx - 6, W.cy - 24, 'forward', { anchor: 'end', cls: 'l12-small' }), text(W.cx - 6, W.cy - 12, '90°', { anchor: 'end', cls: 'l12-small' }),
-      text(W.cx, W.cy + W.R + 46, 'same spot: bin 6 really turns forward,', { cls: 'k-label' }),
+      text(W.cx, W.cy + W.R + 46, 'same spot: bin 6 turns forward,', { cls: 'k-label' }),
       text(W.cx, W.cy + W.R + 64, 'so it freezes the mirror arrow', { cls: 'k-label' }),
     ];
   };
@@ -475,11 +470,11 @@ export default k => {
       L.phone ? '' : g({},
         path(`M${sideX} ${P.Y(0.162)}h6V${P.Y(0.859)}h-6`, { cls: 'l12-vec-thin' }),
         text(sideX + 12, P.Y(0.859) + 4, 'weakest own bin 86%', { anchor: 'start', cls: 'k-tick' }),
-        text(sideX + 12, P.Y(0.162) + 12, 'worst keypad rival 16%', { anchor: 'start', cls: 'k-tick' }),
+        text(sideX + 12, P.Y(0.162) + 12, 'worst rival 16%', { anchor: 'start', cls: 'k-tick' }),
         text(sideX + 12, P.Y(0.5) - 4, 'the bar sits', { anchor: 'start', cls: 'k-label' }),
         text(sideX + 12, P.Y(0.5) + 12, 'in this band', { anchor: 'start', cls: 'k-label' })),
       L.phone ? g({},
-        text(40, P.y1 + 76, 'every key, every phase: own bins at least 86%,', { anchor: 'start', cls: 'k-tick' }),
+        text(40, P.y1 + 76, 'every key and phase: own bins 86% or more,', { anchor: 'start', cls: 'k-tick' }),
         text(40, P.y1 + 94, 'other keypad bins about 16% at most', { anchor: 'start', cls: 'k-tick' })) : '',
       g({}, (L.phone
         ? [[40, P.y1 + 124], [40, P.y1 + 146], [40, P.y1 + 168]]
@@ -488,7 +483,7 @@ export default k => {
         legendRow(lx, ly, rect(lx + 4, ly - 7, 12, 14, { cls: 'l12-faint-bar' }), 'faint: not checked'),
         legendRow(lx, ly, tri(lx + 10, ly, 5, 'l12-dot-soft'), 'a keypad tone'),
       ][i])),
-      text(L.phone ? 40 : 60, L.phone ? P.y1 + 196 : 528, 'of the eight keypad bins, only 20 and 34 clear the bar', { anchor: 'start', cls: 'k-note-accent' }),
+      text(L.phone ? 40 : 60, L.phone ? P.y1 + 196 : 528, L.phone ? 'only keypad bins 20 and 34 clear the bar' : 'of the eight keypad bins, only 20 and 34 clear the bar', { anchor: 'start', cls: 'k-note-accent' }),
     ];
   };
 
@@ -517,7 +512,7 @@ export default k => {
       text(P(B, 360 * 21 / 205, B.R + 26)[0], P(B, 360 * 21 / 205, B.R + 26)[1] + 4, 'rows 18 to 24', { anchor: 'start', cls: 'k-num-accent' }),
       text(P(B, 360 * 36 / 205, B.R + 26)[0], P(B, 360 * 36 / 205, B.R + 26)[1] - 2, 'columns 31 to 42', { anchor: 'start', cls: 'k-num-accent' }),
       text(B.cx + B.R - 8, B.cy + 18, '0 Hz', { anchor: 'end', cls: 'k-tick' }),
-      text(L.phone ? 180 : 355, L.phone ? 612 : 352, 'bin k sits at 360° × k ÷ N, starting at 0 Hz on the right', { cls: 'k-note-accent' }),
+      text(L.phone ? 180 : 355, L.phone ? 612 : 352, L.phone ? 'bin k sits at 360° × k ÷ N' : 'bin k sits at 360° × k ÷ N, starting at 0 Hz on the right', { cls: 'k-note-accent' }),
     ];
   };
 
@@ -527,7 +522,7 @@ export default k => {
       desc: 'A 4 by 4 keypad. The four row tones, 697, 770, 852 and 941 Hz, run down the left; the four column tones, 1,209, 1,336, 1,477 and 1,633 Hz, run across the top. Key 5 sits where the 770 Hz row meets the 1,336 Hz column.',
       caption: 'Each row has a low tone and each column a high tone. Key 5 plays its row tone, 770 Hz, and its column tone, 1,336 Hz, together.',
       body: (k, L) => keypad(L) },
-    { name: 'test-tone', w: 720, h: 420, phone: { w: 360, h: 740 }, steps: 6, css: CSS,
+    { name: 'test-tone', w: 720, h: 420, phone: { w: 360, h: 740 }, steps: 6, notes: ["The recording, and a 2,000 Hz test tone to compare it with.", "Multiply them, sample by sample.", "No product is below zero, so the sum reaches 4.", "Now the same recording against a 1,000 Hz test tone.", "Only the products at samples 0 and 4 are not zero.", "They cancel, so the sum is 0."], css: CSS,
       title: 'Multiply by a test tone and add',
       desc: 'Left: the recording 1, 0, minus 1, 0 repeated, times the 2,000 Hz test tone, gives products 1, 0, 1, 0 repeated, sum 4. Right: the same recording times the 1,000 Hz test tone gives products 1 at sample 0 and minus 1 at sample 4, zero elsewhere, sum 0.',
       caption: 'Top row: the recording. Middle: the test tone. Bottom: their product at each sample. Against 2,000 Hz every product is positive or zero and the sum is 4. Against 1,000 Hz the +1 at sample 0 meets the −1 at sample 4, and the sum is 0.',
@@ -537,22 +532,22 @@ export default k => {
       desc: 'The recording 0, 1, 0, minus 1 repeated, a 2,000 Hz tone a quarter turn behind, against the 2,000 Hz test tone 1, 0, minus 1, 0. Every product is zero. Two wheels show why: at sample 0 the recording\'s dot is at the bottom, shadow 0, while the test dot is at the right; at sample 1 the recording\'s dot is at the right while the test dot is at the top, shadow 0.',
       caption: 'The same 2,000 Hz tone, a quarter turn behind, against the 2,000 Hz test tone. At every sample one of the two dots sits at the top or bottom of the wheel, where its left-right shadow is zero, so every product is zero.',
       body: (k, L) => hiddenTone(L) },
-    { name: 'shadows', w: 720, h: 380, phone: { w: 360, h: 600 }, steps: 3, css: CSS,
-      title: 'The two sums make an arrow of length 4',
-      desc: 'Left: a wheel with the dot\'s starting point sliding from the right to the bottom. Right: the left-right sum and the up-down sum drawn as an arrow. Its tip goes from (4, 0) through (2.83, minus 2.83) to (0, minus 4), always on a dashed circle of radius 4, pointing where the dot started.',
-      caption: 'Wherever the dot starts, the arrow made by the two sums points there, and its length stays 4. Faint: the arrows for a start at the right and 45° below it.',
+    { name: 'shadows', w: 720, h: 380, phone: { w: 360, h: 600 }, steps: 3, notes: ["Two starts, at the right and 45° below it, and the walk for each.", "Start the dot at the bottom, and the walk points down.", "All three walks end 4 from where they began."], css: CSS,
+      title: 'Three starts, one length',
+      desc: 'Left: a wheel with three starting points of the dot, at the right, 45 degrees below it and at the bottom. Right: for each, the walk from start to end as one arrow, ending at (4, 0), (2.83, minus 2.83) and (0, minus 4), all on a dashed circle of radius 4.',
+      caption: 'Each walk, drawn as one arrow from start to end, points where the tone\u2019s dot started, and all three are 4 long.',
       body: (k, L) => shadows(L) },
     { name: 'sample-arrow', w: 720, h: 280, phone: { w: 360, h: 680 }, css: CSS,
       title: "One sample's arrow",
       desc: 'Three steps. One: the 2,000 Hz test wheel at sample 1, turned back 90 degrees clockwise, points down. Two: a sample of 0.7 gives an arrow of length 0.7 pointing down. Three: a sample of minus 0.7 flips the arrow to point up.',
       caption: 'The test wheel sets the direction, the sample sets the length, and a negative sample flips the arrow to the opposite side.',
       body: (k, L) => sampleArrow(L) },
-    { name: 'unspin', w: 720, h: 380, phone: { w: 360, h: 720 }, steps: 4, css: CSS,
+    { name: 'unspin', w: 720, h: 380, phone: { w: 360, h: 720 }, steps: 4, notes: ["The forward half stands still, so its arrows all point the same way.", "Eight half arrows make a walk of 4, the match.", "The mirror half steps out and back, and ends where it started.", "Against a 1,000 Hz test wheel, the forward half curls back to the start too."], css: CSS,
       title: 'Pile up or curl away',
       desc: 'Left: against the test wheel at the tone\'s speed, the forward half\'s eight arrows of 0.5 all point right and pile up into a walk of length 4, the match; the mirror half goes right and back and ends where it started. Right: against a 1,000 Hz test wheel the forward half\'s arrows turn 45 degrees a sample and curl back to the start, match 0.',
-      caption: 'Left: at the tone\'s speed the forward half\'s arrows line up into one walk of N ÷ 2 = 4, while the mirror half goes back and forth and ends at the start. Right: at another speed the arrows curl back to the start. The match is the length of the walk.',
+      caption: 'Left: at the tone\'s speed the forward half\'s arrows line up into one walk of N ÷ 2 = 4, while the mirror half goes back and forth and ends at the start. Right: at another speed the arrows curl back to the start. The match is how far the walk ends from its start.',
       body: (k, L) => unspin(L) },
-    { name: 'mirror-arrows', w: 720, h: 450, phone: { w: 360, h: 444 }, steps: 4, css: CSS,
+    { name: 'mirror-arrows', w: 720, h: 450, phone: { w: 360, h: 444 }, steps: 4, notes: ["At sample 0 both half arrows point right, and they land on 1.", "One sample later each has turned 45°, in opposite directions.", "At sample 2 they point up and down, and land on 0.", "Sample after sample, the landing spots trace the cosine."], css: CSS,
       title: 'A real tone is two half arrows',
       desc: 'Three moments of a 1,000 Hz tone, n = 0, 1 and 2, slower than the 2,000 Hz tone around it so the turns are easy to follow. A forward half arrow turns 45 degrees counter-clockwise a sample, and its mirror half arrow, laid at its tip, turns 45 degrees clockwise. Together they always land on the horizontal line, at 1.00, 0.71 and 0.00, which are the samples of the cosine plotted below.',
       caption: 'A 1,000 Hz tone, 45° a sample. Each moment shows the forward half arrow (solid) and its mirror half (dotted) laid tip to tail. They always land on the horizontal line, and the spot where they land is the sample: 1.00, 0.71, 0.00, tracing the cosine below.',
@@ -562,7 +557,7 @@ export default k => {
       desc: 'Left: the forward half of the 2,000 Hz tone against the 1,000 Hz test wheel: eight arrows 45 degrees apart close a regular octagon, ending where they started. Right: a 2,500 Hz tone against the 2,000 Hz test wheel: the eight sample arrows do not close, and the arrow from start to end has length 2.80.',
       caption: 'Left: one whole turn of difference, so the eight arrows close an octagon and the walk ends at the start. Right: 2,500 Hz against the 2,000 Hz wheel is not a whole number of turns, and the walk stops 2.80 from where it began.',
       body: (k, L) => polygon(L) },
-    { name: 'bin-wheels', w: 720, h: 220, phone: { w: 360, h: 392 }, steps: 2, css: CSS,
+    { name: 'bin-wheels', w: 720, h: 220, phone: { w: 360, h: 392 }, steps: 2, notes: ["Five wheels, with the sample numbers at the places where each one stops.", "At sample 8 every dot is back where it began."], css: CSS,
       title: 'Test wheels that make whole turns',
       desc: 'Five test wheels for a block of 8 samples, turning backward, clockwise, and making 0, 1, 2, 3 and 4 turns: 0, 1,000, 2,000, 3,000 and 4,000 Hz. Each wheel marks where its dot lands at samples 0 to 7. The dots step together, and at sample 8 every wheel is back at the start.',
       caption: 'For N = 8, the wheels that make 0 to 4 whole turns in the block, each turning backward, clockwise, like every test wheel. The numbers say which samples land on each stop. At sample 8 every dot is back where it began.',
@@ -580,7 +575,7 @@ export default k => {
     { name: 'spill', w: 720, h: 340, phone: { w: 360, h: 340 }, css: CSS,
       title: 'How much a bin picks up',
       desc: 'A curve of the share a bin picks up against its distance from the tone, 0 to 3 bins: 100% at 0, about 63% at half a bin, about 21% at 1.5 bins, about 13% at 2.5 bins, and 0% at whole-bin distances. Shaded zones: the own bin, at most half a bin away, and a rival past an empty bin, at least 1.5 bins away.',
-      caption: 'A tone\'s own bin is at most half a bin away, so it gets at least about 63%. A rival past an empty bin is at least 1.5 bins away and gets about 21% at most.',
+      caption: 'A tone\'s own bin is at most half a bin away, so it gets at least about 63%. A rival past an empty bin is at least 1.5 bins away and gets about 22% at most.',
       body: (k, L) => spill(L) },
     { name: 'key5-bars', w: 720, h: 540, phone: { w: 360, h: 640 }, css: CSS,
       title: 'Decoding the key 5',

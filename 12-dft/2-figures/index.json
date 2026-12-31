@@ -9,7 +9,15 @@
     "title": "Multiply by a test tone and add",
     "caption": "Top row: the recording. Middle: the test tone. Bottom: their product at each sample. Against 2,000 Hz every product is positive or zero and the sum is 4. Against 1,000 Hz the +1 at sample 0 meets the −1 at sample 4, and the sum is 0.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The recording, and a 2,000 Hz test tone to compare it with.",
+      "Multiply them, sample by sample.",
+      "No product is below zero, so the sum reaches 4.",
+      "Now the same recording against a 1,000 Hz test tone.",
+      "Only the products at samples 0 and 4 are not zero.",
+      "They cancel, so the sum is 0."
+    ]
   },
   "hidden-tone": {
     "title": "The tone that hid",
@@ -18,10 +26,15 @@
     "phone": true
   },
   "shadows": {
-    "title": "The two sums make an arrow of length 4",
-    "caption": "Wherever the dot starts, the arrow made by the two sums points there, and its length stays 4. Faint: the arrows for a start at the right and 45° below it.",
+    "title": "Three starts, one length",
+    "caption": "Each walk, drawn as one arrow from start to end, points where the tone’s dot started, and all three are 4 long.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Two starts, at the right and 45° below it, and the walk for each.",
+      "Start the dot at the bottom, and the walk points down.",
+      "All three walks end 4 from where they began."
+    ]
   },
   "sample-arrow": {
     "title": "One sample's arrow",
@@ -31,15 +44,27 @@
   },
   "unspin": {
     "title": "Pile up or curl away",
-    "caption": "Left: at the tone's speed the forward half's arrows line up into one walk of N ÷ 2 = 4, while the mirror half goes back and forth and ends at the start. Right: at another speed the arrows curl back to the start. The match is the length of the walk.",
+    "caption": "Left: at the tone's speed the forward half's arrows line up into one walk of N ÷ 2 = 4, while the mirror half goes back and forth and ends at the start. Right: at another speed the arrows curl back to the start. The match is how far the walk ends from its start.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The forward half stands still, so its arrows all point the same way.",
+      "Eight half arrows make a walk of 4, the match.",
+      "The mirror half steps out and back, and ends where it started.",
+      "Against a 1,000 Hz test wheel, the forward half curls back to the start too."
+    ]
   },
   "mirror-arrows": {
     "title": "A real tone is two half arrows",
     "caption": "A 1,000 Hz tone, 45° a sample. Each moment shows the forward half arrow (solid) and its mirror half (dotted) laid tip to tail. They always land on the horizontal line, and the spot where they land is the sample: 1.00, 0.71, 0.00, tracing the cosine below.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "At sample 0 both half arrows point right, and they land on 1.",
+      "One sample later each has turned 45°, in opposite directions.",
+      "At sample 2 they point up and down, and land on 0.",
+      "Sample after sample, the landing spots trace the cosine."
+    ]
   },
   "polygon": {
     "title": "Whole turns cancel exactly",
@@ -51,7 +76,11 @@
     "title": "Test wheels that make whole turns",
     "caption": "For N = 8, the wheels that make 0 to 4 whole turns in the block, each turning backward, clockwise, like every test wheel. The numbers say which samples land on each stop. At sample 8 every dot is back where it began.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Five wheels, with the sample numbers at the places where each one stops.",
+      "At sample 8 every dot is back where it began."
+    ]
   },
   "dft-bars": {
     "title": "The DFT of the 2,000 Hz recording",
@@ -67,7 +96,7 @@
   },
   "spill": {
     "title": "How much a bin picks up",
-    "caption": "A tone's own bin is at most half a bin away, so it gets at least about 63%. A rival past an empty bin is at least 1.5 bins away and gets about 21% at most.",
+    "caption": "A tone's own bin is at most half a bin away, so it gets at least about 63%. A rival past an empty bin is at least 1.5 bins away and gets about 22% at most.",
     "animated": false,
     "phone": true
   },

@@ -33,3 +33,6 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 11 | `4-video/vo.txt`, line 2 | “At one thousand hertz the copy is perfect” | 99.5% against 99.6%: nearly |
 | 11 | `4-video/vo.txt`, line 7, and scene 7 | guesses 4,400 and 5,000 | the page offers 4,400, 6,000 and 10,600 |
 | 11 | `4-video/storyboard.md` | “left on the page” describes the old layout | rewritten |
+| 12 | `4-video/vo.txt`, line 3 | the two sums as “shadows” and an arrow | the page tells them as a walk; same numbers |
+| 12 | `4-video/vo.txt`, line 9 | “silence has a strongest bin too” | faint hiss has one, pure silence doesn’t |
+| 12 | `4-video/storyboard.md`, “Departures” | old section names and sentences | rewritten |
