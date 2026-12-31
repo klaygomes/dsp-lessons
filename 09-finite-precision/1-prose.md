@@ -559,4 +559,4 @@ The answer: what counts is the stored r². At 55/64 the voice keeps a little und
 
 The chips go back out with the cascade on them. The whine is gone, and so is the hum.
 
-Then the wideband line from lesson 5 starts misbehaving. Its anti-aliasing filter is meant to stop everything above 4,000 Hz before the rate drops. A test engineer plays a sweep from 4,000 up to 8,000 Hz and expects silence. Instead she hears a faint ghost of it gliding *down* through the voice band, and the top of every wideband voice arrives a little too loud. You can’t just make the filter stricter: on paper, it’s already ideal. So what’s wrong with ideal?
+Then the wideband line from lesson 5 starts misbehaving. Its anti-aliasing filter is meant to stop everything above 4,000 Hz before the rate drops. A test engineer plays a sweep from 4,000 up to 8,000 Hz and expects silence. Instead she hears a faint ghost of it gliding *down* through the voice band, and the top of every wideband voice arrives a little too loud. You can’t just ask for a stricter filter, because its numbers already come from the recipe for a perfect cliff. So what’s wrong with perfect?
