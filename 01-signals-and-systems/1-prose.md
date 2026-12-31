@@ -420,7 +420,7 @@ You could take ×2, and 0.5 lands exactly on 1. Perfect? For about a day. Then s
 Now it’s your hand on the knob. Another exchange has just joined your line, and it comes first. After that, you’re back with your own callers: the loud one, the quiet one, and the pair on the speakerphone.
 
 1. Play each of them through the booster, and listen for the buzz.
-2. Turn the booster until the loudest input lands at 0.8. That leaves a little room below the edge. The buzz meter shows how much of the output nobody ever said.
+2. Turn the booster until the loudest input comes out at 0.8. That leaves a little room below the edge. The buzz meter shows how much of the output nobody ever said.
 
 You’re done when the meter says 0% for all three, and you can still hear the quiet caller well.
 

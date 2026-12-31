@@ -35,6 +35,9 @@ def build():
     for i, (name, rows) in enumerate(groups, 1):
         sections.append(f'<section id="part-{i}">\n<h2>{html.escape(name)}</h2>\n<ol class="course">\n'
                         + "\n".join(lesson(r) for r in rows) + "\n</ol>\n</section>")
+    if words.LANG != "en" and any(not course.folder(n) for _, numbers in course.PARTS for n in numbers):
+        sections.append(f'<section id="more-to-come">\n<h2>{say("More to come")}</h2>\n<p>{say("The other lessons are on their way. Until then, the whole course is there in English.")}'
+                        f' <a href="{chrome.assets(".")}/index.html" lang="en" hreflang="en">The Phone Line</a></p>\n</section>')
     body = "\n".join(sections)
     page = chrome.standalone("index.html", course.NAME, say("Build a digital phone line, and fix every bug your callers can hear."), body)
     page = page.replace('class="side-home"', 'class="side-home current"', 1)

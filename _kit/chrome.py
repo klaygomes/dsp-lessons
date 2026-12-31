@@ -73,6 +73,8 @@ def search_index():
 def sidebar(root, current, page):
     out = [f'<nav class="site-side" id="site-side" aria-label="{say("Lessons")}"><a class="side-home{" current" if current == "home" else ""}" href="{root}/index.html">{say("Start here")}</a>']
     for name, rows in course.parts():
+        if not any(r["folder"] for r in rows):
+            continue
         opened = " open" if any(r["n"] == current for r in rows) else ""
         items = "".join(
             f'<li><a href="{url(r, root)}"{" class=\"current\" aria-current=\"page\"" if r["n"] == current else ""}>'

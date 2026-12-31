@@ -1,0 +1,139 @@
+{
+  "samples": {
+    "title": "Uma ligação é uma lista de amostras",
+    "caption": "A linha mede a tensão 8.000 vezes por segundo e guarda só esses pontos. A curva tracejada é a onda de onde eles vieram, que continua entre um e outro.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O microfone entrega uma tensão lisa.",
+      "A cada 1/8.000 de segundo, a linha mede essa tensão.",
+      "Ela anota os números. A curva se foi.",
+      "Mas os pontos continuam em cima da onda de onde vieram."
+    ]
+  },
+  "tone-steps": {
+    "title": "Um tom, um passo de 45° de cada vez",
+    "caption": "Um tom de 1.000 Hz: o ângulo avança 360° × 1.000 ÷ 8.000 = 45° por amostra, e o cosseno de cada ângulo é uma amostra.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Este é o cosseno, uma volta inteira.",
+      "Avance 45° a cada amostra.",
+      "A altura da curva em cada parada é uma amostra.",
+      "Depois de oito passos, você está de volta ao começo."
+    ]
+  },
+  "system": {
+    "title": "Um sistema: entra um sinal, sai um sinal",
+    "caption": "Um sistema é qualquer regra que recebe um sinal e devolve outro.",
+    "animated": false,
+    "phone": true
+  },
+  "clip": {
+    "title": "O amplificador corta quem fala alto",
+    "caption": "Os dois amplificados 4 vezes. A faixa sombreada é tudo o que o chip consegue guardar; as hastes de quem fala alto passam do limite e são empurradas de volta.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Quem fala baixo cresce 4 vezes e ainda cabe.",
+      "Quem fala alto também cresce 4 vezes, e estoura em cima e embaixo.",
+      "No lugar, o chip anota o limite."
+    ]
+  },
+  "neighbor-rule": {
+    "title": "A regra dos vizinhos em n = 1",
+    "caption": "Some os dois vizinhos e compare com 1,414 vezes a do meio. O tom limpo bate; a lista cortada, não.",
+    "animated": false,
+    "phone": true
+  },
+  "two-tones": {
+    "title": "A lista cortada são dois tons",
+    "caption": "A onda grande de 1.000 Hz menos a onda pequena de 3.000 Hz: o resultado passa por todas as hastes achatadas. A onda pequena é o zumbido.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Os oito números que o chip anotou.",
+      "Uma onda de 1.000 Hz, um pouco maior que o topo achatado.",
+      "Uma ondinha de 3.000 Hz.",
+      "Tire a pequena da grande e você acerta todos os pontos."
+    ]
+  },
+  "superposition": {
+    "title": "Superposição, pelos dois caminhos",
+    "caption": "Primeiro somar e depois o sistema, contra primeiro o sistema e depois somar. Um sistema linear dá a mesma resposta pelos dois caminhos.",
+    "animated": false,
+    "phone": true
+  },
+  "time-invariance": {
+    "title": "Invariância no tempo: entra depois, sai depois",
+    "caption": "O amplificador faz a mesma coisa em qualquer instante: desloque o pulso três amostras e a saída se desloca três amostras, e nada mais. A entrada (0,2 no topo) e a saída (0,8) estão desenhadas com a mesma altura, para dar para comparar as formas.",
+    "animated": false,
+    "phone": true
+  },
+  "speakerphone": {
+    "title": "Duas vozes limpas, uma soma cortada",
+    "caption": "Cada voz amplificada cabe sozinha na faixa. Somadas, elas estouram e são achatadas. Testar uma pessoa de cada vez nunca mostra isso.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Cada voz sozinha cabe.",
+      "Agora as duas falam ao mesmo tempo.",
+      "Então, em n = 0 e 1, a soma devia dar 1,60 e 1,31.",
+      "O chip corta no 1."
+    ]
+  },
+  "smoother": {
+    "title": "No suavizador, o tom continua tom",
+    "caption": "Desenhe a onda lisa pelos pontos do suavizador: o mesmo tom, um pouco menor e meia amostra atrasado.",
+    "animated": false,
+    "phone": true
+  },
+  "fader": {
+    "title": "O fade-in não é invariante no tempo",
+    "caption": "O fade-in multiplica cada amostra por uma rampa, então o momento em que a entrada chega muda o que sai.",
+    "animated": false,
+    "phone": true
+  },
+  "constant": {
+    "title": "Somar 0,1 cria um tom de 0 Hz",
+    "caption": "Some 0,1 a cada amostra e a linha do centro sobe. Essa constante é um tom de 0 Hz que nunca esteve na ligação.",
+    "animated": false,
+    "phone": true
+  },
+  "proof": {
+    "title": "Por que um sistema LTI mantém o tom",
+    "caption": "À esquerda, três cópias do tom somam zero. T cumpre as duas promessas, então, à direita, as três saídas também somam zero.",
+    "animated": false,
+    "phone": true
+  },
+  "chain": {
+    "title": "Dois números decidem a lista inteira",
+    "caption": "Como dominós caindo: cada ponto novo é feito a partir dos dois anteriores, então os dois de partida decidem o resto. As setas mostram como o primeiro foi calculado.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Dois pontos para começar, e mais nada.",
+      "A regra faz os próximos a partir dos dois anteriores.",
+      "E os seguintes a partir desses.",
+      "E assim por diante, para sempre."
+    ]
+  },
+  "buzz-bars": {
+    "title": "O corte cria tons novos",
+    "caption": "Tamanho de cada tom, de 0 a 4.000 Hz. As barras cheias estavam na ligação; as listradas foram criadas pelo corte.",
+    "animated": false,
+    "phone": true
+  },
+  "tangled": {
+    "title": "Tom criado e tom falado são iguais",
+    "caption": "Depois que o zumbido entra nas amostras, ele é só mais um tom. No gráfico de cima, a gente listrou os novos para você. Amostra não vem com listra.",
+    "animated": false,
+    "phone": true
+  },
+  "fix": {
+    "title": "Ajustando o amplificador",
+    "caption": "Três ajustes do amplificador, três casos em cada um. Só ×1,6, a linha sombreada, mantém todo mundo dentro da faixa e ainda sobra espaço.",
+    "animated": false,
+    "phone": true
+  }
+}

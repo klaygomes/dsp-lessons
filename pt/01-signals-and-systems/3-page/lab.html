@@ -1,0 +1,54 @@
+<template id="booster-lab">
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <div data-k="ask2"></div>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="key">
+    <span><i class="k-range"></i>o que o chip consegue guardar</span>
+    <span><i class="k-out"></i>amostra guardada</span>
+    <span><i class="k-cut"></i>amostra cortada</span>
+    <span><i class="k-ideal"></i>o que o amplificador pediu</span>
+    <span data-k="key-marks"><i class="k-tickmark">&#10003;/&#10007;</i>regra dos vizinhos passa ou falha</span>
+    <span data-k="key-mark" hidden><i class="k-mark"></i>0,8, o alvo</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>marcado</span>
+  </div>
+  <div class="k-meter" data-k="meter">
+    <span data-k="meter-label">Zumbido: tons novos em % da voz</span>
+    <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+    <output aria-live="polite">?</output>
+    <div class="scale" aria-hidden="true"><span>0%</span><span>40%</span></div>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div class="control" data-k="size-control">
+    <label data-for="size">Tamanho da voz: <output data-k="size-out">0,50</output></label>
+    <input data-k="size" type="range" min="0" max="0.5" step="0.01" value="0.5" disabled>
+  </div>
+  <div class="row" data-k="tone-choice" role="group" aria-label="O que a pessoa fala">
+    <button type="button" data-tone="500" aria-pressed="false">Tom de 500 Hz</button>
+    <button type="button" data-tone="1000" aria-pressed="true">Tom de 1.000 Hz</button>
+    <button type="button" data-tone="voice" aria-pressed="false">Uma voz gravada</button>
+  </div>
+  <div class="control" data-k="gain-control" hidden>
+    <label data-for="gain">Amplificador: <output data-k="gain-out">×4,0</output></label>
+    <input data-k="gain" type="range" min="0.5" max="5" step="0.1" value="4" disabled>
+  </div>
+  <div class="row" data-k="callers" role="group" aria-label="Quem você quer ouvir" hidden>
+    <button type="button" data-caller="0" aria-pressed="true">Fala alto</button>
+    <button type="button" data-caller="1" aria-pressed="false">Fala baixo</button>
+    <button type="button" data-caller="2" aria-pressed="false">Dupla no viva-voz</button>
+  </div>
+  <pre data-k="code"></pre>
+  <div class="row">
+    <button type="button" data-k="play">Tocar</button>
+    <button type="button" data-k="ideal" class="k-toggle" aria-pressed="false">×4 ideal, sem corte</button>
+    <button type="button" data-k="pin" disabled>Marcar este</button>
+    <button type="button" data-k="another" hidden>Testar outra linha</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite">Parado. Aperte Tocar para ouvir a saída do amplificador.</p>
+</template>
+<div class="lab" id="lab"></div>

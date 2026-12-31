@@ -15,7 +15,7 @@
   const VOICE_AT = VOICE.reduce((best, s, i) => (Math.abs(s) > Math.abs(VOICE[best]) ? i : best), 0);
 
   const CASES = [
-    { text: 'A second exchange has just joined your line, with its own test calls: a loud caller, a quiet caller and a speakerphone pair. Their sizes are on the plots. Find the loudest input and set the booster so it lands at 0.8 with no buzz anywhere.', loud: 0.3, quiet: 0.1, pair: 0.2 },
+    { text: 'A second exchange has just joined your line, with its own test calls: a loud caller, a quiet caller and a speakerphone pair. Their sizes are on the plots. Find the loudest input and set the booster so it comes out at 0.8 with no buzz anywhere.', loud: 0.3, quiet: 0.1, pair: 0.2 },
     { text: 'Back on your own line: the loud caller (0.5), the quiet caller (0.2) and the speakerphone pair (two voices of 0.2). Size the booster again, and play each one to hear the difference.', loud: 0.5, quiet: 0.2, pair: 0.2 },
     { text: 'A conference-room line: a loud caller, a quiet caller, and a speakerphone where two people share one microphone. Size the booster.', loud: 0.6, quiet: 0.25, pair: 0.4 },
     { text: 'A line with weak handsets: everyone is quiet here. Size the booster.', loud: 0.25, quiet: 0.1, pair: 0.1 },
@@ -160,13 +160,13 @@
       }
       if (near(loudest, 1)) return 'Exactly on the edge: buzz 0%, but no margin at all. The first caller a hair louder clips again. Keep the loudest peak at 0.8, a fifth below the edge.';
       const shownPeak = Math.round(loudest * 100) / 100;
-      if (loudest > 0.8 + 1e-9) return `No buzz, but the loudest input peaks at ${fmt(shownPeak)}: only ${fmt(1 - shownPeak)} is left before the edge. Keep the loudest peak at 0.8, a fifth below the edge.`;
-      if (!near(g, target) && loudest >= 0.7) return `Clean, but with a little more room than we need: the loudest input is at ${f2(loudest)}, short of 0.8, and the quiet caller is down at ${f2(cols[1].peak)}. Turn the booster up a little.`;
-      if (!near(g, target)) return `Clean, with lots of room at the top, but quieter than it needs to be: the quiet caller is down at ${f2(cols[1].peak)}. Turn the booster up until the loudest input lands at 0.8.`;
+      if (loudest > 0.8 + 1e-9) return `No buzz, but the loudest input comes out at ${fmt(shownPeak)}: only ${fmt(1 - shownPeak)} is left before the edge. Keep the loudest peak at 0.8, a fifth below the edge.`;
+      if (!near(g, target) && loudest >= 0.7) return `Clean, but with a little more room than we need: the loudest input comes out at ${f2(loudest)}, short of 0.8, and the quiet caller is down at ${f2(cols[1].peak)}. Turn the booster up a little.`;
+      if (!near(g, target)) return `Clean, with lots of room at the top, but quieter than it needs to be: the quiet caller is down at ${f2(cols[1].peak)}. Turn the booster up until the loudest input comes out at 0.8.`;
       state.solved = true;
       if (state.caseIx === 1) return 'Fixed. The loud caller peaks at 0.80, the speakerphone pair at 0.64 and the quiet caller at 0.32, and the buzz meter reads 0% for all three. A caller can now reach 0.625 before anything clips, a quarter louder than the loudest you have seen. Loud callers sound like loud people again.';
       const top = cols.reduce((b, col, i) => (col.peak > cols[b].peak ? i : b), 0);
-      return `Fixed at ×${g.toFixed(1)}. The ${CALLER_NAMES[top]}, the loudest input, peaks at 0.80, and the buzz meter reads 0% for all three. The quiet caller is at ${f2(cols[1].peak)}. A caller can reach ${f2(1 / g)} before anything clips.`;
+      return `Fixed at ×${g.toFixed(1)}. The ${CALLER_NAMES[top]}, the loudest input, comes out at 0.80, and the buzz meter reads 0% for all three. The quiet caller is at ${f2(cols[1].peak)}. A caller can reach ${f2(1 / g)} before anything clips.`;
     }
 
     function nowText() {

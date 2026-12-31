@@ -56,6 +56,13 @@ Abra com o problema de quem lê, em frases ligadas umas às outras. O modelo em 
 | "Faz sentido?" depois de cada parágrafo | Só quando a dúvida é real |
 | "já não sabe", "vem logo com" | "não sabe mais", "já vem com" |
 | "uma luz pisca" (um LED) | "o LED pisca" |
+| "um tom mais baixo" (menos volume) | "um tom mais fraco": perto de "agudo", "baixo" vira "grave" |
+| "algumas vezes a altura" (*a few times*) | "um múltiplo da frequência" |
+| "as amostras não contam" (*don't tell*) | "pelas amostras não dá para saber" |
+| "um único clique" (o som) | "um único estalo" |
+| "troca o sinal" (mais por menos) | "troca mais por menos": aqui "sinal" é outra coisa |
+| "somam nada", "sobra exatamente nada" | "somam zero", "não sobra nada" |
+| "acontece que..." (*it turns out*) em toda virada | "no fim das contas", "a resposta é que", ou direto o fato |
 
 - "Ele", "ela" e "este" sem dono claro viram o nome da coisa.
 - Resposta curta demais ganha de volta o verbo e o substantivo.
@@ -95,6 +102,8 @@ Os filmes. Não há vídeo, link para vídeo nem o convite "Rather watch it?". U
 | Stop for a second | Pare um segundinho |
 | Take this with you | Para levar com você |
 | Take a guess | Dê um palpite |
+| Recap (título) | Resumindo |
+| Next on the line | Na próxima ligação |
 | The files for this lesson | Os arquivos desta lição |
 | Starting file, finished file | Arquivo inicial, arquivo final |
 | On this page | Nesta página |
@@ -134,6 +143,14 @@ Os três vegetais se chamam romanesco, brócolis e couve-flor.
 | linear phase, minimum phase | fase linear, fase mínima | |
 | coefficient, quantization | coeficiente, quantização | |
 | second-order section, cascade | seção de segunda ordem, cascata | |
+| kazoo | vuvuzela | |
+| buzz, buzz meter | zumbido, medidor de zumbido | |
+| booster, smoother, fader | amplificador, suavizador, fade-in | |
+| neighbor rule | regra dos vizinhos | |
+| size of a tone | tamanho | |
+| range, edge (do chip) | intervalo, limite | |
+| the limit (lição 4) | o limite de 4.000 Hz, ou limite de Nyquist | "o limite", sozinho |
+| loud caller, quiet caller | quem fala alto, quem fala baixo | |
 | clipping, headroom | corte (*clipping*); folga (*headroom*) | clipagem |
 | window, windowing, taper | janela, janelamento, suavizar as pontas | |
 | ripple | ondulação (*ripple*) | |
@@ -153,6 +170,7 @@ Os três vegetais se chamam romanesco, brócolis e couve-flor.
 | caller, customer | quem liga, cliente | chamador |
 | wheel, arrow, shadow | roda, seta, sombra | |
 | lesson, lab, challenge | lição, laboratório, desafio | |
+| your two promises (linear, time-invariant) | a promessa sobre somar, a promessa sobre esperar | |
 | loop, array, string | loop, vetor (*array*), texto (*string*) | laço, matriz |
 | to run | rodar | correr |
 

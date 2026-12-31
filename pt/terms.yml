@@ -1,0 +1,125 @@
+# Formato: ../docs/terms.instructions.md. Símbolos e fórmulas têm o mesmo nome e o mesmo tex de ../terms.yml.
+amostra:
+  also: [amostras]
+  kind: idea
+  lesson: 1
+  tip: "Uma medida do som num instante. A sua linha tira 8.000 por segundo."
+sinal:
+  also: [sinais]
+  not: ["troca o sinal", "Signal Processing"]
+  kind: idea
+  lesson: 1
+  tip: "Uma lista de números, um para cada instante. Uma ligação inteira é um sinal comprido."
+tom:
+  also: [tons]
+  kind: idea
+  lesson: 1
+  tip: "Uma onda constante que se repete num ritmo fixo, como a de um diapasão. O som mais simples que existe."
+altura:
+  also: [alturas]
+  not: ["altura da curva"]
+  kind: idea
+  lesson: 1
+  tip: "Se o tom soa grave ou agudo. Depende da frequência, contada em hertz (Hz), as repetições por segundo."
+sistema:
+  also: [sistemas]
+  kind: idea
+  lesson: 1
+  tip: "Qualquer regra que recebe um sinal e devolve outro."
+amplificador:
+  also: [amplificadores]
+  kind: line
+  lesson: 1
+  tip: "No começo da fila, aumenta as vozes baixas: multiplica toda amostra pelo mesmo número. Depois o chip corta o que ficou grande demais."
+suavizador:
+  kind: line
+  lesson: 1
+  tip: "Devolve a média de cada amostra com a anterior."
+fade-in:
+  kind: line
+  lesson: 1
+  tip: "Aumenta o volume ao longo das primeiras 8 amostras da ligação."
+viva-voz:
+  kind: line
+  lesson: 1
+  tip: "Um microfone, várias pessoas. As vozes já chegam somadas."
+corte:
+  also: [cortes, corta, cortam, cortado, cortada, cortados, cortadas]
+  kind: line
+  lesson: 1
+  tip: "O chip não guarda nada fora de −1 a +1, então anota o limite no lugar. E não avisa ninguém."
+folga:
+  also: [folgas]
+  kind: line
+  lesson: 1
+  tip: "Espaço que você deixa vazio de propósito, para quem falar mais alto do que todo mundo que você já mediu."
+regra dos vizinhos:
+  kind: idea
+  lesson: 1
+  tip: "Num tom, some a amostra de antes com a de depois, e o resultado é a do meio vezes um número fixo. Para 1.000 Hz, esse número é 1,414."
+linear:
+  also: [lineares, linearidade]
+  kind: idea
+  lesson: 1
+  tip: "Dobre a entrada, e a saída dobra. Some duas entradas, e as saídas se somam. Vale para toda entrada, somas incluídas."
+invariante no tempo:
+  also: ["invariantes no tempo", "invariância no tempo"]
+  kind: idea
+  lesson: 1
+  tip: "Mande algo mais tarde, e sai a mesma coisa, com o mesmo atraso. A regra é igual em todo instante."
+LTI:
+  kind: idea
+  lesson: 1
+  tip: "Linear e invariante no tempo, as duas coisas."
+"symbol omega0":
+  symbol: "ω_0"
+  kind: symbol
+  lesson: 1
+  tip: "“Ômega zero”: quanto o ângulo do tom avança de uma amostra para a outra. 45° para 1.000 Hz."
+"symbol phi":
+  symbol: "φ"
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "“Fi”: o ângulo onde o tom começa."
+"symbol n0":
+  symbol: "n_0"
+  kind: symbol
+  lesson: 1
+  tip: "“n zero”: quantas amostras mais tarde a coisa acontece. Negativo quer dizer mais cedo."
+"formula 1":
+  tex: "T\\{a\\,x_1[n] + b\\,x_2[n]\\} = a\\,T\\{x_1[n]\\} + b\\,T\\{x_2[n]\\}"
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "A promessa sobre somar. Multiplicar e somar antes de passar pelo sistema, ou passar pelo sistema antes de multiplicar e somar: dá na mesma."
+"formula 2":
+  tex: "x[n - n_0] \\to y[n - n_0]"
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "A promessa sobre esperar. A entrada chega n₀ amostras mais tarde, e a saída também. Nada mais muda."
+"formula 3":
+  tex: "x[n] = \\cos(\\omega_0 n)"
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "Um tom de tamanho 1. O ângulo dele cresce ω₀ a cada amostra."
+"formula 4":
+  tex: "y[n] = A\\cos(\\omega_0 n + \\varphi)"
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "Um tom da mesma altura, com tamanho A, que começa no ângulo φ."
+"formula 5":
+  tex: "x[n+1] + x[n-1] = c\\,x[n]."
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "A regra dos vizinhos: a amostra de depois mais a de antes dá c vezes a do meio."
+"formula 6":
+  tex: "y[n+1] + y[n-1] = c\\,y[n]."
+  kind: symbol
+  lesson: 1
+  only: ["1"]
+  tip: "A mesma regra dos vizinhos, agora para a saída."
