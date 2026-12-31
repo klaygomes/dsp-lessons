@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build <lesson>/3-page/3-page.html from 1-prose.md, 2-figures/ and 3-page/shell.html."""
+from html import escape
 import argparse
 import base64
 import html
@@ -222,7 +223,7 @@ def workbench(lesson, pairs):
     for name in sorted(pairs):
         if "start" in pairs[name]:
             file = pairs[name]["start"]
-            code = highlight.python((lesson / "5-files" / file).read_text(encoding="utf-8").rstrip())
+            code = escape((lesson / "5-files" / file).read_text(encoding="utf-8").rstrip())
             out += (f'<details class="k-fold" id="run-{name}"><summary>No Python on your computer? Run {lesson.name[:2]}-{file} right here</summary>\n'
                     f'<div class="k-fold-body"><p>Change it as much as you like. When you run it, the sound it makes appears below it.</p>\n'
                     f'<pre class="code" data-lang="python"><code>{code}</code></pre></div></details>\n')

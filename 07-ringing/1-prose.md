@@ -259,9 +259,38 @@ You found that the notch answers a click with a click plus a spiral. You can wri
 
 Read it aloud: “the notch is a plain number, minus a loop.” The plain number is the click passing through. The fraction on the right is pure feedback, lesson 6’s loop alone, which answers a click with 1, 0, −0.81, 0, 0.66: the spiral’s shadow. So the impulse response is
 
-\[ h[n] = 1.1173\,\delta[n] - 0.2123\,s[n] \]
+::: formula
+\[ h[n] = \part{click}{1.1173\,\part{delta}{\delta[n]}} - \part{ring}{0.2123\,\part{shadow}{s[n]}} \]
 
-where δ[n] is lesson 2’s click and s[n] is the shadow. (At n = 2, that’s −0.2123 × −0.81 = 0.172. Good.)
+```python
+import math
+
+for n in range(0, 9, 2):
+    delta = <<delta|1 if n == 0 else 0>>
+    s = <<shadow|0.9**n * math.cos(math.pi / 2 * n)>>
+    h = <<click|1.1173 * delta>> - <<ring|0.2123 * s>>
+    print(n, round(h, 3))
+```
+
+```text
+0 0.905
+2 0.172
+4 -0.139
+6 0.113
+8 -0.091
+```
+
+- delta: Lesson 2’s click: 1 at n = 0, and 0 everywhere else.
+- click: The click passes straight through, a bit bigger.
+  Here: 1.1173 at n = 0, and nothing after that.
+- shadow: The spiral’s shadow: it shrinks to 0.9 with every sample, and turns a quarter turn.
+  Here: 1 at n = 0, then −0.81 at n = 2. The odd samples are 0, so the program leaves them out.
+- ring: The ring is that shadow, scaled.
+  Here: 0.2123 at n = 0, −0.172 at n = 2.
+- all: Take the ring away from the click, and you get the numbers from the table at the beginning: 0.905, 0.172, −0.139, and so on.
+:::
+
+So one formula gives you the whole table, without any feedback in it.
 
 ::: fold Where 1.1173 and 0.2123 come from, exactly
 Write the notch’s two numbers as \(c = 0.905\) and \(r^2 = 0.81\), and look for two fixed numbers A and B with

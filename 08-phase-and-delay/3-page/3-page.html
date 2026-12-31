@@ -196,6 +196,42 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
 .table { --under: var(--paper); background: linear-gradient(to right, var(--under) 30%, transparent) 0 0 / 40px 100%, linear-gradient(to left, var(--under) 30%, transparent) 100% 0 / 40px 100%, radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 28%, transparent), transparent) 0 0 / 14px 100%, radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 28%, transparent), transparent) 100% 0 / 14px 100%; background-repeat: no-repeat; background-attachment: local, local, scroll, scroll; }
 @media (max-width: 520px) { table.worked { font-size: 0.82rem; } table.worked th, table.worked td { padding-right: var(--space-2); } table.worked:has(th:nth-child(5)) { font-size: 0.7rem; letter-spacing: -0.04em; } table.worked:has(th:nth-child(5)) :is(th, td) { padding-right: var(--space-1); } pre.code, pre.output { font-size: 0.75rem; } }
 @media screen { .k-concealed { display: none !important; } }
+.k-reader { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.k-reader .display-math { padding-block: var(--space-2); }
+.k-reader-steps { margin: 0; padding-left: 1.4em; display: grid; gap: var(--space-3); max-width: none; font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.k-reader-steps p { max-width: none; }
+.k-reader-steps .here { color: var(--ink-soft); }
+.k-reader-code { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.k-reader pre.k-src { white-space: pre-wrap; overflow-wrap: anywhere; }
+.k-reader-prints { font-family: var(--font-ui); font-size: var(--text-small); color: var(--ink-soft); }
+.k-copy, .k-reader-open { justify-self: start; font-size: var(--text-small); }
+.k-reader-open { justify-self: center; }
+.k-reader-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); font-family: var(--font-ui); }
+.k-reader-controls button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.k-reader-controls .k-count { font-family: var(--font-mono); font-size: var(--text-small); color: var(--ink-soft); }
+.k-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.k-reader .fp { border-radius: 3px; }
+.k-reader.live .k-reader-math .fp { cursor: pointer; }
+.k-reader.dimmed .k-reader-math .katex { color: var(--ink-faded); }
+.k-reader.dimmed .k-reader-math .katex .fp-lit { color: var(--ink); background: var(--lit); box-shadow: 0 var(--line-strong) 0 0 var(--lit-edge); }
+.k-reader.dimmed pre.k-src, .k-reader.dimmed pre.k-src span { color: var(--code-faded); }
+.k-reader.dimmed pre.k-src .fp-lit { background: var(--code-lit); box-shadow: 0 var(--line-strong) 0 0 var(--yellow); color: var(--code-text); }
+.k-reader.dimmed pre.k-src .fp-lit span:not([class*="c-"]) { color: var(--code-text); }
+.k-reader.dimmed pre.k-src .fp-lit .c-keyword, .k-reader.dimmed pre.k-src .fp-lit.c-keyword { color: var(--code-keyword); }
+.k-reader.dimmed pre.k-src .fp-lit .c-string, .k-reader.dimmed pre.k-src .fp-lit.c-string { color: var(--code-string); }
+.k-reader.dimmed pre.k-src .fp-lit .c-number, .k-reader.dimmed pre.k-src .fp-lit.c-number { color: var(--code-number); }
+.k-reader.dimmed pre.k-src .fp-lit .c-function, .k-reader.dimmed pre.k-src .fp-lit.c-function { color: var(--code-function); }
+.k-reader.dimmed pre.k-src .fp-lit .c-call, .k-reader.dimmed pre.k-src .fp-lit.c-call { color: var(--code-call); }
+.k-reader.dimmed pre.k-src .fp-lit .c-builtin, .k-reader.dimmed pre.k-src .fp-lit.c-builtin { color: var(--code-builtin); }
+.k-reader.dimmed pre.k-src .fp-lit .c-comment, .k-reader.dimmed pre.k-src .fp-lit.c-comment { color: var(--code-comment); }
+@media screen {
+  .k-reader.live:not(.open) .k-reader-steps, .k-reader.live:not(.open) .k-reader-controls { display: none; }
+  .k-reader.live.open .k-reader-open { display: none; }
+  .k-reader.live.open .k-reader-steps { list-style: none; padding: var(--space-4) var(--space-panel-x); gap: 0; background: var(--lilac); border-radius: var(--radius); }
+  .k-reader.live.open .k-reader-steps > li { grid-area: 1 / 1; display: grid; gap: var(--space-2); align-content: start; }
+  .k-reader.live.open .k-reader-steps > li:not(.current) { visibility: hidden; }
+}
+@media print { .k-reader-controls, .k-reader-open, .k-copy { display: none !important; } }
 
 .key svg.mk { width: 30px; height: 12px; vertical-align: middle; margin-right: 6px; overflow: visible; }
 .mk .mk-ref { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 5; }
@@ -240,6 +276,105 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
 <h2>A fax that never gets through</h2>
 <p class="lead">The <em>tink</em> is fixed, and the next ticket is about a fax machine. A notary’s office has been trying to send one page all morning. They’ve tried seventeen times, and every time the machine prints a slip that says ERROR.</p>
 <div class="files"><p class="files-title">The files for this lesson</p><p><a href="../5-files/fax-start.py" class="files-off" download="08-fax-start.py"><svg class="files-phone" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g class="rays"><path d="M20 1v5M8 3.5l3 4.2M32 3.5l-3 4.2"/></g><path class="base" d="M12 22h16l5 14H7z"/><circle class="dial" cx="20" cy="29" r="3.2"/><path class="handset" d="M5 18c0-8 30-8 30 0v4h-8v-3.4c-4.5-1.6-9.5-1.6-14 0V22H5z"/></svg><span class="files-words"><span class="files-label">Starting file</span> <span class="files-name">08-fax-start.py</span></span></a><a href="../5-files/fax-finished.py" class="files-on" download="08-fax-finished.py"><svg class="files-phone" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g class="rays"><path d="M20 1v5M8 3.5l3 4.2M32 3.5l-3 4.2"/></g><path class="base" d="M12 22h16l5 14H7z"/><circle class="dial" cx="20" cy="29" r="3.2"/><path class="handset" d="M5 18c0-8 30-8 30 0v4h-8v-3.4c-4.5-1.6-9.5-1.6-14 0V22H5z"/></svg><span class="files-words"><span class="files-label">Finished file</span> <span class="files-name">08-fax-finished.py</span></span></a></p></div>
+<details class="k-fold" id="run-fax"><summary>No Python on your computer? Run 08-fax-start.py right here</summary>
+<div class="k-fold-body"><p>Change it as much as you like. When you run it, the sound it makes appears below it.</p>
+<pre class="code" data-lang="python"><code><span class="c-string">&quot;&quot;&quot;A new customer&#x27;s fax: every tone arrives, and the bursts smear.
+
+Lesson 8 of The Phone Line, https://www.estacouveflor.com/dsp-lessons/
+Copyright (c) 2026 Cleiton Loiola
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+MIT + No Capture License: https://github.com/klaygomes/dsp-lessons/blob/main/LICENSE
+&quot;&quot;&quot;</span>
+<span class="c-keyword">import</span> base64
+<span class="c-keyword">import</span> cmath
+<span class="c-keyword">import</span> json
+<span class="c-keyword">import</span> math
+<span class="c-keyword">import</span> wave
+
+RATE = <span class="c-number">8000</span>
+R = <span class="c-number">0.0</span>         <span class="c-comment"># all-pass pole radius: 0 only waits 2 samples</span>
+F_POLE = <span class="c-number">1200</span>   <span class="c-comment"># all-pass pole angle, as a tone in Hz</span>
+<span class="c-comment"># Their fax: lowest tone, highest tone, window in samples.</span>
+SEALED = <span class="c-string">b&quot;WzEzMDAsIDE4NTAsIDEuMl0=&quot;</span>
+LOW, HIGH, WINDOW = json.<span class="c-call">loads</span>(base64.<span class="c-call">b64decode</span>(SEALED))
+
+
+<span class="c-keyword">def</span> <span class="c-function">turn</span>(hz):
+    <span class="c-string">&quot;&quot;&quot;Turn per sample, in radians.&quot;&quot;&quot;</span>
+    <span class="c-keyword">return</span> <span class="c-number">2</span> * math.pi * hz / RATE
+
+
+<span class="c-keyword">def</span> <span class="c-function">notch</span>(x):
+    y = []
+    <span class="c-keyword">for</span> n, v <span class="c-keyword">in</span> <span class="c-builtin">enumerate</span>(x):
+        old_x = x[n - <span class="c-number">2</span>] <span class="c-keyword">if</span> n &gt;= <span class="c-number">2</span> <span class="c-keyword">else</span> <span class="c-number">0.0</span>
+        old_y = y[n - <span class="c-number">2</span>] <span class="c-keyword">if</span> n &gt;= <span class="c-number">2</span> <span class="c-keyword">else</span> <span class="c-number">0.0</span>
+        y.<span class="c-call">append</span>(<span class="c-number">0.86125</span> * (v + old_x) - <span class="c-number">0.7225</span> * old_y)
+    <span class="c-keyword">return</span> y
+
+
+<span class="c-keyword">def</span> <span class="c-function">allpass</span>(x, r, f_pole):
+    <span class="c-string">&quot;&quot;&quot;Same three numbers on both sides, read backwards.&quot;&quot;&quot;</span>
+    a, b = r * r, <span class="c-number">2</span> * r * math.<span class="c-call">cos</span>(<span class="c-call">turn</span>(f_pole))
+    y = []
+    <span class="c-keyword">for</span> n, v <span class="c-keyword">in</span> <span class="c-builtin">enumerate</span>(x):
+        x1 = x[n - <span class="c-number">1</span>] <span class="c-keyword">if</span> n &gt;= <span class="c-number">1</span> <span class="c-keyword">else</span> <span class="c-number">0.0</span>
+        x2 = x[n - <span class="c-number">2</span>] <span class="c-keyword">if</span> n &gt;= <span class="c-number">2</span> <span class="c-keyword">else</span> <span class="c-number">0.0</span>
+        y1 = y[n - <span class="c-number">1</span>] <span class="c-keyword">if</span> n &gt;= <span class="c-number">1</span> <span class="c-keyword">else</span> <span class="c-number">0.0</span>
+        y2 = y[n - <span class="c-number">2</span>] <span class="c-keyword">if</span> n &gt;= <span class="c-number">2</span> <span class="c-keyword">else</span> <span class="c-number">0.0</span>
+        y.<span class="c-call">append</span>(a * v - b * x1 + x2 + b * y1 - a * y2)
+    <span class="c-keyword">return</span> y
+
+
+<span class="c-keyword">def</span> <span class="c-function">h</span>(hz, r, f_pole):
+    <span class="c-string">&quot;&quot;&quot;H(z) of the notch followed by the all-pass.&quot;&quot;&quot;</span>
+    d = cmath.<span class="c-call">exp</span>(-<span class="c-number">1j</span> * <span class="c-call">turn</span>(hz))
+    a, b = r * r, <span class="c-number">2</span> * r * math.<span class="c-call">cos</span>(<span class="c-call">turn</span>(f_pole))
+    n = <span class="c-number">0.86125</span> * (<span class="c-number">1</span> + d * d) / (<span class="c-number">1</span> + <span class="c-number">0.7225</span> * d * d)
+    <span class="c-keyword">return</span> n * (a - b * d + d * d) / (<span class="c-number">1</span> - b * d + a * d * d)
+
+
+<span class="c-keyword">def</span> <span class="c-function">group_delay</span>(hz, r, f_pole):
+    <span class="c-string">&quot;&quot;&quot;Phase climb between two close tones, over their turn climb.&quot;&quot;&quot;</span>
+    low, high = <span class="c-call">h</span>(hz - <span class="c-number">0.5</span>, r, f_pole), <span class="c-call">h</span>(hz + <span class="c-number">0.5</span>, r, f_pole)
+    <span class="c-keyword">return</span> -cmath.<span class="c-call">phase</span>(high / low) / (<span class="c-call">turn</span>(hz + <span class="c-number">0.5</span>) - <span class="c-call">turn</span>(hz - <span class="c-number">0.5</span>))
+
+
+<span class="c-keyword">def</span> <span class="c-function">bursts</span>():
+    <span class="c-string">&quot;&quot;&quot;Six short notes of fax, over and over.&quot;&quot;&quot;</span>
+    step = (HIGH - LOW) / <span class="c-number">4</span>
+    tones = [LOW, HIGH, LOW + <span class="c-number">2</span> * step, HIGH, LOW, LOW + step]
+    x = []
+    <span class="c-keyword">for</span> hz <span class="c-keyword">in</span> tones * <span class="c-number">25</span>:
+        <span class="c-keyword">for</span> m <span class="c-keyword">in</span> <span class="c-builtin">range</span>(<span class="c-number">240</span>):
+            fade = <span class="c-builtin">min</span>(<span class="c-number">1.0</span>, m / <span class="c-number">20</span>, (<span class="c-number">240</span> - m) / <span class="c-number">20</span>)
+            x.<span class="c-call">append</span>(<span class="c-number">0.6</span> * fade * math.<span class="c-call">cos</span>(<span class="c-call">turn</span>(hz) * m))
+    <span class="c-keyword">return</span> x
+
+
+<span class="c-keyword">def</span> <span class="c-function">save</span>(name, samples):
+    <span class="c-keyword">with</span> wave.<span class="c-builtin">open</span>(name, <span class="c-string">&quot;wb&quot;</span>) <span class="c-keyword">as</span> file:
+        file.<span class="c-call">setnchannels</span>(<span class="c-number">1</span>)
+        file.<span class="c-call">setsampwidth</span>(<span class="c-number">2</span>)
+        file.<span class="c-call">setframerate</span>(RATE)
+        file.<span class="c-call">writeframes</span>(<span class="c-string">b&quot;&quot;</span>.<span class="c-call">join</span>(
+            <span class="c-builtin">round</span>(<span class="c-number">32767</span> * <span class="c-builtin">max</span>(-<span class="c-number">1.0</span>, <span class="c-builtin">min</span>(<span class="c-number">1.0</span>, s))).<span class="c-call">to_bytes</span>(<span class="c-number">2</span>, <span class="c-string">&quot;little&quot;</span>, signed=<span class="c-keyword">True</span>)
+            <span class="c-keyword">for</span> s <span class="c-keyword">in</span> samples))
+
+
+<span class="c-keyword">def</span> <span class="c-function">report</span>(r, f_pole):
+    delays = [<span class="c-call">group_delay</span>(f, r, f_pole) <span class="c-keyword">for</span> f <span class="c-keyword">in</span> <span class="c-builtin">range</span>(LOW, HIGH + <span class="c-number">1</span>)]
+    spread = <span class="c-builtin">max</span>(delays) - <span class="c-builtin">min</span>(delays)
+    <span class="c-builtin">print</span>(<span class="c-string">f&quot;</span><span class="c-string">their fax: </span>{LOW}<span class="c-string"> to </span>{HIGH}<span class="c-string"> Hz</span><span class="c-string">&quot;</span>)
+    <span class="c-builtin">print</span>(<span class="c-string">f&quot;</span><span class="c-string">all-pass pole: radius </span>{r}<span class="c-string"> at </span>{f_pole}<span class="c-string"> Hz</span><span class="c-string">&quot;</span>)
+    <span class="c-builtin">print</span>(<span class="c-string">f&quot;</span><span class="c-string">delays from </span>{<span class="c-builtin">min</span>(delays):<span class="c-string">.2f</span>}<span class="c-string"> to </span>{<span class="c-builtin">max</span>(delays):<span class="c-string">.2f</span>}<span class="c-string"> samples</span><span class="c-string">&quot;</span>)
+    <span class="c-builtin">print</span>(<span class="c-string">f&quot;</span><span class="c-string">spread </span>{spread:<span class="c-string">.2f</span>}<span class="c-string"> samples (window </span>{WINDOW}<span class="c-string">)</span><span class="c-string">&quot;</span>)
+    <span class="c-builtin">print</span>(<span class="c-string">&quot;done!&quot;</span> <span class="c-keyword">if</span> spread &lt;= WINDOW <span class="c-keyword">else</span> <span class="c-string">&quot;not yet&quot;</span>)
+    <span class="c-call">save</span>(<span class="c-string">&quot;fax.wav&quot;</span>, <span class="c-call">allpass</span>(<span class="c-call">notch</span>(<span class="c-call">bursts</span>()), r, f_pole))
+
+
+<span class="c-keyword">if</span> __name__ == <span class="c-string">&quot;__main__&quot;</span>:
+    <span class="c-call">report</span>(R, F_POLE)</code></pre></div></details>
 <p>Your first thought is probably the <span class="term term-idea" tabindex="0" data-term="notch" data-label="Good to know" data-tip="A filter with one narrow gap in an otherwise flat response.">notch</span> again. You moved its <span class="term term-idea" tabindex="0" data-term="pole" data-label="Good to know" data-tip="A point where the bottom of H(z) is zero, so the response shoots up nearby. It comes from feedback; its distance from the center is what an echo keeps per sample.">poles</span> in to 0.85, so it’s wider than it was. Maybe it removes some of the <span class="term term-idea" tabindex="0" data-term="tone" data-label="Good to know" data-tip="A steady wave that repeats at a fixed rate, like a tuning fork. The simplest sound there is.">tones</span> the fax needs? They lie between 1,000 and 1,800 Hz, so you send them through one by one. They all arrive: 1,000 Hz at 98.7% of its size, 1,500 Hz at 93%, and even 1,800 Hz, the one closest to the notch, at 70%. That’s plenty for a fax machine, so the sizes aren’t the problem.</p>
 <p>Here’s the rule that’s running on your line, the one with the pole radius at 0.85:</p>
 <pre class="code"><code>output[n] =
@@ -598,8 +733,24 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
 <p>Write <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span></span></span> for a tone’s turn per sample and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\varphi(\omega)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">φ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="mclose">)</span></span></span></span> for its phase. Two tones <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\omega_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\omega_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> line up where their dots point the same way. After the filter each is set back by its phase, so they line up when</p>
 <div class="display-math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mn>2</mn></msub><mi>n</mi><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>=</mo><msub><mi>ω</mi><mn>1</mn></msub><mi>n</mi><mo>−</mo><msub><mi>φ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\omega_2 n - \varphi_2 = \omega_1 n - \varphi_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">φ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">φ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div>
 <p>give or take whole laps. Solve for the n nearest 0, and call it <span class="k-nowrap"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span>:</span></p>
-<div class="display-math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><msub><mi>φ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>1</mn></msub></mrow><mrow><msub><mi>ω</mi><mn>2</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>1</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau = \frac{\varphi_2 - \varphi_1}{\omega_2 - \omega_1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">φ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">φ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
-<p>That’s the 11.6° ÷ 4.5°. As the two tones move together, the ratio becomes the steepness of the curve at one tone, which calculus writes as a derivative:</p>
+<div class="k-reader" data-reader>
+<div class="k-reader-math"><div class="display-math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><msub><mi>φ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>1</mn></msub></mrow><mrow><msub><mi>ω</mi><mn>2</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>1</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau = \htmlClass{fp fp-ratio}{\frac{\htmlClass{fp fp-phases}{\htmlClass{fp fp-second}{\varphi_2} - \htmlClass{fp fp-first}{\varphi_1}}}{\htmlClass{fp fp-turns}{\omega_2 - \omega_1}}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0963em;vertical-align:-0.836em;"></span><span class="enclosing fp fp-ratio"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="enclosing fp fp-turns"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="enclosing fp fp-phases"><span class="enclosing fp fp-second"><span class="mord"><span class="mord mathnormal">φ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="enclosing fp fp-first"><span class="mord"><span class="mord mathnormal">φ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></span></div></div>
+<ol class="k-reader-steps"><li data-part="first"><p>How far the notch sets the slower dot back.</p><p class="here"><b>Here:</b> 33.9° at 1,700 Hz. (The program counts in radians, but the units cancel at the end.)</p></li><li data-part="second"><p>How far it sets the faster one back.</p><p class="here"><b>Here:</b> 45.5° at 1,800 Hz.</p></li><li data-part="phases"><p>So this is how much the faster dot has to catch up.</p><p class="here"><b>Here:</b> 11.6°.</p></li><li data-part="turns"><p>And this is how much it gains with every sample.</p><p class="here"><b>Here:</b> 81° − 76.5° = 4.5°.</p></li><li data-part="ratio"><p>Divide, and you know how many samples it takes.</p><p class="here"><b>Here:</b> 11.6 ÷ 4.5 = 2.58.</p></li><li data-part="all"><p>How much the phase climbs, divided by how much the turn climbs. That’s the steepness of the phase curve between the two tones.</p></li></ol>
+<div class="k-reader-code"><pre class="code k-src" data-lang="python"><code><span class="c-keyword">import</span> cmath, math
+
+<span class="c-keyword">def</span> <span class="c-function">turn</span>(tone):
+    <span class="c-keyword">return</span> <span class="c-number">2</span> * math.pi * tone / <span class="c-number">8000</span>
+
+<span class="c-keyword">def</span> <span class="c-function">phase</span>(tone):
+    ago = cmath.<span class="c-call">exp</span>(-<span class="c-number">2j</span> * <span class="c-call">turn</span>(tone))
+    H = <span class="c-number">0.86125</span> * (<span class="c-number">1</span> + ago) / (<span class="c-number">1</span> + <span class="c-number">0.7225</span> * ago)
+    <span class="c-keyword">return</span> -cmath.<span class="c-call">phase</span>(H)
+
+up = <span class="fp fp-phases"><span class="fp fp-second"><span class="c-call">phase</span>(<span class="c-number">1800</span>)</span> - <span class="fp fp-first"><span class="c-call">phase</span>(<span class="c-number">1700</span>)</span></span>
+across = <span class="fp fp-turns"><span class="c-call">turn</span>(<span class="c-number">1800</span>) - <span class="c-call">turn</span>(<span class="c-number">1700</span>)</span>
+<span class="c-builtin">print</span>(<span class="c-builtin">round</span>(<span class="fp fp-ratio">up / across</span>, <span class="c-number">2</span>))</code></pre><p class="k-reader-prints">It prints</p><pre class="output"><code>2.58</code></pre></div>
+</div>
+<p>As the two tones move together, the ratio becomes the steepness of the curve at one tone, which calculus writes as a derivative:</p>
 <div class="display-math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mi>g</mi></msub><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>φ</mi></mrow><mrow><mi>d</mi><mi>ω</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau_g(\omega) = \frac{d\varphi}{d\omega}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">φ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
 <p>Alan V. Oppenheim and Ronald W. Schafer, <em>Discrete-Time Signal Processing</em> (1989), the book this course follows, defines group delay this way in chapter 5. It measures the angle counter-clockwise, so it writes a minus sign in front. For a plain wait of D samples, <span class="k-nowrap"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>=</mo><mi>D</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">\varphi = D\omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">φ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span></span></span>,</span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>g</mi></msub><mo>=</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\tau_g = D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> at every tone.</p>
 </div></details>
@@ -770,14 +921,14 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
 </div>
 </div></details>
 <p>Why 0.65? The angle said <em>where</em> the bump sits. The radius says what it looks like: nearer the circle, taller and narrower.</p>
-<div class="moment guess" role="note" data-guess="guess-15"><p class="moment-label">Take a guess</p>
-<div class="k-guess-q" id="guess-15-question"><p>The notch’s spread is far too big for the window. Somebody suggests a taller bump: move the all-pass pole from 0.65 out to 0.8. What happens to the spread of the whole line?</p></div>
+<div class="moment guess" role="note" data-guess="guess-16"><p class="moment-label">Take a guess</p>
+<div class="k-guess-q" id="guess-16-question"><p>The notch’s spread is far too big for the window. Somebody suggests a taller bump: move the all-pass pole from 0.65 out to 0.8. What happens to the spread of the whole line?</p></div>
 <ul class="k-guess-options"><li><span class="k-guess-label">It gets even smaller</span>: <span class="k-guess-reaction">A taller bump does add more delay at its peak. But it gets narrower too, and only the tones right under it get the extra.</span></li><li><span class="k-guess-label">It stays about the same</span>: <span class="k-guess-reaction">The radius is the strongest knob the bump has. Something will move.</span></li><li data-right><span class="k-guess-label">It gets much worse</span>: <span class="k-guess-reaction">Yes. The bump becomes a new smear of its own.</span></li></ul>
 <div class="k-guess-reveal"><p>Here are three radii, all with the pole at 1,200 Hz:</p>
 <div class="table"><table class="alt worked"><thead><tr><th scope="col">pole radius</th><th scope="col">1,000 Hz</th><th scope="col">1,800 Hz</th><th scope="col">spread of the line</th></tr></thead><tbody><tr><td>0.5</td><td>3.39</td><td>2.47</td><td>2.00 samples</td></tr><tr><td>0.65</td><td>4.52</td><td>2.43</td><td>0.95 samples</td></tr><tr><td>0.8</td><td>6.22</td><td>1.81</td><td>5.25 samples</td></tr></tbody></table></div>
 <p>(The middle columns are the all-pass alone.) At 0.5 the bump is too flat to make up for the notch. At 0.8 it’s a tall thin spike: tones near 1,200 Hz wait and wait. Moving the angle away from 1,200 Hz hurts as well: the spread is 1.88 at 900 Hz and 3.89 at 1,500 Hz.</p></div>
 </div>
-<div class="k-guess-held" data-held="guess-15">
+<div class="k-guess-held" data-held="guess-16">
 </div>
 <p>So here’s the whole line, notch then all-pass:</p>
 <div class="table"><table class="alt worked"><thead><tr><th scope="col">tone, Hz</th><th scope="col">all-pass</th><th scope="col">notch</th><th scope="col">both</th></tr></thead><tbody><tr><td>1,000</td><td>4.52</td><td>0.31</td><td>4.84</td></tr><tr><td>1,200</td><td>5.03</td><td>0.44</td><td>5.48</td></tr><tr><td>1,500</td><td>3.92</td><td>0.96</td><td>4.88</td></tr><tr><td>1,600</td><td>3.37</td><td>1.35</td><td>4.72</td></tr><tr><td>1,800</td><td>2.43</td><td>3.24</td><td>5.67</td></tr></tbody></table></div>
@@ -1058,6 +1209,7 @@ t = [<span class="c-call">late</span>(f) <span class="c-keyword">for</span> f <s
 <ul><li><a href="https://github.com/klaygomes/dsp-lessons">Source on GitHub</a></li><li><a href="../../credits.html">Credits and license</a></li></ul>
 </footer>
 <script src="../../site/site.js" defer></script>
+<script src="../../site/python.js" defer></script>
 
 
 <script>
@@ -1382,6 +1534,85 @@ window.Kit = (() => {
       onSolved: () => held.forEach(node => node.classList.remove('k-concealed')),
     });
   });
+  document.querySelectorAll('[data-reader]').forEach((box, number) => {
+    const make = (tag, props) => Object.assign(document.createElement(tag), props);
+    const list = box.querySelector('.k-reader-steps');
+    const steps = [...list.children];
+    const math = box.querySelector('.k-reader-math');
+    const open = make('button', { type: 'button', className: 'k-reader-open quiet', textContent: 'Read it with me' });
+    const back = make('button', { type: 'button', textContent: 'Back' });
+    const next = make('button', { type: 'button', textContent: 'Next' });
+    const close = make('button', { type: 'button', className: 'quiet', textContent: 'Close' });
+    const count = make('span', { className: 'k-count' });
+    const live = make('p', { className: 'k-sr' });
+    live.setAttribute('aria-live', 'polite');
+    const controls = make('div', { className: 'k-reader-controls' });
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Read the formula step by step');
+    controls.append(back, count, next, close);
+    math.after(open, controls, live);
+    list.id = `reader-steps-${number + 1}`;
+    open.setAttribute('aria-controls', list.id);
+    let at = -1;
+    const light = name => {
+      box.querySelectorAll('.fp-lit').forEach(node => node.classList.remove('fp-lit'));
+      const parts = name && name !== 'all' ? box.querySelectorAll(`.fp-${name}`) : [];
+      parts.forEach(node => node.classList.add('fp-lit'));
+      box.classList.toggle('dimmed', parts.length > 0);
+    };
+    const rest = () => light(at < 0 ? null : steps[at].dataset.part);
+    const show = (to, say = true) => {
+      at = Math.min(Math.max(to, 0), steps.length - 1);
+      steps.forEach((li, i) => li.classList.toggle('current', i === at));
+      count.textContent = `${at + 1} of ${steps.length}`;
+      back.setAttribute('aria-disabled', String(at === 0));
+      next.setAttribute('aria-disabled', String(at === steps.length - 1));
+      if (say) live.textContent = steps[at].textContent;
+      rest();
+    };
+    const set = (opened, to = 0) => {
+      box.classList.toggle('open', opened);
+      open.setAttribute('aria-expanded', String(opened));
+      if (opened) show(to);
+      else { at = -1; live.textContent = ''; rest(); }
+    };
+    open.addEventListener('click', () => { set(true); next.focus({ preventScroll: true }); });
+    close.addEventListener('click', () => { set(false); open.focus({ preventScroll: true }); });
+    back.addEventListener('click', () => show(at - 1));
+    next.addEventListener('click', () => show(at + 1));
+    controls.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+      if (e.key === 'Escape') close.click();
+    });
+    const partAt = node => {
+      const part = node.closest?.('.fp');
+      return part && box.contains(part) ? [...part.classList].find(c => c.startsWith('fp-') && c !== 'fp-lit').slice(3) : null;
+    };
+    box.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'mouse') return;
+      const name = partAt(e.target);
+      if (name) light(name); else rest();
+    });
+    box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') rest(); });
+    box.addEventListener('click', e => {
+      if (!e.target.closest('.k-reader-math, pre.k-src')) return;
+      const name = partAt(e.target);
+      const step = steps.findIndex(li => li.dataset.part === name);
+      if (box.classList.contains('open')) { if (step >= 0) show(step); }
+      else if (e.target.closest('.k-reader-math')) set(true, Math.max(step, 0));
+      else light(name);
+    });
+    const source = box.querySelector('pre.k-src');
+    if (source && navigator.clipboard) {
+      const copy = make('button', { type: 'button', className: 'k-copy quiet', textContent: 'Copy the program' });
+      copy.addEventListener('click', () => navigator.clipboard.writeText(`${source.textContent}\n`).then(() => { copy.textContent = 'Copied'; }, () => { copy.textContent = 'Copy did not work'; }));
+      source.after(copy);
+    }
+    box.classList.add('live');
+    open.setAttribute('aria-expanded', 'false');
+  });
+
   const uncover = () => {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     let node = target?.closest('.k-concealed');

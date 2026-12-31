@@ -165,7 +165,37 @@ So the booster invents tones. Do all systems do that? If we knew which ones *can
 
 **The first promise is about adding.** Double the input, and the output doubles. Add two inputs, and you get their two outputs, added. A system that always does this is called **linear**. In one line, for any two signals \(x_1\) and \(x_2\) and any two numbers a and b:
 
-\[ T\{a\,x_1[n] + b\,x_2[n]\} = a\,T\{x_1[n]\} + b\,T\{x_2[n]\} \]
+::: formula
+\[ \part{left}{T\{\part{mix}{a\,x_1[n] + b\,x_2[n]}\}} = \part{right}{a\,\part{one}{T\{x_1[n]\}} + b\,\part{two}{T\{x_2[n]\}}} \]
+
+```python
+def T(x):
+    return 4 * x
+
+a, b = 2, 1
+x1, x2 = 0.2, 0.1
+
+print(<<left|T(<<mix|a * x1 + b * x2>>)>>)
+print(<<right|a * <<one|T(x1)>> + b * <<two|T(x2)>>>>)
+```
+
+```text
+2.0
+2.0
+```
+
+- mix: Scale the two signals and add them, before the system gets to see anything.
+  Here: T is a perfect ×4, with no chip behind it. One sample of each signal will do: 2 × 0.2 + 1 × 0.1 = 0.5.
+- left: Send that mix through the system. That’s the left side.
+  Here: 4 × 0.5 = 2.
+- one: Now start again, and send the first signal through on its own.
+  Here: 4 × 0.2 = 0.8.
+- two: The second one goes through on its own, too.
+  Here: 4 × 0.1 = 0.4.
+- right: Only now scale the two outputs and add them. That’s the right side.
+  Here: 2 × 0.8 + 1 × 0.4 = 2, the same as on the left.
+- all: For a linear system, the two sides are equal for every pair of signals and every a and b. One example that works doesn’t prove it, but one that fails is enough to say no.
+:::
 
 Read it as two ways home. On the left, you scale and add first, and then go through the system. On the right, you go through the system first, and then scale and add. **A linear system doesn’t care which way you take.** (People call this line the principle of [superposition](https://en.wikipedia.org/wiki/Superposition_principle).)
 

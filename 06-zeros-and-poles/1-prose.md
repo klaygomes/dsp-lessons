@@ -124,7 +124,7 @@ So j × j = −1. No ordinary number does that, which is why mathematicians call
 
 [[diagram:j-turn]]
 
-With j you can name any point on the flat plane around the wheel: *how far right, plus j times how far up*. The top is j, the bottom is −j, and the point halfway up the right side of the rim is 0.71 + 0.71j. Adding two points adds their right parts and their up parts, which is lesson 3’s arrows, tip to tail.
+With j you can name any point on the flat plane around the wheel: *how far right, plus j times how far up*. The top is j, the bottom is −j, and the point on the rim halfway between the right side and the top is 0.71 + 0.71j. Adding two points adds their right parts and their up parts, which is lesson 3’s arrows, tip to tail.
 
 Multiplying is where the fun is. You do it like ordinary algebra, and every time j × j turns up, you write −1. Try the point at 45° times itself, with 0.71 standing for 0.7071:
 
@@ -278,12 +278,12 @@ So \(z = e^{j\omega}\), and your turning dot is
 
 \[ z^n = e^{j\omega n} \]
 
-Why write a point as a power? Because you’ve proved that multiplying points *adds* their angles, so \(e^{j\alpha} \times e^{j\beta} = e^{j(\alpha + \beta)}\), exactly the way exponents add. The spelling can’t lead your algebra astray.
+Why write a point as a power? Because multiplying points *adds* their angles, so \(e^{j\alpha} \times e^{j\beta} = e^{j(\alpha + \beta)}\), exactly the way exponents add. The spelling can’t lead your algebra astray.
 
 ::: fold And why the number e, of all numbers?
 You may have met e as the number that \((1 + x/N)^N\) creeps toward, with x = 1, as N grows: interest paid in ever smaller slices. With any ordinary x, that expression creeps toward \(e^x\). So what should \(e^{j\theta}\) mean? Put jθ in for x and see.
 
-Each factor \(1 + j\theta/N\) is the point 1 nudged a little way up: a tiny turn of almost exactly θ/N radians, because on a rim of radius 1 a small angle and the walk it takes are the same length. Its size is barely over 1. Do it N times, and the turns add up to θ, while the sizes multiply to something that creeps down to 1. You land on the circle, at angle θ.
+Each factor \(1 + j\theta/N\) is the point 1 nudged a little way up. The step goes straight up instead of along the rim, but when it’s this short, the two are nearly the same. So it’s a turn of almost exactly θ/N radians. The step also makes the size a tiny bit bigger than 1, by about \(\theta^2/2N^2\). Do it N times, and the turns add up to θ. The sizes stay harmless: N of those tiny bits come to about \(\theta^2/2N\), and that goes to 0 as N grows. You land on the circle, at angle θ.
 
 ```python
 N = 1_000_000
@@ -343,7 +343,7 @@ To j: \(\sqrt{0.38^2 + 0.08^2} = 0.39\). To −j: \(\sqrt{0.38^2 + 1.92^2} = 1.9
 ::::
 :::
 
-With more than one zero, you **multiply all the distances**, and compare with the same product for 0 Hz. That’s the fold above at work: one factor in H for each zero.
+With more than one zero, you **multiply all the distances**, and compare with the same product for 0 Hz. That’s the distance rule for any filter: H has one factor for each zero.
 
 The next whine could turn up anywhere, so let’s get the general recipe. To put a zero on any point q, use the factor \(1 - q z^{-1}\): at z = q it’s 1 − 1 = 0. A pair at the angle θ and its mirror, multiplied out, is
 
@@ -374,7 +374,9 @@ out[n] = 0.905 * (x[n] + x[n - 2])
 
 There are two odd numbers in there. The 0.81 is 0.9 × 0.9, and the 0.905 sets the volume. Both will explain themselves shortly.
 
-Feedback needs one more word about the start. To compute out[0], the program asks for out[−2]. We say the filter **starts at rest**: every input and every output before n = 0 is 0.
+Feedback needs two more words about the start. With feedback, a trace of the start stays in the loop, smaller and smaller. So *settled* now means that it has become too small to matter, and that can take a while: about 50 samples for this filter.
+
+And where does the loop begin? To compute out[0], the program asks for out[−2]. We say the filter **starts at rest**: every input and every output before n = 0 is 0.
 
 [[diagram:feedback]]
 
@@ -384,7 +386,33 @@ What does it do to a tone? Same move as before. Put in \(x[n] = z^n\), and look 
 
 Divide by \(z^n\), bring the two H(z)’s to one side, and out it comes:
 
-\[ H(z) = \frac{0.905\,(1 + z^{-2})}{1 + 0.81\,z^{-2}} \]
+::: formula
+\[ H(z) = \part{fraction}{\frac{\part{top}{0.905\,(1 + \part{ago}{z^{-2}})}}{\part{bottom}{1 + 0.81\,\part{ago}{z^{-2}}}}} \]
+
+```python
+import cmath, math
+
+w = 2 * math.pi * 500 / 8000
+z = cmath.rect(1, w)
+
+top = <<top|0.905 * (1 + <<ago|z**-2>>)>>
+bottom = <<bottom|1 + 0.81 * <<ago|z**-2>>>>
+H = <<fraction|top / bottom>>
+print(round(abs(H), 3))
+```
+
+```text
+0.999
+```
+
+- ago: “Two samples ago”, for this tone: the turn back, done twice. It shows up once above and once below.
+  Here: 500 Hz turns 22.5° per sample, so this is a turn of 45° clockwise.
+- top: The input side of the program: the sample now plus the one two back, times the volume.
+- bottom: The feedback side of the program.
+- fraction: Divide the two, and you have the one number that this tone gets multiplied by. Its size is the gain.
+  Here: 0.999, so 500 Hz passes almost untouched.
+- all: The input side goes on top and the feedback side underneath. You can read a filter’s program straight off its H(z), and the other way round.
+:::
 
 The input side of the program is on top, as before. The feedback side is new, and it sits **underneath**. (The minus in the program is a plus down there, because the term crossed the equals sign.)
 
@@ -587,7 +615,7 @@ print(round(y[-1], 2))
 ```
 
 ::: fold Show me
-It prints `9.53`. The feedback is added, and it must be subtracted. With the plus, the bottom of H(z) is \(1 - 0.81 z^{-2}\), so the poles moved to 0.9 and −0.9, on the horizontal line, right beside 0 Hz and 4,000 Hz. The zeros still remove the whine, so a test on the whine alone would pass, while the low tones come out booming, and a constant nearly ten times too big.
+It prints `9.53`. The feedback is added, and it must be subtracted. With the plus, the bottom of H(z) is \(1 - 0.81 z^{-2}\), so the poles moved to 0.9 and −0.9, on the horizontal line, right beside 0 Hz and 4,000 Hz. The zeros still remove the whine, so a test on the whine alone would pass, while the lowest and the highest tones come out booming, and a constant nearly ten times too big.
 :::
 
 ## Your turn

@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +29,27 @@ const server = createServer((request, response) => {
   response.end(readFileSync(path));
 });
 await new Promise(done => server.listen(0, '127.0.0.1', done));
+
+async function press() {
+  const problems = [];
+  document.querySelectorAll('details').forEach(d => { d.open = true; });
+  document.querySelectorAll('.k-concealed').forEach(node => node.classList.remove('k-concealed'));
+  const boxes = [...document.querySelectorAll('.k-runbox')];
+  for (const [i, box] of boxes.entries()) {
+    const button = box.querySelector('.k-run-bar button');
+    const name = `program ${i + 1}${box.closest('[id^="run-"]') ? ` (${box.closest('[id^="run-"]').id})` : ''}`;
+    button.click();
+    for (let t = 0; t < 1200 && !(box.querySelector('.k-run-result').children.length || /can’t run|printed nothing/.test(box.querySelector('.k-run-status').textContent)); t++) await new Promise(done => setTimeout(done, 50));
+    const error = box.querySelector('.k-run-error');
+    if (error) problems.push(`${name}: ${error.textContent}`);
+    else if (!box.querySelector('.k-run-result').children.length) problems.push(`${name}: ${box.querySelector('.k-run-status').textContent || 'no answer in a minute'}`);
+    if (box.closest('[id^="run-"]') && /wave\.open/.test(box.querySelector('pre').textContent) && !box.querySelector('audio')) problems.push(`${name}: no sound to play`);
+    const printed = box.parentElement.classList.contains('k-reader-code') && box.parentElement.querySelector(':scope > pre.output');
+    if (printed && box.querySelector('.k-run-result pre')?.textContent.trim() !== printed.textContent.trim()) problems.push(`${name}: prints something else than the page says`);
+  }
+  if (document.documentElement.scrollWidth > innerWidth) problems.push('the page scrolls sideways after the runs');
+  return { problems, count: boxes.length };
+}
 
 async function run() {
   const boxes = [...document.querySelectorAll('.k-runbox')];
@@ -120,6 +141,22 @@ try {
     await send('Runtime.evaluate', { expression: 'localStorage.clear()' }, sessionId);
     await send('Target.closeTarget', { targetId });
   }
+  const lessons = readdirSync(ROOT).filter(name => /^\d\d-/.test(name) && existsSync(join(ROOT, name, '1-coverage.md'))).sort();
+  await Promise.all([0, 1, 2, 3].map(async slot => {
+    for (const lesson of lessons.filter((_, i) => i % 4 === slot)) {
+      const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+      const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+      const loaded = new Promise(done => listeners.set(sessionId, ({ method }) => { if (method === 'Page.loadEventFired') done(); }));
+      await send('Page.enable', {}, sessionId);
+      await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, deviceScaleFactor: 1, mobile: true }, sessionId);
+      await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/${lesson}/3-page/3-page.html` }, sessionId);
+      await loaded;
+      const { result, exceptionDetails } = await send('Runtime.evaluate', { expression: `(${press})()`, awaitPromise: true, returnByValue: true }, sessionId);
+      if (exceptionDetails) problems.push(`${lesson}: ${exceptionDetails.exception?.description?.split('\n')[0]}`);
+      else { problems.push(...result.value.problems.map(p => `${lesson}: ${p}`)); console.log(`${lesson}: ${result.value.count} programs`); }
+      await send('Target.closeTarget', { targetId });
+    }
+  }));
   socket.close();
 } finally {
   chrome.kill();

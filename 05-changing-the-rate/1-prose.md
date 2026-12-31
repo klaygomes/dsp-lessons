@@ -210,7 +210,39 @@ At 1,000 Hz, φ = 22.5° and cos φ = 0.92, so the arrows add up to 1 + 0.92 = 1
 
 The same three arrows work for any tone: the average’s gain is **1 + cos φ**.
 
-Remember that the zeros had already halved both. So the hum ends up at 0.96 of its size on your line, and the ghost at 0.04. All that for adding two neighbors and halving! Here’s what the same filter leaves of every other tone:
+Remember that the zeros had already halved both the hum and the ghost. So this is what’s left of a tone after the whole trip:
+
+::: formula
+\[ \text{left} = \part{half}{\tfrac12} \times \part{gain}{\big(\part{middle}{1} + \part{sides}{\cos \part{turn}{\varphi}}\big)} \]
+
+```python
+import math
+
+def left(tone):
+    turn = <<turn|2 * math.pi * tone / 16000>>
+    gain = <<gain|<<middle|1>> + <<sides|math.cos(turn)>>>>
+    return <<half|0.5>> * gain
+
+print(round(left(1000), 2), round(left(7000), 2))
+```
+
+```text
+0.96 0.04
+```
+
+- turn: The tone’s turn per sample, on the wideband line. (In the code, a full turn is 2π instead of 360°, because that’s what `math.cos` wants.)
+  Here: 22.5° for the hum at 1,000 Hz, 157.5° for its ghost at 7,000 Hz.
+- middle: The middle arrow has length 1, for every tone.
+- sides: The two side arrows are 0.5 long each. What they add along the middle one is a single cosine.
+  Here: 0.92 for the hum, −0.92 for the ghost.
+- gain: Together, that’s the filter’s gain.
+  Here: 1.92 and 0.08.
+- half: But the zeros had already taken half of each.
+  Here: 0.96 and 0.04.
+- all: The hum is nearly back to its full size, and the ghost is nearly gone.
+:::
+
+All that for adding two neighbors and halving! Here’s what the same filter leaves of every other tone:
 
 [[diagram:average-gain]]
 

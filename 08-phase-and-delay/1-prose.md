@@ -212,9 +212,43 @@ Write \(\omega\) for a tone’s turn per sample and \(\varphi(\omega)\) for its 
 
 give or take whole laps. Solve for the n nearest 0, and call it \(\tau\):
 
-\[ \tau = \frac{\varphi_2 - \varphi_1}{\omega_2 - \omega_1} \]
+::: formula
+\[ \tau = \part{ratio}{\frac{\part{phases}{\part{second}{\varphi_2} - \part{first}{\varphi_1}}}{\part{turns}{\omega_2 - \omega_1}}} \]
 
-That’s the 11.6° ÷ 4.5°. As the two tones move together, the ratio becomes the steepness of the curve at one tone, which calculus writes as a derivative:
+```python
+import cmath, math
+
+def turn(tone):
+    return 2 * math.pi * tone / 8000
+
+def phase(tone):
+    ago = cmath.exp(-2j * turn(tone))
+    H = 0.86125 * (1 + ago) / (1 + 0.7225 * ago)
+    return -cmath.phase(H)
+
+up = <<phases|<<second|phase(1800)>> - <<first|phase(1700)>>>>
+across = <<turns|turn(1800) - turn(1700)>>
+print(round(<<ratio|up / across>>, 2))
+```
+
+```text
+2.58
+```
+
+- first: How far the notch sets the slower dot back.
+  Here: 33.9° at 1,700 Hz. (The program counts in radians, but the units cancel at the end.)
+- second: How far it sets the faster one back.
+  Here: 45.5° at 1,800 Hz.
+- phases: So this is how much the faster dot has to catch up.
+  Here: 11.6°.
+- turns: And this is how much it gains with every sample.
+  Here: 81° − 76.5° = 4.5°.
+- ratio: Divide, and you know how many samples it takes.
+  Here: 11.6 ÷ 4.5 = 2.58.
+- all: How much the phase climbs, divided by how much the turn climbs. That’s the steepness of the phase curve between the two tones.
+:::
+
+As the two tones move together, the ratio becomes the steepness of the curve at one tone, which calculus writes as a derivative:
 
 \[ \tau_g(\omega) = \frac{d\varphi}{d\omega} \]
 

@@ -238,7 +238,7 @@ Hang on. The east route’s top band needs × 2.31, more than the × 2 that your
 
 Yours isn’t perfect. There are seven knobs and a tolerance, so here and there a tone may come out a few percent bigger than it went in. A real boost box also needs a little time of its own: the one in the lab looks at 65 samples and answers 32 samples late, about four thousandths of a second. Building one well is a craft for later on. A few percent is what headroom is for. Doubling everything doesn’t fit in it.
 
-And there’s one honest cost. The boost makes *everything* at those tones bigger, crackle and hiss included. Your crackling exchange has retired, so you’re fine. On a noisy cable you’d be trading crisp consonants for crisp noise.
+And there’s one honest cost. The boost makes *everything* at those tones bigger, crackle and hiss included. The crackle on the east route is long gone, so you’re fine. On a noisy cable you’d be trading crisp consonants for crisp noise.
 
 ## You had the answer all along
 
@@ -269,7 +269,39 @@ And every number you needed came from the click. So **one click gives you the ga
 
 For the east route you hardly even need to draw them. The two small arrows sit at the same angle on either side of the big one: one a turn ahead of it, one a turn behind. Their sideways parts cancel. What’s left points along the big arrow, and each gives 0.15 × cos of the turn. So for every tone,
 
-\[ \text{gain} = 0.70 + 0.30 \cos(\text{turn}), \qquad \text{phase} = \text{turn}. \]
+::: formula
+\[ \begin{aligned} \part{gain}{\text{gain}} &= \part{big}{0.70} + \part{small}{0.30 \part{cos}{\cos(\part{turn}{\text{turn}})}} \\ \part{phase}{\text{phase}} &= \text{turn} \end{aligned} \]
+
+```python
+import math
+
+tone = 1000
+turn = <<turn|360 * tone / 8000>>
+
+<<gain|gain>> = (<<big|0.70>>
+        + <<small|0.30 * <<cos|math.cos(math.radians(turn))>>>>)
+<<phase|phase>> = turn
+print(round(gain, 3), phase)
+```
+
+```text
+0.912 45.0
+```
+
+- turn: How far the tone’s dot turns with every sample.
+  Here: 1,000 Hz turns 45°.
+- cos: How much of a small arrow points along the big one. (Python wants the angle in radians, another unit for turns, and `math.radians` converts it.)
+  Here: cos 45° is 0.707.
+- small: There are two small arrows of 0.15, so together they give 0.30 times that.
+  Here: 0.30 × 0.707 = 0.212.
+- big: The big arrow is there at full length, whatever the tone.
+  Here: 0.70.
+- gain: Add them up, and you have the length of the sum.
+  Here: 0.70 + 0.212 = 0.912, the number you worked out with Pythagoras.
+- phase: The sum points the same way as the big arrow, and that one is one sample old.
+  Here: One sample at 1,000 Hz is 45°.
+- all: One cosine gives you the gain, and one multiplication gives you the phase. That covers every tone this route can carry.
+:::
 
 The turn is the tone’s turn per sample. The big arrow always wins, 0.70 against at most 0.30, so the sum never flips over, and the phase is exactly one sample at every tone.
 
@@ -359,7 +391,38 @@ So G is the gain and \(\varphi\) is the phase. (If G is 0, nothing comes out, an
 
 **What textbooks write.** They pack A and B into one [complex number](https://en.wikipedia.org/wiki/Complex_number), where j marks the up-down part, and call it \(H(e^{j\omega})\):
 
-\[ H(e^{j\omega}) = \sum_k h[k]\,e^{-j\omega k} = A - jB. \]
+::: formula
+\[ \part{response}{H(e^{j\omega})} = \part{sum}{\sum_k}\, \part{product}{\part{weight}{h[k]}\,\part{arrow}{e^{-j\omega k}}} = \part{point}{A - jB} \]
+
+```python
+import cmath, math
+
+h = [0.15, 0.70, 0.15]
+w = 2 * math.pi * 3000 / 8000
+
+<<response|H>> = <<sum|sum(<<product|<<weight|h[k]>> * <<arrow|cmath.exp(-1j * w * k)>>>>
+        for k in range(len(h)))>>
+print(<<point|round(H.real, 3), round(H.imag, 3)>>)
+print(round(abs(H), 3))
+```
+
+```text
+-0.345 -0.345
+0.488
+```
+
+- arrow: An arrow of length 1, turned clockwise by k samples’ worth. Python writes j as `1j`.
+  Here: 3,000 Hz turns 135° per sample, so the arrow for k = 1 points 135° clockwise.
+- weight: The size of that copy, straight from the click.
+  Here: 0.70 for k = 1.
+- product: The arrow, shrunk to its weight.
+- sum: Add all the arrows, tip to tail.
+- point: The place where the chain ends: A to the right, and B down.
+  Here: −0.345 and −0.345, the lower left, as you found by hand.
+- response: The whole chain in one number. Its size is the gain.
+  Here: 0.488. The minus signs say left and down.
+- all: The same recipe as in the theorem: split, add, Pythagoras. The complex number only carries both parts at once.
+:::
 
 Its size is the gain. Its angle is minus the phase, because that angle is counted counter-clockwise and ours clockwise. Later on you’ll get to know that j properly. For today, the arrows say everything it says.
 :::

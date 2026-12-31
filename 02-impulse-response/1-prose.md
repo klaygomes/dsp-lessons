@@ -124,13 +124,41 @@ Now it’s your turn to send a word. The lab gives you a new one, “so”, and 
 
 What a row of clicks does in that box has a name. Building the output as a sum of shifted copies of the impulse response, each scaled by one input sample, is called **convolution**. Don’t let the formula scare you. All it says is that every sample launches its own copy of h, scaled to that sample’s size, and the copies add:
 
-\[ y[n] = \sum_{k} x[k]\, h[n - k] \]
+::: formula
+\[ \part{y}{y[n]} = \part{sum}{\sum_{k}}\, \part{product}{\part{x}{x[k]}\, \part{h}{h[n - k]}} \]
 
-Read it aloud: “the output at n is the input at k, times h at n minus k, added up over every k.” The big Σ is a capital sigma, and it only means “add up”. Each k is one click of the input: take its sample \(x[k]\) and a copy of h that starts k samples later, which is \(h[n - k]\): the same “minus means later” as the moved click.
+```python
+x = [0.8, 0.4, -0.6, -0.2]
+h = [0.0] * 2000 + [0.4, 0.2]
+n = 2001
+
+y = <<sum|sum(<<product|<<x|x[k]>> * <<h|h[n - k]>>>>
+        for k in range(len(x)))>>
+print(round(<<y|y>>, 2))
+```
+
+```text
+0.32
+```
+
+- x: Pick one click of the input, the one at position k.
+  Here: k = 0 is the first sample of “hi”, 0.8.
+- h: Its copy of h started at k. So at n, that copy is n − k samples old, and this is what it’s sending back now.
+  Here: n is 2,001, so the first copy is at h[2001], which is 0.2.
+- product: Scale the copy to the size of its click.
+  Here: 0.8 × 0.2 = 0.16.
+- sum: Do that for every click, and add up. The big Σ is a capital sigma, and it only means “add up”.
+  Here: The click at k = 1 brings 0.4 × 0.4 = 0.16 as well. The other two copies are still silent.
+- y: That’s one sample of the output.
+  Here: 0.16 + 0.16 = 0.32, the same number as in the table.
+- all: Every sample of the input launches its own copy of h, scaled to its size. At each n, you add up whatever the copies are sending back.
+:::
+
+Read it aloud: “the output at n is the input at k, times h at n minus k, added up over every k.” And \(h[n - k]\) is only a copy of h that starts k samples later: the same “minus means later” as the moved click.
 
 “Every k” means every whole number, and that sounds like a lot of work. It isn’t. A term counts only when \(x[k]\) and \(h[n - k]\) are both nonzero. For n = 2,001, that’s k = 0 and k = 1: 0.8 × 0.2 + 0.4 × 0.4 = 0.32.
 
-If you’d rather read code, here are the formula and the loop side by side.
+The program under the formula works out a single output sample. For all of them, you put a second loop around it.
 
 [[diagram:convolution-rule]]
 

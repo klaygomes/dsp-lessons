@@ -242,7 +242,34 @@ Why stop at 8,000? A whole turn between two looks is invisible, so take off as m
 
 [[diagram:zigzag]]
 
-The climb and the fall repeat forever. The shortcut: the stored pitch is the distance to the nearest multiple of 8,000. For 13,000 that’s 16,000, so 3,000.
+The climb and the fall repeat forever. The shortcut: the stored pitch is the distance to the nearest multiple of 8,000.
+
+::: formula
+\[ \text{stored} = \part{size}{\Big|\, \part{rest}{f - \part{multiple}{8000 \times \part{laps}{\text{round}\big(\part{turns}{\tfrac{f}{8000}}\big)}}} \,\Big|} \]
+
+```python
+f = 13000
+laps = <<laps|round(<<turns|f / 8000>>)>>
+rest = <<rest|f - <<multiple|8000 * laps>>>>
+print(<<size|abs(rest)>>)
+```
+
+```text
+3000
+```
+
+- turns: How many turns the dot makes between two samples.
+  Here: 13,000 ÷ 8,000 = 1.625 turns.
+- laps: Round that to whole turns, because nobody can see those.
+  Here: 2.
+- multiple: Back to hertz. This is the nearest multiple of 8,000.
+  Here: 2 × 8,000 = 16,000.
+- rest: What’s left once the whole turns are gone. It may be negative, and then the dot seems to go backwards.
+  Here: 13,000 − 16,000 = −3,000.
+- size: The pitch is how far away that is, whatever the direction.
+  Here: 3,000 Hz.
+- all: Take the whole turns away, and what’s left is the tone your phone stores.
+:::
 
 The start angle follows from where that multiple is. 9,000 is *above* 8,000: you only took a lap off, and the start stays put. 13,000 is *below* 16,000: it’s going backwards, like the whistle, so the start flips.
 
@@ -326,7 +353,7 @@ The last step is where 4,000 Hz drops out. There \(\sin\omega\) is 0, and \(A\co
 
 The idea reaches much further than sums of a few tones. **Keep everything in a sound below half the sampling rate, and its samples, all of them, pin it down.** That’s the [sampling theorem](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem). You have the proof for sums of tones. For sounds in general, take it on trust for now.
 
-## Not blurry. Wrong.
+## A wrong tone, not a blurry one
 
 Think of a photo with too few pixels. You lose detail, and it looks rough. So taking too few samples should make the whistle rough too, or muddy, or quiet, right? It’s a sensible guess, and it’s completely wrong. A lone tone above the limit doesn’t turn into a worse version of itself. It turns into a different tone, perfectly clean, because its samples *are* the samples of a clean one. (At exactly 4,000 Hz, 8,000, 12,000 and so on, the size can change with the start, as you saw, but it still never turns rough.)
 
