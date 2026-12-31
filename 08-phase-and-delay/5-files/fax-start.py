@@ -1,17 +1,22 @@
-"""The notary's fax: every tone arrives, and the bursts arrive smeared.
+"""A new customer's fax: every tone arrives, and the bursts smear.
 
 Lesson 8 of The Phone Line, https://www.estacouveflor.com/dsp-lessons/
 Copyright (c) 2026 Cleiton Loiola
 SPDX-License-Identifier: LicenseRef-MITNC-1.1
 MIT + No Capture License: https://github.com/klaygomes/dsp-lessons/blob/main/LICENSE
 """
+import base64
 import cmath
+import json
 import math
 import wave
 
 RATE = 8000
 R = 0.0         # all-pass pole radius: 0 only waits 2 samples
 F_POLE = 1200   # all-pass pole angle, as a tone in Hz
+# Their fax: lowest tone, highest tone, window in samples.
+SEALED = b"WzEzMDAsIDE4NTAsIDEuMl0="
+LOW, HIGH, WINDOW = json.loads(base64.b64decode(SEALED))
 
 
 def turn(hz):
@@ -57,7 +62,8 @@ def group_delay(hz, r, f_pole):
 
 def bursts():
     """Six short notes of fax, over and over."""
-    tones = [1000, 1800, 1400, 1800, 1000, 1200]
+    step = (HIGH - LOW) / 4
+    tones = [LOW, HIGH, LOW + 2 * step, HIGH, LOW, LOW + step]
     x = []
     for hz in tones * 25:
         for m in range(240):
@@ -77,12 +83,13 @@ def save(name, samples):
 
 
 def report(r, f_pole):
-    delays = [group_delay(f, r, f_pole) for f in range(1000, 1801)]
+    delays = [group_delay(f, r, f_pole) for f in range(LOW, HIGH + 1)]
     spread = max(delays) - min(delays)
+    print(f"their fax: {LOW} to {HIGH} Hz")
     print(f"all-pass pole: radius {r} at {f_pole} Hz")
     print(f"delays from {min(delays):.2f} to {max(delays):.2f} samples")
-    print(f"spread {spread:.2f} samples (window 1.5)")
-    print("done!" if spread <= 1.5 else "not yet")
+    print(f"spread {spread:.2f} samples (window {WINDOW})")
+    print("done!" if spread <= WINDOW else "not yet")
     save("fax.wav", allpass(notch(bursts()), r, f_pole))
 
 

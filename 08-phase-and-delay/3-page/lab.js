@@ -189,13 +189,13 @@
         question: 'The table says a steady 1,650 Hz tone is 0.40 samples late. How late will a 1,650 Hz burst be?',
         options: [['wave', '0.40 samples, like its wave'], ['mid', 'About 1.6 samples'], ['two', 'About 2.5 samples'], ['top', 'About 3.2 samples, like 1,800 Hz']], right: 'mid',
         hints: {
-          wave: 'That’s phase ÷ turn, which times the wiggles. At 1,800 Hz the wiggles are 0.56 late, yet the notary’s bursts there come about three samples late.',
+          wave: 'That’s phase ÷ turn, which tells you about the wiggles. At 1,800 Hz the wiggles are 0.56 late, yet the notary’s bursts up there come out visibly late.',
           top: 'That’s what happens up at 1,800 Hz. You’re 150 Hz further from the notch than that.',
           two: 'A bit too gloomy. That’s about what 1,750 Hz bursts get, 100 Hz closer to the notch.',
         },
         explain: 'The burst arrives 1.65 samples late, four times its wave’s 0.40. The shape and the wiggles are on different timetables. One more.',
         solved: state.step >= 1 ? 'right' : null,
-        onSolved: () => { state.step = Math.max(state.step, 1); send(true); asks2(); },
+        onSolved: () => { state.step = Math.max(state.step, 1); send(true); asks2(); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); },
         focusAfter: () => $('a1-ask2').querySelector('button'),
       });
       if (state.step >= 1) asks2();
@@ -210,7 +210,7 @@
         },
         explain: 'It arrives 4.99 samples late, while its wave is still not one sample behind. The nearer the notch, the later the burst. The slider is yours now: try 1,000 Hz, the bottom of the fax band.',
         solved: state.step >= 2 ? 'right' : null,
-        onSolved: () => { state.step = 2; state.tone = 1900; send(true); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); },
+        onSolved: () => { state.step = 2; state.tone = 1900; send(true); },
         focusAfter: () => $('a1-tone'),
       });
     }
@@ -255,7 +255,8 @@
     const rect = canvas.getBoundingClientRect(), wpx = Math.max(120, Math.round(rect.width)), hpx = Math.round(wpx * 0.42);
     const dpr = Math.min(devicePixelRatio || 1, 2);
     if (canvas.style.height !== `${hpx}px`) canvas.style.height = `${hpx}px`;
-    if (canvas.width !== Math.round(wpx * dpr)) { canvas.width = Math.round(wpx * dpr); canvas.height = Math.round(hpx * dpr); }
+    const cw0 = Math.round(wpx * dpr), ch0 = Math.round(hpx * dpr);
+    if (canvas.width !== cw0 || canvas.height !== ch0) { canvas.width = cw0; canvas.height = ch0; }
     const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = c.paper2; ctx.fillRect(0, 0, wpx, hpx);
     const cols = 60, rows = 25, cw = wpx / cols, ch = hpx / rows;
@@ -356,20 +357,17 @@
       if (A.spread <= C.win) {
         state.solved = true;
         const before = C.notch[0], after = C.notch[0] + apGd(state.r, state.a, C.lo);
-        return `Fixed, and out it prints. Every tone from ${hz(C.lo)} to ${hz(C.hi)} Hz arrives between ${fmt(A.min)} and ${fmt(A.max)} samples late: a spread of ${fmt(A.spread)}, inside the ${fmt(C.win, 1)}-sample window. The lowest gain in the band is still ${pct1(C.minGain)}, and the test page prints clean. The price: ${hz(C.lo)} Hz now arrives ${fmt(after)} samples late instead of ${fmt(before)}.`;
+        return `Fixed, and the page prints. Every tone from ${hz(C.lo)} to ${hz(C.hi)} Hz arrives between ${fmt(A.min)} and ${fmt(A.max)} samples late: a spread of ${fmt(A.spread)}, inside the ${fmt(C.win, 1)}-sample window. The lowest gain in the band is still ${pct1(C.minGain)}, and the test page prints clean. The price: ${hz(C.lo)} Hz now arrives ${fmt(after)} samples late instead of ${fmt(before)}.`;
       }
-      const angles = C.solutions.map(([, x]) => x), amin = Math.min(...angles), amax = Math.max(...angles);
-      if (state.a < amin || state.a > amax) {
-        return state.a < amin
-          ? `The bump sits too low: at ${hz(state.a)} Hz it holds back tones below the part of the band the notch left early. ${nums} Move the pole’s angle up.`
-          : `The bump sits too high: at ${hz(state.a)} Hz it adds delay near the top of the band, where the notch already holds tones back. ${nums} Move the pole’s angle down.`;
-      }
-      const nearA = angles.reduce((best, x) => (Math.abs(x - state.a) < Math.abs(best - state.a) ? x : best), angles[0]);
-      const rs = C.solutions.filter(([, x]) => x === nearA).map(([r]) => r), rmin = Math.min(...rs), rmax = Math.max(...rs);
-      if (state.r < rmin) return `The bump is in about the right place but too flat: a pole at radius ${fmt(state.r)} is too far from the circle to hold the early tones back enough. ${nums} Move the pole closer to the circle.`;
-      if (state.r > rmax) return `The bump is in about the right place but too tall and narrow: with the pole at radius ${fmt(state.r)}, the tones near ${hz(state.a)} Hz now arrive too late, a new smear of its own. ${nums} Pull the pole in, away from the circle.`;
+      const radii = C.solutions.map(([r]) => r), angles = C.solutions.map(([, x]) => x);
+      const rmin = Math.min(...radii), rmax = Math.max(...radii), amin = Math.min(...angles), amax = Math.max(...angles);
+      const radius = state.r > rmax ? `The radius is off: at ${fmt(state.r)} the pole is too close to the circle, and the bump too tall and narrow. Pull it in.`
+        : state.r < rmin ? `The radius is off: at ${fmt(state.r)} the pole is too far from the circle, and the bump too flat. Move it out, toward the circle.` : '';
+      const angle = state.a < amin ? `The angle is off: at ${hz(state.a)} Hz the bump sits too low for this fax. Move it up.`
+        : state.a > amax ? `The angle is off: at ${hz(state.a)} Hz the bump sits too high for this fax. Move it down.` : '';
+      if (radius || angle) return `${[radius, angle].filter(Boolean).join(' ')} ${nums}`;
       const [tr, ta] = nearest(C);
-      return `Almost. ${nums} Nudge the pole toward radius ${fmt(tr)} and ${hz(ta)} Hz.`;
+      return `Almost: both knobs are in the right neighborhood. ${nums} Nudge the pole toward radius ${fmt(tr)} and ${hz(ta)} Hz.`;
     }
 
     function render() {
@@ -389,9 +387,9 @@
       if (state.on) { let lo = Infinity, hi = 0; for (let f = 0; f <= 4000; f += 20) { const g = apGain(state.r, state.a, f); lo = Math.min(lo, g); hi = Math.max(hi, g); } K.meter($('a2-meter'), lo, { max: 1, text: hi - lo < 5e-4 ? '100.0%, every tone' : `${pct1(lo)} to ${pct1(hi)}` }); }
       else K.meter($('a2-meter'), 0, { max: 1, text: 'all-pass off' });
       const a = state.r * state.r, b = 2 * state.r * Math.cos(W(state.a));
-      $('a2-program').textContent = state.on
-        ? `notch, whose output is out1:\n  out1[n] = 0.861 × (input[n] + input[n - 2]) - 0.7225 × out1[n - 2]\nall-pass, which reads out1:\n  output[n] = ${a.toFixed(4)} × out1[n] - ${b.toFixed(3)} × out1[n - 1] + out1[n - 2]\n              + ${b.toFixed(3)} × output[n - 1] - ${a.toFixed(4)} × output[n - 2]`
-        : 'notch:    output[n] = 0.861 × (input[n] + input[n - 2]) - 0.7225 × output[n - 2]\nall-pass: off';
+      const notchCode = ['# the notch', 'mid[n] =', '  0.861 × (input[n] + input[n-2])', '  - 0.7225 × mid[n-2]'];
+      const apCode = state.on ? ['# the all-pass', 'output[n] =', `  ${a.toFixed(4)} × mid[n]`, `  - ${b.toFixed(3)} × mid[n-1] + mid[n-2]`, `  + ${b.toFixed(3)} × output[n-1]`, `  - ${a.toFixed(4)} × output[n-2]`] : ['# the all-pass: off', 'output[n] = mid[n]'];
+      $('a2-program').textContent = [...notchCode, ...apCode].join('\n');
       const garble = A.spread <= C.win ? 0 : Math.min(1, (A.spread - C.win) / C.win);
       faxPage($('a2-page'), garble, K.colors());
       $('a2-page-cap').textContent = garble ? 'The far-end fax’s test page: garbled, because late bursts overlap their neighbors.' : 'The far-end fax’s test page: clean.';
@@ -405,9 +403,9 @@
     }
 
     function render8k() {
-      const C = caseNow(), tones = [C.lo, C.hi, (C.lo + C.hi) / 2, C.hi, C.lo, (C.lo * 3 + C.hi) / 4], len = 40, reps = 25;
+      const C = caseNow(), tones = [C.lo, C.hi, (C.lo + C.hi) / 2, C.hi, C.lo, (C.lo * 3 + C.hi) / 4], len = BL, reps = 4;
       const x = new Float64Array(tones.length * len * reps);
-      for (let n = 0; n < x.length; n++) { const k = Math.floor(n / len) % tones.length, m = n % len; x[n] = 0.8 * Math.min(1, m / 3, (len - m) / 3) * Math.cos(W(tones[k]) * m); }
+      for (let n = 0; n < x.length; n++) { const k = Math.floor(n / len) % tones.length, m = n % len; x[n] = 0.8 * Math.min(1, m / 20, (len - m) / 20) * Math.cos(W(tones[k]) * m); }
       let y = runNotch(x);
       if (state.on) y = runAllpass(y, state.r, state.a);
       return Float32Array.from(y);
@@ -425,7 +423,7 @@
         question: 'Before you touch anything: you copy the notary’s all-pass, pole 0.65 at 1,200 Hz, onto this line. Does the print shop’s page come out clean?',
         options: [['yes', 'Yes: the spread drops under 1.5'], ['no', 'No: its 800 Hz tones end up too early'], ['worse', 'No: the spread grows past the notch alone’s 2.99']], right: 'no',
         hints: {
-          yes: 'Copy, paste, lunch? That all-pass was tuned for a band starting at 1,000 Hz. How much waiting does it give 800 Hz, 400 Hz below its pole?',
+          yes: 'That all-pass was tuned for a band starting at 1,000 Hz. How much waiting does it give 800 Hz, 400 Hz below its pole?',
           worse: 'Not that bad. Its bump still sits inside the band, well below the late top, so it evens out part of the notch’s spread.',
         },
         explain: 'With that pole, 800 Hz arrives 3.75 samples late and 1,800 Hz 5.67: a spread of 1.92, past the 1.5-sample window. This fax’s band reaches lower, so the bump has to move. Find where: the all-pass is yours.',

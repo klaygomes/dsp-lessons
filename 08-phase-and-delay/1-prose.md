@@ -4,20 +4,21 @@
 
 The woman at the notary’s office has pressed Send seventeen times. Seventeen times her fax machine has whistled, warbled and printed a little slip that says ERROR. She has kept all seventeen. She has numbered them. “Page one of one,” she reads to you, from slip number twelve. “Result: failed.”
 
-This is the customer who turned up just as your ring got short. And you’ve already done the obvious thing, which is to check that her fax’s tones get through. Its modem talks between 1,000 and 1,800 Hz, safely below your notch at 2,000. You sent them one by one, and they all arrive: 1,000 Hz at 98.7% of its size, 1,500 Hz at 93%, and even 1,800 Hz, the one nearest the notch, at 70%. A fax machine doesn’t mind 70%. Nothing is too quiet.
+This is the customer who turned up just as your ring got short. Your tink is gone: the notch’s poles sit at radius 0.85 now, and the ring after every click is under 1% inside four milliseconds. And you’ve already done the obvious thing, which is to check that her fax’s tones get through. Its modem talks between 1,000 and 1,800 Hz, safely below your notch at 2,000. You sent them one by one, and they all arrive: 1,000 Hz at 98.7% of its size, 1,500 Hz at 93%, and even 1,800 Hz, the one nearest the notch, at 70%. A fax machine doesn’t mind 70%. Nothing is too quiet.
 
 Here’s the rule that’s running on your line, the one with the pole radius at 0.85:
 
 ```
-output[n] = 0.861 × (input[n] + input[n - 2])
-            - 0.7225 × output[n - 2]
+output[n] =
+    0.861 × (input[n] + input[n - 2])
+    - 0.7225 × output[n - 2]
 ```
 
 (0.7225 is 0.85 × 0.85, and 0.861 is (1 + 0.7225) ÷ 2, which keeps 0 Hz at 100%.)
 
-So you open the fax’s manual, and one line jumps out. The fax sends its page as short **bursts** of tone, one after another, and it needs every tone in its band to arrive **within 1.5 samples of every other**. That’s about 0.19 milliseconds. We’ll call that allowance its **window**.
+So you open the fax’s manual, and one line jumps out. The fax sends its page as short **bursts** of tone, one after another, and it needs every tone in its band to arrive **within 1.5 samples of every other**. That’s about 0.19 milliseconds. The gap between the latest tone and the earliest one we’ll call the **spread**, and the 1.5 samples that the fax allows is its **window**.
 
-Then you record what comes out at the far end. The bursts went in crisp and back to back. The ones near the bottom of the band come out almost on time. The ones near the top come out about three samples late, with their tails lying across the next burst. Where two overlap, the receiving machine can’t tell where one ends and the next begins. That’s **the smear**.
+Then you record what comes out at the far end. The bursts went in crisp and back to back. The ones near the bottom of the band come out almost on time. The ones near the top come out late, with their tails lying across the next burst. Where two overlap, the receiving machine can’t tell where one ends and the next begins. That’s **the smear**.
 
 [[diagram:smear]]
 
@@ -104,7 +105,7 @@ That’s the rule. \(\blacksquare\) Whole turns may need adding or taking away, 
 
 Do the same across the fax’s band and you get the notch’s phase table:
 
-| | turn | phase | phase ÷ turn |
+| Hz | turn | phase | phase ÷ turn |
 |---|---|---|---|
 | 1,000 | 45° | 9.2° | 0.20 |
 | 1,250 | 56.25° | 13.6° | 0.24 |
@@ -119,11 +120,11 @@ Put all three filters on one plot and the difference shows at once. The delay an
 
 Not linear, then. But look at the size of the problem. The last column runs from 0.20 samples to 0.56. That’s about a third of a sample, 0.045 milliseconds, and the fax allows one and a half. So the notch is innocent?
 
-Send one burst at a time through it and see. Before the lab lets you press anything, it wants to know how late you expect a burst at 1,650 Hz to be.
+Send one burst at a time through it and see. Before the lab sends a burst, it wants to know how late you expect a burst at 1,650 Hz to be.
 
 [[lab]]
 
-## The wave is on time, and the burst isn’t
+## What the table left out
 
 The table didn’t see that coming. A burst at 1,000 Hz comes out 0.31 samples late, a bit more than its wave’s 0.20. A burst at 1,800 Hz comes out **3.24 samples late**. Not 0.56. Six times that.
 
@@ -131,7 +132,7 @@ So which is it? Is 1,800 Hz half a sample late, or three?
 
 Both, and they’re measuring different things. The wiggles inside the burst really are only 0.56 samples behind. But a burst also has a **shape**: it rises, holds and dies away. The fax reads that shape to find where each burst begins and ends. And the shape travels on its own timetable.
 
-How can that be, when the burst is “a 1,800 Hz tone”? Because it isn’t, quite. A tone is one dot on one wheel, going on forever. Something that starts and stops is made of that tone plus its neighbors, a little above and a little below, and the shorter the burst, the further they spread. (That’s a claim we’ll take on trust today. You’re about to see it from the other side, though.)
+So is a burst at 1,800 Hz simply “a 1,800 Hz tone”? Not quite. A tone is one dot on one wheel, going on forever. Something that starts and stops is made of that tone plus its neighbors, a little above and a little below, and the shorter the burst, the wider that crowd. (That’s a claim we’ll take on trust today.)
 
 [[diagram:burst-tones]]
 
@@ -141,7 +142,7 @@ So each burst is a whole crowd of close tones, and the notch gives every one of 
 
 Play 1,700 Hz and 1,800 Hz together. Sometimes they line up and add, sometimes they pull opposite ways and cancel, so the sum gets loud, then quiet, then loud. (Guitar players [tune by listening for this](https://en.wikipedia.org/wiki/Beat_%28acoustics%29).) We’ll call that rising and falling shape the **swell**. It’s the smallest burst you can build: a shape riding on top of wiggles.
 
-On the wheel it’s a chase. The 1,700 Hz dot turns 76.5° per sample and the 1,800 Hz dot turns 81°, so every sample the faster one gains 4.5°. When they point the same way, that’s the top of a swell. After 80 samples the faster dot is a full lap ahead (80 × 4.5° = 360°), and they line up again. So the swells come every 80 samples, and one of them is at sample 1,600.
+On the wheel it’s a chase. The 1,700 Hz dot turns 76.5° per sample and the 1,800 Hz dot turns 81°, so every sample the faster one gains 4.5°. When they point the same way, that’s the peak of a swell. After 80 samples the faster dot is a full lap ahead (80 × 4.5° = 360°), and they line up again. So the swells come every 80 samples, and one of them is at sample 1,600.
 
 Now send the pair through the notch:
 
@@ -150,26 +151,23 @@ Now send the pair through the notch:
 | phase | 33.9° | 45.5° |
 | wave late, samples | 0.44 | 0.56 |
 
-::: guess
-Each wave comes out about half a sample late. At the far end, how late is the top of the swell?
-- About half a sample: It’s what anyone would say. The swell is made of those two waves, after all. But it happens when the two dots line up, and they’ve been set back by different amounts.
-+ About two and a half samples: Yes, and the rest of this section is the arithmetic.
-- About 80 samples, a whole swell: That would take a whole lap of difference between the two dots. They’re only about 12° apart.
----
-At sample 1,600 the input dots line up. The output dots don’t: the 1,800 Hz dot has been set back 45.5° − 33.9° = 11.6° more than its partner. It has to make up those 11.6° before the two can line up, and it gains only 4.5° per sample:
+::: pencil
+The notch has set the two dots back by different amounts. At the far end, where is the swell’s peak that used to be at sample 1,600? You have both phases, and you know the faster dot gains 4.5° per sample.
+
+:::: answer Check your answer
+At sample 1,600 the input dots line up. The output dots don’t: the 1,800 Hz dot has been set back 45.5° − 33.9° = 11.6° more than its partner. It has to make up those 11.6° before the two can line up:
 
 \[ 11.6° \div 4.5° \text{ per sample} = 2.58 \text{ samples} \]
 
-So the top of the swell arrives 2.58 samples late, while each wave inside it is about half a sample late. Run the filter sample by sample and there it is: the peak lands at 1,602.58.
+So the swell’s peak arrives 2.58 samples late, while each wave inside it is only about half a sample late. Run the filter sample by sample and there it is: the peak lands at 1,602.58.
+::::
 :::
 
 [[diagram:catch-up]]
 
-Try the same far from the notch, with 1,000 and 1,100 Hz. Their phases are 9.2° and 10.7°, only 1.5° apart, and the faster dot again gains 4.5° per sample. That swell is just 0.34 samples late. Down there the shape keeps good time. Near the notch it misses its train.
+Try the same far from the notch, with 1,000 and 1,100 Hz. Their phases are 9.2° and 10.7°, only 1.5° apart, and the faster dot again gains 4.5° per sample. That swell is just 0.34 samples late. Down there the shape keeps good time.
 
-::: /guess
-
-::: fold The notch shrinks the two tones differently. Does that move the top?
+::: fold The notch shrinks the two tones differently. Does that move the peak?
 No, and here’s why. Seen from the slower dot, the faster one goes round once every 80 samples. The sum is longest when they point the same way, whatever their lengths.
 
 After the notch the lengths are 0.83 and 0.70, and the angle between the dots at sample n is 4.5°·n − 11.6°. The sum of two arrows of fixed length is longest when that angle is 0, so at n = 2.58 (and every 80 samples after). Unequal lengths only mean that the quiet part of the swell no longer drops all the way to zero.
@@ -177,7 +175,7 @@ After the notch the lengths are 0.83 and 0.70, and the angle between the dots at
 
 ## Group delay: how steeply the phase climbs
 
-Look at what you just computed: a difference in phase, divided by a difference in turn. On the phase plot, that’s how steeply the curve climbs between 1,700 and 1,800 Hz. Slide the two tones closer together, and the straight line through their two points tilts until it only touches the curve. Its steepness there is the number you want.
+The swell’s lateness comes from one division: a difference in phase by a difference in turn. On the phase plot, that’s how steeply the curve climbs between 1,700 and 1,800 Hz. Slide the two tones closer together, and the straight line through their two points tilts until it only touches the curve. Its steepness there is the number you want.
 
 It has a name, and you can [look it up](https://en.wikipedia.org/wiki/Group_delay_and_phase_delay) under it. The **group delay** of a filter at one tone is how many samples late a burst made of tones near it arrives. It equals how steeply the phase climbs there: the phase difference between two very close tones, divided by their turn difference.
 
@@ -192,19 +190,19 @@ The turns are 45° and 49.5°, 4.5° apart, so the burst is about 9 ÷ 4.5 = 2 s
 :::
 
 ::: romanesco
-Phase ÷ turn times the wiggles. The climb of the phase times the shape. For a plain wait the two agree, and that’s why it’s so easy to mix them up.
+Phase ÷ turn tells you when the wiggles arrive. How steeply the phase climbs tells you when the shape arrives. For a plain wait the two agree, and that’s why it’s so easy to mix them up.
 :::
 
-One word of care: “a burst arrives this late” is exact in the limit, and very good for a long, smooth burst. “Long” means that its crowd of tones is narrow enough for the gain to stay level and the phase line straight across it. The fax’s bursts in the lab are 240 samples, and there the table below is right to a few hundredths.
+One word of care: “a burst arrives this late” is exact in the limit, and very good for a long, smooth burst. “Long” means that its crowd of tones is narrow enough for the gain to stay level and the phase line straight across it. The test bursts in both labs are 240 samples, and in the first one the shapes land within a few hundredths of what the climb says.
 
 ::: fold How long is “long enough”?
 Here’s where the shape of an 1,800 Hz burst comes out of your notch, measured at its highest point, for several burst lengths:
 
 | burst, samples | 30 | 40 | 80 | 240 |
 |---|---|---|---|---|
-| its top is late by | −0.74 | 1.97 | 3.22 | 3.24 |
+| its peak arrives | 0.74 early | 1.97 late | 3.22 late | 3.24 late |
 
-At 80 samples (10 ms) and up, it’s the group delay. A 30-sample burst is so spread out that the notch gives its parts very different sizes, and the shape comes out bent: its highest point even lands early, while the bulk of it is still late. Group delay is the right number for bursts whose tones stay close together, and a rough guide for the rest.
+At 80 samples (10 ms) and up, it’s the group delay. A 30-sample burst is made of tones reaching so far apart that the notch gives its parts very different sizes, and the shape comes out bent: its peak even lands early, while the bulk of it is still late. Group delay is the right number for bursts whose tones stay close together, and a rough guide for the rest.
 :::
 
 ::: fold The same argument in symbols
@@ -234,7 +232,7 @@ Measured finely across the whole band, the earliest and latest tones are 2.92 sa
 
 ## Same delay for everybody, at a price
 
-If linear phase delays every tone alike, can a notch have it? You’ve built one already. Lesson 6’s first 2,000 Hz notch was `(input[n] + input[n - 2]) / 2`. Its coefficients are 1/2, 0, 1/2: the same read forwards and backwards.
+If linear phase delays every tone alike, can a filter that removes 2,000 Hz have it? You’ve built one already. Lesson 6’s two-back filter, the one that talked through a sock, was `(input[n] + input[n - 2]) / 2`. Its coefficients are 1/2, 0, 1/2: the same read forwards and backwards.
 
 [[diagram:symmetry]]
 
@@ -259,9 +257,9 @@ Why: every pair does the same.
 A plain number can stretch a dot but not turn it, so the output trails by exactly M ÷ 2 samples. \(\blacksquare\) Where \(A(\omega)\) is negative, the output is upside down: that’s the 180° jump, and it leaves the delay alone.
 :::
 
-The catch is the sizes. That little notch keeps 71% of 1,000 Hz, 38% of 1,500 Hz and 16% of 1,800 Hz. The fax would be perfectly punctual and nearly mute.
+The catch is the sizes. That little filter keeps 71% of 1,000 Hz, 38% of 1,500 Hz and 16% of 1,800 Hz. The fax would be perfectly punctual and nearly mute.
 
-A symmetric notch can be as sharp as you like, but only by getting longer. One that keeps 1,800 Hz at 90% takes about 65 weights. Its middle sits 32 samples back, so it holds the whole call back 4 ms. Half of those weights are zero, and equal pairs can be added before multiplying, but that’s still 17 multiplications per sample, against your notch’s 2.
+A symmetric filter can cut a gap as narrow as you like, but only by getting longer. Here’s one design that keeps every tone up to 1,800 Hz at 91% or better: 49 weights, a wait minus a gently tapered band-pass. Its middle sits 24 samples back, so it holds the whole call back 3 ms. About half of the weights are zero, and equal pairs can be added before multiplying, but that’s still 13 multiplications per sample, against your notch’s 2. (Other designs trade length for evenness.)
 
 So: keep the cheap notch, and repair only its timing?
 
@@ -269,7 +267,7 @@ So: keep the cheap notch, and repair only its timing?
 
 That asks for a strange animal: a filter that leaves every tone at exactly 100% and changes nothing but its phase.
 
-Lesson 6’s rule says how much of a tone gets out: the distances to the zeros, divided by the distances to the poles, compared with the same number at 0 Hz. So you need a zero and a pole whose distances to a point **keep the same ratio wherever the point goes** around the circle. Then every tone compares evenly with 0 Hz.
+Lesson 6’s rule says how much of a tone gets out: the distances to the zeros, divided by the distances to the poles, compared with the same number at 0 Hz. So you need a zero and a pole whose distances to a point **keep the same ratio wherever the point goes** around the circle. Then every tone gets out by the same share as 0 Hz does.
 
 Here’s a pair that does it. Put a pole inside the circle, at radius 0.65, at the angle of 1,200 Hz: 360° × 1,200 ÷ 8,000 = 54°. (Why there? Patience.) Then put a zero on the same line from the center, *outside*, at radius 1 ÷ 0.65 = 1.54.
 
@@ -281,7 +279,7 @@ A real tone is two arrows, the top one and its mirror below, so the pole gets a 
 
 A filter that passes every tone at 100% and changes only its phase is called an **all-pass**. Each of its poles sits inside the unit circle, with a zero on the same line from the center, at one over the pole’s radius, outside.
 
-Lesson 6’s recipe for a pair of points, \(1 - 2r\cos\theta\, z^{-1} + r^2 z^{-2}\), turns it into a program. With 0.65 × 0.65 = 0.4225 and 2 × 0.65 × cos 54° = 0.764:
+Lesson 6 multiplied out a pair of zeros on the circle. Pull the pair to radius r, and the same multiplying gives \(1 - 2r\cos\theta\, z^{-1} + r^2 z^{-2}\), which turns into a program. With 0.65 × 0.65 = 0.4225 and 2 × 0.65 × cos 54° = 0.764:
 
 ```
 output[n] = 0.4225 × input[n]
@@ -311,20 +309,21 @@ Its poles are inside, so it’s stable: starting at rest, the leftovers of the s
 
 ## Where an all-pass holds tones back
 
-Time to watch the clocks. The rule from before still holds: pole lines count plus, zero lines minus. And group delay is how fast that total climbs, so what matters is how fast the lines **swing** as the tone moves.
+Time to watch the clocks. Group delay is how fast the phase climbs, and the phase comes from the lines’ directions. So what matters is how fast the lines **swing** as the tone moves. Start with one line, the pole’s.
 
-Stand at the roadside and watch a car pass. While it’s far off, your head hardly turns. As it passes right in front of you, your head whips round. The pole is you, and the tone’s point is the car. So the line from a pole swings fastest when the tone is close. The zero, out beyond the road, watches the car from the other side, so its line swings the opposite way. And since zero lines count with a minus, an opposite swing **adds** too. (The mirror pair sits across the circle, far from the road. Its two lines swing the same way, so they mostly cancel.)
+Stand at the roadside and watch a car pass. While it’s far off, your head hardly turns. As it passes right in front of you, your head whips round. The pole is you, and the tone’s point is the car. Move the tone up 100 Hz near the pole, around 1,200 Hz, and the pole’s line swings 12.8°. Do it far away, around 1,800 Hz, and it swings only 7.2°.
+
+Now the zero, out beyond the road. It watches the car from the other side, so its line swings the opposite way. Zero lines count with a minus, so an opposite swing **adds** to the phase too.
 
 [[diagram:swing]]
 
-Here’s the whole count, for 100 Hz of tone near each end:
+Last, the mirror pair, across the circle and far from the road. Its two lines swing the same way, one counting plus and one minus (+3.0° and −1.5° near 1,200 Hz), so only a small share is left over. Here’s everything each part adds, for 100 Hz of tone:
 
-| line from | near 1,200 Hz | near 1,800 Hz |
+| adds to the phase | near 1,200 Hz | near 1,800 Hz |
 |---|---|---|
-| pole, 54° | +12.8° | +7.2° |
-| zero, 54° | +8.3° | +2.7° |
-| mirror pole | +3.0° | +2.8° |
-| mirror zero | −1.5° | −1.7° |
+| pole’s line | 12.8° | 7.2° |
+| zero’s line | 8.3° | 2.7° |
+| mirror pair | 1.5° | 1.1° |
 | phase climb | 22.6° | 11.0° |
 | ÷ 4.5°, samples | 5.0 | 2.4 |
 
@@ -355,7 +354,7 @@ So the group delay is positive at every tone, and largest where d is small, near
 Why 0.65? The angle said *where* the bump sits. The radius says what it looks like: nearer the circle, taller and narrower.
 
 ::: guess
-The notch’s latest tone is about three samples behind its earliest. Somebody suggests a taller bump: move the all-pass pole from 0.65 out to 0.8. What happens to the spread of the whole line?
+The notch’s spread is far too big for the window. Somebody suggests a taller bump: move the all-pass pole from 0.65 out to 0.8. What happens to the spread of the whole line?
 - It gets even smaller: A taller bump does add more delay at its peak. But it gets narrower too, and only the tones right under it get the extra.
 - It stays about the same: The radius is the strongest knob the bump has. Something will move.
 + It gets much worse: Yes. The bump becomes a new smear of its own.
@@ -368,7 +367,7 @@ Here are three radii, all with the pole at 1,200 Hz:
 | 0.65 | 4.52 | 2.43 | 0.95 samples |
 | 0.8 | 6.22 | 1.81 | 5.25 samples |
 
-(The middle columns are the all-pass alone.) At 0.5 the bump is too flat to make up for the notch. At 0.8 it’s a church steeple: tones near 1,200 Hz wait and wait. Moving the angle away from 1,200 Hz hurts as well: the spread is 1.88 at 900 Hz and 3.89 at 1,500 Hz.
+(The middle columns are the all-pass alone.) At 0.5 the bump is too flat to make up for the notch. At 0.8 it’s a tall thin spike: tones near 1,200 Hz wait and wait. Moving the angle away from 1,200 Hz hurts as well: the spread is 1.88 at 900 Hz and 3.89 at 1,500 Hz.
 :::
 
 ::: /guess
@@ -402,31 +401,45 @@ A print shop down the road has been watching. Their fax is older and talks from 
 [[lab-act2]]
 
 ::: broccoli
-Page still garbled? Fix the angle first: find where the bump has to sit, then adjust its height with the radius. And if the curve looks worse than with no all-pass at all, your pole is probably too near the circle.
+Page still garbled? Read the message under the plot: it says which of the two is off, the angle, the radius or both. The angle says where the bump sits, and the radius how tall it is.
 :::
 
 ## The earliest a filter can be
 
-It’s natural to want it the other way round. Why make the early tones late, when you could make the late ones early? Run the all-pass backwards, and its delays turn into head starts.
+The faxes print, so this part is for the curious. It starts with the print shop, who phone to say thank you, and then: “Only, everything arrives a bit later now. Why didn’t you make the late tones early instead?”
 
-Backwards means swapping its poles and zeros. So the zero at 1.54 becomes a pole at 1.54, **outside** the circle, and you know what lives out there: echoes that grow.
+Try it on the smallest delay there is, a filter that waits one sample. Send it 3, 5, 2 and you get 0, 3, 5, 2. To undo that, a second filter would have to say 3 at the moment when the 3 is only just going in, one sample before it comes out. Its rule is `output[n] = input[n + 1]`: it needs tomorrow’s sample, and on a live call tomorrow hasn’t arrived. Your all-pass is a fancier kind of waiting, and undoing it runs into the same wall.
+
+::: fold Undoing the all-pass, and what goes wrong
+Undoing a filter means swapping its poles and zeros. So the zero at 1.54 becomes a pole at 1.54, **outside** the circle, and you know what lives out there: echoes that grow.
 
 [[diagram:inverse]]
 
-A version that doesn’t explode exists only if the program may use samples that haven’t arrived yet, and on a live call they haven’t.
+There is a second way to run the same swapped filter that doesn’t blow up, but it works backwards in time, from the newest sample to the oldest, so it needs the call to be over.
+:::
 
-So is there a floor, a least delay that a filter can have without changing its sizes? There is, and two tiny filters show it:
+So is there a floor, a least delay for a given set of sizes? Here are two tiny filters:
 
 ```
-A:  output[n] = input[n] - 0.5 × input[n - 1]
-B:  output[n] = -0.5 × input[n] + input[n - 1]
+A: output[n] =
+     input[n] - 0.5 × input[n - 1]
+B: output[n] =
+     -0.5 × input[n] + input[n - 1]
 ```
 
-A has its zero at 0.5, inside the circle. B has its zero at 2, outside, on the same line. Work out their sizes and you get identical numbers for every tone: 0.5 at 0 Hz, 1.118 at 2,000 Hz, 1.5 at 4,000 Hz. On a gain meter they’re twins. Send each of them one click, though. A answers 1, then −0.5: the big part first. B answers −0.5, then 1: the big part late.
+::: pencil
+Work out what each gives back for one click. Then find each one’s size at 0 Hz (send 1, 1, 1, …) and at 4,000 Hz (send 1, −1, 1, …).
+
+:::: answer Check your answer
+The clicks: A answers 1, then −0.5. B answers −0.5, then 1. At 0 Hz, A gives 1 − 0.5 = 0.5 and B gives −0.5 + 1 = 0.5. At 4,000 Hz, A gives a size of 1.5 and so does B (upside down). Same sizes, different clocks: A puts the big part first, B puts it late.
+::::
+:::
+
+It isn’t only those two tones. A and B have the same size at every tone, 1.118 at 2,000 Hz for instance. On a gain meter they’re twins.
 
 [[diagram:minimum-phase]]
 
-B is exactly A followed by an all-pass with its pole at 0.5 and its zero at 2. That all-pass makes a slow burst near 0 Hz wait 3 samples more, and one near 4,000 Hz a third of a sample more. All-passes only ever add waiting.
+A has its zero at 0.5, inside the circle. B has its zero at 2, outside, on the same line. In fact B is exactly A followed by an all-pass with its pole at 0.5 and its zero at 2. That all-pass makes a slow burst near 0 Hz wait 3 samples more, and one near 4,000 Hz a third of a sample more.
 
 A filter whose poles and zeros all sit inside the unit circle is called **minimum phase**. Of all the stable filters that give every tone the same gain and start at rest, it delays the least, at every tone. Each of the others is the minimum-phase one followed by some all-pass (a plain wait is an all-pass too), and perhaps with its sign flipped.
 
@@ -437,7 +450,7 @@ This is for filters with finitely many coefficients, stable, starting at rest, a
 
 \[ (1 - q z^{-1}) = (z^{-1} - \bar q) \cdot \frac{1 - q z^{-1}}{z^{-1} - \bar q} \]
 
-where \(\bar q\) is q’s mirror. The first part has its zero inside, at \(1/\bar q\). The fraction passes every tone at size 1, with its pole at \(1/\bar q\) and its zero at q, one over that radius, on the same line. It’s an all-pass, apart from a fixed number of size 1. For a real q that number is −1, a flipped sign, and for a pair q and its mirror the two numbers cancel. So every outside zero can be traded for an inside one and an all-pass, and A and B above are the smallest case.
+where \(\bar q\) is q’s mirror. The first part has its zero inside, at \(1/\bar q\). The fraction passes every tone at size 1, with its pole at \(1/\bar q\) and its zero at q, one over that radius, on the same line. It’s an all-pass, apart from a fixed number of size 1. That number is \(q / \bar q\). For a real q it’s 1, so the fraction is the all-pass as it stands, as in B, and for a pair q and its mirror the two numbers cancel. So every outside zero can be traded for an inside one and an all-pass, and A and B above are the smallest case.
 
 **There’s only one minimum-phase filter for a set of gains, up to its sign.** *Proof.* Let two such filters have equal gains, and let R(z) be one H(z) divided by the other.
 
@@ -460,12 +473,12 @@ So R is 1 or −1. \(\blacksquare\)
 **Putting it together.** Flip all the outside zeros of any filter with these gains, and you get the minimum-phase one. So the filter is that one, followed by all-passes, and each of them adds a delay that’s above zero. A zero exactly on the circle is its own flip, so there’s nothing to trade.
 :::
 
-Your notch has its poles inside, but its zeros sit exactly on the circle. That’s the doorstep: the [usual definition](https://en.wikipedia.org/wiki/Minimum_phase) wants them strictly inside. Still, flipping such a zero to one over its radius leaves it where it was. So for its sizes, your notch was already as punctual as a filter can be. To please the fax you gave that up on purpose.
+Your notch has its poles inside, but its zeros sit exactly on the circle. That’s the edge case: the [usual definition](https://en.wikipedia.org/wiki/Minimum_phase) wants them strictly inside. Still, flipping such a zero to one over its radius leaves it where it was. So for its sizes, your notch was already as punctual as a filter can be. To please the fax you gave that up on purpose, and that’s your answer for the print shop.
 
-::: questions
-**Can a group delay be negative, then?** Yes, and filter A has one: −1 sample near 0 Hz. A long, slow, smooth burst comes out with its top one sample *early*. No crystal ball needed: A leans on how fast the input is changing, and a gentle burst announces where it’s going. B’s is +2 there, which is the same −1 plus the all-pass’s 3.
+::: fold Can a group delay be negative?
+Yes, and filter A has one: −1 sample near 0 Hz. A long, slow, smooth burst comes out with its peak one sample *early*. No crystal ball needed: A leans on how fast the input is changing, and a gentle burst announces where it’s going. B’s is +2 there, the same −1 plus the all-pass’s 3.
 
-**So could I shave my notch’s delay with a filter like A?** Not for free. A changes the sizes. Keep the sizes as they are, and minimum phase is the floor.
+That doesn’t help with your notch. A changes the sizes. Keep the sizes as they are, and minimum phase is the floor.
 :::
 
 ## Recap
@@ -473,7 +486,7 @@ Your notch has its poles inside, but its zeros sit exactly on the circle. That�
 ::: recap
 - The **phase** says how far the output’s dot trails. A steady tone’s wave is late by phase ÷ turn per sample.
 - A burst is a crowd of close tones, and its shape is late by the **group delay**: how steeply the phase climbs there. That’s the number for long, smooth bursts.
-- **Linear phase** delays every tone alike. Symmetric weights without feedback give it, and a sharp symmetric notch is long.
+- **Linear phase** delays every tone alike. Symmetric weights without feedback give it, and a symmetric filter with a narrow gap is long.
 - An **all-pass** passes every tone at 100% and only delays, most near its poles: each pole inside, with a zero at one over its radius outside.
 - **Minimum phase** (everything inside) is the earliest a filter with its sizes can be. To even out delays, you hold back the early tones.
 :::
@@ -502,27 +515,28 @@ import cmath, math
 def late(hz):
     w = 2 * math.pi * hz / 8000
     d = cmath.exp(-1j * w)
-    H = 0.86125 * (1 + d**2) / (1 + 0.7225 * d**2)
+    top = 0.86125 * (1 + d**2)
+    H = top / (1 + 0.7225 * d**2)
     return -cmath.phase(H) / w
 
-delays = [late(f) for f in range(1000, 1801)]
-print(max(delays) - min(delays))
+t = [late(f) for f in range(1000, 1801)]
+print(max(t) - min(t))
 ```
 
 ::: fold Show me
-It prints about `0.36`, comfortably inside 1.5. But `late` computes phase ÷ turn, which times the wiggles, and the fax reads the shapes. Ask for the climb instead: the phase at `hz + 1` minus the phase at `hz - 1`, divided by the difference of the two turns. Then the spread comes out as 2.92.
+It prints about `0.36`, comfortably inside 1.5. But `late` computes phase ÷ turn, which is when the wiggles arrive, and the fax reads the shapes. Ask for the climb instead: the phase at `hz + 1` minus the phase at `hz - 1`, divided by the difference of the two turns. Then the spread comes out as 2.92.
 :::
 
 ## Your turn
 
 1. A filter has a phase of 30° at 1,000 Hz and 48° at 1,100 Hz. How late is a long burst at 1,050 Hz?
-2. Take the file you start with, from the top of this page, and run it. It sends the notary’s band through your notch and an all-pass whose pole is at the center, which does nothing but wait. Get the spread under 1.5 samples. Then see whether you can beat 0.95.
+2. Take the file you start with, from the top of this page, and run it. A customer you haven’t met has a fax whose band and window are sealed in the file. The program sends it through your notch and an all-pass whose pole is at the center, which does nothing but wait. Move the pole until the spread fits their window.
 3. What does `output[n] = (input[n] + input[n - 4]) / 2` do to the fax’s timing, and to its tones?
 
 ::: fold Check your answers
 **The first one.** The phase climbs 18° while the turn climbs 4.5°, so about 4 samples.
 
-**The file.** The finished one uses 0.65 at 1,200 Hz. To beat it, try 0.66 at 1,210 Hz, for a spread of about 0.90.
+**The file.** Compare yours with the finished one. It uses a pole at radius 0.72, at 1,410 Hz. Yours may differ: many poles fit.
 
 **The third one.** The weights 1/2, 0, 0, 0, 1/2 are symmetric, so every tone that gets out is exactly 2 samples late: perfect timing. But it removes 1,000 Hz completely, the bottom of the fax’s band.
 :::
@@ -532,14 +546,14 @@ You can hunt for the pole the dull, reliable way:
 
 ```
 for r from 0.30 to 0.95, step 0.01:
-  for f_pole from 0 to 2000, step 10:
+  for f from 0 to 2000, step 10:
     for tone from 1000 to 1800, step 10:
-      delay = notch_gd(tone) + allpass_gd(tone)
-    spread = largest delay - smallest
-    keep the pole with the smallest spread
+      delay = notch(tone) + allpass(tone)
+    spread = largest - smallest delay
+    keep the pole with least spread
 ```
 
-That’s 66 radii × 201 angles × 81 tones, about a million delays. For `allpass_gd`, add \((1 - r^2) / (1 - 2r\cos\delta + r^2)\) twice, with δ the tone’s turn minus the pole’s angle, and then plus it. The challenge: write it, and see which pole wins. Then try two all-passes, and think about why you wouldn’t search for four this way.
+That’s 66 radii × 201 angles × 81 tones, about a million delays. For `allpass`, its group delay, add \((1 - r^2) / (1 - 2r\cos\delta + r^2)\) twice, with δ the tone’s turn minus the pole’s angle, and then plus it. The challenge: write it, and see which pole wins. Then try two all-passes, and think about why you wouldn’t search for four this way.
 :::
 
 ## Next on the line
