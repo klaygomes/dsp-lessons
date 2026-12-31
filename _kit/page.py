@@ -184,20 +184,41 @@ def keep_punctuation(body):
     return re.sub(r"(\\\((?:(?!\\\)).)+\\\))([,.:;!?)]+)", r'<span class="k-nowrap">\1\2</span>', body, flags=re.S)
 
 
-FILES = {"start": "The file you start with", "finished": "The finished one"}
+FILES = {"start": ("files-off", "Starting file"), "finished": ("files-on", "Finished file")}
+PHONE = ('<svg class="files-phone" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+         '<g class="rays"><path d="M20 1v5M8 3.5l3 4.2M32 3.5l-3 4.2"/></g>'
+         '<path class="base" d="M12 22h16l5 14H7z"/><circle class="dial" cx="20" cy="29" r="3.2"/>'
+         '<path class="handset" d="M5 18c0-8 30-8 30 0v4h-8v-3.4c-4.5-1.6-9.5-1.6-14 0V22H5z"/></svg>')
 
 
 def files(lesson):
-    found = []
-    for path in sorted((lesson / "5-files").glob("*-*.py"), reverse=True):
+    """The lesson's programs, as cards: a quiet phone to start with, a ringing one when it's done."""
+    pairs = {}
+    for path in (lesson / "5-files").glob("*-*.py"):
         name, _, state = path.stem.rpartition("-")
         if state in FILES:
-            found.append((name, f'<a href="../5-files/{path.name}" download>{FILES[state]}</a>'))
-    if not found:
+            pairs.setdefault(name, {})[state] = path.name
+    if not pairs:
         return ""
-    rows = "".join(f'<p><span class="files-name">{name}</span>{"".join(link for n, link in found if n == name)}</p>'
-                   for name in dict.fromkeys(name for name, _ in found))
-    return f'<div class="files"><p class="files-title">Files for this lesson</p>{rows}</div>\n'
+    rows = ""
+    for name in sorted(pairs):
+        cards = ""
+        for state, (look, label) in FILES.items():
+            if state in pairs[name]:
+                file = pairs[name][state]
+                saved = f"{lesson.name[:2]}-{file}"
+                cards += (f'<a href="../5-files/{file}" class="{look}" download="{saved}">{PHONE}'
+                          f'<span class="files-words"><span class="files-label">{label}</span> <span class="files-name">{saved}</span></span></a>')
+        rows += f"<p>{cards}</p>"
+    return f'<div class="files"><p class="files-title">The files for this lesson</p>{rows}</div>\n'
+
+
+def lead(body, box):
+    """Mark the first paragraph as the lead, and put the files right after it."""
+    m = re.search(r'(<section id="[^"]+">\n<h2>.*?</h2>\n)<p([^>]*)>(.*?</p>\n)', body, re.S)
+    if not m or body.index("<section") != m.start():
+        raise SystemExit("1-prose.md: the first section starts with a paragraph, the lead")
+    return body[:m.start()] + f'{m.group(1)}<p class="lead"{m.group(2)}>{m.group(3)}{box}' + body[m.end():]
 
 
 def build(lesson, figures=True, drop_heading=None, append=None, working=None, still_text=None, more=None, number=None):
@@ -230,7 +251,7 @@ def build(lesson, figures=True, drop_heading=None, append=None, working=None, st
     entries = chrome.contents(body)
     body = blocks.finish(body, number, root)
     body = terms.mark(body, number)
-    body = files(lesson) + contents(body, entries)
+    body = contents(lead(body, files(lesson)), entries)
     body = highlight.highlight(body)
     body = keep_punctuation(body)
     page = fill((here / "shell.html").read_text(encoding="utf-8"), here, body + "\n" + terms.symbols(number))

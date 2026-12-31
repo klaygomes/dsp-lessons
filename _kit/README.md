@@ -32,7 +32,8 @@ flowchart LR
 | `glossary.py` | Writes `glossary.html` from the Glossary list in `series.md`. |
 | `check_goals.py` | Checks that the sections named in `goals.yml` exist. |
 | `terms.py` | Marks term mentions from `terms.yml` and lists the symbol tips of a page. |
-| `chrome.py` | Top bar, chapter list, banner, page contents, previous and next, and the closing credit to the book (chapter number from the lesson number). |
+| `credits.py` | Writes `credits.html`. |
+| `chrome.py` | Footer, top bar, chapter list, banner, page contents, previous and next, and the closing credit to the book (chapter number from the lesson number). |
 | `course.py` | Reads the course plan and the terms; names the parts of the course. |
 | `markup.py` | Small HTML token helpers. |
 | `index.py` | Writes the course home and the search index. Run it after titles or lesson text change. |

@@ -7,8 +7,11 @@ import course
 
 
 SOURCE = "https://github.com/klaygomes/dsp-lessons"
-LICENSE = (f'<span>Text, figures, labs, films, and code: <a href="{SOURCE}/blob/main/LICENSE">MIT + No Capture License</a> (MITNC-1.1), '
-           f'except the generated voices and other people’s work, listed in <a href="{SOURCE}/blob/main/NOTICE">NOTICE</a>. <a href="{SOURCE}">Source on GitHub</a>.</span>')
+FOOTER = """<footer class="site-footer">
+<p>Follows <cite>Discrete-Time Signal Processing</cite> by Oppenheim and Schafer (1989), in our own words.</p>
+<ul><li><a href="{source}">Source on GitHub</a></li><li><a href="{root}/credits.html">Credits and license</a></li></ul>
+</footer>
+"""
 
 
 def relative_root(folder):
@@ -21,6 +24,10 @@ def url(row, root):
 
 def part_of(number):
     return next((name for name, rows in course.parts() if any(r["n"] == number for r in rows)), "")
+
+
+def topic_of(number):
+    return next((r["topic"] for r in course.plan() if r["n"] == number), "")
 
 
 def topbar(root):
@@ -98,17 +105,17 @@ def wrap(page, root, number, entries):
     if number:
         title = title.replace("<h1>", f'<h1><span class="n">{number}</span> ', 1)
         where = " <span aria-hidden=\"true\">›</span> ".join(
-            f"<span>{html.escape(x)}</span>" for x in (part_of(number), f"Lesson {number}") if x)
+            f"<span>{html.escape(x)}</span>" for x in (part_of(number), topic_of(number)) if x)
     else:
         where = f"<span>{course.NAME}</span>"
     crumbs = f'<nav class="crumbs" aria-label="Where you are">{where}</nav>'
     inner = page[start + len('<div class="wrap">'):end]
     inner = re.sub(r'[ \t]*<nav class="crumbs".*?</nav>\n?', "", inner, count=1, flags=re.S)
     inner = inner.replace(header.group(0), "", 1)
-    footer = inner.rfind("<footer")
-    inner = inner[:footer] + (pager(root, number) if number else "") + inner[footer:]
+    inner = inner[:inner.rfind("<footer")] + (pager(root, number) if number else "")
     built = (topbar(root) + banner(crumbs, title + watch(root, number)) + '<div class="site">\n' + sidebar(root, number or "")
-             + '\n<main class="wrap" id="story">' + inner + "</main>\n" + on_page(entries) + "\n</div>\n" + scripts(root))
+             + '\n<main class="wrap" id="story">' + inner + "</main>\n" + on_page(entries) + "\n</div>\n"
+             + FOOTER.format(root=root, source=SOURCE) + scripts(root))
     page = page[:start] + built + page[end + len("</div>"):]
     at = page.find("<style")
     return page[:at] + head_links(root) + page[at:] if at >= 0 else head_links(root) + page
@@ -134,7 +141,7 @@ def standalone(title, lead, body, extra=""):
 <div class="wrap">
 <header><h1>{title}</h1><p class="question">{lead}</p></header>
 {body}
-<footer><span>Follows Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989, in our own words.</span>{LICENSE}</footer>
+<footer></footer>
 </div>
 {extra}</html>
 """

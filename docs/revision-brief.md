@@ -7,7 +7,7 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 3. Tell the lesson again from the start. Don't patch the old text. Keep its subject, its bug, its fix, every definition, condition, proof step and number. A step that was "on trust" gets a proof in a fold, if one fits what the reader knows.
 4. Figures: replace every animation with `notes`, one short sentence per step. For guesses in the text, use `::: guess` (`_kit/README.md`). The first step of a figure must already show something, and the last must read as a still. Nothing moves by itself.
 5. Labs keep their behavior and get the new voice. A control that stands for a value in a program changes a line of code (`Kit.code`). One new small lab is welcome where the reader can discover something by hand.
-6. `3-page/shell.html` and `build.py` follow lesson 1. Lock with `working` whatever gives away a lab's or a bet's answer, but never lock the only definition of a term.
+6. `3-page/shell.html` and `build.py` follow lesson 1. The footer stays empty, because the build adds it. Lock with `working` whatever gives away a lab's or a bet's answer, but never lock the only definition of a term.
 7. `5-files/NAME-start.py` and `NAME-finished.py`, standard library only.
 
 ## What readers of lesson 1 stumbled over

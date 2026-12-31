@@ -3,6 +3,7 @@ import html
 
 import chrome
 import course
+import credits
 import glossary
 import search
 
@@ -17,7 +18,7 @@ def lesson(row):
     if page.exists():
         title = f'<a href="{chrome.url(row, ".")}">{title}</a>'
     film = course.film(row)
-    extras = f'<p class="extras"><a href="{film}">the film</a></p>' if film else ""
+    extras = f'<p class="extras">{html.escape(row["topic"])}' + (f' · <a href="{film}">the film</a>' if film else "") + "</p>"
     return (f'<li><span class="n">{row["n"]}</span><div><h3>{title}</h3><p>{html.escape(row["lead"])}</p>{extras}</div></li>')
 
 
@@ -34,6 +35,7 @@ def build():
     page = page.replace('class="side-home"', 'class="side-home current"', 1)
     (course.ROOT / "index.html").write_text(page, encoding="utf-8")
     print(course.ROOT / "index.html")
+    credits.build()
     glossary.build()
     print(search.write())
 

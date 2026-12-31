@@ -27,18 +27,27 @@ def plan():
         m = re.match(r"\| (\d+) \| ([^|]+) \| ([^|]+) \|", line)
         if not m:
             continue
-        title = m.group(2).strip()
-        chapter = re.search(r"\s*\(ch\. (\d+)\)$", title)
+        topic = m.group(2).strip()
+        chapter = re.search(r"\s*\(ch\. (\d+)\)$", topic)
+        topic = topic[: chapter.start()] if chapter else topic
         lead = m.group(3).strip()
         rows.append({
             "n": m.group(1),
-            "title": title[: chapter.start()] if chapter else title,
+            "title": headline(folder(m.group(1))) or topic,
+            "topic": topic,
             "chapter": chapter.group(1) if chapter else None,
             "lead": sentence(lead),
             "folder": folder(m.group(1)),
             "status": line.rstrip(" |").rsplit("|", 1)[-1],
         })
     return rows
+
+
+def headline(lesson):
+    """The lesson's own title, the first line of its text."""
+    prose = lesson / "1-prose.md" if lesson else None
+    first = prose.read_text(encoding="utf-8").split("\n", 1)[0] if prose and prose.exists() else ""
+    return first[2:].strip() if first.startswith("# ") else ""
 
 
 def sentence(text):

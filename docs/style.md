@@ -125,9 +125,18 @@ Recap, "Before you go on, take a guess" (each question is the title of a `::: fo
 
 An idea that no lesson explains gets its real name and a link that somebody opened and read. "Later on" is enough for what a later lesson explains. Never name that lesson.
 
+## The frame of a page
+
+As in the STM32 course, and added by the build:
+
+- The first paragraph is the lead, in larger type. It has to work on its own: a scene, not an introduction.
+- After the lead come the files.
+- After the last section come the cards for the previous and the next lesson, with the lessons' own titles.
+- The purple footer says what the course follows, and links to the source and to `credits.html`. A lesson adds nothing there: `shell.html` ends with an empty `<footer></footer>`. Who made what goes into `_kit/credits.py` and `NOTICE`.
+
 ## Files
 
-A lesson with code has `5-files/NAME-start.py` and `5-files/NAME-finished.py`. The build adds the links. Both use only Python's standard library, both run, and the finished one fixes the lesson's bug.
+A lesson with code has `5-files/NAME-start.py` and `5-files/NAME-finished.py`. The build puts them after the lesson's first paragraph, as two cards: a quiet phone to start with, a ringing one when it's done. Both use only Python's standard library, both run, and the finished one fixes the lesson's bug.
 
 ## Lose nothing
 
