@@ -113,11 +113,11 @@
       [[cx, cy - R * r], [cx, cy + R * r]].forEach(([x, y]) => { pen.line([[x - 5, y - 5], [x + 5, y + 5]], c.ink, 2); pen.line([[x - 5, y + 5], [x + 5, y - 5]], c.ink, 2); });
       if (isFinite(state.progress)) {
         const last = Math.floor(shown), pts = [];
-        for (let n = 0; n <= last; n++) pts.push([X(n), Y(n)]);
+        for (let i = 0; i <= last * 8; i++) pts.push([X(i / 8), Y(i / 8)]);
         pen.line(pts, c.ink, 1.2, [], 0.6);
         pen.dot(X(last), Y(last), 4.5, c.ink);
       } else {
-        const pts = []; for (let n = 0; n <= Math.min(decayN(r), 120); n++) pts.push([X(n), Y(n)]);
+        const pts = []; for (let i = 0; i <= Math.min(decayN(r), 120) * 8; i++) pts.push([X(i / 8), Y(i / 8)]);
         pen.line(pts, c.ink, 1.2, [], 0.6);
       }
       pen.text(`pole radius ${fmtR(r)}`, cx, stacked ? cy + R + 30 : h - 6, { color: c.soft, size: 11 });
@@ -243,7 +243,7 @@
     function nowText() {
       if (!audio.playing && !state.filter) return 'The notch is off, so a click is only a click: Click is off. Turn the notch on to hear the tink, or play the call to hear the whine.';
       if (!audio.playing) return explore ? 'Not playing. Press Click to hear one tink, or play a call connecting.' : 'Not playing. Play a call connecting to hear the tink at your radius.';
-      const tink = decayMs(state.r) <= (explore ? 4 : spec().limitMs) + 1e-9 ? 'a ring too short to hear as a pitch' : 'a tink at 2,000 Hz';
+      const tink = decayMs(state.r) <= 4 + 1e-9 ? 'a ring too short to hear as a pitch' : 'a tink at 2,000 Hz';
       return state.filter ? `Playing a call connecting through the notch at radius ${fmtR(state.r)}: the relay click, ${tink}, then the voice with no whine.` : 'Playing the call with the notch off: the relay click and a steady 2,000 Hz whine under the voice, but no tink.';
     }
 
@@ -446,7 +446,7 @@
       $('result').textContent = state.open ? `ring ${num(ring, 3)} long · what’s left ${num(left, 3)}, so ${pct(left)} passes` : `${hz(f)} Hz · click 1.117 long · ring ${num(ring, 3)} long`;
       let why = 'Guess first. Then the slider wakes up.';
       if (state.open) {
-        if (left < 0.0005) why = 'Same length, same direction. One minus the other is nothing at all. There goes your whine.';
+        if (left < 0.0005) why = 'Same length, same direction. One minus the other is nothing at all. There goes your whine. (Run the code with these rounded numbers, and a few hundred-thousandths are left.)';
         else if (Math.abs(left - bySize) < 0.005) why = `The two arrows lie almost along each other here, so subtracting the sizes happens to work: 1.117 − ${num(ring, 3)}. Try somewhere nearer the whine.`;
         else why = `By size alone you’d get 1.117 − ${num(ring, 3)} = ${num(Number(A.toFixed(3)) - Number(ring.toFixed(3)), 3)}. The real leftover is ${num(left, 3)}, because the two arrows point different ways.`;
       }

@@ -38,7 +38,7 @@ def decay_ms(r):
 
 
 def call():
-    """A relay click, then the clock chip's whine, one second."""
+    """A relay click, then the cheap chip's whine, one second."""
     x = [0.1 * math.cos(math.pi / 2 * n) for n in range(RATE)]
     x[0] += 0.8
     return x
@@ -63,6 +63,7 @@ def report(r):
     print(f"1,500 Hz passes {100 * voice:.{pct}f}% (need 90)")
     print("done!" if ring <= 4 and voice >= 0.9 else "not yet")
     save("call.wav", notch(call(), r))
+    print("Saved call.wav, so you can listen to it.")
 
 
 if __name__ == "__main__":

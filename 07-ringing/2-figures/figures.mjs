@@ -171,7 +171,7 @@ export default k => {
     const cx = ph ? 180 : 190, cy = ph ? 175 : 200, R = ph ? 130 : 150;
     const S = ph ? plot({ x: 44, y: 476, w: 300, h: 160, xs: [-0.6, 16.6], ys: [-1.1, 1.1] }) : plot({ x: 410, y: 90, w: 285, h: 220, xs: [-0.6, 16.6], ys: [-1.1, 1.1] });
     const at = (rad, n) => [cx + R * rad ** n * cosd(90 * n), cy - R * rad ** n * sind(90 * n)];
-    const trail = (rad, to, cls) => poly(range(0, to).map(n => at(rad, n)), { cls });
+    const trail = (rad, to, cls) => poly(range(0, to * 12).map(i => at(rad, i / 12)), { cls });
     const shadow = n => 0.9 ** n * cosd(90 * n);
     const dotAt = (n, d) => {
       const [x, y] = at(0.9, n), odd = n % 2 === 1;
@@ -295,7 +295,7 @@ export default k => {
         g({ anim: { k: 'in', d: 1.2, len: 0.6 } }, axes(B, { xTicks: nTicks }), lab(B, 'x[n − 2]'), drawRow(B, n => x(n - 2))),
         g({ anim: { k: 'in', d: 1.8, len: 0.6 } }, k.arrow(L.slug, [[A.X(0), A.Y(0) + 6], [A.X(0), B.Y(0) - 10]], { tone: 'accent' }),
           circle(B.X(0), B.Y(0), 6, { cls: 'k-ring-missing' }),
-          text(A.X(0) - 10, (A.Y(0) + B.Y(0)) / 2 + 6, ph ? 'no partner' : 'nothing to cancel', { anchor: 'end', cls: 'k-note-accent' }))),
+          text(A.X(0) - 10, B.Y(0) - 12, ph ? 'no partner' : 'nothing to cancel', { anchor: 'end', cls: 'k-note-accent' }))),
       step(5, 'the same ring as the click’s: its size keeps 0.9 per sample',
         g({ anim: { k: 'in', d: 3.4 + last * 0.12, len: 0.8 } },
           curve(C, n => 0.905 * 0.9 ** n, { from: 0, to: last, cls: 'r7-env' }), curve(C, n => -0.905 * 0.9 ** n, { from: 2, to: last, cls: 'r7-env' }),

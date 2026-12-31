@@ -82,7 +82,7 @@ But sample 0 came out as 0.905! That’s no rounding slip. Sample 0 is two thing
 
 [[diagram:split-zero]]
 
-So the notch answers a click with **a click plus a spiral’s shadow**. Both numbers are written with more care as 1.1173 and −0.2123, and you’ll see where they come from in a little while.
+So the notch answers a click with **a click plus a spiral’s shadow**. (That’s a new way of cutting up the same numbers. The table cut them into input and feedback.) Both numbers are written with more care as 1.1173 and −0.2123, and you’ll see where they come from in a little while.
 
 ::: /guess
 
@@ -123,7 +123,7 @@ Two samples fix all the rest, so every list that obeys the rule is one of these.
 Why: lesson 1’s dominoes. \(\blacksquare\)
 :::
 
-So a pole pair off the horizontal line always rings at its own angle and fades by its own radius. What depends on the rest of the filter is how big the ring is and where in its turn it starts. The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), covers this in chapter 5.
+So a pole pair off the horizontal line, inside the circle and without zeros sitting on top of it, always rings at its own angle and fades by its own radius. What depends on the rest of the filter is how big the ring is and where in its turn it starts. The book this course follows, Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), covers this in chapter 5.
 :::
 
 ## How long does it ring?
@@ -164,7 +164,7 @@ So 0.98 would have turned your tink into a small dinner bell. And look at the pa
 
 ## When the whine switches on
 
-The click isn’t your only suspect. The leaking chip powers up along with the call, so its whine doesn’t fade in politely. It starts, bang, at n = 0, with silence before it: 1, 0, −1, 0, and so on.
+The click isn’t your only suspect. The cheap chip powers up along with the call, so its whine doesn’t fade in politely. It starts, bang, at n = 0, with silence before it: 1, 0, −1, 0, and so on.
 
 ::: guess
 Your zero pair removes 2,000 Hz exactly. A 2,000 Hz whine of size 1 switches on at n = 0. What comes out?
@@ -246,7 +246,7 @@ Bandwidth times decay time is about 1.46. You don’t get to choose both, only w
 ::: questions
 **What if I put the poles right at the center?** Then there’s no feedback left, and you have lesson 6’s two-back filter, the one that talks like a sock. Its ring is over after two samples, and its bandwidth is 2,000 Hz, half of everything your line carries. It’s the far end of the same trade. (The product rule has long stopped holding down there.)
 
-**Couldn’t a cleverer program notice the click and cut the ring off?** It could try. But then it isn’t the same rule at every moment, so it isn’t time-invariant, and it has to tell a click from a voice. Today we stay with filters that keep both promises.
+**Couldn’t a cleverer program notice the click and cut the ring off?** It could try. But then it treats a loud, sudden sample differently from a quiet one, so it isn’t linear anymore, and you know from the kazoo what that can do to a voice. And it has to tell a click from a consonant. Today we stay with filters that keep both promises.
 :::
 
 ## The ring is the notch
@@ -308,7 +308,7 @@ So while a steady whine plays, the ring’s arrow takes away exactly what the cl
 
 Now the 1.46. The trick is that the ring’s length and the notch’s width are both ruled by the same small number, the gap 1 − r. One is divided by it, the other multiplied by it, and in the product it vanishes.
 
-**The length.** The ring is at 1% when \(r^n = 0.01\), so \(n = \ln 100 \div (-\ln r)\). For r just below 1, \(-\ln r\) is close to the gap itself: \(-\ln 0.9 = 0.105\). So
+**The length.** The ring is at 1% when \(r^n = 0.01\), so \(n = \ln 100 \div (-\ln r)\), where ln is Python’s `math.log`. For r just below 1, \(-\ln r\) is close to the gap itself: \(-\ln 0.9 = 0.105\). So
 
 \[ n \approx \frac{4.6}{1 - r} \text{ samples.} \]
 
