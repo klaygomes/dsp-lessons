@@ -88,8 +88,9 @@ def head_links(root):
     return f'<link rel="stylesheet" href="{root}/site/site.css">\n'
 
 
-def scripts(root):
-    return f'<script src="{root}/site/site.js" defer></script>\n'
+def scripts(root, lesson):
+    runner = f'<script src="{root}/site/python.js" defer></script>\n' if lesson else ""
+    return f'<script src="{root}/site/site.js" defer></script>\n' + runner
 
 
 def wrap(page, root, number, entries):
@@ -115,7 +116,7 @@ def wrap(page, root, number, entries):
     inner = inner[:inner.rfind("<footer")] + (pager(root, number) if number else "")
     built = (topbar(root) + banner(crumbs, title + watch(root, number)) + '<div class="site">\n' + sidebar(root, number or "")
              + '\n<main class="wrap" id="story">' + inner + "</main>\n" + on_page(entries) + "\n</div>\n"
-             + FOOTER.format(root=root, source=SOURCE) + scripts(root))
+             + FOOTER.format(root=root, source=SOURCE) + scripts(root, bool(number)))
     page = page[:start] + built + page[end + len("</div>"):]
     at = page.find("<style")
     return page[:at] + head_links(root) + page[at:] if at >= 0 else head_links(root) + page

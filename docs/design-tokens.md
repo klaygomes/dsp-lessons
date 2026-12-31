@@ -22,6 +22,7 @@ flowchart LR
 | Page | `--paper`, `--panel` (figures, labs), `--paper-2`, `--ink`, `--ink-soft`, `--rule`, `--selection` | inside a figure or lab `--paper` is the panel colour |
 | Course identity | `--brand`, `--brand-2`, `--lilac`, `--magenta`, `--yellow`, `--brand-fill`, `--tone-*` | taken from the STM32 course; `--brand-fill` is a background, `--brand` is text. Never use them to mean something inside a figure. The dark theme repeats the colour tokens at the bottom of the file |
 | Code | `--code-bg`, `--code-text`, `--code-keyword`, `--code-string`, `--code-number`, `--code-function`, `--code-call`, `--code-builtin`, `--code-comment` (each 4.5:1 or better on `--code-bg` in both themes) | recolour syntax highlighting; the panel is dark in both themes; `_kit/highlight.py` tags Python with the standard library tokenizer and pseudocode by keyword |
+| Formula steps | `--ink-faded`, `--code-faded` (everything but the current piece), `--lit`, `--lit-edge`, `--code-lit` (the current piece) | recolour the formula that is read step by step |
 | Fonts | `--font-body` (Literata), `--font-title` and `--font-ui` (Rubik), `--font-mono` (JetBrains Mono), `--font-math`; the `@font-face` rules at the top load them from `site/fonts/` | swap a family: change the file, the rule and the token together |
 | Weights | `--weight-regular`, `--weight-medium`, `--weight-bold`, `--weight-title` | |
 | Type scale | `--text-*` for every role (body, lead, h1, h2, h3, caption, ui, small, micro, table, code, math, figure text) | resize one role everywhere |

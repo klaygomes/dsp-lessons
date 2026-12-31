@@ -213,7 +213,20 @@ def files(lesson):
                 cards += (f'<a href="../5-files/{file}" class="{look}" download="{saved}">{PHONE}'
                           f'<span class="files-words"><span class="files-label">{label}</span> <span class="files-name">{saved}</span></span></a>')
         rows += f"<p>{cards}</p>"
-    return f'<div class="files"><p class="files-title">The files for this lesson</p>{rows}</div>\n'
+    return f'<div class="files"><p class="files-title">The files for this lesson</p>{rows}</div>\n{workbench(lesson, pairs)}'
+
+
+def workbench(lesson, pairs):
+    """The starting programs in a fold, so they run in the page."""
+    out = ""
+    for name in sorted(pairs):
+        if "start" in pairs[name]:
+            file = pairs[name]["start"]
+            code = highlight.python((lesson / "5-files" / file).read_text(encoding="utf-8").rstrip())
+            out += (f'<details class="k-fold" id="run-{name}"><summary>No Python on your computer? Run {lesson.name[:2]}-{file} right here</summary>\n'
+                    f'<div class="k-fold-body"><p>Change it as much as you like. When you run it, the sound it makes appears below it.</p>\n'
+                    f'<pre class="code" data-lang="python"><code>{code}</code></pre></div></details>\n')
+    return out
 
 
 def lead(body, box):
@@ -260,7 +273,7 @@ def build(lesson, figures=True, drop_heading=None, append=None, working=None, st
     page = fill((here / "shell.html").read_text(encoding="utf-8"), here, body + "\n" + terms.symbols(number))
     page = chrome.wrap(page, root, number, entries)
     (here / "3-page.src.html").write_text(page, encoding="utf-8")
-    subprocess.run(["node", str(LADDER / "scripts/math.mjs"), str(here / "3-page.src.html"), str(here / "3-page.html"), "--css", f"{root}/katex/katex.min.css"], check=True)
+    subprocess.run(["node", str(KIT / "math.mjs"), str(here / "3-page.src.html"), str(here / "3-page.html"), "--css", f"{root}/katex/katex.min.css"], check=True)
     for css in ("tokens.css", "lesson.css"):
         text = (KIT.parent / css).read_text(encoding="utf-8").replace('url("site/', f'url("{root}/site/')
         (here / css).write_text(text, encoding="utf-8")

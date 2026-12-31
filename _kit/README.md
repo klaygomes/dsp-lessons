@@ -14,7 +14,7 @@ flowchart LR
   TY[terms.yml] --> BL
 ```
 
-`prose.py` and `math.mjs` come from the klay-learning-ladder skill and are never edited from here.
+`prose.py` comes from the klay-learning-ladder skill and is never edited from here. `math.mjs` is the kit’s copy of the skill’s renderer.
 
 ## Files
 
@@ -28,6 +28,8 @@ flowchart LR
 | `build-figures.mjs` | Writes `NAME.html` (wide) and `NAME.phone.html` (phone) per figure, each a standalone diagram that passes diagram-design's `self_check.py` and `verify-geometry.py`, plus `index.json` with captions. |
 | `page.py` | Builds the page and runs the build checks. |
 | `moments.py` | Turns the `:::` blocks of the lesson text into HTML. |
+| `reader.py` | The `::: formula` block. |
+| `math.mjs` | Renders the math with KaTeX from `LEARNING_LADDER_HOME`. |
 | `blocks.py` | Finds statements, proofs and program output, and links mentions of earlier lessons. |
 | `glossary.py` | Writes `glossary.html` from the Glossary list in `series.md`. |
 | `check_goals.py` | Checks that the sections named in `goals.yml` exist. |
@@ -94,7 +96,37 @@ The writer's syntax and when to use each block are in `docs/style.md`. An unknow
 | `::: romanesco`, `broccoli`, `cauliflower` | The cast. |
 | `::: guess` | A question, two to five options as `- label: reaction` with `+` instead of `-` on the right one (the label ends at the first `: `), then optionally a line with `---` and the reveal. A later `::: /guess` in the same section also holds back everything in between. Uses `Kit.ask`, so the shell needs `lab.js` and `page.js`. Without them (plain text, no JavaScript) and in print, all of it shows. |
 | `::: fold Title` | A closed `<details>`. May hold anything, other blocks included, but no `##` heading and no other fold. Opens when a link or a search result points inside it, and prints open. |
+| `::: formula` | A formula read step by step. See below. |
 | `::: steps` | Numbered steps; each step ends with a `Why: ...` line. For proofs; may sit between `*Proof.*` and `\blacksquare`. |
+
+### A formula read step by step
+
+````
+::: formula
+\[ \part{risk}{L_S(h)} = \frac{1}{m} \part{count}{| ... \part{wrong}{h(x_i) \neq y_i} ... |} \]
+
+```python
+<<risk|L_S>> = <<count|len([... if <<wrong|h(x) != y>>])>> / len(S)
+print(L_S)
+```
+
+```text
+0.25
+```
+
+- wrong: One sentence about the piece.
+  Here: the same step on the small example.
+- all: The whole formula in plain words.
+:::
+````
+
+- `\part{name}{...}` names a piece of the formula, `<<name|...>>` the code that does the same job. Both may nest, and one name may mark several places. `all` lights everything.
+- A step the program has no line for is written `- name (no code): ...`.
+- The build stops when a step or a code mark names a part the formula does not have, when a step has no code, when the program fails, or when its output differs from the `text` fence. It runs with `python3 -I`.
+- Code is optional: leave out both fences.
+- The program is shown whole, with only the current piece lit: a program that grows step by step starts in its middle, because the steps go from the inside of the formula out.
+- Pointing at or tapping a piece lights its partner. Without JavaScript, in print and in `1-prose.html` the steps are a plain list.
+- The formula gets no symbol tips. `_kit/math.mjs` is the skill's renderer with KaTeX `trust` limited to `\htmlClass`.
 
 `[text](#figure-NAME)` and `[text](https://...)` become links. Pointing at a figure link shows the figure.
 
@@ -226,9 +258,52 @@ const sizes = Kit.tones(block, 8000);
 python3 _kit/check_terms.py
 node _kit/check_look.mjs
 node _kit/check_look.mjs NN-slug/3-page/3-page.html
+node _kit/check_python.mjs
+node _kit/check_runner.mjs
 ```
 
+`check_python.mjs` runs every complete program of every lesson in Pyodide and in `python3` and compares what they print. The programs in `5-files/` are compared too, with the `.wav` files they write. `check_runner.mjs` presses the buttons on a page of its own: a program that works, one that fails, one that never ends, an exercise, and one that makes a sound.
+
 `check_look.mjs` fails on sideways scrolling, blocks off the column, uneven space between blocks, overlapping or cut off text in figures, a tip that leaves the screen, and console errors.
+
+## Running Python in the page
+
+Every `python` block on a lesson page gets Run, Change it and Copy by itself. Nothing is written in the lesson, and nothing is downloaded before the first press. The plain-text pages get no buttons.
+
+```mermaid
+sequenceDiagram
+  participant P as page (python.js)
+  participant W as worker (python-worker.js)
+  participant C as Cache Storage
+  P->>W: code (first press creates the worker)
+  W->>C: Python already here?
+  C-->>W: no: fetch from site/pyodide/, check SHA-384, keep
+  W-->>P: progress, running, output, error, checks
+  P--xW: Stop ends the worker; the next run starts a new one
+```
+
+The interface is small, so labs and the formula reader can use it: `await Python.run(code, { onStatus })` resolves to `{ out, error: { line, last, full }, checks }`, or `{ stopped }` or `{ unavailable }`; `Python.stop()`; `Python.supported()`.
+
+- A `.wav` file that a program writes gets a player and a “Save” link under the output.
+- The build puts `5-files/NAME-start.py` in a fold under the file cards, so a lesson’s exercise can be done without installing Python.
+- Each run has fresh globals and a freshly seeded `random`.
+- A program with a function whose body is `...` is a "build it yourself": the button says Check my work, and every `assert` reports on its own instead of stopping at the first.
+- What the reader types stays in `localStorage`, per page and per original program. Reset forgets it.
+- It needs a web server: opened as a file, the page says so and offers Copy. To try it at home, run `python3 -m http.server` in the course folder and open http://localhost:8000.
+
+### Where Python comes from
+
+Pyodide is served from our own site, in `site/pyodide/VERSION/`.
+
+| | jsDelivr | Our own site (chosen) |
+|---|---|---|
+| Download, first time | about 6.2 MB (Brotli) | about 6.3 MB (gzip, which GitHub Pages applies to `.wasm` too) |
+| Caching | a year | GitHub Pages says ten minutes, so the worker keeps the files in Cache Storage |
+| Privacy | a third party sees every reader who presses Run | no third party |
+| Integrity | the module script Pyodide imports cannot be checked | same origin as the page; the big files are also checked against `manifest.json` |
+| Cost | none | 13 MB of binaries in the repository per version |
+
+To move to another version: copy `pyodide.mjs`, `pyodide.asm.mjs`, `pyodide.asm.wasm`, `python_stdlib.zip` and `pyodide-lock.json` from the npm package into a new folder, rewrite `manifest.json` (size and base64 SHA-384 of the last three), change `site/pyodide/version.json` and `VERSION` in `python-worker.js`, then run both checks below.
 
 ## Site files
 
@@ -237,6 +312,8 @@ node _kit/check_look.mjs NN-slug/3-page/3-page.html
 | `site/site.css` | Layout and components shared by all pages. Values come from `tokens.css`. |
 | `site/site.js` | Chapter drawer, page contents, search, tips, previews, folds. |
 | `site/search-index.js` | Written by `index.py`. Loaded the first time search opens, so it works from disk and on GitHub Pages. |
+| `site/python.js`, `site/python-worker.js` | Run buttons, editor, and the worker that holds Python. |
+| `site/pyodide/` | Python for the page. See above and `NOTICE`. |
 | `site/fonts/`, `site/art/` | Fonts and the characters. See `NOTICE`. |
 
 ## Credits

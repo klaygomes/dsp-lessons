@@ -23,6 +23,7 @@ BODY = """<section id="where-it-comes-from">
 <li>The drawing code of the labs is adapted from the <a href="https://github.com/kaganin/iwrzwr-visual-archive">iwrzwr visual archive</a> by Kagan Yaldizkaya, MIT License.</li>
 <li>The figures follow the <a href="https://github.com/cathrynlavery/diagram-design">diagram-design</a> skill, MIT License.</li>
 <li>The formulas are set with <a href="https://katex.org/">KaTeX</a>, MIT License.</li>
+<li>The Python that runs in the page is <a href="https://pyodide.org/">Pyodide</a>, Mozilla Public License 2.0, with <a href="https://www.python.org/">Python</a> itself inside, under the Python Software Foundation License.</li>
 <li>The films are rendered with <a href="https://github.com/Tejashmakwana/motionmaxxing">motionmaxxing</a>, Apache License 2.0.</li>
 <li>The fonts are <a href="https://fonts.google.com/specimen/Rubik">Rubik</a>, <a href="https://fonts.google.com/specimen/Literata">Literata</a>, and <a href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a>, all under the <a href="https://openfontlicense.org/">SIL Open Font License</a>.</li>
 <li>The vegetable characters come from <a href="https://www.estacouveflor.com/">estacouveflor.com</a>, and they aren’t part of our license.</li>
