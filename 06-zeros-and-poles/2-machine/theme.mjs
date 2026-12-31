@@ -79,6 +79,8 @@ export function themeCss(scope, mode) {
     `${scope} .tb-sweep{justify-self:start;font:500 14px var(--tb-sans);padding:7px 14px;border:1.5px solid var(--tb-input);border-radius:6px;background:transparent;color:var(--anatomy-text);cursor:pointer}`,
     `${scope} .tb-sweep:focus-visible{outline:2px solid var(--tb-input);outline-offset:2px}`,
     `${scope} .tb-sweep[hidden]{display:none}`,
+    `${scope} .tb-sliders{display:none}`,
+    `@media (max-width:560px){${scope} .tb-sliders{display:grid;gap:12px;margin:12px 0;font:500 14px var(--tb-sans)}${scope} .tb-sliders label{display:grid;gap:4px}${scope} .tb-sliders input{width:100%;height:32px;accent-color:var(--tb-input)}}`,
   ].join("");
 }
 

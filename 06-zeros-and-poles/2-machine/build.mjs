@@ -22,7 +22,7 @@ const valueTextOf = (m, r) =>
   `${Math.round(m.tone).toLocaleString("en-US")} hertz, to zero ${m.toZero.toFixed(2)}, to pole ${m.toPole.toFixed(2)}, r ${r.toFixed(2)}, passes ${Math.round(m.passes * 100)} percent`;
 
 const readoutOf = (m, r) =>
-  `${Math.round(m.tone).toLocaleString("en-US")} Hz\u00a0· to zero ${m.toZero.toFixed(2)}\u00a0· to pole ${m.toPole.toFixed(2)}\u00a0· r ${r.toFixed(2)}\u00a0· passes ${Math.round(m.passes * 100)}%`;
+  `${Math.round(m.tone).toLocaleString("en-US")} Hz\u00a0· to zero ${m.toZero.toFixed(2)}\u00a0· to pole ${m.toPole.toFixed(2)}\u00a0· r\u00a0${r.toFixed(2)}\u00a0· passes ${Math.round(m.passes * 100)}%`;
 
 const svgBody = (pose) => B.body({ ...pose, passes: measure(pose.tone, { radius: pose.radius }).passes });
 
@@ -51,7 +51,7 @@ function card(svg) {
   const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${text}</span>`;
   const keys = KEYS.map((key) => `<span class="iso-key">${swatch(key.mark)}${key.label}</span>`).join("");
   const stage = `<div class="iso-stage" tabindex="0" role="slider" aria-label="Filter test bench. Drag the tone arm, or use Right and Left arrows to raise and lower the tone; Up and Down arrows move the pole carriage outward and inward." aria-valuemin="0" aria-valuemax="${NYQUIST}" aria-valuenow="${START.tone}" aria-valuetext="${valueTextOf(reading, START.radius)}">${svg}</div>`;
-  return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", "Interactive")}${corner("title", "The filter test bench")}${corner("hint", "Drag · ← → tone · ↑ ↓ r")}${corner("readout", readoutOf(reading, START.radius), " data-readout")}</div>${stage}</div><figcaption class="iso-legend"><button type="button" class="tb-sweep" data-sweep hidden>Sweep the tones</button><span class="iso-keys">${keys}</span><span class="iso-caption">${CAPTION}</span></figcaption></figure>`;
+  return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", "Interactive")}${corner("title", "The filter test bench")}${corner("hint", "Drag · ← → tone · ↑ ↓ r")}${corner("readout", readoutOf(reading, START.radius), " data-readout")}</div>${stage}</div><div class="tb-sliders"><label>Tone<input type="range" data-slider="tone" aria-label="Tone, Hz"></label><label>Pole radius r<input type="range" data-slider="radius" aria-label="Pole radius"></label></div><figcaption class="iso-legend"><button type="button" class="tb-sweep" data-sweep hidden>Sweep the tones</button><span class="iso-keys">${keys}</span><span class="iso-caption">${CAPTION}</span></figcaption></figure>`;
 }
 
 const figure = (pose, standalone) =>

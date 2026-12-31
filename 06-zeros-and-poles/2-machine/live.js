@@ -56,7 +56,7 @@ function mountBench(root) {
     return lineOnTop([GAUGE.x - sx * 4.5, GAUGE.y - sy * 4.5], [GAUGE.x + sx * (GAUGE.r - 5), GAUGE.y + sy * (GAUGE.r - 5)], GAUGE.top + 0.2, P);
   };
   const toneText = (tone) => Math.round(tone).toLocaleString("en-US");
-  const readoutOf = (m, r) => `${toneText(m.tone)} Hz\u00a0· to zero ${m.toZero.toFixed(2)}\u00a0· to pole ${m.toPole.toFixed(2)}\u00a0· r ${r.toFixed(2)}\u00a0· passes ${Math.round(m.passes * 100)}%`;
+  const readoutOf = (m, r) => `${toneText(m.tone)} Hz\u00a0· to zero ${m.toZero.toFixed(2)}\u00a0· to pole ${m.toPole.toFixed(2)}\u00a0· r\u00a0${r.toFixed(2)}\u00a0· passes ${Math.round(m.passes * 100)}%`;
 
   const tone = { x: START.tone, v: 0, target: START.tone };
   const radius = { x: START.radius, v: 0, target: START.radius };
@@ -137,6 +137,8 @@ function mountBench(root) {
 
   function describe() {
     const m = measure(tone.target, { radius: radius.target });
+    toneSlider.value = tone.target;
+    radiusSlider.value = radius.target;
     stage.setAttribute("aria-valuenow", String(Math.round(tone.target)));
     stage.setAttribute("aria-valuetext", `${toneText(m.tone)} hertz, to zero ${m.toZero.toFixed(2)}, to pole ${m.toPole.toFixed(2)}, r ${radius.target.toFixed(2)}, passes ${Math.round(m.passes * 100)} percent`);
   }
@@ -243,6 +245,15 @@ function mountBench(root) {
     else return;
     event.preventDefault();
   });
+
+  const slider = (name, max, step, value, onInput) => {
+    const input = root.querySelector(`[data-slider="${name}"]`);
+    Object.assign(input, { max, step, value });
+    input.addEventListener("input", () => onInput(Number(input.value)));
+    return input;
+  };
+  const toneSlider = slider("tone", 4000, TONE_STEP, START.tone, (value) => setTone(value));
+  const radiusSlider = slider("radius", RADIUS_MAX, 0.01, START.radius, (value) => setRadius(value));
 
   new IntersectionObserver(
     (entries) => {

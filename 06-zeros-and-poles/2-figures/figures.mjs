@@ -192,7 +192,7 @@ export default k => {
     const ph = L.phone;
     const [cx, cy, R] = ph ? [180, 214, 110] : [360, 230, 130];
     const P = polar(cx, cy, R);
-    const ticks = [[0, '0 Hz', '0'], [1000, '1,000 Hz', 'π/4'], [2000, '2,000 Hz', 'π/2'], [3000, '3,000 Hz', '3π/4'], [4000, '4,000 Hz', 'π']];
+    const ticks = [[0, '0 Hz', '0°'], [1000, '1,000 Hz', '45°'], [2000, '2,000 Hz', '90°'], [3000, '3,000 Hz', '135°'], [4000, '4,000 Hz', '180°']];
     const spot = ([f, s, rad]) => {
       const d = 180 * f / 4000, [x, y] = P(1, d);
       const [ox, oy] = [x + 14 * cosd(d), y - 14 * sind(d)];
@@ -238,11 +238,14 @@ export default k => {
   const jTurn = L => {
     const ph = L.phone, s = L.slug;
     const [ax, ay, R] = ph ? [180, 150, 100] : [190, 160, 100];
-    const [bx, by] = ph ? [130, 430] : [500, 160];
+    const [bx, by] = ph ? [150, 396] : [500, 160];
     const P = polar(ax, ay, R), Q = polar(bx, by, R);
     const c = 0.7071;
     return [
       circle(ax, ay, R, { cls: 'z6-faint-rim' }), line(ax - R - 12, ay, ax + R + 12, ay, { cls: 'k-axis' }),
+      circle(bx, by, R, { cls: 'z6-faint-rim' }), line(bx - R - 12, by, bx + R + 12, by, { cls: 'k-axis' }),
+      circle(...Q(1, 45), 4.5, { cls: 'z6-tone' }),
+      text(bx, by + R + 30, 'the dot at 45°: what’s its name?', { cls: 'k-tick' }),
       step(1, 'the plain number 1: an arrow to the right', vec(s, ax, ay, ...P(1, 0)), text(...P(1.12, 0).map((v, i) => v + [6, 4][i]), '1', { anchor: 'start', cls: 'k-name' })),
       step(2, 'times j: a quarter turn counter-clockwise, to j at the top',
         g({}, arcArrow(s, ax, ay, R * 0.55, 6, 84), text(...P(0.68, 45), '× j', { anchor: 'start', cls: 'k-label' })),
@@ -252,7 +255,6 @@ export default k => {
         g({}, vec(s, ax, ay, ...P(1, 180), { cls: 'z6-vec-accent', head: 'accent' }), text(ax - R - 10, ay + 30, `${M}1`, { anchor: 'start', cls: 'k-name-accent' }), text(ax, ay + R + 34, 'j × j = −1: two quarter turns make a flip', { cls: 'k-note' }))),
       step(4, 'the point 45 degrees up the rim is 0.71 right, plus j times 0.71 up',
         g({},
-          circle(bx, by, R, { cls: 'z6-faint-rim' }), line(bx - R - 12, by, bx + R + 12, by, { cls: 'k-axis' }),
           line(bx, by + 8, bx + c * R, by + 8, { cls: 'z6-chord' }), text(bx + c * R / 2, by + 24, '0.71 right', { cls: 'k-tick' }),
           line(bx + c * R + 8, by, bx + c * R + 8, by - c * R, { cls: 'z6-chord' }), text(bx + c * R + 16, by - c * R / 2 + 4, 'plus j × 0.71 up', { anchor: 'start', cls: 'k-tick' }),
           vec(s, bx, by, ...Q(1, 45)), text(...Q(1, 45).map((v, i) => v + [10, -10][i]), '0.71 + 0.71j', { anchor: 'start', cls: 'k-num' }))),
@@ -330,14 +332,14 @@ export default k => {
           line(cx, cy, ...P(1, 135), { cls: 'k-guide' }), line(cx, cy, ...P(1, 90), { cls: 'k-guide' }),
           arcArrow(s, cx, cy, R * 1.12, 131, 94, { cls: 'z6-turn-accent', head: 'accent' }),
           circle(...P(1, 90), 6.5, { cls: 'z6-tone-old' }), circle(...P(1, 135), 6.5, { cls: 'z6-tone' }))),
-      step(2, 'the arc between them is times z to the minus one: turn omega clockwise',
+      step(2, 'the arc between them is times z to the minus one: one turn back',
         g({},
           text(...P(1.12, 112.5).map((v, i) => v + [0, -12][i]), '× z⁻¹', { cls: 'k-num-accent' }),
           text(...P(1, 135).map((v, i) => v + [-12, -2][i]), 'fresh: zⁿ', { anchor: 'end', cls: 'k-label' }),
           text(...P(1, 90).map((v, i) => v + [10, -10][i]), 'one sample old', { anchor: 'start', cls: 'k-label' }))),
-      text(tx, ty, ph ? '× z⁻¹: turn ω clockwise' : '× z⁻¹: turn ω clockwise', { anchor: 'start', cls: 'k-name' }),
+      text(tx, ty, '× z⁻¹: one turn back', { anchor: 'start', cls: 'k-name' }),
       text(tx, ty + 28, 'x[n − 1] = z⁻¹ · zⁿ', { anchor: 'start', cls: 'k-num' }),
-      text(tx, ty + 50, ph ? '1,000 Hz: ω is 45°, π/4' : '1,000 Hz here: ω is 45°, π/4', { anchor: 'start', cls: 'k-tick' }),
+      text(tx, ty + 50, '1,000 Hz here: the turn is 45°', { anchor: 'start', cls: 'k-tick' }),
       text(tx, ty + 80, 'older is clockwise', { anchor: 'start', cls: 'k-note' }),
       text(tx, ty + 108, 'filled: fresh dot · ring: one sample old', { anchor: 'start', cls: 'k-tick' }),
     ];
@@ -366,10 +368,10 @@ export default k => {
       step(3, 'the zero sends the top arrow to 0',
         zeroO(...PB(1, 45), 7), text(...PB(1, 45).map((v, i) => v + [12, -10][i]), 'zero', { anchor: 'start', cls: 'k-label' }),
         g({}, circle(B[0], B[1], 4, { cls: 'z6-tone' }), text(B[0] - 8, B[1] - 14, 'top arrow: 0', { anchor: 'end', cls: 'k-label' }))),
-      step(4, 'the mirror arrow passes untouched: a half-size tone that still turns',
+      step(4, 'the mirror arrow is left spinning',
         g({}, vec(s, B[0], B[1], ...PB(half, -45), { cls: 'z6-vec-mirror' })),
-        g({}, text(ph ? 20 : B[0] - B[2] - 10, B[1] + B[2] + 30, 'the mirror arrow sails through:', { anchor: 'start', cls: 'k-num' }),
-      text(ph ? 20 : B[0] - B[2] - 10, B[1] + B[2] + 50, 'a half-size tone still turns', { anchor: 'start', cls: 'k-note-accent' }))),
+        g({}, text(ph ? 20 : B[0] - B[2] - 10, B[1] + B[2] + 30, 'the mirror arrow is left spinning', { anchor: 'start', cls: 'k-num' }),
+      text(ph ? 20 : B[0] - B[2] - 10, B[1] + B[2] + 50, '(its new size and turn not drawn)', { anchor: 'start', cls: 'k-note-accent' }))),
       ph ? '' : line(360, 30, 360, 330, { cls: 'k-grid' }),
     ];
   };
@@ -540,27 +542,27 @@ export default k => {
 
   const echo = L => {
     const ph = L.phone;
-    const rows = [[0.9, 'radius 0.9: stable', 'down to 0.5% by n = 50, 6.25 ms', true], [1, 'radius 1: rings forever', '±1 forever', false], [1.1, 'radius 1.1: blows up', 'off the scale: 117 at n = 50', false]];
+    const rows = [[0.9, 'radius 0.9: stable', 'down to 0.5% by n = 50, 6.25 ms', true], [1, 'radius 1: rings forever', '±1 forever', false], [1.1, 'radius 1.1: blows up', 'its own scale: 117 at n = 50', false]];
     return [
       text(ph ? 16 : 20, 26, ph ? 'the feedback loop alone, one click in' : 'the feedback loop alone, y[n] = x[n] − r² y[n − 2], one click in', { anchor: 'start', cls: 'k-label' }),
       ph ? text(16, 44, 'y[n] = x[n] − r² y[n − 2]', { anchor: 'start', cls: 'k-num' }) : '',
       rows.map(([r, name, note, ok], i) => {
         const top = ph ? 80 + i * 158 : 56 + i * 120;
-        const P = ph ? plot({ x: 30, y: top + 46, w: 316, h: 70, xs: [-1, 51], ys: [-1.3, 1.3] }) : plot({ x: 170, y: top + 16, w: 530, h: 76, xs: [-1, 51], ys: [-1.3, 1.3] });
+        const big = i === 2, lim = big ? 130 : 1.3;
+        const P = ph ? plot({ x: 30, y: top + 46, w: 316, h: 70, xs: [-1, 51], ys: [-lim, lim] }) : plot({ x: 170, y: top + 16, w: 530, h: 76, xs: [-1, 51], ys: [-lim, lim] });
         const [ccx, ccy, cR] = ph ? [300, top + 2, 26] : [72, top + 54, 42];
         const C = polar(ccx, ccy, cR);
         const vals = range(0, 50, 2).map(n => [n, (-(r * r)) ** (n / 2)]);
-        const inside = vals.filter(([, v]) => Math.abs(v) <= 1.3), over = vals.filter(([, v]) => Math.abs(v) > 1.3);
-        return g({},
+        const mx = ph ? 16 + name.length * 7.6 + 14 : P.x0 + name.length * 7.6 + 14, my = (ph ? top : top + 6) - 5;
+        const yTicks = ph ? [] : big ? [[117, '117'], [-117, `${M}117`]] : [[1, '1'], [-1, `${M}1`]];
+        return step(i + 1, `radius ${r}: ${note}`,
           text(ph ? 16 : P.x0, ph ? top : top + 6, name, { anchor: 'start', cls: 'k-name', style: 'font-size:14px' }),
-          ok ? check(ph ? 16 + name.length * 7.6 + 14 : P.x0 + name.length * 7.6 + 14, (ph ? top : top + 6) - 5) : cross(ph ? 16 + name.length * 7.6 + 14 : P.x0 + name.length * 7.6 + 14, (ph ? top : top + 6) - 5),
+          ok ? check(mx, my) : cross(mx, my),
           text(ph ? 16 : P.x1, ph ? top + 18 : top + 6, note, { anchor: ph ? 'start' : 'end', cls: 'k-tick' }),
           circle(ccx, ccy, cR, { cls: 'z6-rim' }), line(ccx - cR - 6, ccy, ccx + cR + 6, ccy, { cls: 'k-axis' }),
           poleX(...C(r, 90), 4.5), poleX(...C(r, 270), 4.5),
-          axes(P, { xTicks: i === 2 ? [[0, 'n = 0'], [10, '10'], [20, '20'], [30, '30'], [40, '40'], [50, '50']] : [], yTicks: ph ? [] : [[1, '1'], [-1, `${M}1`]] }),
-          step(i + 1, `radius ${r}: ${note}`,
-            inside.map(([n, v], j) => g({}, stems(P, [[n, v]], { dot: ph ? 2.2 : 2.8 }))),
-            over.map(([n, v], j) => g({}, line(P.X(n), P.Y(0), P.X(n), v > 0 ? P.y0 : P.y1, { cls: 'k-stem' }), circle(P.X(n), v > 0 ? P.y0 : P.y1, 2.6, { cls: 'k-hollow k-stem-dot' })))),
+          axes(P, { xTicks: big ? [[0, 'n = 0'], [10, '10'], [20, '20'], [30, '30'], [40, '40'], [50, '50']] : [], yTicks }),
+          vals.map(([n, v]) => stems(P, [[n, v]], { dot: ph ? 2.2 : 2.8 })),
           range(1, 49, 2).map(n => circle(P.X(n), P.Y(0), 1.2, { cls: 'k-stop' })));
       }),
       text(ph ? 16 : 170, L.H - 12, ph ? 'poles drawn beside each row' : 'beside each row: its pole pair, inside, on or outside the circle', { anchor: 'start', cls: 'k-tick' }),
@@ -588,16 +590,16 @@ export default k => {
     fig('radians', 390, 370, 'Radians: a turn measured by the walk',
       'A dot walks once around a wheel of radius 1 while a thread unrolls along a ruler; 45 degrees is π/4 and 1,000 Hz, 90 degrees is π/2 and 2,000 Hz, 180 degrees is π and 4,000 Hz, and the full walk is 2π, about 6.28.',
       'Same turns, a new ruler: how far you walk along a rim of radius 1.',
-      radians, ['An eighth of a turn is a walk of π/4: that is 1,000 Hz’s turn per sample.', 'A quarter turn, π/2: 2,000 Hz.', 'Half a turn, π: 4,000 Hz, as fast as a tone on your line can turn.', 'All the way around is 2π, about 6.28 radiuses.']),
+      radians),
     fig('unit-circle', 400, 370, 'The unit circle: one spot per tone',
-      'One dot sweeps the top half of a radius-1 circle from 0 Hz at the right to 4,000 Hz at the left, leaving a spot every 1,000 Hz labeled 0, π/4, π/2, 3π/4 and π; the dotted bottom half is for mirror arrows, later.',
-      'Every tone gets one address: where its dot lands after one sample. The angle, in radians, is ω.',
+      'One dot sweeps the top half of a radius-1 circle from 0 Hz at the right to 4,000 Hz at the left, leaving a spot every 1,000 Hz labeled 0, 45, 90, 135 and 180 degrees; the dotted bottom half is empty for now.',
+      'Every tone gets one address: where its dot lands after one sample. The angle is the tone’s turn per sample.',
       unitCircle, ['0 Hz stays at the right, 2,000 Hz is at the top, 4,000 Hz is at the far left.', 'Every other tone fits in between, in order: here are 1,000 and 3,000 Hz.']),
     fig('zero', 330, 470, 'The average has one zero',
       'The averaging filter has a zero at 4,000 Hz on the left of the circle; 0 Hz is 2.00 from it and 2,000 Hz is 1.41 from it, so 2,000 Hz passes 1.41 ÷ 2, 71%.',
       'How much of a tone passes is its distance to the zero, compared with 2, the distance of 0 Hz.',
       zeroFig),
-    fig('j-turn', 330, 600, 'j is a quarter turn',
+    fig('j-turn', 330, 540, 'j is a quarter turn',
       'The arrow 1 turns a quarter turn counter-clockwise to j at the top, then another to −1 at the left, so j × j = −1; the point 45 degrees up the rim is 0.71 right plus j times 0.71 up.',
       'Times j turns an arrow a quarter turn counter-clockwise. Two quarter turns make a flip.',
       jTurn, ['Start with the plain number 1, an arrow to the right.', 'Times j: a quarter turn, and you are at j.', 'Times j again: another quarter turn, and you are at −1.', 'Any point is so far right, plus j times so far up.']),
@@ -611,12 +613,12 @@ export default k => {
       spinning, ['At n = 1 the 1,000 Hz arrow stands at 45°, and its shadow reads 0.71.', 'Step it round, and its shadows write the whole tone.', 'One multiplication for practice: times j adds 90° to the angle.']),
     fig('delay', 330, 470, 'A delay turns the dot back',
       'The fresh 1,000 Hz dot and its one-sample-old copy turn together, the old copy always 45 degrees clockwise behind; the arc between them is times z to the minus one.',
-      'The copy one sample old sits ω clockwise behind the fresh dot.',
-      delay, ['A fresh 1,000 Hz dot, and the same dot one sample ago.', 'Getting from fresh to old is times z⁻¹: a turn of ω, clockwise.']),
+      'The copy one sample old sits one turn clockwise behind the fresh dot.',
+      delay, ['A fresh 1,000 Hz dot, and the same dot one sample ago.', 'Getting from fresh to old is times z⁻¹: the same turn, backwards.']),
     fig('mirror-arrow', 360, 660, 'A real tone is two arrows',
-      'Two half-size arrows turn opposite ways, one on the top half and its mirror arrow on the bottom half; added they always lie on the horizontal axis, 0.71 at n = 1. A zero on the top arrow sends it to 0, and the mirror arrow passes as a half-size tone.',
+      'Two half-size arrows turn opposite ways, one on the top half and its mirror arrow on the bottom half; added they always lie on the horizontal axis, 0.71 at n = 1. A zero on the top arrow sends it to 0, and the mirror arrow is left spinning.',
       'Left: an arrow and its mirror arrow add up to a real tone. Right: a zero on one of them removes only that half.',
-      mirror, ['Two half-size arrows: one turns counter-clockwise, its mirror clockwise.', 'Added tip to tail, they land on the horizontal line: at n = 1, on 0.71.', 'Now put a zero on the top arrow’s address alone. That arrow comes out as nothing.', 'The mirror arrow sails through: half a tone, still turning.']),
+      mirror, ['Two half-size arrows: one turns counter-clockwise, its mirror clockwise.', 'Added tip to tail, they land on the horizontal line: at n = 1, on 0.71.', 'Now put a zero on the top arrow’s address alone. That arrow comes out as nothing.', 'The mirror arrow is left spinning. This zero resizes and turns it (not drawn here) but doesn’t remove it.']),
     fig('dull', 350, 490, 'Zeros at ±j dull 1,500 Hz',
       'With zeros at j and −j, 1,500 Hz is 0.39 and 1.96 from them, a product of about 0.76, against 1.41 times 1.41, 2, for 0 Hz, so 1,500 Hz keeps 38%.',
       'Multiply the distances to both zeros, then compare with 0 Hz: 1,500 Hz keeps only 38%.',
@@ -642,8 +644,8 @@ export default k => {
       'The notch removes 2,000 Hz and keeps almost everything else. The two-back filter takes the middle of the voice with it.',
       gainCurves),
     fig('echo', 450, 590, 'A pole’s radius: how much an echo keeps',
-      'One click through the feedback loop alone: with poles at radius 0.9 the echo fades to 0.5% by sample 50, at radius 1 it rings at ±1 forever, at radius 1.1 it grows to 117 by sample 50.',
+      'One click through the feedback loop alone: with poles at radius 0.9 the echo fades to 0.5% by sample 50, at radius 1 it rings at ±1 forever, at radius 1.1 it grows to 117 by sample 50, drawn on its own scale.',
       'The feedback loop alone, one click in. Each echo is the last one times −r².',
-      echo, ['Poles inside the circle: the echo fades.', 'Poles on the circle: it never fades.', 'Poles outside: it grows, straight off the page.']),
+      echo, ['Poles inside the circle: the echo fades.', 'Poles on the circle: it never fades.', 'Poles outside: it grows. This row needs its own scale, 117 times taller.']),
   ];
 };

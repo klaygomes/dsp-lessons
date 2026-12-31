@@ -4,7 +4,7 @@
 
 “It’s somewhere between B and C,” says the man on the phone. “Right at the top of the piano, and it never, ever stops.” He tunes pianos for a living, he’s calling over your line, and the note he can’t get out of his ear is coming from your line.
 
-Your meter is less poetic. It says exactly 4,000 Hz, which is indeed [between the top B and the top C of a piano](https://en.wikipedia.org/wiki/Piano_key_frequencies). That’s the cheap chip you heard about on the way out of the last bug. It adds its own little tick to the samples, somewhere inside the line. No microphone ever heard it and no sampler ever picked it up, so the filter in front of the sampler can’t touch it.
+Your meter is less poetic. It says exactly 4,000 Hz, which is indeed [between the top B and the top C of a piano](https://en.wikipedia.org/wiki/Piano_key_frequencies). Remember the cheap chip at the end of lesson 5, ticking away at the limit? Here it is. It adds its own little tick to the samples, somewhere inside the line. No microphone ever heard it and no sampler ever picked it up, so the filter in front of the sampler can’t touch it.
 
 Then the tuner rings again, on the other line. “This one’s also between B and C,” he says, “only an octave lower.” That’s the second ticket: 2,000 Hz on line two, smack in the middle of the voice.
 
@@ -42,16 +42,16 @@ And that empty box at n = 0? The program asks for a sample from before the call.
 
 ::: /guess
 
-One habit to take from that very first sample: what a filter does to a tone, we read **after it has settled**, once every number it reaches back for is a real sample of the tone.
+One habit before we go on. At the very start of a call, a filter that reaches back finds nothing real to reach for, so its first output or two can be odd. So judge a filter once it has **settled**, past that rough start.
 
-Don’t celebrate yet. A filter that removes the voice as well is called an unplugged cable. The dullest sound there is, a constant 1, 1, 1, comes out as 1, 1, 1: nothing lost. A voice tone at 500 Hz moves slowly, so neighbors are nearly equal:
+Now the other half of the job, the voice. Anybody can get rid of a whine by unplugging the cable, so see what this rule does to everything else. The dullest sound there is, a constant 1, 1, 1, comes out as 1, 1, 1: nothing lost. A voice tone at 500 Hz moves slowly, so neighbors are nearly equal:
 
 | n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|
 | in | 1.00 | 0.92 | 0.71 | 0.38 | 0.00 | −0.38 | −0.71 | −0.92 | −1.00 |
 | out |  | 0.96 | 0.82 | 0.54 | 0.19 | −0.19 | −0.54 | −0.82 | −0.96 |
 
-Same tone, a touch smaller, running half a sample late. That’s a very good deal for one addition and a halving.
+Same tone, a touch smaller, running half a sample late.
 
 You’ve been saying “filter” since lesson 4, and now you’re writing them, so let’s pin it down. A **filter** is a rule that builds each output sample from input samples, and with feedback also from its own earlier outputs. (Feedback comes later today.) Lesson 5’s weighted sums were filters, and so is this one: a convolution with the impulse response ½, ½.
 
@@ -77,23 +77,13 @@ Now you try it at every other pitch. The lab draws each tone’s two dots, their
 
 ## Every tone on one wheel
 
-The curve starts at 100%, sags gently, then dives to nothing at 4,000 Hz. You can get that whole curve from a single picture, and the picture is worth meeting slowly, because it’ll be with you for the rest of the course.
+The curve starts at 100%, is still at 92% at 1,000 Hz, then sags, and finally dives to nothing at 4,000 Hz. You can get that whole curve from a single picture, and the picture is worth meeting slowly, because it’ll be with you for the rest of the course.
 
 So far each tone has had a wheel to itself. Take one wheel of radius 1, and give every tone one point on it: the spot its dot reaches after one sample, starting from the right. 0 Hz doesn’t move, so it stays at the right. 2,000 Hz turns a quarter, so it lives at the top. 4,000 Hz turns half, so it lives at the far left. Every tone your line can carry has its own address on the top half. This wheel is called the **unit circle**.
 
 [[diagram:unit-circle]]
 
-The bottom half is empty for now. It has a tenant, who moves in later.
-
-Those addresses are angles, and people who write filters rarely give angles in degrees. They use **radians**, which measure a turn by how far you walk along the rim of a wheel of radius 1. Once around, you’ve walked 2π radiuses, about 6.28 of them. So a full turn is 2π, half a turn is π, and a quarter is π/2. That’s the whole idea: same turn, different ruler. (More on [radians](https://en.wikipedia.org/wiki/Radian).)
-
-[[diagram:radians]]
-
-The turn a tone makes per sample gets a letter too, the Greek ω (omega):
-
-\[ \omega = 2\pi \times \frac{\text{tone}}{8000} \]
-
-Read it aloud: “omega is a full turn, times the tone’s share of 8,000.” It’s the old 360° × tone ÷ 8,000 with 2π in place of 360°. So π means 4,000 Hz, π/2 means 2,000 Hz, π/4 means 1,000 Hz, and our 500 Hz is π/8.
+Put your finger where 1,000 Hz lives. It turns 45° per sample, so it sits halfway between the start and the top. Every tone has a seat like that. The bottom half stays empty for now, though you’ll need it sooner than you’d think.
 
 ## The point where nothing gets out
 
@@ -146,6 +136,8 @@ You started at 45° and landed at 90°. The angles added! Try 0.9j times 0.9j: t
 
 [[diagram:multiply]]
 
+Now cash it in. At 2,000 Hz the dot turns a quarter turn per sample, so “one sample later” is simply “times j”. Two samples later is times j times j, which is times −1. So wherever the dot is now, two samples ago it was exactly opposite, and x[n] + x[n − 2] comes to 0. You’ve just proved that line two’s filter works, for every sample once it has settled, without filling in a single table.
+
 ::: cauliflower
 Two examples aren’t a proof. The real one is three lines, behind the next line, and it uses nothing but lesson 3’s kind of identity.
 :::
@@ -176,51 +168,63 @@ That’s the point of size \(rs\) at angle \(\alpha + \beta\). \(\blacksquare\)
 
 ## A filter in one number
 
-Now the wheel can do algebra. The point at angle θ (any angle at all) is cos θ + j sin θ, and it has a short name:
+At 2,000 Hz, “one sample ago” turned out to be a simple turn. What about a tone that isn’t so tidy? Take 500 Hz, which turns 22.5° per sample. At n = 1 its dot is the point 0.924 + 0.383j, and one sample ago it was at the start, the point 1.
 
-\[ e^{j\theta} = \cos\theta + j\sin\theta \]
+To get from now back to then, turn 22.5° clockwise. Turning is multiplying, so multiply by the point 22.5° *below* the start, 0.924 − 0.383j. Once is luck, so try it three times:
 
-Why dress it up as a power? Because you’ve just seen that multiplying points *adds* their angles, exactly as multiplying powers adds exponents. That’s all we’ll ever use it for. (Why it’s the number e and no other takes some calculus: that’s [Euler’s formula](https://en.wikipedia.org/wiki/Euler%27s_formula).)
+| at sample | dot now | × (0.924 − 0.383j) |
+|---|---|---|
+| 1 | 0.924 + 0.383j | 1 |
+| 2 | 0.707 + 0.707j | 0.924 + 0.383j |
+| 3 | 0.383 + 0.924j | 0.707 + 0.707j |
 
-Call **z** the address of a tone on the unit circle, \(z = e^{j\omega}\). One sample’s turn. After n samples, the dot has been turned by z, n times over, so the turning dot itself is simply
+Each answer is the dot of one sample earlier, and the first of them is the start, 1. (The numbers are rounded, so a last digit may be off by one.) **“One sample ago” is the same small turn back, every time.**
 
-\[ z^n = e^{j\omega n} \]
+Now watch what that does to the average. It takes the dot now, adds the dot before, and halves. The dot before is the dot now, times the turn back, so the dot can step outside the brackets:
 
-and its left-right part, \(\cos(\omega n)\), is the very sample you’ve been reading off the wheel since lesson 3.
+\[ \begin{aligned} &\tfrac{1}{2}\big(\text{dot} + \text{dot} \times (0.924 - 0.383j)\big) \\ &= \text{dot} \times (0.962 - 0.191j) \end{aligned} \]
 
-[[diagram:spinning-arrow]]
+Stop and look at that. For this tone, the whole program is **one multiplication by one fixed point**. Its size is √(0.962² + 0.191²) = 0.98, and it sits 11.25° clockwise. That’s your midpoint: 98% passes, half a sample late. Check it against the 500 Hz table. At n = 1, the left-right part of the product is 0.924 × 0.962 + 0.383 × 0.191 = 0.962, and the table says 0.96.
 
-Now delay that dot by one sample:
+Now the names. Call the turn that one sample makes **z**. For 500 Hz, z = 0.924 + 0.383j, the tone’s own address on the circle. Turning back the same amount is dividing by z, written \(z^{-1}\), and that’s your 0.924 − 0.383j. After n samples the dot has been turned n times, so it is \(z^n\). The copy that’s one sample old is
 
 \[ z^{n-1} = z^{-1} \times z^n \]
 
-Read it aloud: “the old copy is the fresh dot, times z to the minus one.” Multiplying by \(z^{-1}\) turns a point ω *clockwise*. Older is clockwise, same as ever. This little line is the key to the whole day: **in a filter, every “one sample ago” becomes a factor \(z^{-1}\).**
+Read it aloud: “the old copy is the fresh dot, times z to the minus one.” This little line is the key to the whole day: **in a filter, every “one sample ago” becomes a factor \(z^{-1}\).**
 
 [[diagram:delay]]
 
-So feed the turning dot into the average, and watch the program collapse:
+So the average, fed any tone at all, goes like this:
 
 \[ \tfrac{1}{2}\big(z^n + z^{-1}z^n\big) = \underbrace{\tfrac{1}{2}\big(1 + z^{-1}\big)}_{H(z)} \times z^n \]
 
-The same dot comes out, multiplied by one number that doesn’t depend on n. That number is the filter’s **system function**, **H(z)**: the number a tone \(z^n\) is multiplied by when it passes through the filter. Multiplying a point scales it and turns it, so the size of H(z) is the gain, and its angle is how far the output dot is turned. A turn clockwise, a negative angle, is lesson 3’s phase.
+The same dot comes out, multiplied by one point that doesn’t depend on n. That point is the filter’s **system function**, **H(z)**: the number a tone \(z^n\) is multiplied by when it passes through the filter. At 500 Hz it’s your 0.962 − 0.191j. Multiplying scales and turns, so the size of H(z) is the gain, and its angle says how far the output dot is turned. Clockwise is lesson 3’s phase.
 
-Here’s H at 500 Hz, in five lines of Python:
+A tone is removed when H(z) = 0. For the average, \(1 + z^{-1} = 0\) means \(z = -1\), the far left. And your two-back filter?
+
+\[ H(z) = \tfrac{1}{2}\big(1 + z^{-2}\big) = 0 \quad\text{when}\quad z^2 = -1 \]
+
+z = j does it, as you found a moment ago. There’s your zero at the top. But a quarter turn the *other* way does it too: z = −j, at the bottom of the circle. You didn’t order that one.
+
+Let the computer check your 500 Hz. There’s one catch: Python doesn’t take angles in degrees, and neither do most people who write filters. They use **radians**, which measure a turn by how far you walk along the rim of a wheel of radius 1. All the way round is a walk of 2π, about 6.28. So a full turn is 2π, half a turn is π, and a quarter is π/2. (More on [radians](https://en.wikipedia.org/wiki/Radian).)
+
+[[diagram:radians]]
+
+A tone’s turn per sample, in radians, gets the Greek letter ω (omega):
+
+\[ \omega = 2\pi \times \frac{\text{tone}}{8000} \]
+
+It’s your 360° × tone ÷ 8,000 with 2π in place of 360°. So π means 4,000 Hz, π/2 means 2,000 Hz, and our 500 Hz is π/8. In Python, `cmath.rect(1, w)` is the point of size 1 at angle w:
 
 ```python
 import cmath, math
 w = 2 * math.pi * 500 / 8000
-z = cmath.exp(1j * w)
+z = cmath.rect(1, w)
 H = (1 + 1 / z) / 2
 print(abs(H), math.degrees(cmath.phase(H)))
 ```
 
-It prints 0.981 and −11.25 (and a long tail of digits). That’s the midpoint from a while ago: 98%, half a sample late.
-
-A tone is removed when H(z) = 0. For the average, \(1 + z^{-1} = 0\) means \(z = -1\), the far left. And for your two-back filter?
-
-\[ H(z) = \tfrac{1}{2}\big(1 + z^{-2}\big) = 0 \quad\text{when}\quad z^2 = -1 \]
-
-Which point, times itself, is −1? Angles add, so a quarter turn does it: z = j, the top. There’s your zero, right where 2,000 Hz lives. A quarter turn the *other* way does it too: z = −j, at the bottom of the circle. You didn’t order that one.
+It prints 0.981 and −11.25 (and a long tail of digits). Your arithmetic, confirmed.
 
 And now the distance rule, as promised. Write |a| for the size of a. Then |a − b| is the distance from the point b to the point a, the length of the arrow between them. For the average, with z on the circle:
 
@@ -253,7 +257,7 @@ Divide by the same expression at z = 1, which is 0 Hz, and g cancels.
 Why: it’s the same number top and bottom.
 :::
 
-That’s the rule, for every filter of this kind, as long as 0 Hz isn’t sitting on a q and no p sits on the circle at your tone. \(\blacksquare\)
+That’s the rule, for every filter of this kind, as long as neither a q nor a p sits at 0 Hz, and no p sits at your tone. It’s a tone’s *gain* when, on top of that, every p is inside the circle, so that the output settles, and when the volume is set to give 100% at 0 Hz. \(\blacksquare\)
 
 The average, written with z’s as \((z + 1) / 2z\), also has a p at the very center. The center is 1 away from every tone, so it changes nothing.
 
@@ -264,11 +268,38 @@ The books call this whole business the z-transform. The one this course follows 
 
 So why did the two-back filter come with a second zero at the bottom?
 
-Look at what you actually fed it. The dot \(e^{j\omega n}\) has an up-down part, and a sample on your line doesn’t: it’s one ordinary number, the left-right part. To get only that, call in a second arrow, \(e^{-j\omega n}\), turning just as fast but clockwise. It’s the first one’s reflection across the horizontal line, lesson 4’s backwards dot with the same shadow. Give each arrow half size, and add them. Up and down cancel, left and right add:
+Look at what you actually fed it. The turning dot has an up-down part, and a sample on your line doesn’t: it’s one ordinary number, the left-right part.
+
+Before we fix that, one spelling, because every book uses it. The point at angle θ, which is cos θ to the right and sin θ up, is written
+
+\[ e^{j\theta} = \cos\theta + j\sin\theta \]
+
+So \(z = e^{j\omega}\), and your turning dot is
+
+\[ z^n = e^{j\omega n} \]
+
+Why write a point as a power? Because you’ve proved that multiplying points *adds* their angles, so \(e^{j\alpha} \times e^{j\beta} = e^{j(\alpha + \beta)}\), exactly the way exponents add. The spelling can’t lead your algebra astray.
+
+::: fold And why the number e, of all numbers?
+You may have met e as the number that \((1 + x/N)^N\) creeps toward, with x = 1, as N grows: interest paid in ever smaller slices. With any ordinary x, that expression creeps toward \(e^x\). So what should \(e^{j\theta}\) mean? Put jθ in for x and see.
+
+Each factor \(1 + j\theta/N\) is the point 1 nudged a little way up: a tiny turn of almost exactly θ/N radians, because on a rim of radius 1 a small angle and the walk it takes are the same length. Its size is barely over 1. Do it N times, and the turns add up to θ, while the sizes multiply to something that creeps down to 1. You land on the circle, at angle θ.
+
+```python
+N = 1_000_000
+print((1 + 1j / N) ** N)
+```
+
+It prints, very nearly, 0.5403 + 0.8415j, and those are cos 1 and sin 1. This only works with the angle in radians. The full story is [Euler’s formula](https://en.wikipedia.org/wiki/Euler%27s_formula).
+:::
+
+[[diagram:spinning-arrow]]
+
+Now, to keep only the left-right part, call in a second arrow, \(e^{-j\omega n}\), turning just as fast but clockwise. It’s the first one’s reflection across the horizontal line, lesson 4’s backwards dot with the same shadow. Give each arrow half size, and add them. Up and down cancel, left and right add:
 
 \[ \cos(\omega n) = \tfrac{1}{2}e^{j\omega n} + \tfrac{1}{2}e^{-j\omega n} \]
 
-At 1,000 Hz, one sample in: half of 0.71 + 0.71j, plus half of 0.71 − 0.71j, is 0.71. That’s the sample. **A real tone is two half-size arrows turning opposite ways.** The clockwise one is called the **mirror arrow**, and the bottom half of the circle is where all the mirror arrows live. There’s your tenant.
+At 1,000 Hz, one sample in: half of 0.71 + 0.71j, plus half of 0.71 − 0.71j, is 0.71. That’s the sample. **A real tone is two half-size arrows turning opposite ways.** The clockwise one is called the **mirror arrow**, and the bottom half of the circle is where all the mirror arrows live. That’s who the bottom half was waiting for.
 
 [[diagram:mirror-arrow]]
 
@@ -307,10 +338,10 @@ How much of 1,500 Hz survives? Its address is about 0.38 right and 0.92 up, and 
 
 :::: answer Check your answer
 To j: \(\sqrt{0.38^2 + 0.08^2} = 0.39\). To −j: \(\sqrt{0.38^2 + 1.92^2} = 1.96\). The product is about 0.76. From 0 Hz both zeros are 1.41 away, a product of 2. So 1,500 Hz keeps 0.76 ÷ 2, only 38%.
-::::
-:::
 
 [[diagram:dull]]
+::::
+:::
 
 With more than one zero, you **multiply all the distances**, and compare with the same product for 0 Hz. That’s the fold above at work: one factor in H for each zero.
 
@@ -366,21 +397,25 @@ Finding a solution of the rule isn’t the same as showing that a program which 
 From n = 2 on, d obeys the filter’s feedback side with no input at all: \(d[n] = -a_1 d[n-1] - a_2 d[n-2]\).
 Why: both y and \(H(z)z^n\) obey the whole rule there, so the input cancels when you subtract.
 
-Without feedback, \(a_1 = a_2 = 0\), so d is 0 from n = 2 on.
+No feedback, \(a_1 = a_2 = 0\): d is 0 from n = 2 on.
 Why: then every output is exact as soon as each term has a real sample.
 
-With a pole pair \(p\), off the horizontal line, and its mirror \(\bar p\), both \(p^n\) and \(\bar p^n\) obey the leftover rule.
-Why: that’s what being a pole means: \(p^2 + a_1 p + a_2 = 0\), and likewise for \(\bar p\).
+One pole \(p\), as in line one’s filter (\(a_2 = 0\), \(p = -a_1\)): \(d[n] = d[1]\,p^{n-1}\).
+Why: each leftover is p times the one before.
 
-Some mix \(c_1 p^n + c_2 \bar p^n\) is equal to d.
-Why: two samples in a row fix all the rest (lesson 1’s dominoes), and with \(p \ne \bar p\) two numbers \(c_1, c_2\) can match any two samples.
+Two different poles \(p\) and \(q\), a mirror pair or two points on the horizontal line: \(d[n] = c_1 p^n + c_2 q^n\).
+Why: both \(p^n\) and \(q^n\) obey the leftover rule, since a pole solves \(p^2 + a_1 p + a_2 = 0\). Two samples in a row fix all the rest (lesson 1’s dominoes), and with \(p \ne q\) two numbers \(c_1, c_2\) can match any two samples.
 
-So d is never bigger than \((|c_1| + |c_2|)\,r^n\), where r is the size of p.
-Why: sizes multiply, so \(p^n\) has size \(r^n\).
+One pole twice, \(p = q\): \(d[n] = (c_1 + c_2 n)\,p^n\).
+Why: \(n p^n\) obeys the rule too, because \(2p\,(n-1)p^{n-1} - p^2 (n-2) p^{n-2} = n p^n\), and again two numbers match two samples.
 :::
 
-With r below 1, that shrinks to nothing, and the output settles on \(H(z)z^n\). With r of 1 or more, it needn’t, and then there’s no gain to speak of. A real tone is the left-right part of \(z^n\), and since the weights are ordinary numbers, the same holds for it. \(\blacksquare\)
+If every pole has size below 1, each of these shrinks to nothing. That includes \(n p^n\): from some n on, each step multiplies its size by \(\frac{n+1}{n}|p|\), which stays below a fixed number smaller than 1. So the output settles on \(H(z)z^n\). With a pole of size 1 or more, it needn’t, and then there’s no gain to speak of. A real tone is the left-right part of \(z^n\), and since the weights are ordinary numbers, the same holds for it. \(\blacksquare\)
 :::
+
+For filters that reach back further, the idea is the same with more poles, and the general statement is [BIBO stability](https://en.wikipedia.org/wiki/BIBO_stability).
+
+So far z has always been a tone’s address, a point on the rim. But H(z) is only arithmetic, so you may feed it *any* point of the flat plane, inside the rim or outside it. No tone lives there, so why bother? Because the points where the top or the bottom of a fraction turns into 0 shape the whole thing, the rim included, and they needn’t be on the rim.
 
 Where is the bottom of that fraction zero? When \(z^2 = -0.81\), so at z = 0.9j and z = −0.9j: straight up and straight down, but only 0.9 of the way to the rim. Such a point, where the bottom of H(z) is zero, is called a **pole**. A zero makes you multiply by nearly nothing when you’re close. A pole makes you *divide* by nearly nothing, so the response shoots up. And its distance from the center is called its **radius**.
 
@@ -432,7 +467,7 @@ Move the poles closer to the circle, and the notch gets narrower. With poles at 
 
 ## How close is too close?
 
-To see what a pole does over time, you need only its own arithmetic. Take the point p = 0.9j and multiply it by itself, again and again. You know what multiplying does to points. Call your shot, then walk the dot, and push the radius past what’s polite.
+To see what a pole does over time, you need only its own arithmetic. Take the point p = 0.9j and multiply it by itself, again and again. You know what multiplying does to points. Call your shot, then walk the dot, and afterwards try a radius of 1, and more than 1.
 
 [[spiral-lab]]
 
@@ -455,9 +490,9 @@ The outputs at every second sample run 1, −2, 3, −4, 5, and at n = 100 you�
 
 ::: /guess
 
-So here are the exact words. A filter is **stable** when every one of its poles lies strictly inside the unit circle. (If the top and the bottom of H(z) share a factor, cancel it first.) Then, starting at rest, the leftovers of the start fade away, every tone settles to its gain, and an input that stays within bounds gives an output that stays within bounds. On the circle or outside it, those promises are gone.
+So here are the exact words. A filter is **stable** when every one of its poles lies strictly inside the unit circle. (If the top and the bottom of H(z) share a factor, cancel it first.) Then, starting at rest, the leftovers of the start fade away, every tone settles to its gain, and an input that stays within bounds gives an output that stays within bounds. Those promises are made for poles strictly inside, and for no others.
 
-A filter without feedback has its only poles at the center, so it’s always stable. Feedback is where you can get hurt.
+What about a filter without feedback? Written with z instead of \(z^{-1}\), the average is \((z + 1) / 2z\), and that bottom is 0 only at z = 0, the center. Any filter without feedback is like that: nothing but z’s underneath. So its poles all sit at the center, 1 away from every tone, where they change no gain, and it’s always stable. Feedback is where you can get hurt.
 
 ::: fold Why a pole inside keeps the output within bounds, for the loop
 Take \(y[n] = x[n] - r^2\,y[n-2]\) with r below 1, at rest before n = 0, and an input that never exceeds M in size.
@@ -480,10 +515,10 @@ So the bound passes from each sample to the one two later, and covers them all. 
 :::
 
 ::: romanesco
-Poles stay strictly inside the circle. “Exactly on” is already outside.
+Poles stay strictly inside the circle. “On” doesn’t count as “inside”.
 :::
 
-(The full notch at radius 1 is a curiosity: its poles land on its zeros and cancel, so on paper it does nothing at all. Inside the program the loop is still sitting on the fence, and nobody should ship that.)
+(The full notch at radius 1 is a curiosity. Its poles land on its zeros and cancel, so by the rule above the filter on paper is stable: it does nothing at all. The loop inside the program still has its poles on the rim, though, and nobody should ship that.)
 
 ## Get it off line two
 
@@ -526,7 +561,7 @@ The whine is still removed, once settled, and 3,000 Hz now keeps 99% where the a
 ## Before you go on, take a guess
 
 ::: fold Lesson 1’s box out[n] = x[n] − x[n − 1] swallows a constant. Where is its zero?
-At z = 1, since \(1 - z^{-1}\) vanishes there: the far right of the circle, 0 Hz. It has one zero because 0 Hz is its own mirror. Its distance rule also explains why it thins the voice: every low tone lives close to that zero.
+At z = 1, since \(1 - z^{-1}\) vanishes there: the far right of the circle, 0 Hz. It has one zero because 0 Hz is its own mirror. It also shows why this box thins the voice. A tone’s gain here is its bare distance to that zero, and low tones live close to it.
 :::
 
 ::: fold A filter has a zero pair at π/4 and no poles. Which tone does it remove?

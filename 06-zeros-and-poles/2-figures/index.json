@@ -26,18 +26,12 @@
   "radians": {
     "title": "Radians: a turn measured by the walk",
     "caption": "Same turns, a new ruler: how far you walk along a rim of radius 1.",
-    "animated": true,
-    "phone": true,
-    "notes": [
-      "An eighth of a turn is a walk of π/4: that is 1,000 Hz’s turn per sample.",
-      "A quarter turn, π/2: 2,000 Hz.",
-      "Half a turn, π: 4,000 Hz, as fast as a tone on your line can turn.",
-      "All the way around is 2π, about 6.28 radiuses."
-    ]
+    "animated": false,
+    "phone": true
   },
   "unit-circle": {
     "title": "The unit circle: one spot per tone",
-    "caption": "Every tone gets one address: where its dot lands after one sample. The angle, in radians, is ω.",
+    "caption": "Every tone gets one address: where its dot lands after one sample. The angle is the tone’s turn per sample.",
     "animated": true,
     "phone": true,
     "notes": [
@@ -88,12 +82,12 @@
   },
   "delay": {
     "title": "A delay turns the dot back",
-    "caption": "The copy one sample old sits ω clockwise behind the fresh dot.",
+    "caption": "The copy one sample old sits one turn clockwise behind the fresh dot.",
     "animated": true,
     "phone": true,
     "notes": [
       "A fresh 1,000 Hz dot, and the same dot one sample ago.",
-      "Getting from fresh to old is times z⁻¹: a turn of ω, clockwise."
+      "Getting from fresh to old is times z⁻¹: the same turn, backwards."
     ]
   },
   "mirror-arrow": {
@@ -105,7 +99,7 @@
       "Two half-size arrows: one turns counter-clockwise, its mirror clockwise.",
       "Added tip to tail, they land on the horizontal line: at n = 1, on 0.71.",
       "Now put a zero on the top arrow’s address alone. That arrow comes out as nothing.",
-      "The mirror arrow sails through: half a tone, still turning."
+      "The mirror arrow is left spinning. This zero resizes and turns it (not drawn here) but doesn’t remove it."
     ]
   },
   "dull": {
@@ -160,7 +154,7 @@
     "notes": [
       "Poles inside the circle: the echo fades.",
       "Poles on the circle: it never fades.",
-      "Poles outside: it grows, straight off the page."
+      "Poles outside: it grows. This row needs its own scale, 117 times taller."
     ]
   }
 }

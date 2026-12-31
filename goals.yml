@@ -80,8 +80,10 @@
 06-zeros-and-poles:
   subject: "Zeros and poles on the unit circle, and a filter that removes one tone"
   goals:
-    - goal: "Read a tone’s turn per sample in radians and find its point on the unit circle"
+    - goal: "Find a tone’s point on the unit circle"
       where: "Every tone on one wheel"
+    - goal: "Read a tone’s turn per sample in radians"
+      where: "A filter in one number"
     - goal: "Multiply by j and multiply points: sizes multiply, angles add"
       where: "A quarter turn called j"
     - goal: "Turn a filter into H(z), with every delay a power of z to the minus one"

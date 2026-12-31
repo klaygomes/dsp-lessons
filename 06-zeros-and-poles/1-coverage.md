@@ -12,7 +12,9 @@ Every point of the first version, and where it went.
 | Every tone turns a wheel | Lesson 3's wheel, wheel figure | kept | Why it works: a point halfway |
 | Every tone turns a wheel | Backwards dot, same shadow | moved | The arrow nobody ordered, where it is used |
 | Every tone turns a wheel | Midpoint: 98%, 11.25°; midpoint figure; lab 1 | kept | Why it works; the lab gains a code block |
-| A circle that holds every tone | Unit circle, top half; radians; ω; 2,000 = π/2 and so on; figures | kept | Every tone on one wheel |
+| A circle that holds every tone | The curve read aloud: 92% at 1,000 Hz, 71%, 38%, 0 | kept | 92% opens Every tone on one wheel; the others are in the lab and The point where nothing gets out |
+| A circle that holds every tone | Unit circle, top half; figure | kept | Every tone on one wheel, labeled in degrees |
+| A circle that holds every tone | Radians; ω; 2,000 = π/2 and so on; figure | moved | A filter in one number, where Python first asks for an angle; the figure is a still |
 | A circle that holds every tone | Zero; distance rule with one zero; 2 for 0 Hz; √2, 1.96; zero figure | kept | The point where nothing gets out |
 | The whine moves | "A bit muffled" (56%, 38%) | kept | Same section; line one |
 | The whine moves | A technician swaps the chip and the whine moves to 2,000 Hz | changed | Line two has its own whine from the start (lesson 5 announced both at once) |
@@ -20,7 +22,8 @@ Every point of the first version, and where it went.
 | The whine moves | j, j × j = −1, points as right plus j times up, j-turn figure | kept | A quarter turn called j |
 | Why distance on a circle? | Multiplying points: sizes multiply, angles add; both examples; figure | kept | A quarter turn called j |
 | Why distance | The general product rule, on trust | added proof | Fold, with the angle sum identities; two questions about j |
-| Why distance, step one | e^{jθ} = cos θ + j sin θ, Euler on trust, z, z^n; spinning arrow figure | kept | A filter in one number. e^{jθ} is introduced as a name, justified by the proved product rule; why it is e stays on trust, with a link |
+| Why distance, step one | e^{jθ} = cos θ + j sin θ; e^{jωn}; spinning arrow figure | moved | The arrow nobody ordered, as the books' spelling; why e is the number is a fold with a limit argument |
+| Why distance, step one | z and z^n | changed | A filter in one number, after a worked 500 Hz example with points only |
 | Step two | Delay is z^{-1}, clockwise; figure | kept | Same |
 | Step three | H(z) for the average; size is gain, angle is phase; 500 Hz | kept | Same, with five lines of Python |
 | Step four | The zero at −1 | kept | Same, together with ±j for the two-back filter (moved from The voice gets dull) |
@@ -34,7 +37,7 @@ Every point of the first version, and where it went.
 | Off the rim | (0.9j)^n spirals inward (and the inset of the relief figure) | moved | How close is too close?, as a new small lab |
 | Poles | Feedback program; block figure; derivation of H(z); factoring; poles; rule with division; 0.905 = 1 at 0 Hz | kept | A filter that listens to itself |
 | new | Starts at rest | added | Same section |
-| new | Why the running program ends up on H(z) z^n | added | Fold, for filters reaching back two samples |
+| new | Why the running program ends up on H(z) z^n | added | Fold, for filters reaching back two samples: no pole, one, two different, or one twice; BIBO link for longer ones |
 | Poles | Test bench (2-machine); far-away argument; 97%; notch; notch and gain-curve figures; 60% and 97% at 1,900 Hz | kept | Same section, with the zero and the pole talking |
 | Poles | Loop alone: 1, 0, −0.81, ...; radius is echo per sample; 0.5% after 50; r = 1 rings; r = 1.1 gives 117; echo figure; stable; full notch at r = 1 cancels | kept | How close is too close? |
 | new | A 2,000 Hz tone into the loop at radius 1 grows without bound; exact definition of stable (cancel common factors; bounded in, bounded out); proof for the loop; a filter without feedback is stable | added | Same section |

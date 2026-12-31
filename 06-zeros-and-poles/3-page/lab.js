@@ -66,7 +66,7 @@
       ? { revealed: false, tone: 2000, pinned: null, filter: true }
       : { unlocked: false, heard: false, poleAsked: false, poleReady: false, zero: START_ZERO, r: 0, whine: newWhine(START_ZERO), solved: false, everSolved: false, filter: true };
     const code = K.code($('code'), explore
-      ? ['tone = {tone}  # Hz', 'w = 2 * pi * tone / 8000', 'out[n] = (x[n] + x[n - 1]) / 2']
+      ? ['tone = {tone}  # Hz', 'step = 360 * tone / 8000  # degrees', 'out[n] = (x[n] + x[n - 1]) / 2']
       : ['a = {a}  # zeros at {hz} Hz', 'r = {r}      # pole radius', 'g = {g}   # 0 Hz at 100%',
         'out[n] = g*(x[n] + a*x[n-1] + x[n-2])', '         - r*a*out[n-1]', '         - r*r*out[n-2]']);
     const zeroAt = () => (!explore && Math.abs(state.zero - state.whine) <= LOCK_HZ ? state.whine : state.zero);
@@ -107,7 +107,7 @@
       };
       if (zero !== null) pen.line([[X(zero), C.y1 + 1], [X(zero), C.y1 - 9]], c.input, 3);
       if (hidden) { note('the curve appears after your guess', c.soft); whineLabel(); return; }
-      if (unstable) { note('unstable: no gain to draw', c.accentInk); whineLabel(); return; }
+      if (unstable) { note(state.r > 1 ? 'unstable: no gain to draw' : 'poles on the rim: not safe to run', c.accentInk); whineLabel(); return; }
       if (gain === null) { note('0 Hz removed: nothing to compare with', c.accentInk); whineLabel(); return; }
       const runs = [];
       let run = null, prev = null;
@@ -176,11 +176,14 @@
       return base;
     }
 
+    const offChart = F => F.stable && F.known && Math.max(F.gain(state.whine), F.voice) > 2;
+
     function fixMessage(F) {
       if (!state.unlocked) return 'Answer the question above, and the zero pair is yours.';
+      if (offChart(F)) return `Your zeros sit so close to 0 Hz that 0 Hz itself nearly vanishes. Every share is measured against it, so they all come out enormous. Slide the zeros up, toward the whine.${state.heard ? '' : ' Play the call: once you’ve heard it, the frequency meter marks the whine.'}`;
       if (!F.stable) return state.r > 1
         ? `Poles at ${state.r.toFixed(2)}, outside the circle: every echo grows about ${state.r.toFixed(2)} times with each sample. The filter blows up. Pull them back inside.`
-        : 'Poles exactly on the circle. On paper they cancel the zeros and the filter does nothing, but its loop never forgets a thing. Pull them inside.';
+        : 'Poles exactly on the circle land on the zeros. On paper they cancel: a stable filter that does nothing. The loop in your program still sits on the rim, and it never forgets a thing. Pull them inside.';
       if (!F.known) return 'Your zeros sit on 0 Hz, so 0 Hz is removed and there’s nothing left to compare with. The whine isn’t down there.';
       const whine = F.gain(state.whine);
       const listen = state.heard ? '' : ' Play the call: once you’ve heard it, the frequency meter marks the whine.';
@@ -266,14 +269,20 @@
           K.meter($('meter-a'), 0, { max: 1, known: false }); K.meter($('meter-b'), 0, { max: 1, known: false });
         } else if (!F.stable) {
           $('result').replaceChildren('Filter: ');
-          const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = state.r > 1 ? 'unstable, it blows up' : 'poles on the rim, not stable';
+          const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = state.r > 1 ? 'unstable, it blows up' : 'poles on the rim, not safe to run';
           $('result').append(sp);
-          K.meter($('meter-a'), 0, { max: 1, text: 'unstable' }); K.meter($('meter-b'), 0, { max: 1, text: 'unstable' });
+          const why = state.r > 1 ? 'unstable' : 'on the rim';
+          K.meter($('meter-a'), 0, { max: 1, text: why }); K.meter($('meter-b'), 0, { max: 1, text: why });
         } else if (!F.known) {
           $('result').replaceChildren('Zeros on 0 Hz · ');
           const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = 'nothing to compare with';
           $('result').append(sp);
           K.meter($('meter-a'), 0, { max: 1, known: false }); K.meter($('meter-b'), 0, { max: 1, known: false });
+        } else if (offChart(F)) {
+          $('result').replaceChildren(`Zeros ${hz(zeroAt())} Hz · `);
+          const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = '0 Hz nearly gone, shares off the chart';
+          $('result').append(sp);
+          K.meter($('meter-a'), 1, { max: 1, text: 'off the chart' }); K.meter($('meter-b'), 1, { max: 1, text: 'off the chart' });
         } else {
           const wv = F.gain(state.whine);
           $('result').replaceChildren(`Zeros ${hz(zeroAt())} Hz · poles ${state.r ? state.r.toFixed(2) : 'none'} · whine passes `);
@@ -292,7 +301,7 @@
       $('filter').textContent = state.filter ? 'Filter on' : 'Filter off';
       stage.redraw();
       if (audio.playing) {
-        if (!explore && state.filter && state.r >= 1) { audio.stop(); $('now').textContent = 'Stopped: an unstable filter would only blast noise. Pull the poles back inside the circle.'; }
+        if (!explore && state.filter && state.r >= 1) { audio.stop(); $('now').textContent = 'Stopped: a loop on the rim or outside it isn’t safe to play. Pull the poles back inside the circle.'; }
         else audio.refresh();
       } else $('now').textContent = nowText();
     }
@@ -328,7 +337,7 @@
       $('meter-a-label').textContent = 'Whine: share that passes (done at 0%)';
       $('play').disabled = true;
       K.ask($('ask'), {
-        question: 'Before you touch anything: your zero pair sits right on this whine, and there are no poles yet. What does the voice meter read?',
+        question: 'Before you touch anything: suppose your zero pair is already right on the whine, with no poles. What would the voice meter read?',
         options: [['most', 'Above 90%'], ['less', 'Well under 90%'], ['none', 'About 0%']], right: 'less',
         hints: { most: 'One whine, one tone gone, the rest untouched? Remember the sock. A zero drags down its neighbors too.', none: 'Only tones near a zero are close to nothing. What about the ones far around the circle?' },
         explain: 'A zero pair drags down every tone near it, so the voice goes dull, like the sock ticket. The zero pair is yours: play the call, find the whine, and hear how dull.',
@@ -352,7 +361,7 @@
     $('pole').addEventListener('input', () => { state.r = Math.round(Number($('pole').value) * 100) / 100; render(); });
     $('play').addEventListener('click', () => {
       if (audio.playing) { audio.stop(); return; }
-      if (!explore && state.filter && state.r >= 1) { $('now').textContent = 'Not playing: an unstable filter would only blast noise. Pull the poles back inside the circle first.'; return; }
+      if (!explore && state.filter && state.r >= 1) { $('now').textContent = 'Not playing: a loop on the rim or outside it isn’t safe to play. Pull the poles back inside the circle first.'; return; }
       audio.play(render8k);
       if (!explore && !state.heard) { state.heard = true; render(); }
     });
