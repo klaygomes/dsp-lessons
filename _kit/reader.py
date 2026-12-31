@@ -5,6 +5,7 @@ import subprocess
 import sys
 
 import highlight
+from words import say
 
 NAME = r"[a-z][a-z0-9-]*"
 PART = re.compile(r"\\part\{(" + NAME + r")\}\{")
@@ -100,7 +101,7 @@ def build(lines, inline, fail):
     tex = PART.sub(lambda m: f"\\htmlClass{{fp fp-{m.group(1)}}}{{", tex)
     items = "".join(
         f'<li data-part="{name}"{" data-nocode" if nocode else ""}><p>{inline(sentence)}</p>'
-        + (f'<p class="here"><b>Here:</b> {inline(here)}</p>' if here else "") + "</li>"
+        + (f'<p class="here"><b>{say("Here:")}</b> {inline(here)}</p>' if here else "") + "</li>"
         for name, sentence, here, nocode in steps)
     out = (f'<div class="k-reader" data-reader>\n<div class="k-reader-math"><div class="display-math">{tex}</div></div>\n'
            f'<ol class="k-reader-steps">{items}</ol>')
@@ -121,5 +122,5 @@ def build(lines, inline, fail):
         if run.stdout.rstrip() != fences["text"].rstrip():
             fail(f"the program prints {run.stdout.rstrip()!r}, the block says {fences['text'].rstrip()!r}")
         out += (f'\n<div class="k-reader-code"><pre class="code k-src" data-lang="python"><code>{marked(clean, spans)}</code></pre>'
-                f'<p class="k-reader-prints">It prints</p><pre class="output"><code>{html.escape(fences["text"].rstrip(), quote=False)}</code></pre></div>')
+                f'<p class="k-reader-prints">{say("It prints")}</p><pre class="output"><code>{html.escape(fences["text"].rstrip(), quote=False)}</code></pre></div>')
     return out + "\n</div>"

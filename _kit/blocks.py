@@ -5,11 +5,11 @@ import re
 import course
 import markup
 
-STATEMENT = re.compile(r"^<p><strong>(Proposition|Theorem|Lemma|Corollary|Definition|Claim|Fact)\b")
-PROOF = re.compile(r"^<p><em>Proof\b")
+STATEMENT = re.compile(r"^<p><strong>(Proposition|Theorem|Lemma|Corollary|Definition|Claim|Fact|Proposição|Teorema|Lema|Corolário|Definição|Afirmação|Fato)\b")
+PROOF = re.compile(r"^<p><em>(Proof|Prova)\b")
 QED = re.compile(r"\\blacksquare|\\square|∎|□")
-AFTER = re.compile(r"^(Read|In plain|In words|In one sentence|Here|From the inside|Inside out|The idea|Why|Before|This |Let’s)")
-HEADER = re.compile(r"^[A-Za-z][\w’' -]*(\(.*\))?:?\s*$")
+AFTER = re.compile(r"^(Read|In plain|In words|In one sentence|Here|From the inside|Inside out|The idea|Why|Before|This |Let’s|Leia|Em português|Em palavras|Em uma frase|Numa frase|Aqui|De dentro|A ideia|Por que|Antes|Isso |Este |Esta |Vamos)")
+HEADER = re.compile(r"^[^\W\d_][\w’' -]*(\(.*\))?:?\s*$")
 CONTAINERS = {"k-guess-held", "k-fold", "k-fold-body", "k-more", "k-more-body", "k-working", "k-working-body"}
 
 
@@ -50,7 +50,7 @@ def output_fence(block, before):
     source = html.unescape(re.sub(r"<[^>]+>", "", block.source))
     first = source.split("\n", 1)[0]
     pseudocode = "←" in source or (first and not first[0].isdigit() and HEADER.match(first) and re.search(r"[(:]", first))
-    return not pseudocode and before is not None and before.tag == "p" and bool(re.search(r"\b[Pp]rints?\b", before.text))
+    return not pseudocode and before is not None and before.tag == "p" and bool(re.search(r"\b[Pp]rints?\b|\b[Ii]mprime|\b[Mm]ostra na tela", before.text))
 
 
 def wrap(blocks):
@@ -125,7 +125,7 @@ def links(body, number, root):
         if is_text and not any(name in ("a", "pre", "code", "button", "h1", "h2", "h3", "svg", "summary")
                               or "k-guess-options" in markup.classes(opening) for name, opening in stack):
             token = re.sub(r"\[([^\]\[\x00]+)\]\(((?:#|https?://)[^\s()]+)\)", r'<a href="\2">\1</a>', token)
-            token = re.sub(r"\b([Ll]esson\s)(\d+[ab]?)\b", lesson, token)
+            token = re.sub(r"\b([Ll]esson\s|[Ll]ição\s)(\d+[ab]?)\b", lesson, token)
         out.append(token)
     return "".join(out)
 

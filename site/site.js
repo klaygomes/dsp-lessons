@@ -1,4 +1,5 @@
 (() => {
+  const say = (text, values = {}) => ((window.KIT_WORDS || {})[text] || text).replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all);
   const html = document.documentElement;
   const version = new URL(document.currentScript.src).search;
   const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
@@ -60,18 +61,18 @@
   const searchButton = document.querySelector('.search-button');
   if (searchButton) {
     const root = searchButton.dataset.root;
-    const input = el('input', { type: 'text', placeholder: 'What do you need?', autocomplete: 'off' });
-    input.setAttribute('aria-label', 'Search the course');
-    const close = el('button', { type: 'button', className: 'quiet', textContent: 'Close' });
+    const input = el('input', { type: 'text', placeholder: say('What do you need?'), autocomplete: 'off' });
+    input.setAttribute('aria-label', say('Search the course'));
+    const close = el('button', { type: 'button', className: 'quiet', textContent: say('Close') });
     const form = el('form', {}, input, close);
     const list = el('ul');
     list.setAttribute('aria-live', 'polite');
     const box = el('dialog', { className: 'search-box' }, form, list);
-    box.setAttribute('aria-label', 'Search');
+    box.setAttribute('aria-label', say('Search'));
     document.body.append(box);
     let loading;
     const load = () => loading ||= new Promise((done, fail) => {
-      document.head.append(el('script', { src: `${root}/site/search-index.js${version}`, onload: done, onerror: fail }));
+      document.head.append(el('script', { src: `${searchButton.dataset.index}${version}`, onload: done, onerror: fail }));
     });
     let active = 0;
     const show = () => {
@@ -88,10 +89,10 @@
       }
       hits.sort((a, b) => b.score - a.score);
       active = 0;
-      list.replaceChildren(...hits.slice(0, 30).map((h, i) => el('li', {}, el('a', { href: h.href, className: i ? '' : 'active' }, h.heading, el('span', { textContent: `Lesson ${h.n}: ${h.title}` })))));
-      if (wanted.length && !hits.length) list.replaceChildren(el('li', { className: 'none', textContent: 'Nothing here. Maybe another word?' }));
+      list.replaceChildren(...hits.slice(0, 30).map((h, i) => el('li', {}, el('a', { href: h.href, className: i ? '' : 'active' }, h.heading, el('span', { textContent: say('Lesson {n}: {title}', h) })))));
+      if (wanted.length && !hits.length) list.replaceChildren(el('li', { className: 'none', textContent: say('Nothing here. Maybe another word?') }));
     };
-    const open = () => { box.showModal(); input.focus(); load().then(show, () => list.replaceChildren(el('li', { className: 'none', textContent: 'The search list did not load.' }))); };
+    const open = () => { box.showModal(); input.focus(); load().then(show, () => list.replaceChildren(el('li', { className: 'none', textContent: say('The search list did not load.') }))); };
     searchButton.addEventListener('click', open);
     close.addEventListener('click', () => box.close());
     box.addEventListener('click', e => { if (e.target === box || e.target.closest('a')) box.close(); });

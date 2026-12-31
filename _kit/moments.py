@@ -7,7 +7,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import course
 import reader
+import words
+from words import say
 
 LADDER = Path(os.environ.get("LADDER_SKILL", Path.home() / ".claude/skills/klay-learning-ladder"))
 
@@ -45,6 +48,16 @@ def fold_id(title, taken):
         name = f"{base}-{n}"
     taken.add(name)
     return name
+
+
+def english_folds(lesson):
+    """The anchors of the English lesson's folds, in order, for an edition that takes them over."""
+    if words.LANG == "en":
+        return None
+    text = (course.original(lesson) / "1-prose.md").read_text(encoding="utf-8")
+    text = re.sub(r"^```.*?^```", "", text, flags=re.S | re.M)
+    taken = set()
+    return [fold_id(title.strip(), taken) for title in re.findall(r"^:::\s*fold (.+)$", text, re.M)]
 
 
 def fold(title, anchor, content):
@@ -185,14 +198,14 @@ def block(name, lines, answers, slots, fail, key=""):
     if name in PLAIN:
         return f'<div class="k-steps">\n{content}\n</div>'
     if name in CAST:
-        return (f'<div class="mascot {name}" role="note"><p class="mascot-label">{html.escape(CAST[name])}</p>\n'
+        return (f'<div class="mascot {name}" role="note"><p class="mascot-label">{html.escape(say(CAST[name]))}</p>\n'
                 f"{content}\n</div>")
     data = f' data-guess="{key}"' if name == "guess" else ""
-    return (f'<div class="moment {name}" role="note"{data}><p class="moment-label">{html.escape(MOMENTS[name])}</p>\n'
+    return (f'<div class="moment {name}" role="note"{data}><p class="moment-label">{html.escape(say(MOMENTS[name]))}</p>\n'
             f"{content}\n</div>")
 
 
-def extract(text, slots, where="1-prose.md", first=1, made=None, folded=False, taken=None):
+def extract(text, slots, where="1-prose.md", first=1, made=None, folded=False, taken=None, folds=None):
     """Return the text with each block replaced by a [[moment-N]] line, and those slots."""
     out, made = [], {} if made is None else made
     taken = set() if taken is None else taken
@@ -228,7 +241,12 @@ def extract(text, slots, where="1-prose.md", first=1, made=None, folded=False, t
             if depth:
                 lines.append(line)
                 continue
-            anchor = fold_id(title, taken)
+            if folds is None:
+                anchor = fold_id(title, taken)
+            elif folds:
+                anchor = folds.pop(0)
+            else:
+                fail("the English lesson has fewer folds than this one")
             inner, _ = extract("\n".join(lines), slots, where, opened + 1, made, True, taken)
             content = render(inner.split("\n"), slots)
             if not content.strip():
@@ -281,7 +299,7 @@ def extract(text, slots, where="1-prose.md", first=1, made=None, folded=False, t
         elif colons == 4 and rest.startswith("answer"):
             if name != "pencil" or answer:
                 fail("“:::: answer” belongs inside a ::: pencil block", number)
-            answer = (rest[len("answer"):].strip() or "Check your answer", [])
+            answer = (rest[len("answer"):].strip() or say("Check your answer"), [])
         elif colons == 4 and not rest and answer:
             answers.append(answer)
             answer = None
@@ -289,4 +307,6 @@ def extract(text, slots, where="1-prose.md", first=1, made=None, folded=False, t
             fail(f"unknown block line “{line}”", number)
     if name:
         fail(f"the {name} block is never closed")
+    if folds and not folded:
+        fail(f"the English lesson has {len(folds)} more folds", 1)
     return "\n".join(out), made

@@ -5,6 +5,7 @@ import re
 
 import course
 import markup
+from words import say
 
 LABELS = {"idea": "Good to know", "line": "On your phone line", "symbol": "How to read it"}
 SKIP_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "pre", "code", "a", "button", "figure", "figcaption", "svg",
@@ -70,7 +71,7 @@ def mark(body, number):
             return m.group(0)
         seen.add(name)
         return (f'<span class="term term-{entry["kind"]}" tabindex="0" data-term="{html.escape(name)}" '
-                f'data-label="{LABELS[entry["kind"]]}" data-tip="{html.escape(entry["tip"])}">{m.group(0)}</span>')
+                f'data-label="{say(LABELS[entry["kind"]])}" data-tip="{html.escape(entry["tip"])}">{m.group(0)}</span>')
 
     for _, token, is_text, stack in markup.walk(stashed):
         if not is_text:
@@ -106,7 +107,7 @@ def flag_definitions(body, number, entries, defined):
 
 def symbols(number):
     found = [{key: e[key] for key in ("symbol", "tex") if key in e}
-             | {"name": name, "tip": e["tip"], "label": LABELS[e["kind"]], "term": e.get("term", ""), "new": str(e["lesson"]) == number}
+             | {"name": name, "tip": e["tip"], "label": say(LABELS[e["kind"]]), "term": e.get("term", ""), "new": str(e["lesson"]) == number}
              for name, e in available(number).items() if "symbol" in e or "tex" in e]
     data = json.dumps(found, ensure_ascii=False).replace("<", "\\u003c")
     return f'<script type="application/json" id="symbol-tips">{data}</script>' if found else ""

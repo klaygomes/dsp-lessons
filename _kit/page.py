@@ -22,6 +22,8 @@ import highlight
 import markup
 import moments
 import terms
+import words
+from words import say
 
 KIT = Path(__file__).resolve().parent
 LADDER = Path(os.environ.get("LADDER_SKILL", Path.home() / ".claude/skills/klay-learning-ladder"))
@@ -88,7 +90,7 @@ def wrap_more(body, more):
     for m in more or []:
         a, b = block_range(body, m["section"], m["from"], m["through"])
         balanced(body[a:b], f"build.py, section {m['section']}, from “{m['from'][:40]}”")
-        label = html.escape(m.get("button", "Show more"))
+        label = html.escape(m.get("button") or say("Show more"))
         box = (f'<details class="k-more"><summary>{label}</summary>'
                f'<div class="k-more-body">\n{body[a:b]}\n</div></details>')
         body = body[:a] + box + body[b:]
@@ -99,8 +101,8 @@ def wrap_working(body, working):
     for w in working or []:
         a, b = block_range(body, w["section"], w["from"], w["through"])
         balanced(body[a:b], f"build.py, section {w['section']}, from “{w['from'][:40]}”")
-        note = w.get("note", "This part works out the answer to the lab's questions. It opens once you have solved them.")
-        label = html.escape(w.get("button", "Show the working (opens after the lab)"))
+        note = w.get("note") or say("This part works out the answer to the lab's questions. It opens once you have solved them.")
+        label = html.escape(w.get("button") or say("Show the working (opens after the lab)"))
         opened = f' data-opened="{html.escape(w["opened"], quote=True)}"' if w.get("opened") else ''
         button = "" if w.get("auto") else f'<button type="button" class="k-working-open" disabled>{label}</button>'
         box = (f'<div class="k-working" data-unlock="{w["unlock"]}"{' data-open="auto"' if w.get("auto") else ''}{opened}>'
@@ -133,6 +135,10 @@ def slots_for(lesson, prose):
 
 
 def fill(shell, here, body):
+    def source(name):
+        own = here / name
+        return own if own.exists() else course.original(here.parent) / here.name / name
+
     def directive(m):
         kind, arg = m.group(1), m.group(2)
         if kind == "BODY":
@@ -140,9 +146,9 @@ def fill(shell, here, body):
         if kind == "KIT":
             return (KIT / arg).read_text(encoding="utf-8")
         if kind == "FILE":
-            return (here / arg).read_text(encoding="utf-8")
+            return source(arg).read_text(encoding="utf-8")
         if kind == "BASE64":
-            return base64.b64encode((here / arg).read_bytes()).decode()
+            return base64.b64encode(source(arg).read_bytes()).decode()
         return m.group(0)
     return re.sub(r"<!--(BODY|KIT|FILE|BASE64)(?::([\w./-]+))?-->", directive, shell)
 
@@ -173,7 +179,7 @@ def contents(body, items):
     if len(items) < 4:
         return body
     links = "".join(f'<li><a href="#{sid}">{title}</a></li>' for sid, title in items)
-    return f'<nav class="toc" aria-label="Contents"><details><summary>On this page</summary><ol>{links}</ol></details></nav>\n' + body
+    return f'<nav class="toc" aria-label="{say("Contents")}"><details><summary>{say("On this page")}</summary><ol>{links}</ol></details></nav>\n' + body
 
 
 def motion_text(body, still):
@@ -198,7 +204,9 @@ PHONE = ('<svg class="files-phone" viewBox="0 0 40 40" aria-hidden="true" focusa
 def files(lesson):
     """The lesson's programs, as cards: a quiet phone to start with, a ringing one when it's done."""
     pairs = {}
-    for path in (lesson / "5-files").glob("*-*.py"):
+    programs = course.original(lesson) / "5-files"
+    link = os.path.relpath(programs, lesson / "3-page")
+    for path in programs.glob("*-*.py"):
         name, _, state = path.stem.rpartition("-")
         if state in FILES:
             pairs.setdefault(name, {})[state] = path.name
@@ -211,10 +219,10 @@ def files(lesson):
             if state in pairs[name]:
                 file = pairs[name][state]
                 saved = f"{lesson.name[:2]}-{file}"
-                cards += (f'<a href="../5-files/{file}" class="{look}" download="{saved}">{PHONE}'
-                          f'<span class="files-words"><span class="files-label">{label}</span> <span class="files-name">{saved}</span></span></a>')
+                cards += (f'<a href="{link}/{file}" class="{look}" download="{saved}">{PHONE}'
+                          f'<span class="files-words"><span class="files-label">{say(label)}</span> <span class="files-name">{saved}</span></span></a>')
         rows += f"<p>{cards}</p>"
-    return f'<div class="files"><p class="files-title">The files for this lesson</p>{rows}</div>\n{workbench(lesson, pairs)}'
+    return f'<div class="files"><p class="files-title">{say("The files for this lesson")}</p>{rows}</div>\n{workbench(lesson, pairs)}'
 
 
 def workbench(lesson, pairs):
@@ -223,9 +231,9 @@ def workbench(lesson, pairs):
     for name in sorted(pairs):
         if "start" in pairs[name]:
             file = pairs[name]["start"]
-            code = escape((lesson / "5-files" / file).read_text(encoding="utf-8").rstrip())
-            out += (f'<details class="k-fold" id="run-{name}"><summary>No Python on your computer? Run {lesson.name[:2]}-{file} right here</summary>\n'
-                    f'<div class="k-fold-body"><p>Change it as much as you like. When you run it, the sound it makes appears below it.</p>\n'
+            code = escape((course.original(lesson) / "5-files" / file).read_text(encoding="utf-8").rstrip())
+            out += (f'<details class="k-fold" id="run-{name}"><summary>{say("No Python on your computer? Run {file} right here", file=f"{lesson.name[:2]}-{file}")}</summary>\n'
+                    f'<div class="k-fold-body"><p>{say("Change it as much as you like. When you run it, the sound it makes appears below it.")}</p>\n'
                     f'<pre class="code" data-lang="python"><code>{code}</code></pre></div></details>\n')
     return out
 
@@ -238,6 +246,18 @@ def lead(body, box):
     return body[:m.start()] + f'{m.group(1)}<p class="lead"{m.group(2)}>{m.group(3)}{box}' + body[m.end():]
 
 
+def english_anchors(body, original):
+    """Give every section the anchor of the English section at the same place."""
+    if words.LANG == "en":
+        return body
+    titles = re.findall(r"^## (.*)$", (original / "1-prose.md").read_text(encoding="utf-8"), re.M)
+    anchors = iter([re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") for title in titles])
+    found = len(re.findall(r'<section id="[^"]*">\n<h2>', body))
+    if found != len(titles):
+        raise SystemExit(f"1-prose.md has {found} sections, the English lesson has {len(titles)}")
+    return re.sub(r'<section id="[^"]*">\n<h2>', lambda m: f'<section id="{next(anchors)}">\n<h2>', body)
+
+
 def build(lesson, figures=True, drop_heading=None, append=None, working=None, still_text=None, more=None, number=None):
     lesson = Path(lesson).resolve()
     here = lesson / "3-page"
@@ -245,7 +265,7 @@ def build(lesson, figures=True, drop_heading=None, append=None, working=None, st
         subprocess.run(["node", str(KIT / "build-figures.mjs"), str(lesson / "2-figures" / "figures.mjs")], check=True, stdout=subprocess.DEVNULL)
     source = (lesson / "1-prose.md").read_text(encoding="utf-8")
     slots, missing = slots_for(lesson, source)
-    prose, made = moments.extract(source, slots, lesson / "1-prose.md")
+    prose, made = moments.extract(source, slots, lesson / "1-prose.md", folds=moments.english_folds(lesson))
     slots.update(made)
     with tempfile.TemporaryDirectory() as tmp:
         flat = Path(tmp) / "1-prose.md"
@@ -257,6 +277,7 @@ def build(lesson, figures=True, drop_heading=None, append=None, working=None, st
             args += ["--slot", f"{name}={path}"]
         body = subprocess.run([sys.executable, str(LADDER / "scripts/prose.py"), str(flat), *args],
                               capture_output=True, text=True, check=True).stdout
+    body = english_anchors(body, course.original(lesson))
     if drop_heading:
         body = re.sub(rf'(<section id="{re.escape(drop_heading)}">\n)<h2>.*?</h2>\n', r"\1", body, count=1)
     body = append_blocks(body, here, append)
@@ -274,13 +295,13 @@ def build(lesson, figures=True, drop_heading=None, append=None, working=None, st
     page = fill((here / "shell.html").read_text(encoding="utf-8"), here, body + "\n" + terms.symbols(number))
     page = chrome.wrap(page, root, number, entries)
     (here / "3-page.src.html").write_text(page, encoding="utf-8")
-    subprocess.run(["node", str(KIT / "math.mjs"), str(here / "3-page.src.html"), str(here / "3-page.html"), "--css", f"{root}/katex/katex.min.css"], check=True)
+    subprocess.run(["node", str(KIT / "math.mjs"), str(here / "3-page.src.html"), str(here / "3-page.html"), "--css", f"{chrome.assets(root)}/katex/katex.min.css"], check=True)
     for css in ("tokens.css", "lesson.css"):
-        text = (KIT.parent / css).read_text(encoding="utf-8").replace('url("site/', f'url("{root}/site/')
+        text = (KIT.parent / css).read_text(encoding="utf-8").replace('url("site/', f'url("{chrome.assets(root)}/site/')
         (here / css).write_text(text, encoding="utf-8")
     html = (here / "3-page.html").read_text(encoding="utf-8")
     if not html.lstrip().lower().startswith("<!doctype"):
-        html = '<!doctype html>\n<html lang="en">\n' + html.lstrip() + "\n</html>\n"
+        html = '<!doctype html>\n<html lang="' + words.CODE + '">\n' + html.lstrip() + "\n</html>\n"
         (here / "3-page.html").write_text(html, encoding="utf-8")
     problems = check(html) + [f"missing slot {m}" for m in missing]
     print(f"{here / '3-page.html'}: {len(html) // 1024} KB, {len(slots)} slots filled")

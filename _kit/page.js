@@ -1,4 +1,5 @@
 (() => {
+  const say = (text, values = {}) => ((window.KIT_WORDS || {})[text] || text).replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const shown = fig => getComputedStyle(fig).display !== 'none';
   const endOf = fig => Math.max(0, ...fig.getAnimations({ subtree: true }).map(a => Number(a.effect.getComputedTiming().endTime) || 0));
@@ -22,14 +23,14 @@
     const list = holder.querySelector('.k-notes');
     const notes = [...list.children].map(li => li.innerHTML);
     const make = (tag, props) => Object.assign(document.createElement(tag), props);
-    const back = make('button', { type: 'button', textContent: 'Back' });
-    const next = make('button', { type: 'button', textContent: 'Next' });
+    const back = make('button', { type: 'button', textContent: say('Back') });
+    const next = make('button', { type: 'button', textContent: say('Next') });
     const count = make('span', { className: 'k-count' });
     const note = make('p', { className: 'k-note-line' });
     note.setAttribute('aria-live', 'polite');
     const controls = make('div', { className: 'k-stepper' });
     controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', 'Step through the figure');
+    controls.setAttribute('aria-label', say('Step through the figure'));
     controls.append(back, count, next, note);
     let at = 0;
     const show = () => {
@@ -38,7 +39,7 @@
         item.classList.toggle('k-current', Number(item.dataset.step) === at + 1);
       }));
       note.innerHTML = notes[at];
-      count.textContent = `${at + 1} of ${notes.length}`;
+      count.textContent = say('{n} of {all}', { n: at + 1, all: notes.length });
       back.setAttribute('aria-disabled', String(at === 0));
       next.setAttribute('aria-disabled', String(at === notes.length - 1));
     };
@@ -58,8 +59,8 @@
   holders.filter(h => h.dataset.kind !== 'stepped').forEach(holder => {
     const figs = [...holder.querySelectorAll('svg.k-fig[data-motion-root]')];
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'k-replay quiet'; b.textContent = 'Replay the animation';
-    b.setAttribute('aria-label', `Replay the animation: ${figs[0].querySelector('title')?.textContent || 'figure'}`);
+    b.type = 'button'; b.className = 'k-replay quiet'; b.textContent = say('Replay the animation');
+    b.setAttribute('aria-label', `${say('Replay the animation')}: ${figs[0].querySelector('title')?.textContent || ''}`);
     b.addEventListener('click', () => play(holder));
     holder.append(b);
     if (reduced.matches || !seen) { figs.forEach(fig => fig.classList.add('k-done')); return; }
@@ -101,7 +102,7 @@
     held.forEach(node => node.classList.add('k-concealed'));
     Kit.ask(root, {
       labelledBy: box.querySelector('.k-guess-q').id, options: Object.entries(labels), right,
-      hints: reactions, explain: reactions[right], plain: true, reveal: 'Just tell me',
+      hints: reactions, explain: reactions[right], plain: true, reveal: say('Just tell me'),
       onSolved: () => held.forEach(node => node.classList.remove('k-concealed')),
     });
   });
@@ -110,16 +111,16 @@
     const list = box.querySelector('.k-reader-steps');
     const steps = [...list.children];
     const math = box.querySelector('.k-reader-math');
-    const open = make('button', { type: 'button', className: 'k-reader-open quiet', textContent: 'Read it with me' });
-    const back = make('button', { type: 'button', textContent: 'Back' });
-    const next = make('button', { type: 'button', textContent: 'Next' });
-    const close = make('button', { type: 'button', className: 'quiet', textContent: 'Close' });
+    const open = make('button', { type: 'button', className: 'k-reader-open quiet', textContent: say('Read it with me') });
+    const back = make('button', { type: 'button', textContent: say('Back') });
+    const next = make('button', { type: 'button', textContent: say('Next') });
+    const close = make('button', { type: 'button', className: 'quiet', textContent: say('Close') });
     const count = make('span', { className: 'k-count' });
     const live = make('p', { className: 'k-sr' });
     live.setAttribute('aria-live', 'polite');
     const controls = make('div', { className: 'k-reader-controls' });
     controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', 'Read the formula step by step');
+    controls.setAttribute('aria-label', say('Read the formula step by step'));
     controls.append(back, count, next, close);
     math.after(open, controls, live);
     list.id = `reader-steps-${number + 1}`;
@@ -132,13 +133,13 @@
       box.classList.toggle('dimmed', parts.length > 0);
     };
     const rest = () => light(at < 0 ? null : steps[at].dataset.part);
-    const show = (to, say = true) => {
+    const show = (to, aloud = true) => {
       at = Math.min(Math.max(to, 0), steps.length - 1);
       steps.forEach((li, i) => li.classList.toggle('current', i === at));
-      count.textContent = `${at + 1} of ${steps.length}`;
+      count.textContent = say('{n} of {all}', { n: at + 1, all: steps.length });
       back.setAttribute('aria-disabled', String(at === 0));
       next.setAttribute('aria-disabled', String(at === steps.length - 1));
-      if (say) live.textContent = steps[at].textContent;
+      if (aloud) live.textContent = steps[at].textContent;
       rest();
     };
     const set = (opened, to = 0) => {
@@ -176,8 +177,8 @@
     });
     const source = box.querySelector('pre.k-src');
     if (source && navigator.clipboard) {
-      const copy = make('button', { type: 'button', className: 'k-copy quiet', textContent: 'Copy the program' });
-      copy.addEventListener('click', () => navigator.clipboard.writeText(`${source.textContent}\n`).then(() => { copy.textContent = 'Copied'; }, () => { copy.textContent = 'Copy did not work'; }));
+      const copy = make('button', { type: 'button', className: 'k-copy quiet', textContent: say('Copy the program') });
+      copy.addEventListener('click', () => navigator.clipboard.writeText(`${source.textContent}\n`).then(() => { copy.textContent = say('Copied'); }, () => { copy.textContent = say('Copy did not work'); }));
       source.after(copy);
     }
     box.classList.add('live');
@@ -202,7 +203,7 @@
       button.setAttribute('aria-expanded', 'false');
       button.addEventListener('click', () => {
         const open = body.hidden;
-        if (open) { shut = button.textContent; reveal(); button.textContent = 'Hide the working'; }
+        if (open) { shut = button.textContent; reveal(); button.textContent = say('Hide the working'); }
         else { body.hidden = true; note.hidden = false; button.textContent = shut; }
         button.setAttribute('aria-expanded', String(open));
         if (open) body.focus();
@@ -213,8 +214,8 @@
       if (!button) { reveal(); return; }
       if (!button.disabled) return;
       button.disabled = false;
-      button.textContent = 'Show the working';
-      note.textContent = box.dataset.opened || 'You have fixed it, so this part is open to read.';
+      button.textContent = say('Show the working');
+      note.textContent = box.dataset.opened || say('You have fixed it, so this part is open to read.');
     });
   });
 })();

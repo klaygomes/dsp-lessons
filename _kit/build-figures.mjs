@@ -43,7 +43,7 @@ for (const f of figures) {
   if ((svg + f.caption + (f.notes || []).join(' ')).includes(String.fromCharCode(0x2014))) throw new Error(`${f.name}: em dash`);
   const style = `<style id="fig-${f.name}-style">${f.css || ''}</style>`;
   const html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="${process.env.COURSE_LANG === 'pt' ? 'pt-BR' : 'en'}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

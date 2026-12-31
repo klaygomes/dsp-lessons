@@ -4,10 +4,14 @@ import os
 import re
 import tempfile
 
+import chrome
 import course
 import moments
+import words as edition
 
 STOP = set("a an and are as at be by for from has have in is it its no not of on or so that the their then there this to was we what when which with you your".split())
+if edition.LANG == "pt":
+    STOP = set("a o as os um uma uns umas de da do das dos em na no nas nos e é são foi ser que se por para com sem mais mas ou como isso isto esse essa este esta ele ela eles elas seu sua você a gente ao à aos às já não".split())
 
 
 def slug(title):
@@ -25,7 +29,7 @@ def words(text):
     return " ".join(w for w in found if len(w) > 1 and w not in STOP and not w.isdigit())
 
 
-def sections(text):
+def sections(text, original=None):
     """[anchor, heading, words] for every section, and one more for each fold in it."""
     parts, taken, found = re.split(r"^## (.*)$", text, flags=re.M), set(), []
     for title, body in zip(parts[1::2], parts[2::2]):
@@ -49,7 +53,15 @@ def sections(text):
         found.append([slug(title), heading, words("\n".join([title, *rest]))])
         found += [[moments.fold_id(name, taken), f"{heading} › {plain(name).strip()}", words("\n".join([name, *lines]))]
                   for name, lines in folds]
+    if original is not None:
+        for mine, theirs in zip(found, original, strict=True):
+            mine[0] = theirs[0]
     return found
+
+
+def english(lesson):
+    """The English sections, whose anchors the other edition uses."""
+    return None if edition.LANG == "en" else sections((course.original(lesson) / "1-prose.md").read_text(encoding="utf-8"))
 
 
 def lessons():
@@ -57,11 +69,11 @@ def lessons():
         prose = row["folder"] and row["folder"] / "1-prose.md"
         if not prose or not prose.exists():
             continue
-        yield [row["n"], row["title"], f'{row["folder"].name}/3-page/3-page.html', sections(prose.read_text(encoding="utf-8"))]
+        yield [row["n"], row["title"], f'{row["folder"].name}/3-page/3-page.html', sections(prose.read_text(encoding="utf-8"), english(row["folder"]))]
 
 
 def write():
-    out = course.ROOT / "site" / "search-index.js"
+    out = course.ROOT / "site" / chrome.search_index()
     data = json.dumps(list(lessons()), ensure_ascii=False, separators=(",", ":"))
     with tempfile.NamedTemporaryFile("w", dir=out.parent, delete=False, encoding="utf-8") as f:
         f.write(f"window.SEARCH_INDEX={data};\n")

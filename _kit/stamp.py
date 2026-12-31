@@ -6,11 +6,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'(<(?:link|script)\b[^>]*?(?:href|src)=")([^":?#]+\.(?:css|js))(?:\?v=(\w+))?(")')
-LOADS = {"site.js": "search-index.js", "python.js": "python-worker.js"}
+LOADS = {"site.js": ["search-index.js", "search-index-pt.js"], "python.js": ["python-worker.js"]}
 
 
 def pages():
-    return [*sorted(ROOT.glob("*.html")), *sorted(ROOT.glob("[01][0-9]-*/3-page/3-page.html"))]
+    return [page for home in (ROOT, ROOT / "pt") for pattern in ("*.html", "[01][0-9]-*/3-page/3-page.html") for page in sorted(home.glob(pattern))]
 
 
 def fingerprint(page, link):
@@ -18,8 +18,8 @@ def fingerprint(page, link):
     if not file.is_file():
         return None
     data = file.read_bytes()
-    if file.name in LOADS:
-        data += (file.parent / LOADS[file.name]).read_bytes()
+    for name in LOADS.get(file.name, []):
+        data += (file.parent / name).read_bytes() if (file.parent / name).exists() else b""
     return hashlib.sha256(data).hexdigest()[:10]
 
 

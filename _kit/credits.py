@@ -1,6 +1,8 @@
 """Write credits.html: where the course comes from, its license, and other people's work in it."""
 import chrome
 import course
+import words
+from words import say
 
 BODY = """<section id="where-it-comes-from">
 <h2>Where it comes from</h2>
@@ -33,9 +35,10 @@ BODY = """<section id="where-it-comes-from">
 
 
 def build():
-    path = course.ROOT / "credits.html"
-    path.write_text(chrome.standalone("Credits", "Whose ideas, whose voices, and what you may do with all of it.",
-                                      BODY.format(source=chrome.SOURCE)), encoding="utf-8")
+    path = course.HOME / "credits.html"
+    body = BODY if words.LANG == "en" else (words.KIT / words.LANG / "credits.html").read_text(encoding="utf-8")
+    path.write_text(chrome.standalone("credits.html", say("Credits"), say("Whose ideas, whose voices, and what you may do with all of it."),
+                                      body.format(source=chrome.SOURCE)), encoding="utf-8")
     print(path)
 
 

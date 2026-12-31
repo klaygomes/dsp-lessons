@@ -62,6 +62,7 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
 .k-steps li > div { grid-column: 2; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .k-steps .why { grid-column: 2; font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-ui); color: var(--ink-soft); }
 .k-steps .why::before { content: "Why: "; font-weight: var(--weight-bold); }
+:lang(pt) .k-steps .why::before { content: "Por quê: "; }
 @media (max-width: 520px) { .k-steps > ol > li { grid-template-columns: var(--space-5) minmax(0, 1fr); } }
 :is(p, li, td) .k-nowrap, :is(p, li, td) .k-nowrap .katex { white-space: nowrap; }
 :is(p, li, td) .k-nowrap.k-loose, :is(p, li, td) .k-nowrap.k-loose .katex { white-space: normal; }

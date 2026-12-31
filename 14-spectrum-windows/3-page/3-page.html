@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="tokens.css?v=08e8c10752">
 <link rel="stylesheet" href="lesson.css?v=80127d5dbc">
-<link rel="stylesheet" href="../../site/site.css?v=3b84153dbb">
+<link rel="stylesheet" href="../../site/site.css?v=5833140947">
 <link rel="stylesheet" href="../../katex/katex.min.css?v=00e0b09417">
 <style>
 .k-fig { display: block; width: 100%; height: auto; --k-step: var(--motion-step); }
@@ -190,6 +190,7 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
 .k-steps li > div { grid-column: 2; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .k-steps .why { grid-column: 2; font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-ui); color: var(--ink-soft); }
 .k-steps .why::before { content: "Why: "; font-weight: var(--weight-bold); }
+:lang(pt) .k-steps .why::before { content: "Por quê: "; }
 @media (max-width: 520px) { .k-steps > ol > li { grid-template-columns: var(--space-5) minmax(0, 1fr); } }
 :is(p, li, td) .k-nowrap, :is(p, li, td) .k-nowrap .katex { white-space: nowrap; }
 :is(p, li, td) .k-nowrap.k-loose, :is(p, li, td) .k-nowrap.k-loose .katex { white-space: normal; }
@@ -273,7 +274,7 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
 <button type="button" class="bar-button menu-button" aria-controls="site-side" aria-expanded="false" aria-label="All lessons"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <a class="brand" href="../../index.html"><img src="../../site/art/romanesco.webp" alt="" width="40" height="40"><span>The Phone Line</span></a>
 <div class="bar-links"><a href="../../glossary.html">Glossary</a><a href="https://www.estacouveflor.com/stm32-lessons/">STM32, step by step</a><a href="https://www.estacouveflor.com/">Esta couve flor</a></div>
-<button type="button" class="bar-button search-button" data-root="../.." aria-label="Search the course"><svg viewBox="2 2 20 20" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+<button type="button" class="bar-button search-button" data-root="../.." data-index="../../site/search-index.js" aria-label="Search the course"><svg viewBox="2 2 20 20" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
 </nav>
 <div class="banner"><div class="banner-text"><nav class="crumbs" aria-label="Where you are"><span>Which tones are in there?</span> <span aria-hidden="true">›</span> <span>Spectrum analysis with windows</span></nav>  <header>
     <h1><span class="n">14</span> The Keys That Blur</h1>
@@ -281,7 +282,7 @@ pre.k-live { white-space: pre-wrap; overflow-wrap: anywhere; }
   </header>
 <p class="watch"><a href="../../14-spectrum-windows/4-video/final.mp4">Rather watch it? Here’s the film.</a></p></div></div>
 <div class="site">
-<nav class="site-side" id="site-side" aria-label="Lessons"><a class="side-home" href="../../index.html">Start here</a><details><summary>What a line does to a voice</summary><ol><li><a href="../../01-signals-and-systems/3-page/3-page.html"><span class="n">1</span><span>The Buzz on Loud Calls</span></a></li><li><a href="../../02-impulse-response/3-page/3-page.html"><span class="n">2</span><span>Your Own Voice, a Quarter Second Late</span></a></li><li><a href="../../03-frequency-response/3-page/3-page.html"><span class="n">3</span><span>The Wall on the Line</span></a></li></ol></details><details><summary>Eight thousand times a second</summary><ol><li><a href="../../04-sampling-aliasing/3-page/3-page.html"><span class="n">4</span><span>The Whistle That Changed Its Mind</span></a></li><li><a href="../../05-changing-the-rate/3-page/3-page.html"><span class="n">5</span><span>Ghosts on the Wideband Line</span></a></li></ol></details><details><summary>Filters, and what they cost you</summary><ol><li><a href="../../06-zeros-and-poles/3-page/3-page.html"><span class="n">6</span><span>The Whine on Line Two</span></a></li><li><a href="../../07-ringing/3-page/3-page.html"><span class="n">7</span><span>The Bell After the Click</span></a></li><li><a href="../../08-phase-and-delay/3-page/3-page.html"><span class="n">8</span><span>The Fax That Smears</span></a></li><li><a href="../../09-finite-precision/3-page/3-page.html"><span class="n">9</span><span>The Chip That Hums</span></a></li></ol></details><details><summary>Designing one yourself</summary><ol><li><a href="../../10-fir-windows/3-page/3-page.html"><span class="n">10</span><span>The Ghost in the Sweep</span></a></li><li><a href="../../11-bilinear-transform/3-page/3-page.html"><span class="n">11</span><span>The Exchange That Moved</span></a></li></ol></details><details open><summary>Which tones are in there?</summary><ol><li><a href="../../12-dft/3-page/3-page.html"><span class="n">12</span><span>Which Key Did They Press?</span></a></li><li><a href="../../13-fft/3-page/3-page.html"><span class="n">13</span><span>The Detector That Couldn’t Keep Up</span></a></li><li><a href="../../14-spectrum-windows/3-page/3-page.html" class="current" aria-current="page"><span class="n">14</span><span>The Keys That Blur</span></a></li></ol></details><details><summary>Ghosts and echoes</summary><ol><li><a href="../../15-hilbert/3-page/3-page.html"><span class="n">15</span><span>The Voice Underneath</span></a></li><li><a href="../../16-cepstrum/3-page/3-page.html"><span class="n">16</span><span>The Echo With No Address</span></a></li></ol></details></nav>
+<nav class="site-side" id="site-side" aria-label="Lessons"><a class="side-home" href="../../index.html">Start here</a><details><summary>What a line does to a voice</summary><ol><li><a href="../../01-signals-and-systems/3-page/3-page.html"><span class="n">1</span><span>The Buzz on Loud Calls</span></a></li><li><a href="../../02-impulse-response/3-page/3-page.html"><span class="n">2</span><span>Your Own Voice, a Quarter Second Late</span></a></li><li><a href="../../03-frequency-response/3-page/3-page.html"><span class="n">3</span><span>The Wall on the Line</span></a></li></ol></details><details><summary>Eight thousand times a second</summary><ol><li><a href="../../04-sampling-aliasing/3-page/3-page.html"><span class="n">4</span><span>The Whistle That Changed Its Mind</span></a></li><li><a href="../../05-changing-the-rate/3-page/3-page.html"><span class="n">5</span><span>Ghosts on the Wideband Line</span></a></li></ol></details><details><summary>Filters, and what they cost you</summary><ol><li><a href="../../06-zeros-and-poles/3-page/3-page.html"><span class="n">6</span><span>The Whine on Line Two</span></a></li><li><a href="../../07-ringing/3-page/3-page.html"><span class="n">7</span><span>The Bell After the Click</span></a></li><li><a href="../../08-phase-and-delay/3-page/3-page.html"><span class="n">8</span><span>The Fax That Smears</span></a></li><li><a href="../../09-finite-precision/3-page/3-page.html"><span class="n">9</span><span>The Chip That Hums</span></a></li></ol></details><details><summary>Designing one yourself</summary><ol><li><a href="../../10-fir-windows/3-page/3-page.html"><span class="n">10</span><span>The Ghost in the Sweep</span></a></li><li><a href="../../11-bilinear-transform/3-page/3-page.html"><span class="n">11</span><span>The Exchange That Moved</span></a></li></ol></details><details open><summary>Which tones are in there?</summary><ol><li><a href="../../12-dft/3-page/3-page.html"><span class="n">12</span><span>Which Key Did They Press?</span></a></li><li><a href="../../13-fft/3-page/3-page.html"><span class="n">13</span><span>The Detector That Couldn’t Keep Up</span></a></li><li><a href="../../14-spectrum-windows/3-page/3-page.html" class="current" aria-current="page"><span class="n">14</span><span>The Keys That Blur</span></a></li></ol></details><details><summary>Ghosts and echoes</summary><ol><li><a href="../../15-hilbert/3-page/3-page.html"><span class="n">15</span><span>The Voice Underneath</span></a></li><li><a href="../../16-cepstrum/3-page/3-page.html"><span class="n">16</span><span>The Echo With No Address</span></a></li></ol></details><div class="side-more"><a href="../../glossary.html">Glossary</a><a href="https://www.estacouveflor.com/stm32-lessons/">STM32, step by step</a><a href="https://www.estacouveflor.com/">Esta couve flor</a></div></nav>
 <main class="wrap" id="story">
 
 <nav class="toc" aria-label="Contents"><details><summary>On this page</summary><ol><li><a href="#a-loud-4-thrown-out">A loud 4, thrown out</a></li><li><a href="#four-samples-you-can-walk-yourself">Four samples you can walk yourself</a></li><li><a href="#the-same-thing-with-eight-samples">The same thing with eight samples</a></li><li><a href="#the-arrow-that-s-left-over">The arrow that’s left over</a></li><li><a href="#the-mirror-chain">The mirror chain</a></li><li><a href="#one-curve-behind-every-bin">One curve behind every bin</a></li><li><a href="#back-to-the-loud-4">Back to the loud 4</a></li><li><a href="#soften-the-edges">Soften the edges</a></li><li><a href="#why-not-half-the-wait-too">Why not half the wait too?</a></li><li><a href="#where-the-bins-land">Where the bins land</a></li><li><a href="#some-presses-still-go-missing">Some presses still go missing</a></li><li><a href="#can-t-you-just-add-zeros">Can’t you just add zeros?</a></li><li><a href="#fix-your-detector">Fix your detector</a></li><li><a href="#recap">Recap</a></li><li><a href="#before-you-go-on-take-a-guess">Before you go on, take a guess</a></li><li><a href="#can-you-spot-the-bug">Can you spot the bug?</a></li><li><a href="#your-turn">Your turn</a></li><li><a href="#next-on-the-line">Next on the line</a></li></ol></details></nav>
@@ -1432,19 +1433,21 @@ x = [math.<span class="c-call">cos</span>(<span class="c-number">2</span>*math.p
 <p>Follows <cite>Discrete-Time Signal Processing</cite> by Oppenheim and Schafer (1989), in our own words.</p>
 <ul><li><a href="https://github.com/klaygomes/dsp-lessons">Source on GitHub</a></li><li><a href="../../credits.html">Credits and license</a></li></ul>
 </footer>
-<script src="../../site/site.js?v=e6c7508b55" defer></script>
-<script src="../../site/python.js?v=c44a52aed9" defer></script>
+<script src="../../site/site.js?v=c4fa45b062" defer></script>
+<script src="../../site/python.js?v=8180141d50" defer></script>
 
 
 <script>
 /* Canvas drawing adapted from the iwrzwr visual archive, Sample Hold Ladder. MIT License, Copyright (c) 2026 Kagan Yaldizkaya. */
 window.Kit = (() => {
+  const say = (text, values = {}) => ((window.KIT_WORDS || {})[text] || text).replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all);
+  const local = s => (document.documentElement.lang === 'pt-BR' ? s.replace('.', ',') : s);
   const MINUS = '−';
   const fmt = (v, digits = 2) => {
     const s = Math.abs(v).toFixed(digits);
-    return (v < 0 && Number(s) !== 0 ? MINUS : '') + s;
+    return (v < 0 && Number(s) !== 0 ? MINUS : '') + local(s);
   };
-  const hz = f => Math.round(f).toLocaleString('en-US');
+  const hz = f => Math.round(f).toLocaleString(document.documentElement.lang === 'pt-BR' ? 'de-DE' : 'en-US');
   const pct = v => `${Math.round(v * 100)}%`;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -1584,7 +1587,7 @@ window.Kit = (() => {
   }
 
 
-  function ask(root, { question, options, right, explain, hints = {}, reveal = 'Show me the answer', solved = null, onSolved = () => {}, focusAfter = null, plain = false, labelledBy = null }) {
+  function ask(root, { question, options, right, explain, hints = {}, reveal = say('Show me the answer'), solved = null, onSolved = () => {}, focusAfter = null, plain = false, labelledBy = null }) {
     const copy = x => (x instanceof Node ? x.cloneNode(true) : x);
     root.classList.add('k-ask');
     root.replaceChildren();
@@ -1605,7 +1608,7 @@ window.Kit = (() => {
       buttons.forEach(b => { b.disabled = true; if (b.dataset.value === right) { b.classList.add('k-right'); b.setAttribute('aria-pressed', 'true'); } });
       more.hidden = true;
       fb.classList.remove('k-bad');
-      fb.replaceChildren(...(shown ? ['The right choice: “', copy(labelOf(right)), '”. '] : plain ? [] : ['Right. ']), copy(explain));
+      fb.replaceChildren(...(shown ? [`${say('The right choice:')} “`, copy(labelOf(right)), '”. '] : plain ? [] : [`${say('Right.')} `]), copy(explain));
       if (silent) return;
       onSolved(shown);
       const next = focusAfter && focusAfter();
@@ -1614,9 +1617,9 @@ window.Kit = (() => {
     function choose(value, b) {
       if (value === right) return finish(false);
       b.disabled = true; b.classList.add('k-wrong');
-      const not = document.createElement('span'); not.className = 'k-not'; not.textContent = ' · not this'; b.append(not);
+      const not = document.createElement('span'); not.className = 'k-not'; not.textContent = ` · ${say('not this')}`; b.append(not);
       fb.classList.add('k-bad');
-      fb.replaceChildren(...(plain ? [copy(hints[value] || '')] : ['Not quite. ', copy(hints[value] || ''), ' Try again.']));
+      fb.replaceChildren(...(plain ? [copy(hints[value] || '')] : [`${say('Not quite.')} `, copy(hints[value] || ''), ` ${say('Try again.')}`]));
       (buttons.find(x => !x.disabled) || more).focus();
     }
     if (solved) finish(solved === 'shown', true);
@@ -1625,7 +1628,7 @@ window.Kit = (() => {
 
   function meter(el, value, { max = 0.4, known = true, text } = {}) {
     el.querySelector('.fill').style.width = known ? `${Math.min(value / max, 1) * 100}%` : '0%';
-    el.querySelector('output').textContent = !known ? '?' : text || `${value > 0 && value < 0.005 ? 'under 1%' : `${Math.round(value * 100)}%`}${value > max ? ', past the bar' : ''}`;
+    el.querySelector('output').textContent = !known ? '?' : text || `${value > 0 && value < 0.005 ? say('under 1%') : `${Math.round(value * 100)}%`}${value > max ? `, ${say('past the bar')}` : ''}`;
   }
 
   function code(el, lines) {
@@ -1644,12 +1647,13 @@ window.Kit = (() => {
     return name => held.filter(node => node.dataset.after === name).forEach(node => { node.hidden = false; });
   }
 
-  return { fmt, hz, pct, MINUS, reduced, colors, pen, stage, loop, wav, player, tones, ask, meter, code, hold, forSpeaker };
+  return { say, local, fmt, hz, pct, MINUS, reduced, colors, pen, stage, loop, wav, player, tones, ask, meter, code, hold, forSpeaker };
 })();
 
 </script>
 <script>
 (() => {
+  const say = (text, values = {}) => ((window.KIT_WORDS || {})[text] || text).replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const shown = fig => getComputedStyle(fig).display !== 'none';
   const endOf = fig => Math.max(0, ...fig.getAnimations({ subtree: true }).map(a => Number(a.effect.getComputedTiming().endTime) || 0));
@@ -1673,14 +1677,14 @@ window.Kit = (() => {
     const list = holder.querySelector('.k-notes');
     const notes = [...list.children].map(li => li.innerHTML);
     const make = (tag, props) => Object.assign(document.createElement(tag), props);
-    const back = make('button', { type: 'button', textContent: 'Back' });
-    const next = make('button', { type: 'button', textContent: 'Next' });
+    const back = make('button', { type: 'button', textContent: say('Back') });
+    const next = make('button', { type: 'button', textContent: say('Next') });
     const count = make('span', { className: 'k-count' });
     const note = make('p', { className: 'k-note-line' });
     note.setAttribute('aria-live', 'polite');
     const controls = make('div', { className: 'k-stepper' });
     controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', 'Step through the figure');
+    controls.setAttribute('aria-label', say('Step through the figure'));
     controls.append(back, count, next, note);
     let at = 0;
     const show = () => {
@@ -1689,7 +1693,7 @@ window.Kit = (() => {
         item.classList.toggle('k-current', Number(item.dataset.step) === at + 1);
       }));
       note.innerHTML = notes[at];
-      count.textContent = `${at + 1} of ${notes.length}`;
+      count.textContent = say('{n} of {all}', { n: at + 1, all: notes.length });
       back.setAttribute('aria-disabled', String(at === 0));
       next.setAttribute('aria-disabled', String(at === notes.length - 1));
     };
@@ -1709,8 +1713,8 @@ window.Kit = (() => {
   holders.filter(h => h.dataset.kind !== 'stepped').forEach(holder => {
     const figs = [...holder.querySelectorAll('svg.k-fig[data-motion-root]')];
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'k-replay quiet'; b.textContent = 'Replay the animation';
-    b.setAttribute('aria-label', `Replay the animation: ${figs[0].querySelector('title')?.textContent || 'figure'}`);
+    b.type = 'button'; b.className = 'k-replay quiet'; b.textContent = say('Replay the animation');
+    b.setAttribute('aria-label', `${say('Replay the animation')}: ${figs[0].querySelector('title')?.textContent || ''}`);
     b.addEventListener('click', () => play(holder));
     holder.append(b);
     if (reduced.matches || !seen) { figs.forEach(fig => fig.classList.add('k-done')); return; }
@@ -1752,7 +1756,7 @@ window.Kit = (() => {
     held.forEach(node => node.classList.add('k-concealed'));
     Kit.ask(root, {
       labelledBy: box.querySelector('.k-guess-q').id, options: Object.entries(labels), right,
-      hints: reactions, explain: reactions[right], plain: true, reveal: 'Just tell me',
+      hints: reactions, explain: reactions[right], plain: true, reveal: say('Just tell me'),
       onSolved: () => held.forEach(node => node.classList.remove('k-concealed')),
     });
   });
@@ -1761,16 +1765,16 @@ window.Kit = (() => {
     const list = box.querySelector('.k-reader-steps');
     const steps = [...list.children];
     const math = box.querySelector('.k-reader-math');
-    const open = make('button', { type: 'button', className: 'k-reader-open quiet', textContent: 'Read it with me' });
-    const back = make('button', { type: 'button', textContent: 'Back' });
-    const next = make('button', { type: 'button', textContent: 'Next' });
-    const close = make('button', { type: 'button', className: 'quiet', textContent: 'Close' });
+    const open = make('button', { type: 'button', className: 'k-reader-open quiet', textContent: say('Read it with me') });
+    const back = make('button', { type: 'button', textContent: say('Back') });
+    const next = make('button', { type: 'button', textContent: say('Next') });
+    const close = make('button', { type: 'button', className: 'quiet', textContent: say('Close') });
     const count = make('span', { className: 'k-count' });
     const live = make('p', { className: 'k-sr' });
     live.setAttribute('aria-live', 'polite');
     const controls = make('div', { className: 'k-reader-controls' });
     controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', 'Read the formula step by step');
+    controls.setAttribute('aria-label', say('Read the formula step by step'));
     controls.append(back, count, next, close);
     math.after(open, controls, live);
     list.id = `reader-steps-${number + 1}`;
@@ -1783,13 +1787,13 @@ window.Kit = (() => {
       box.classList.toggle('dimmed', parts.length > 0);
     };
     const rest = () => light(at < 0 ? null : steps[at].dataset.part);
-    const show = (to, say = true) => {
+    const show = (to, aloud = true) => {
       at = Math.min(Math.max(to, 0), steps.length - 1);
       steps.forEach((li, i) => li.classList.toggle('current', i === at));
-      count.textContent = `${at + 1} of ${steps.length}`;
+      count.textContent = say('{n} of {all}', { n: at + 1, all: steps.length });
       back.setAttribute('aria-disabled', String(at === 0));
       next.setAttribute('aria-disabled', String(at === steps.length - 1));
-      if (say) live.textContent = steps[at].textContent;
+      if (aloud) live.textContent = steps[at].textContent;
       rest();
     };
     const set = (opened, to = 0) => {
@@ -1827,8 +1831,8 @@ window.Kit = (() => {
     });
     const source = box.querySelector('pre.k-src');
     if (source && navigator.clipboard) {
-      const copy = make('button', { type: 'button', className: 'k-copy quiet', textContent: 'Copy the program' });
-      copy.addEventListener('click', () => navigator.clipboard.writeText(`${source.textContent}\n`).then(() => { copy.textContent = 'Copied'; }, () => { copy.textContent = 'Copy did not work'; }));
+      const copy = make('button', { type: 'button', className: 'k-copy quiet', textContent: say('Copy the program') });
+      copy.addEventListener('click', () => navigator.clipboard.writeText(`${source.textContent}\n`).then(() => { copy.textContent = say('Copied'); }, () => { copy.textContent = say('Copy did not work'); }));
       source.after(copy);
     }
     box.classList.add('live');
@@ -1853,7 +1857,7 @@ window.Kit = (() => {
       button.setAttribute('aria-expanded', 'false');
       button.addEventListener('click', () => {
         const open = body.hidden;
-        if (open) { shut = button.textContent; reveal(); button.textContent = 'Hide the working'; }
+        if (open) { shut = button.textContent; reveal(); button.textContent = say('Hide the working'); }
         else { body.hidden = true; note.hidden = false; button.textContent = shut; }
         button.setAttribute('aria-expanded', String(open));
         if (open) body.focus();
@@ -1864,8 +1868,8 @@ window.Kit = (() => {
       if (!button) { reveal(); return; }
       if (!button.disabled) return;
       button.disabled = false;
-      button.textContent = 'Show the working';
-      note.textContent = box.dataset.opened || 'You have fixed it, so this part is open to read.';
+      button.textContent = say('Show the working');
+      note.textContent = box.dataset.opened || say('You have fixed it, so this part is open to read.');
     });
   });
 })();

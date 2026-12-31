@@ -1,11 +1,14 @@
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r2 = v => Math.round(v * 100) / 100;
 
+const PT = process.env.COURSE_LANG === 'pt';
+const local = s => (PT ? s.replace('.', ',') : s);
+
 export const fmt = (v, digits = 2) => {
   const s = Math.abs(v) < 0.5 * 10 ** -digits ? (0).toFixed(digits) : Math.abs(v).toFixed(digits);
-  return (v < 0 && Number(s) !== 0 ? '−' : '') + s;
+  return (v < 0 && Number(s) !== 0 ? '−' : '') + local(s);
 };
-export const hz = f => Math.round(f).toLocaleString('en-US');
+export const hz = f => Math.round(f).toLocaleString(PT ? 'de-DE' : 'en-US');
 export const deg = d => `${fmt(d, Number.isInteger(d) ? 0 : 1)}°`;
 export const cosd = d => Math.cos(d * Math.PI / 180);
 export const sind = d => Math.sin(d * Math.PI / 180);

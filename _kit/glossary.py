@@ -1,11 +1,22 @@
 import html
 import re
+import unicodedata
 
 import chrome
 import course
+import words
+from words import say
 
-ROOT = course.ROOT
-LESSON_TAG = re.compile(r"\s*\(lessons? (\d+)\)")
+ROOT = course.HOME
+LESSON_TAG = re.compile(r"\s*\((?:lessons?|liç(?:ão|ões)) (\d+)\)")
+
+
+def unaccented(text):
+    return "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
+
+
+def plain(term):
+    return re.sub(r"^the ", "", term.lower()) if words.LANG == "en" else unaccented(term)
 
 
 def entries():
@@ -22,11 +33,11 @@ def entries():
         definition = (rest[: tag.start()] + rest[tag.end():]).strip() if tag else rest
         definition = re.sub(r"\s+;", ";", definition).rstrip(";").strip()
         out.append({"term": term, "lesson": lesson, "definition": definition})
-    return sorted(out, key=lambda e: re.sub(r"^the ", "", e["term"].lower()))
+    return sorted(out, key=lambda e: plain(e["term"]))
 
 
 def slug(term):
-    return "term-" + re.sub(r"[^a-z0-9]+", "-", term.lower()).strip("-")
+    return "term-" + re.sub(r"[^a-z0-9]+", "-", unaccented(term)).strip("-")
 
 
 def sentence(text):
@@ -56,20 +67,20 @@ def build():
     lessons = {row["n"]: row for row in course.plan()}
     groups = {}
     for entry in entries():
-        letter = re.sub(r"^the ", "", entry["term"].lower())[0].upper()
+        letter = plain(entry["term"])[0].upper()
         groups.setdefault(letter, []).append(entry)
-    sections = ['<section id="find-a-term">\n<h2>Find a term</h2>\n<div class="glossary-filter"><label for="filter">Type a part of it</label>'
-                '<input id="filter" type="text" autocomplete="off" placeholder="alias, pole, bin..."></div>\n'
-                '<p id="none" hidden>Nothing here. Maybe another word?</p>\n</section>']
+    sections = ['<section id="find-a-term">\n<h2>' + say("Find a term") + '</h2>\n<div class="glossary-filter"><label for="filter">' + say("Type a part of it") + '</label>'
+                '<input id="filter" type="text" autocomplete="off" placeholder="' + say("alias, pole, bin...") + '"></div>\n'
+                '<p id="none" hidden>' + say("Nothing here. Maybe another word?") + '</p>\n</section>']
     for letter, items in groups.items():
         rows = []
         for entry in items:
             row = lessons.get(entry["lesson"])
-            link = f' <a href="{chrome.url(row, ".")}">Lesson {row["n"]}</a>' if row and row["folder"] else ""
+            link = f' <a href="{chrome.url(row, ".")}">{say("Lesson {n}", n=row["n"])}</a>' if row and row["folder"] else ""
             rows.append(f'<div class="entry" id="{slug(entry["term"])}"><dt>{html.escape(entry["term"])}</dt>'
                         f'<dd>{html.escape(sentence(entry["definition"]))}{link}</dd></div>')
         sections.append(f'<section class="letter" id="letter-{letter.lower()}">\n<h2>{letter}</h2>\n<dl class="glossary">{"".join(rows)}</dl>\n</section>')
-    page = chrome.standalone("Glossary", "Every term of the course in plain words, and the lesson that explains it.", "\n".join(sections), FILTER)
+    page = chrome.standalone("glossary.html", say("Glossary"), say("Every term of the course in plain words, and the lesson that explains it."), "\n".join(sections), FILTER)
     (ROOT / "glossary.html").write_text(page, encoding="utf-8")
     print(ROOT / "glossary.html")
 

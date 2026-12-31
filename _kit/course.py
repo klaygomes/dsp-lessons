@@ -4,8 +4,12 @@ import re
 import subprocess
 from pathlib import Path
 
+import words
+from words import say
+
 ROOT = Path(__file__).resolve().parent.parent
-NAME = "The Phone Line"
+HOME = ROOT / "pt" if words.LANG == "pt" else ROOT
+NAME = say("The Phone Line")
 
 PARTS = [
     ("What a line does to a voice", ["1", "2", "3"]),
@@ -18,12 +22,12 @@ PARTS = [
 
 
 def folder(number):
-    return next(iter(sorted(ROOT.glob(f"{int(number):02d}-*/"))), None)
+    return next(iter(sorted(f for f in HOME.glob(f"{int(number):02d}-*/") if (f / "1-prose.md").exists())), None)
 
 
 def plan():
     rows = []
-    for line in (ROOT / "series.md").read_text(encoding="utf-8").splitlines():
+    for line in (HOME / "series.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"\| (\d+) \| ([^|]+) \| ([^|]+) \|", line)
         if not m:
             continue
@@ -61,6 +65,8 @@ def tracked():
 
 
 def film(row):
+    if words.LANG != "en":
+        return None
     path = f'{row["folder"].name}/4-video/final.mp4' if row["folder"] else None
     return path if path and "video ready" in row["status"] and path in tracked() else None
 
@@ -72,7 +78,7 @@ def parts():
     rest = [row for n, row in rows.items() if n not in listed]
     if rest:
         groups.append(("More", rest))
-    return [(name, group) for name, group in groups if group]
+    return [(say(name), group) for name, group in groups if group]
 
 
 def number_of(lesson_folder):
@@ -89,7 +95,12 @@ def scalar(text):
     return text
 
 
-def terms(path=ROOT / "terms.yml"):
+def original(lesson):
+    """The English lesson that this one retells, or itself."""
+    return ROOT / lesson.name
+
+
+def terms(path=HOME / "terms.yml"):
     found, name = {}, None
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.lstrip().startswith("#"):

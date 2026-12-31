@@ -328,3 +328,20 @@ flowchart LR
 ## Credits
 
 `lab.js` adapts the canvas grammar of the iwrzwr visual archive's Sample Hold Ladder study (MIT); keep its notice, and credit the study in the page footer.
+
+## The Brazilian edition
+
+```mermaid
+flowchart LR
+  EN[NN-lesson/] -->|anchors, sounds, programs| B[build.py with COURSE_LANG=pt]
+  PT[pt/NN-lesson/] --> B
+  W[_kit/pt/words.json] --> B
+  T[pt/terms.yml, pt/series.md] --> B
+  B --> P[pt/NN-lesson/3-page/3-page.html]
+```
+
+- `COURSE_LANG=pt` turns the kit to Portuguese (`words.py`). Every word that the kit puts on a page goes through `say("English")`, in Python and in the scripts. A missing translation stops the build.
+- The folders have the same names in both editions, and sections and folds keep the English anchors, so the language link in the top bar opens the same lesson.
+- A lesson appears in the Brazilian edition as soon as its folder has a text. Until then the link opens the Brazilian home.
+- Build Portuguese after English: `COURSE_LANG=pt python3 pt/NN-*/3-page/build.py`, then `COURSE_LANG=pt python3 _kit/index.py`, then the English `_kit/index.py`, which writes the fingerprints.
+- The voice is in `docs/style-pt.md`, and the brief for a lesson in `docs/brazilian-brief.md`.

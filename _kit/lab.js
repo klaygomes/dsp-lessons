@@ -1,11 +1,13 @@
 /* Canvas drawing adapted from the iwrzwr visual archive, Sample Hold Ladder. MIT License, Copyright (c) 2026 Kagan Yaldizkaya. */
 window.Kit = (() => {
+  const say = (text, values = {}) => ((window.KIT_WORDS || {})[text] || text).replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all);
+  const local = s => (document.documentElement.lang === 'pt-BR' ? s.replace('.', ',') : s);
   const MINUS = '−';
   const fmt = (v, digits = 2) => {
     const s = Math.abs(v).toFixed(digits);
-    return (v < 0 && Number(s) !== 0 ? MINUS : '') + s;
+    return (v < 0 && Number(s) !== 0 ? MINUS : '') + local(s);
   };
-  const hz = f => Math.round(f).toLocaleString('en-US');
+  const hz = f => Math.round(f).toLocaleString(document.documentElement.lang === 'pt-BR' ? 'de-DE' : 'en-US');
   const pct = v => `${Math.round(v * 100)}%`;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -145,7 +147,7 @@ window.Kit = (() => {
   }
 
 
-  function ask(root, { question, options, right, explain, hints = {}, reveal = 'Show me the answer', solved = null, onSolved = () => {}, focusAfter = null, plain = false, labelledBy = null }) {
+  function ask(root, { question, options, right, explain, hints = {}, reveal = say('Show me the answer'), solved = null, onSolved = () => {}, focusAfter = null, plain = false, labelledBy = null }) {
     const copy = x => (x instanceof Node ? x.cloneNode(true) : x);
     root.classList.add('k-ask');
     root.replaceChildren();
@@ -166,7 +168,7 @@ window.Kit = (() => {
       buttons.forEach(b => { b.disabled = true; if (b.dataset.value === right) { b.classList.add('k-right'); b.setAttribute('aria-pressed', 'true'); } });
       more.hidden = true;
       fb.classList.remove('k-bad');
-      fb.replaceChildren(...(shown ? ['The right choice: “', copy(labelOf(right)), '”. '] : plain ? [] : ['Right. ']), copy(explain));
+      fb.replaceChildren(...(shown ? [`${say('The right choice:')} “`, copy(labelOf(right)), '”. '] : plain ? [] : [`${say('Right.')} `]), copy(explain));
       if (silent) return;
       onSolved(shown);
       const next = focusAfter && focusAfter();
@@ -175,9 +177,9 @@ window.Kit = (() => {
     function choose(value, b) {
       if (value === right) return finish(false);
       b.disabled = true; b.classList.add('k-wrong');
-      const not = document.createElement('span'); not.className = 'k-not'; not.textContent = ' · not this'; b.append(not);
+      const not = document.createElement('span'); not.className = 'k-not'; not.textContent = ` · ${say('not this')}`; b.append(not);
       fb.classList.add('k-bad');
-      fb.replaceChildren(...(plain ? [copy(hints[value] || '')] : ['Not quite. ', copy(hints[value] || ''), ' Try again.']));
+      fb.replaceChildren(...(plain ? [copy(hints[value] || '')] : [`${say('Not quite.')} `, copy(hints[value] || ''), ` ${say('Try again.')}`]));
       (buttons.find(x => !x.disabled) || more).focus();
     }
     if (solved) finish(solved === 'shown', true);
@@ -186,7 +188,7 @@ window.Kit = (() => {
 
   function meter(el, value, { max = 0.4, known = true, text } = {}) {
     el.querySelector('.fill').style.width = known ? `${Math.min(value / max, 1) * 100}%` : '0%';
-    el.querySelector('output').textContent = !known ? '?' : text || `${value > 0 && value < 0.005 ? 'under 1%' : `${Math.round(value * 100)}%`}${value > max ? ', past the bar' : ''}`;
+    el.querySelector('output').textContent = !known ? '?' : text || `${value > 0 && value < 0.005 ? say('under 1%') : `${Math.round(value * 100)}%`}${value > max ? `, ${say('past the bar')}` : ''}`;
   }
 
   function code(el, lines) {
@@ -205,5 +207,5 @@ window.Kit = (() => {
     return name => held.filter(node => node.dataset.after === name).forEach(node => { node.hidden = false; });
   }
 
-  return { fmt, hz, pct, MINUS, reduced, colors, pen, stage, loop, wav, player, tones, ask, meter, code, hold, forSpeaker };
+  return { say, local, fmt, hz, pct, MINUS, reduced, colors, pen, stage, loop, wav, player, tones, ask, meter, code, hold, forSpeaker };
 })();
