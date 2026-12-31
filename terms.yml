@@ -195,6 +195,7 @@ convolution:
 tone as a wheel:
   also: [wheel, wheels]
   not: ["car wheel", "its wheel now"]
+  only: ["3", "4", "5", "6", "7", "8", "9", "10", "11", "14", "15", "16"]
   kind: idea
   lesson: 3
   tip: "A dot turning counter-clockwise, 360° × tone ÷ sampling rate per sample (÷ 8,000 on your line). Its left-right position is the sample."
@@ -1106,7 +1107,7 @@ match:
   kind: idea
   lesson: 12
   only: ["12", "13", "14"]
-  not: [matches, matched, matching]
+  not: [matches, matched, matching, "will match", "would match", "to match", "can match", "both match", "they match", "don’t match"]
   tip: "Lay each sample along the test wheel, tip to tail. The match is how far you end up from the start."
 block:
   kind: idea
