@@ -100,7 +100,8 @@
   const TARGET = 80;
   const a1 = { stage: 0, D: 4, a: 0.5, zoom: false, echo: true, pinned: null, sweepF: null };
   const zoomOK = () => a1.D >= 16;
-  const xRange = () => (a1.zoom && zoomOK() ? [1000, Math.min(4000, 1000 + 4 * FS / a1.D)] : [0, 4000]);
+  const narrowed = () => a1.D > TARGET;
+  const xRange = () => (a1.zoom && zoomOK() ? [1000, Math.min(4000, 1000 + 4 * FS / a1.D)] : narrowed() ? [0, 20 * FS / a1.D] : [0, 4000]);
 
   const stage1 = K.stage($('a1-stage'), s => {
     const { c, w, pen } = s, phone = w < 560;
@@ -109,8 +110,8 @@
     const G = frame(left, 30, pw, ph, xs, [0, 1.95]);
     const Lg = frame(left, 30 + gap, pw, ph, xs, [-2.45, 0.75]);
     const tick = f => (Number.isInteger(f) ? hz(f) : Number(f.toFixed(1)).toLocaleString('en-US'));
-    const ticks = (a1.zoom && zoomOK() ? [xs[0], (xs[0] + xs[1]) / 2, xs[1]] : phone ? [0, 2000, 4000] : [0, 1000, 2000, 3000, 4000]).map(f => [f, tick(f)]);
-    title(s, 'gain, tone by tone', 0, 16);
+    const ticks = (a1.zoom && zoomOK() || narrowed() ? [xs[0], (xs[0] + xs[1]) / 2, xs[1]] : phone ? [0, 2000, 4000] : [0, 1000, 2000, 3000, 4000]).map(f => [f, tick(f)]);
+    title(s, a1.zoom && zoomOK() || !narrowed() ? 'gain, tone by tone' : `gain, the first 20 ripples: 0 to ${tick(xs[1])} Hz`, 0, 16);
     yTicks(s, G, [[0.5, '0.5'], [1, '1'], [1.5, '1.5']]);
     pen.line([[G.x, G.Y(1)], [G.x + G.w, G.Y(1)]], c.rule, 1);
     xAxis(s, G, ticks, 'tone (Hz)', G.Y(0));
@@ -135,7 +136,7 @@
     const Q = qRangeFor(a1.D), C = frame(left, Cy, pw, ph, [0, Q], [-0.25, 0.5]);
     yTicks(s, C, [[0.4, '0.4'], [0.2, '0.2'], [0, '0'], [-0.2, `${MINUS}0.2`]]);
     const div = phone ? 2 : Q === 8000 ? 4 : 5;
-    xAxis(s, C, Array.from({ length: div + 1 }, (_, i) => [(Q * i) / div, hz((Q * i) / div)]), 'quefrency (samples)', C.Y(0));
+    xAxis(s, C, Array.from({ length: div + 1 }, (_, i) => [(Q * i) / div, hz((Q * i) / div)]), 'position (samples)', C.Y(0));
     const stemsOf = (cc, color, dash, peakD) => {
       for (let q = 1; q <= Q; q++) {
         const v = cc[q];
@@ -168,17 +169,16 @@
     if (D === 1) parts.push('Delay 1: one ripple takes 8,000 Hz, so between 0 and 4,000 Hz you see only half of it, loud at the bottom and quiet at the top.');
     else if (D === 2) parts.push('Delay 2: a peak at 0 Hz, a dip at 2,000 Hz, and the next peak right at the limit, 4,000 Hz.');
     else if (D <= 40) parts.push(`A peak every ${perText(D)} Hz: ${D % 2 ? `${(D / 2).toFixed(1)}` : D / 2} ripples between 0 and 4,000 Hz.`);
-    else parts.push(`A peak every ${perText(D)} Hz: ${hz(Math.floor(D / 2))} ripples below the limit, 4,000 Hz${period1px() ? ', too fine to draw one by one, so the plots fill in. Zoom in on four ripples to see them' : ''}.`);
+    else parts.push(`A peak every ${perText(D)} Hz: ${hz(Math.floor(D / 2))} ripples below the limit, 4,000 Hz${narrowed() ? ', too many to draw, so the plots show the first 20' : ''}.`);
     if (a1.stage >= 2) {
       const up = Math.log(1 + a), down = Math.log(1 - a);
       parts.push(`In the log, the peaks reach ${fmt(up)} and the dips sink to ${fmt(down)}${a >= 0.7 ? ': the dips run far deeper than the peaks rise' : ''}.`);
     }
-    parts.push(`The cepstrum’s tall peak sits at quefrency ${hz(D)}: the delay.`);
+    parts.push(`The cepstrum’s tall peak sits at position ${hz(D)}: the delay.`);
     if (D === 2400) parts.push('That is the slider’s end.');
     if (a1.stage === 1) parts.push('The strength slider opens after the question above the plots.');
     return parts.join(' ');
   }
-  const period1px = () => { const r = xRange(); return (FS / a1.D) / ((r[1] - r[0]) / Math.max(200, $('a1-stage').clientWidth)) < 3; };
   function a1Compare() {
     const p = a1.pinned, name = q => `delay ${samples(q.D)}, strength ${q.a.toFixed(2)}`;
     if (p.D === a1.D && p.a === a1.a) return `Pinned: ${name(p)}. Move a control to compare.`;
@@ -213,7 +213,7 @@
     $('a1-why').textContent = a1.stage >= 1 ? a1Why() : a1.D === 4 ? 'This is the tiny echo: two ripples between 0 and 4,000 Hz. Change the delay.' : a1.D < TARGET ? 'Not yet: the peaks are still further apart than 100 Hz.' : 'Not yet: now the peaks are closer together than 100 Hz.';
     $('a1-compare').hidden = !a1.pinned;
     if (a1.pinned) $('a1-compare').textContent = a1Compare();
-    $('a1-stage').setAttribute('aria-label', a1.stage < 1 ? `The echo’s gain against tone, delay ${a1.D} samples.` : `Delay ${a1.D} samples, strength ${a1.a.toFixed(2)}: the gain peaks every ${perText(a1.D)} Hz between ${fmt(Math.abs(1 - a1.a))} and ${fmt(1 + a1.a)}${a1.a > 0 ? `; the cepstrum's tallest peak is at quefrency ${a1.D}` : ''}.`);
+    $('a1-stage').setAttribute('aria-label', a1.stage < 1 ? `The echo’s gain against tone, delay ${a1.D} samples.` : `Delay ${a1.D} samples, strength ${a1.a.toFixed(2)}: the gain peaks every ${perText(a1.D)} Hz between ${fmt(Math.abs(1 - a1.a))} and ${fmt(1 + a1.a)}${a1.a > 0 ? `; the cepstrum's tallest peak is at position ${a1.D}` : ''}.`);
     stage1.redraw();
     if (audio1.playing) audio1.refresh();
     $('a1-now').textContent = now1();
@@ -228,7 +228,9 @@
   function now1() {
     if (!audio1.playing) return 'Not playing.';
     if (!a1.echo) return 'Playing the sweep, 0 to 4,000 Hz in 4 seconds, with no echo: steady loudness.';
-    return `Playing the sweep through the echo, delay ${samples(a1.D)}: ${a1.D <= 4 ? 'a slow swell and fade' : a1.D <= 100 ? 'the loudness wobbles' : 'the wobble is so fast it sounds rough'}.`;
+    const apart = Math.round(a1.D / 8);
+    const heard = a1.D <= 4 ? 'a slow swell and fade' : a1.D <= 160 ? 'the loudness wobbles' : a1.D <= 640 ? 'the wobble is so fast that it buzzes' : `two whistles gliding up together, the echo’s about ${hz(apart)} Hz below the other`;
+    return `Playing the sweep through the echo, delay ${samples(a1.D)}: ${heard}.`;
   }
   const audio1 = K.player({ rate: FS, gain: 0.3, onChange: on => {
     $('a1-play').textContent = on ? 'Stop' : 'Play the sweep';
@@ -241,7 +243,7 @@
   const askBox = () => { const d = document.createElement('div'); $('a1-ask').append(d); return d; };
   function askStrength() {
     K.ask(askBox(), {
-      question: 'Two new plots. Before you touch the strength: raise it from 0.5 to 0.9. In the log of the gain, what happens?',
+      question: 'Two new plots. Imagine you raise the strength from 0.5 to 0.9. What happens in the log of the gain?',
       options: [['same', 'The peaks rise as much as the dips sink'], ['dips', 'The dips sink much further than the peaks rise'], ['peaks', 'The peaks rise much further than the dips sink']],
       right: 'dips',
       hints: {
@@ -290,23 +292,19 @@
   const RAW = K.wav(window.LESSON_CALL);
   const PEAK = RAW.reduce((m, v) => Math.max(m, Math.abs(v)), 1e-6);
   const VOICE = Float64Array.from(RAW, v => v / PEAK);
-  const START = (() => {
-    let best = 2400, bestE = -1;
-    for (let s = 2400; s + N2 <= VOICE.length; s += 512) {
-      let e = 0;
-      for (let n = 0; n < N2; n += 4) e += VOICE[s + n] * VOICE[s + n] * HANN[n];
-      if (e > bestE) { bestE = e; best = s; }
-    }
-    return best;
-  })();
+  const STARTS = [];
+  for (let s = 0; s + N2 <= VOICE.length; s += N2) STARTS.push(s);
   function cepstrumOf(x) {
-    const re = new Float64Array(N2), im = new Float64Array(N2);
-    for (let n = 0; n < N2; n++) re[n] = x[START + n] * HANN[n];
-    fft2(re, im);
-    let top = 0;
-    for (let k = 0; k < N2; k++) { re[k] = Math.hypot(re[k], im[k]); top = Math.max(top, re[k]); }
-    for (let k = 0; k < N2; k++) re[k] = Math.log(Math.max(re[k], top * 1e-6));
-    return cepstrumOfLogs(fft2, re);
+    const total = new Float64Array(N2);
+    for (const start of STARTS) {
+      const re = new Float64Array(N2), im = new Float64Array(N2);
+      for (let n = 0; n < N2; n++) re[n] = x[start + n] * HANN[n];
+      fft2(re, im);
+      let top = 0;
+      for (let k = 0; k < N2; k++) { re[k] = Math.hypot(re[k], im[k]); top = Math.max(top, re[k]); }
+      for (let k = 0; k < N2; k++) total[k] += Math.log(Math.max(re[k], top * 1e-6)) / STARTS.length;
+    }
+    return cepstrumOfLogs(fft2, total);
   }
   const echoed = (x, D, a) => { const y = new Float64Array(x.length); for (let n = 0; n < x.length; n++) y[n] = x[n] + (n >= D ? a * x[n - D] : 0); return y; };
   function cancel(x, D, s, mode) {
@@ -400,11 +398,11 @@
     }
     if (!delayOK) {
       const d = a2.D - H.D;
-      const own = ` Your canceller also adds a new echo of its own at ${hz(a2.D)}, the dip under your line (${fmt(mine)}).`;
+      const own = ` Your canceller is also adding a new echo of its own at ${hz(a2.D)}${mine < -DONE ? `, the dip under your line (${fmt(mine)})` : ''}.`;
       if (Math.abs(d) <= 5) return `Close, but off by a few samples: the echo is still there and your line sits just ${d < 0 ? 'before' : 'after'} it. Use the close-up and the −1 and +1 buttons.${own}`;
       return d < 0 ? `Delay too short: the call’s echo peak is further out than your line, so the canceller subtracts at the wrong moment.${own}` : `Delay too long: the call’s echo peak sits before your line, so the canceller subtracts at the wrong moment.${own}`;
     }
-    if (a2.mode === 'feedforward') {
+    if (a2.mode === 'feedforward' && Math.abs(cD) < DONE) {
       const where = 2 * H.D < N2 / 2 ? ` (${fmt(cur.c[2 * H.D])} at ${hz(2 * H.D)})` : ', past the right end of this plot; listen for it';
       return `The echo at ${hz(H.D)} is gone, but a second echo appeared at 2D${where}: you are subtracting the heard signal, echo and all. Subtract a shifted copy of clean instead.`;
     }
@@ -416,7 +414,7 @@
     a2Queued = 0;
     const e = a2Eval();
     $('a2-task').textContent = a2.round === 0
-      ? 'A call from the partner network, about one second of it. Somewhere in it is an echo: you don’t know its delay or its strength. The canceller ships set to lesson 2’s 2,000 samples and switched off. Read the delay off the cepstrum, set the canceller, and raise its strength until the peak is gone.'
+      ? 'A call from the partner network. Somewhere in it is an echo: you don’t know its delay or its strength. The plot averages the log spectrum over the whole call, block by block. The canceller ships set to lesson 2’s 2,000 samples and switched off. Read the delay off the cepstrum, set the canceller, and raise its strength until the peak is gone.'
       : 'Another call, another route: a new hidden delay and strength. Same job.';
     $('a2-delay').value = a2.D; $('a2-delay-out').textContent = `${samples(a2.D)}, ${sec(a2.D)}`;
     $('a2-strength').value = a2.s; $('a2-strength-out').textContent = a2.s.toFixed(2);
@@ -469,7 +467,7 @@
       hints: {
         smaller: 'A smaller peak means some of the echo is left over. Is that what happens when you subtract more than there is?',
         nothing: 'Nothing is left only when you subtract exactly as much as the echo holds.',
-        twice: 'With a copy of clean, the echo’s own echo does not appear. Look at the delay itself.',
+        twice: 'A wrong strength does leave something small further out. But look first at the delay itself: you took away more than was there.',
       },
       explain: 'Subtract more echo than the call holds and you leave an echo of the opposite sign, so the peak flips into a dip. If you see a dip at your delay, you have gone too far. The canceller is yours.',
       onSolved: () => { a2.unlocked = true; stage2.resize(); a2Render(); },

@@ -28,22 +28,31 @@ export default k => {
   const SIM = (() => {
     let seed = 1;
     const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648 - 0.5; };
-    const N = 8192, D = 1200, L = N + 4000, r = 0.95;
-    const src = Float64Array.from({ length: L }, (_, n) => (n % 64 === 0 ? 1 : 0) + 0.15 * rnd());
-    const reson = (x, f) => { const th = 2 * Math.PI * f / FS, y = new Float64Array(x.length); for (let n = 0; n < x.length; n++) y[n] = x[n] + 2 * r * Math.cos(th) * (n > 0 ? y[n - 1] : 0) - r * r * (n > 1 ? y[n - 2] : 0); return y; };
+    const N = 8192, D = 1200, hop = N / 2, blocks = 8, L = N + (blocks - 1) * hop;
+    let turn = 0;
+    const src = Float64Array.from({ length: L }, (_, n) => {
+      turn += (125 + 40 * Math.sin(2 * Math.PI * n / 11000) + 20 * Math.sin(2 * Math.PI * n / 4100)) / FS;
+      let buzz = 0;
+      if (turn >= 1) { turn -= 1; buzz = 1; }
+      return (n % 2600 < 1700 ? 1 : 0.02) * (buzz + 0.15 * rnd());
+    });
+    const reson = (x, f) => { const th = 2 * Math.PI * f / FS, y = new Float64Array(x.length); for (let n = 0; n < x.length; n++) y[n] = x[n] + 2 * 0.95 * Math.cos(th) * (n > 0 ? y[n - 1] : 0) - 0.95 * 0.95 * (n > 1 ? y[n - 2] : 0); return y; };
     const voice = reson(reson(src, 700), 1200);
     const heard = voice.map((s, n) => s + (n >= D ? 0.5 * voice[n - D] : 0));
-    const re = new Float64Array(N), im = new Float64Array(N), st = L - N;
-    for (let n = 0; n < N; n++) re[n] = heard[st + n] * (0.5 - 0.5 * Math.cos(2 * Math.PI * n / N));
-    fft(re, im);
-    const size = re.map((_, kk) => Math.hypot(re[kk], im[kk]));
-    const top = size.reduce((m, v) => Math.max(m, v), 0);
-    const logs = size.map(v => Math.log(Math.max(v, top * 1e-6)));
-    const c = cepstrumOfLog(logs);
-    const peak = argmaxFrom(c, 101, N / 2);
-    let next = 0;
-    for (let q = 101; q < N / 2; q++) if (Math.abs(q - peak) > 3 && c[q] > c[q - 1] && c[q] >= c[q + 1]) next = Math.max(next, c[q]);
-    return { voice, heard, logs, c, peak, next, N };
+    const logsOf = start => {
+      const re = new Float64Array(N), im = new Float64Array(N);
+      for (let n = 0; n < N; n++) re[n] = heard[start + n] * (0.5 - 0.5 * Math.cos(2 * Math.PI * n / N));
+      fft(re, im);
+      const size = re.map((_, kk) => Math.hypot(re[kk], im[kk]));
+      const top = size.reduce((m, v) => Math.max(m, v), 0);
+      return size.map(v => Math.log(Math.max(v, top * 1e-6)));
+    };
+    const all = range(0, blocks - 1).map(b => logsOf(b * hop));
+    const logs = all[0].map((_, kk) => all.reduce((s, l) => s + l[kk], 0) / blocks);
+    const c = cepstrumOfLog(logs), one = cepstrumOfLog(all[0]);
+    const peak = argmaxFrom(c, 100, N / 2);
+    const rest = list => range(100, N / 2 - 1).reduce((m, q) => (Math.abs(q - 1200) > 3 ? Math.max(m, list[q]) : m), 0);
+    return { voice, heard, logs, c, one, peak, next: rest(c), oneNext: rest(one), N };
   })();
 
   const pure = { 1024: argmaxFrom(pureEchoCepstrum(1024, 1200), 1, 512), 2048: argmaxFrom(pureEchoCepstrum(2048, 1200), 1, 1024), 8192: argmaxFrom(pureEchoCepstrum(8192, 1200), 1, 4096) };
@@ -54,11 +63,12 @@ export default k => {
     [fmt(LIST[0]), '0.41'], [fmt(LIST[1]), '0.11'], [fmt(LIST[2]), '−0.69'],
     [fmt(LIST_C[4]), '0.27'], [fmt(LIST_C[8]), '−0.13'], [fmt(LIST_C[12]), '0.27'], [fmt(LIST_C[4] * 16), '4.39'],
     [String(pure[1024]), '176'], [String(pure[2048]), '848'], [String(pure[8192]), '1200'],
-    [String(SIM.peak), '1200'], [fmt(SIM.c[1200]), '0.20'], [fmt(SIM.c[2400]), '−0.04'],
+    [String(SIM.peak), '1200'],
     [fmt(Math.log(150) - Math.log(50)), '1.10'],
   ];
   checks.forEach(([got, want]) => { if (got !== want) throw new Error(`figure number ${got}, sheet says ${want}`); });
-  if (SIM.next > 0.095) throw new Error(`voice bump ${SIM.next} too tall`);
+  if (SIM.next > 0.45 * SIM.c[1200] || SIM.oneNext < 1.5 * SIM.next) throw new Error(`voice bumps ${SIM.oneNext} and ${SIM.next} against ${SIM.c[1200]}`);
+  console.log('cepstrum', fmt(SIM.c[1200]), fmt(SIM.one[1200]), fmt(SIM.c[2400]), 'bumps', fmt(SIM.oneNext), fmt(SIM.next));
 
   const CSS = `
 .k-fig .c-copy { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 4 3; fill: none; }
@@ -195,10 +205,11 @@ export default k => {
       const tagX = ph ? 184 : ox, tagY = ph ? oy - 34 : oy + 70;
       const tags = [`echo ${th}° behind`, `gain ${fmt(gn)}`];
       return [
-        text(ph ? tagX : ox, ph ? tagY : 56, `${hz(f)} Hz`, { anchor: 'start', cls: 'k-name' }),
-        vec(ox, oy, tx, oy, 'orig'),
-        lift ? line(tx, oy, tx, oy + lift, { cls: 'k-guide' }) : '',
         step(i + 1, `${hz(f)} Hz: the echo arrow turns ${th} degrees back, the sum arrow has length ${fmt(gn)}`,
+          g({},
+            text(ph ? tagX : ox, ph ? tagY : 56, `${hz(f)} Hz`, { anchor: 'start', cls: 'k-name' }),
+            vec(ox, oy, tx, oy, 'orig'),
+            lift ? line(tx, oy, tx, oy + lift, { cls: 'k-guide' }) : ''),
           g(turnAt(tx, oy + lift, -th, { d, len: 1.4 }), vec(tx, oy + lift, ex, ey, 'echo')),
           g({ anim: { k: 'in', d: d + 1.4, len: 0.6 } },
             vec(ox, oy + drop, ex, th === 90 ? ey : oy + drop, 'sum'),
@@ -308,40 +319,33 @@ export default k => {
   };
 
   const lappingEcho = L => {
-    const ph = L.phone, R = ph ? 86 : 96;
-    const [cx, cy] = ph ? [180, 140] : [140, 160];
-    const P = ph ? plot({ x: 50, y: 334, w: 286, h: 130, xs: [0, 8000], ys: [-0.8, 0.5] }) : plot({ x: 330, y: 70, w: 360, h: 170, xs: [0, 8000], ys: [-0.8, 0.5] });
-    const at = (a, r = R) => [cx + r * cosd(a), cy - r * sind(a)];
-    const quarter = i => {
-      const [tx, ty] = at(90 * i), d = (i - 1) * 2;
-      return [
-        step(i, `${hz(2000 * i)} Hz: the tone's dot has gone ${i} quarter${i > 1 ? 's' : ''} round; the echo's dot, 4 per-sample steps behind it, has lapped it ${i} time${i > 1 ? 's' : ''} and sits on it again`,
-          g({ anim: { k: 'in', d, len: 0.3 } },
-            g({},
-              g(turnAt(cx, cy, -270, { d, len: 1.8 }), circle(tx, ty, 9, { cls: 'c-echo-dot' })), g(turnAt(cx, cy, 90, { d, len: 1.8 }), circle(tx, ty, 5, { cls: 'c-tone-dot' }))))),
-        step(i, `the log of the gain from ${hz(2000 * (i - 1))} to ${hz(2000 * i)} Hz: one bump, lap ${i}`,
-          g({}, curve(P, f => logGain(f, 4), { from: 2000 * (i - 1), to: 2000 * i, n: 80, anim: { k: 'draw', d, len: 1.8 } }),
-            g({ anim: { k: 'in', d: d + 1.6, len: 0.4 } }, text(P.X(2000 * i - 1000), P.Y(0.5) - 4, `lap ${i}`, { cls: 'k-num-accent' })))),
-      ];
+    const ph = L.phone, R = ph ? 52 : 56;
+    const P = ph ? plot({ x: 50, y: 400, w: 286, h: 130, xs: [0, 8000], ys: [-0.8, 0.5] }) : plot({ x: 80, y: 262, w: 610, h: 150, xs: [0, 8000], ys: [-0.8, 0.5] });
+    const panel = i => {
+      const f = 500 * i, tone = 360 * f / FS, behind = 4 * tone;
+      const cx = ph ? 90 + ((i - 1) % 2) * 180 : 110 + (i - 1) * 168, cy = ph ? 92 + Math.floor((i - 1) / 2) * 170 : 110;
+      const at = a => [cx + R * cosd(a), cy - R * sind(a)];
+      const [tx, ty] = at(tone), [ex, ey] = at(tone - behind);
+      return g({},
+        line(cx - R - 8, cy, cx + R + 8, cy, { cls: 'k-axis' }), circle(cx, cy, R, { cls: 'c-ring' }),
+        circle(tx, ty, 5, { cls: 'c-tone-dot' }), circle(ex, ey, 8, { cls: 'c-echo-dot' }),
+        i === 4 ? circle(tx, ty, 4, { cls: 'c-tone-dot' }) : '',
+        text(cx, cy - R - 16, `${hz(f)} Hz`, { cls: 'k-name' }),
+        text(cx, cy + R + 22, i === 4 ? 'a whole lap behind' : `echo ${behind}° behind`, { cls: 'k-num' }));
     };
-    const strip = range(0, 4).map(i => {
-      const sx = ph ? 36 + i * 72 : 120 + i * 120, sy = ph ? 600 : 388, r = ph ? 22 : 26;
-      const [tx, ty] = [sx + r * cosd(90 * i), sy - r * sind(90 * i)];
-      return g({}, circle(sx, sy, r, { cls: 'c-ring' }), circle(tx, ty, 7, { cls: 'c-echo-dot' }), circle(tx, ty, 3.5, { cls: 'c-tone-dot' }),
-        text(sx, sy - r - 10, `${hz(2000 * i)} Hz`, { cls: ph ? 'c-small' : 'k-tick' }), text(sx, sy + r + 18, `${i} lap${i === 1 ? '' : 's'}`, { cls: 'k-num' }));
-    });
+    const bump = (from, to, n) => g({},
+      curve(P, f => logGain(f, 4), { from, to, n }));
     return [
-      line(cx - R - 14, cy, cx + R + 14, cy, { cls: 'k-axis' }), circle(cx, cy, R, { cls: 'c-ring' }),
-      text(cx, cy + R + (ph ? 26 : 30), ph ? 'the tone goes once round' : 'the tone goes once round,', { cls: 'k-label' }),
-      text(cx, cy + R + (ph ? 44 : 48), ph ? 'the echo laps it 4 times' : 'the echo laps it 4 times', { cls: 'k-label' }),
-      text(P.x0 - (ph ? 40 : 46), P.y0 - 22, 'log of the gain, delay 4', { anchor: 'start', cls: 'k-name' }),
+      [1, 2, 3, 4].map(i => step(i, `${hz(500 * i)} Hz: the echo is ${360 / 4 * i} degrees behind`, panel(i), bump(500 * (i - 1), 500 * i, 30))),
+      step(5, 'from 2,000 to 8,000 Hz the same thing happens three more times: four laps, four bumps',
+        g({},
+          curve(P, f => logGain(f, 4), { from: 2000, to: 8000, n: 240 }),
+          [1, 2, 3, 4].map(j => text(P.X(2000 * j - 1000), P.Y(0.5) - 4, `lap ${j}`, { cls: 'k-num-accent' })))),
+      text(P.x0 - (ph ? 40 : 46), P.y0 - 24, 'log of the gain, delay 4', { anchor: 'start', cls: 'k-name' }),
       axes(P, { xTicks: hzTicks(ph ? [0, 4000, 8000] : [0, 2000, 4000, 6000, 8000]), yTicks: [[0.41, '0.41'], [0, '0'], [-0.69, `${M}0.69`]] }),
       text(P.x1, P.y1 + 36, 'tone (Hz), once round', { anchor: 'end', cls: 'k-tick' }),
-      [1, 2, 3, 4].map(quarter),
-      text(ph ? 180 : 360, ph ? 542 : 330, ph ? 'every 2,000 Hz: echo on the tone' : 'every 2,000 Hz the echo lands back on the tone: five stops', { cls: 'k-label' }),
-      strip,
-      ph ? g({}, keyLine(20, 676, 'tone-dot', 'the tone'), keyLine(150, 676, 'echo-dot', 'the echo, 4 samples back'))
-        : g({}, keyLine(120, 470, 'tone-dot', 'the tone’s dot'), keyLine(320, 470, 'echo-dot', 'the echo’s dot, set back 4 per-sample steps')),
+      ph ? g({}, keyLine(20, 600, 'tone-dot', 'the tone'), keyLine(150, 600, 'echo-dot', 'the echo, 4 samples back'))
+        : g({}, keyLine(120, 470, 'tone-dot', 'the tone’s dot'), keyLine(320, 470, 'echo-dot', 'the echo’s dot, 4 samples back')),
     ];
   };
 
@@ -359,7 +363,7 @@ export default k => {
     const arrowAt = (x1, y1, x2, y2, label) => g({}, k.arrow(L.slug, [[x1, y1], [x2, y2]]), ph ? text(x1 + 14, (y1 + y2) / 2 + 4, label, { anchor: 'start', cls: 'k-num' }) : text((x1 + x2) / 2, y1 - 10, label, { cls: 'k-num' }));
     const qTicks = [[0, '0'], [1200, '1,200'], [2400, '2,400']];
     return [
-      [[A, 'a call with an echo'], [B, 'its log spectrum'], [C, 'its cepstrum']].map(([P, s]) => text(P.x0, P.y0 - 18, s, { anchor: 'start', cls: 'k-name' })),
+      [[A, 'a call with an echo'], [B, 'log spectrum, averaged'], [C, 'its cepstrum']].map(([P, s]) => text(P.x0, P.y0 - 18, s, { anchor: 'start', cls: 'k-name' })),
       line(A.x0, A.Y(0), A.x1, A.Y(0), { cls: 'k-axis' }),
       envelope(A, nsA, call),
       qTicks.map(([v, s]) => text(A.X(v), A.y1 + 16, s, { cls: 'k-tick' })), text(A.x1, A.y1 + 32, 'time (samples)', { anchor: 'end', cls: 'k-tick' }),
@@ -382,12 +386,12 @@ export default k => {
   const binsVsRipple = L => {
     const ph = L.phone;
     const lo = 1000, hi = 1020;
-    const T = ph ? plot({ x: 30, y: 60, w: 306, h: 80, xs: [lo, hi], ys: [0, 1.6] }) : plot({ x: 130, y: 56, w: 330, h: 90, xs: [lo, hi], ys: [0, 1.6] });
+    const T = ph ? plot({ x: 30, y: 60, w: 306, h: 80, xs: [lo, hi], ys: [0, 1.6] }) : plot({ x: 170, y: 56, w: 300, h: 90, xs: [lo, hi], ys: [0, 1.6] });
     const rows = [1024, 2048, 8192].map((N, i) => {
-      const P = ph ? plot({ x: 30, y: 210 + i * 146, w: 306, h: 50, xs: [lo, hi], ys: [0, 1.6] }) : plot({ x: 130, y: 196 + i * 78, w: 330, h: 50, xs: [lo, hi], ys: [0, 1.6] });
+      const P = ph ? plot({ x: 30, y: 210 + i * 146, w: 306, h: 50, xs: [lo, hi], ys: [0, 1.6] }) : plot({ x: 170, y: 196 + i * 78, w: 300, h: 50, xs: [lo, hi], ys: [0, 1.6] });
       const step = FS / N, bins = range(Math.ceil(lo / step), Math.floor(hi / step)).map(kk => kk * step);
       const per = N / 1200, ok = pure[N] === 1200;
-      const sx = ph ? 30 : 490, sy = ph ? P.y1 + 26 : P.y0 + 14;
+      const sx = ph ? 30 : 500, sy = ph ? P.y1 + 26 : P.y0 + 14;
       return g({},
         line(P.x0, P.y1, P.x1, P.y1, { cls: 'k-axis' }),
         text(ph ? P.x0 : P.x0 - 12, ph ? P.y0 - 8 : P.y1 - 18, `N = ${hz(N)}`, { anchor: ph ? 'start' : 'end', cls: 'k-name' }),
@@ -405,31 +409,29 @@ export default k => {
       [1000, 1006.67, 1013.33, 1020].map(f => line(T.X(f), T.y1, T.X(f), T.y1 + 5, { cls: 'k-axis' })),
       text(T.X(1003.33), T.y1 + 20, 'one ripple: 6.67 Hz', { cls: 'k-tick' }),
       rows,
-      text(ph ? 30 : 130, ph ? 668 : 446, ph ? 'stems: the ripple as each N’s bins see it' : 'stems: the ripple as each record’s bins sample it, 1,000 to 1,020 Hz', { anchor: 'start', cls: 'k-tick' }),
+      text(ph ? 30 : 170, ph ? 668 : 446, ph ? 'stems: the ripple as each N’s bins see it' : 'stems: the ripple as each block’s bins sample it, 1,000 to 1,020 Hz', { anchor: 'start', cls: 'k-tick' }),
     ];
   };
 
   const realCepstrum = L => {
     const ph = L.phone, x0 = ph ? 50 : 80, x1 = ph ? 336 : 690;
-    const P = plot({ x: x0, y: 80, w: x1 - x0, h: ph ? 220 : 230, xs: [0, 2500], ys: [-0.1, 0.3] });
-    const qs = range(0, 2500), c = SIM.c;
-    const pitch = ph ? [64] : [64, 128, 192, 256], py = ph ? 0.15 : 0.12;
+    const qs = range(0, 2500);
+    const panel = (list, y, name, note) => {
+      const P = plot({ x: x0, y, w: x1 - x0, h: ph ? 170 : 160, xs: [0, 2500], ys: [-0.1, 0.3] });
+      return g({},
+        text(x0 - (ph ? 40 : 60), y - 24, name, { anchor: 'start', cls: 'k-name' }),
+        axes(P, { xTicks: ph ? [[0, '0'], [1200, '1,200'], [2400, '2,400']] : [[0, '0'], [100, '100'], [500, '500'], [1000, '1,000'], [1200, '1,200'], [1500, '1,500'], [2000, '2,000'], [2400, '2,400']], yTicks: [[0.2, '0.2'], [0.1, '0.1'], [0, '0']] }),
+        rect(P.x0, P.y0, P.X(100) - P.x0, P.h, { cls: 'c-shade' }),
+        envelope(P, qs, qs.map(q => list[q]), { clip: [-0.1, 0.3] }),
+        line(P.X(100), P.y0, P.X(100), P.y1, { cls: 'c-dash' }),
+        circle(P.X(1200), P.Y(list[1200]), 5, { cls: 'k-dot' }),
+        k.masked(P.X(1200) + 10, P.Y(list[1200]) + 4, 'echo, at 1,200', { anchor: 'start', cls: 'k-num-accent' }),
+        text(P.x1, P.y0 + 14, note, { anchor: 'end', cls: 'k-label' }),
+        text(x1, P.y1 + 36, 'quefrency (samples)', { anchor: 'end', cls: 'k-tick' }));
+    };
     return [
-      axes(P, { xTicks: ph ? [[0, '0'], [1200, '1,200'], [2400, '2,400']] : [[0, '0'], [100, '100'], [500, '500'], [1000, '1,000'], [1200, '1,200'], [1500, '1,500'], [2000, '2,000'], [2400, '2,400']], yTicks: [[0.2, '0.20'], [0.08, '0.08'], [0, '0'], [-0.04, `${M}0.04`]] }),
-      text(x1, P.y1 + 36, 'quefrency (samples)', { anchor: 'end', cls: 'k-tick' }),
-      line(P.x0, P.Y(0.08), P.x1, P.Y(0.08), { cls: 'k-guide' }),
-      rect(P.x0, P.y0, P.X(100) - P.x0, P.h, { cls: 'c-shade' }),
-      envelope(P, qs, qs.map(q => c[q]), { clip: [-0.1, 0.3] }),
-      line(P.X(100), P.y0 - 6, P.X(100), P.y1, { cls: 'c-dash' }),
-      text(P.X(100) + 6, P.y0 + 12, ph ? 'cutoff 100' : 'cutoff: quefrency 100', { anchor: 'start', cls: 'k-tick' }),
-      text(P.x0, P.y0 - 14, ph ? 'voice shape: off the top' : 'voice shape (slow wobble): runs off the top near 0', { anchor: 'start', cls: 'k-label' }),
-      pitch.map(q => path(`M${r2(P.X(q))} ${r2(P.Y(py))}l-4 -8h8z`, { cls: 'c-head' })),
-      text(P.X(pitch[pitch.length - 1]) + 8, P.Y(py), ph ? 'pitch: 64' : 'pitch: 64 and its multiples', { anchor: 'start', cls: 'k-label' }),
-      circle(P.X(1200), P.Y(c[1200]), 5, { cls: 'k-dot' }),
-      k.masked(P.X(1200) + 10, P.Y(c[1200]) + 4, `echo: 1,200, ${fmt(c[1200])}`, { anchor: 'start', cls: 'k-num-accent' }),
-      circle(P.X(2400), P.Y(c[2400]), 4, { cls: 'c-echo-dot' }),
-      k.masked(P.X(2400) - 10, P.Y(c[2400]) + 26, ph ? `dip: 2,400, ${fmt(c[2400])}` : `lopsided-ripple dip: 2,400, ${fmt(c[2400])}`, { anchor: 'end', cls: 'k-num' }),
-      text(P.x1, P.Y(0.08) - 6, ph ? 'voice bumps' : 'the voice’s own bumps stay under about 0.08', { anchor: 'end', cls: 'k-tick' }),
+      panel(SIM.one, 60, 'one block', ph ? 'pitch peaks' : 'the pitch leaves peaks of its own'),
+      panel(SIM.c, ph ? 310 : 300, 'the average of 8 blocks', ph ? 'they sink' : 'the pitch’s peaks sink, the echo stays'),
     ];
   };
 
@@ -448,7 +450,7 @@ export default k => {
       curve(A, f => logGain(f, 4), { n: 300 }),
       text(A.X(1000), A.Y(-0.69) + 18, 'dips: −0.69', { cls: 'k-num-accent' }),
       text(A.X(2000), A.Y(0.5) - 8, 'peaks: 0.41', { cls: 'k-num' }),
-      text(B.x0 - 40, B.y0 - 30, 'three cosines add up to it', { anchor: 'start', cls: 'k-name' }),
+      text(B.x0 - 40, B.y0 - 30, 'three cosines nearly add up to it', { anchor: 'start', cls: 'k-name' }),
       axes(B, { xTicks: hzTicks([0, 2000, 4000]), yTicks: [[0.5, '0.5'], [0, '0'], [-0.5, `${M}0.5`]] }),
       text(B.x1, B.y1 + 36, 'tone (Hz)', { anchor: 'end', cls: 'k-tick' }),
       curve(B, t1, { n: 200, cls: 'c-ref' }),
@@ -533,25 +535,26 @@ export default k => {
     fig('list-dft', [370, 630], 'The list’s FFT lights up bin 4',
       'Left: the log of the gain at 16 tones as bars, repeating 0.41, 0.11, −0.69, 0.11, with the first block of four outlined. Right: its FFT divided by 16: bin 4 is 0.27, bin 8 is −0.13, and bin 12 is 0.27, the mirror of bin 4.',
       'The list repeats every 4 bins, so it goes round 4 times across all 16, and the FFT lights up bin 4: the delay. Bin 12 is its mirror.', listDft),
-    fig('lapping-echo', [490, 700], 'The echo laps the tone D times',
-      'Left: the unit circle. As the tone climbs from 0 to 8,000 Hz its dot goes once round, a quarter every 2,000 Hz; the echo’s dot, 4 per-sample steps behind, laps it 4 times, landing back on the tone’s dot every 2,000 Hz. Right: the log of the gain draws one bump per lap, 4 bumps. Below, five stops at 0, 2,000, 4,000, 6,000 and 8,000 Hz with 0 to 4 laps.',
-      'Once round the circle, the 4-sample echo laps the tone 4 times, so the log ripple has 4 bumps and the match lands on bin 4.', lappingEcho, 4, [
-      'At 2,000 Hz the tone’s dot is a quarter of the way round, and the echo’s dot has lapped it once: one bump.',
-      'At 4,000 Hz: halfway round, two laps, two bumps.',
-      'At 6,000 Hz: three laps, three bumps.',
-      'At 8,000 Hz the tone is home. Four laps, four bumps.',
+    fig('lapping-echo', [490, 640], 'The tone laps the echo',
+      'Four circles for the tones 500, 1,000, 1,500 and 2,000 Hz, each with the tone’s dot and the dot of its echo 4 samples late, which falls 90, 180, 270 and 360 degrees behind. Below, the log of the gain from 0 to 8,000 Hz, one bump for each lap, 4 bumps.',
+      'By 2,000 Hz the echo has fallen a whole lap behind. Once round the circle it falls 4 laps behind, so the log ripple has 4 bumps.', lappingEcho, 5, [
+      '500 Hz: the tone has turned 22.5°, and the echo sits 90° behind it.',
+      '1,000 Hz: 180° behind, straight across. That’s the bottom of a dip.',
+      '1,500 Hz: 270° behind, and catching up with the top again.',
+      '2,000 Hz: a whole lap behind, back on top. One bump.',
+      'Three more laps up to 8,000 Hz: four bumps, one for each sample of delay.',
     ]),
     fig('cepstrum', [330, 770], 'The cepstrum: a spectrum of a spectrum',
-      'Three panels. A call with an echo 1,200 samples late against time in samples; an arrow labelled FFT, then log; its log spectrum against tone, fuzzy with a ripple every 6.67 Hz; an arrow labelled FFT; its cepstrum against quefrency in samples, with one peak at 1,200 samples, 0.15 s.',
+      'Three panels. A call with an echo 1,200 samples late against time in samples; an arrow labelled FFT, then log; its log spectrum, averaged over 8 blocks, against tone, fuzzy with a ripple every 6.67 Hz; an arrow labelled FFT; its cepstrum against quefrency in samples, with one peak at 1,200 samples, 0.15 s.',
       'The recipe at a glance.', cepstrumFig),
-    fig('bins-vs-ripple', [460, 690], 'The record must hold more than 2D samples',
-      'The 6.67 Hz ripple of a 1,200-sample echo from 1,000 to 1,020 Hz, then the same ripple as sampled by the bins of three records. N = 1,024: bins 7.81 Hz apart, 0.85 per ripple, false peak at 176. N = 2,048: bins 3.91 Hz apart, 1.7 per ripple, false peak at 848. N = 8,192: bins 0.98 Hz apart, 6.8 per ripple, peak at 1,200.',
-      'More than two bins per ripple, or the peak lands at a false quefrency: 176 and 848 for records too short, 1,200 for 8,192 samples.', binsVsRipple),
-    fig('real-cepstrum', [380, 380], 'The cepstrum of the real call',
-      'The cepstrum of a voice with an echo 1,200 samples late at strength 0.5, from quefrency 0 to 2,500 samples. Near 0 the voice’s shape runs off the top; pitch bumps sit at 64 and its multiples; a dashed line marks the cutoff at 100; the echo’s peak is at 1,200, 0.20 tall; a dip at 2,400 reads −0.04; the voice’s other bumps stay under about 0.08.',
-      'Near 0 is the voice’s shape; the bumps at 64 and its multiples are its pitch. Beyond that, the tallest peak is the echo, with its dip at twice the delay.', realCepstrum),
+    fig('bins-vs-ripple', [460, 690], 'The block must hold more than 2D samples',
+      'The 6.67 Hz ripple of a 1,200-sample echo from 1,000 to 1,020 Hz, then the same ripple as sampled by the bins of three block lengths. N = 1,024: bins 7.81 Hz apart, 0.85 per ripple, false peak at 176. N = 2,048: bins 3.91 Hz apart, 1.7 per ripple, false peak at 848. N = 8,192: bins 0.98 Hz apart, 6.8 per ripple, peak at 1,200.',
+      'More than two bins per ripple, or the peak lands at a false quefrency: 176 and 848 for blocks too short, 1,200 for 8,192 samples.', binsVsRipple),
+    fig('real-cepstrum', [500, 520], 'One block against the average of eight',
+      'Two cepstra of a made-up voice with a sliding pitch and an echo 1,200 samples late at strength 0.5, from quefrency 0 to 2,500. A dashed line marks 100. In one block the pitch leaves peaks of its own near the start. In the average of 8 blocks they have sunk, and the echo’s peak at 1,200 is as tall as before.',
+      'The same call, one block and then eight averaged. The echo is in the same place every time, so it stays. The pitch keeps sliding, so its peaks don’t.', realCepstrum),
     fig('lopsided-log', [370, 670], 'The lopsided ripple',
-      'Left: the log of the gain for a 4-sample echo at strength 0.5, with peaks of 0.41 and dips of −0.69, beside a pure cosine of size 0.5. Right: three cosines, 0.5 cos, −0.125 cos at twice the speed and 0.042 cos at three times, and their sum, which matches the lopsided log.',
+      'Left: the log of the gain for a 4-sample echo at strength 0.5, with peaks of 0.41 and dips of −0.69, beside a pure cosine of size 0.5. Right: three cosines, 0.5 cos, −0.125 cos at twice the speed and 0.042 cos at three times, and their sum, which nearly matches the lopsided log.',
       'The log squashes the peaks and stretches the dips. Describing that lopsided ripple takes cosines at two and three times the speed: the smaller spikes at 2D and 3D.', lopsidedLog),
     fig('canceller', [450, 880], 'Two cancellers',
       'Left: the feedforward canceller subtracts a shifted, scaled copy of heard; overall it multiplies by 1 minus α squared times z to the power −2D. Right: the feedback canceller subtracts a shifted, scaled copy of its own output, clean; overall exactly 1. Below each: one click through the echo. Feedforward leaves −0.25 at 2D; feedback leaves nothing.',

@@ -52,3 +52,5 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 14 | on screen | “full pile: 100%”, “long chain: 64%” | “full match”, “chain” and “mirror chain” |
 | 14 | `4-video/vo.txt`, line 8 | “decodes every press” | only when a block lies inside the press |
 | 15 | `4-video/vo.txt`, line 10 | “Delay the plain call” | the page calls it the cosine path |
+| 16 | `4-video/vo.txt`, line 8 | the echo “laps the tone D times” | the echo falls behind: the tone laps the echo |
+| 16 | `4-video/vo.txt`, line 9 | one second of the call, FFT, log, FFT | the page averages many blocks, because a voice has peaks too |

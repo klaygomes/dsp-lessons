@@ -11,16 +11,23 @@ import random
 import wave
 
 RATE = 8000
-N = 8192  # samples in the record
-LENGTH = 16000  # samples in the call
+N = 8192  # samples in one block
+LENGTH = 8 * 4096 + 4096  # samples in the call
 
 
 def make_voice():
-    """Syllables of buzz through two resonances."""
+    """Syllables of buzz, the pitch gliding."""
     noise = random.Random(1)
     x = []
+    turn = 0.0
     for n in range(LENGTH):
-        buzz = 1.0 if n % 64 == 0 else 0.0
+        pitch = (125 + 40 * math.sin(2 * math.pi * n / 11000)
+                 + 20 * math.sin(2 * math.pi * n / 4100))
+        turn += pitch / RATE
+        buzz = 0.0
+        if turn >= 1:
+            turn -= 1
+            buzz = 1.0
         hiss = 0.15 * (noise.random() - 0.5)
         loud = 1.0 if n % 2600 < 1700 else 0.02
         x.append(loud * (buzz + hiss))
@@ -57,14 +64,19 @@ def fft(x):
 
 
 def cepstrum(samples):
-    """FFT, log of each size, FFT again."""
-    block = samples[-N:]
-    soft = [s * (0.5 - 0.5 * math.cos(2 * math.pi * n / N))
-            for n, s in enumerate(block)]
-    size = [abs(v) for v in fft(soft)]
-    floor = max(size) * 1e-6
-    logs = [math.log(max(v, floor)) for v in size]
-    return [v.real / N for v in fft(logs)]
+    """Average the log spectrum of many blocks,
+    then FFT it once."""
+    total = [0.0] * N
+    starts = range(0, len(samples) - N + 1, N // 2)
+    for start in starts:
+        soft = [samples[start + n]
+                * (0.5 - 0.5 * math.cos(2 * math.pi * n / N))
+                for n in range(N)]
+        size = [abs(v) for v in fft(soft)]
+        floor = max(size) * 1e-6
+        for k, v in enumerate(size):
+            total[k] += math.log(max(v, floor))
+    return [v.real / N / len(starts) for v in fft(total)]
 
 
 def find_delay(c):
@@ -78,6 +90,20 @@ def cancel(heard, delay, strength):
     for n in range(delay, len(clean)):
         clean[n] -= strength * clean[n - delay]
     return clean
+
+
+def find_strength(heard, delay, peak):
+    """Where does the peak fall to zero?
+    Try two strengths and follow the line."""
+    old, old_peak = 0.0, peak
+    new = 2 * peak
+    for _ in range(3):
+        clean = cancel(heard, delay, new)
+        new_peak = cepstrum(clean)[delay]
+        slope = (new_peak - old_peak) / (new - old)
+        old, old_peak = new, new_peak
+        new = min(0.95, new - new_peak / slope)
+    return new
 
 
 def save(name, samples):
@@ -95,13 +121,9 @@ def report():
     heard = make_call(voice)
     c = cepstrum(heard)
     delay = find_delay(c)
-    strength = round(2 * c[delay], 2)
     print(f"peak at {delay} samples, {c[delay]:.2f} tall")
-    print(f"first guess at the strength: {strength:.2f}")
+    strength = find_strength(heard, delay, c[delay])
     clean = cancel(heard, delay, strength)
-    while cepstrum(clean)[delay] > 0.005 and strength < 0.9:
-        strength = round(strength + 0.01, 2)
-        clean = cancel(heard, delay, strength)
     left = sum((a - b)**2 for a, b in zip(clean, voice))
     echo = sum((a - b)**2 for a, b in zip(heard, voice))
     print(f"delay {delay}, strength {strength:.2f}")

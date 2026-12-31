@@ -48,15 +48,16 @@
     "phone": true
   },
   "lapping-echo": {
-    "title": "The echo laps the tone D times",
-    "caption": "Once round the circle, the 4-sample echo laps the tone 4 times, so the log ripple has 4 bumps and the match lands on bin 4.",
+    "title": "The tone laps the echo",
+    "caption": "By 2,000 Hz the echo has fallen a whole lap behind. Once round the circle it falls 4 laps behind, so the log ripple has 4 bumps.",
     "animated": true,
     "phone": true,
     "notes": [
-      "At 2,000 Hz the tone’s dot is a quarter of the way round, and the echo’s dot has lapped it once: one bump.",
-      "At 4,000 Hz: halfway round, two laps, two bumps.",
-      "At 6,000 Hz: three laps, three bumps.",
-      "At 8,000 Hz the tone is home. Four laps, four bumps."
+      "500 Hz: the tone has turned 22.5°, and the echo sits 90° behind it.",
+      "1,000 Hz: 180° behind, straight across. That’s the bottom of a dip.",
+      "1,500 Hz: 270° behind, and catching up with the top again.",
+      "2,000 Hz: a whole lap behind, back on top. One bump.",
+      "Three more laps up to 8,000 Hz: four bumps, one for each sample of delay."
     ]
   },
   "cepstrum": {
@@ -66,14 +67,14 @@
     "phone": true
   },
   "bins-vs-ripple": {
-    "title": "The record must hold more than 2D samples",
-    "caption": "More than two bins per ripple, or the peak lands at a false quefrency: 176 and 848 for records too short, 1,200 for 8,192 samples.",
+    "title": "The block must hold more than 2D samples",
+    "caption": "More than two bins per ripple, or the peak lands at a false quefrency: 176 and 848 for blocks too short, 1,200 for 8,192 samples.",
     "animated": false,
     "phone": true
   },
   "real-cepstrum": {
-    "title": "The cepstrum of the real call",
-    "caption": "Near 0 is the voice’s shape; the bumps at 64 and its multiples are its pitch. Beyond that, the tallest peak is the echo, with its dip at twice the delay.",
+    "title": "One block against the average of eight",
+    "caption": "The same call, one block and then eight averaged. The echo is in the same place every time, so it stays. The pitch keeps sliding, so its peaks don’t.",
     "animated": false,
     "phone": true
   },

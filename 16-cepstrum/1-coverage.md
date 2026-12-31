@@ -13,21 +13,21 @@ Every point of the first version, and where it went.
 | A tiny echo | Prediction: every tone 1.5 times? | kept | Now a guess in the text, no longer a lab-script question |
 | A tiny echo | Sample tables for 2,000 and 1,000 Hz, figure | kept | 2,000 Hz worked in three lines; 1,000 Hz is the reader's move, figure in its answer |
 | A tiny echo | Gains 1.5, 1.12, 0.5 at six tones, curve, ripple | kept | Same section; table replaced by a sentence |
-| Why the echo ripples | Wheel, 45° per 1,000 Hz, 180°, 360°, 90° with 1.12 | kept | Why the gain goes up and down; 500 Hz is in the figure, 1,500 Hz is the reader's move |
+| Why the echo ripples | Wheel, 45° per 1,000 Hz, 180°, 360°, 90° with 1.12 | kept | The echo on the wheel; 500 Hz is in the figure, 1,500 Hz is the reader's move |
 | Why the echo ripples | Echo-wheel animation | kept | Stepped figure |
 | Why the echo ripples | Period 8,000 ÷ D; 40 samples 200 Hz; 2,000 samples 4 Hz, 1,000 peaks; figure | kept | A guess at D = 8, then the rule |
-| new | Gain formula with Pythagoras, beside Python | added | Why the gain goes up and down |
+| new | Gain formula with Pythagoras, beside Python | added | The echo on the wheel |
 | Lab 1 | Sweep, delay, strength, zoom, pin, three predictions | kept | After the spectrum of a spectrum. Q1 is now a task (make the peaks 100 Hz apart); the old position question is answered by the text before the lab; the strength question stays. Added −1 and +1 buttons |
 | The voice gets in the way | Spectrum of a voice, 100 and 1, swings 100 and 1, log, natural log, log spectrum, swings 1.10, figure | kept | The voice gets in the way; the second swing is the reader's move. Added: nearly, not exactly, on a finite block |
 | A spectrum of a spectrum | 16 tones, mirrors, tone-circle figure, log list | kept | A spectrum of a spectrum |
-| A spectrum of a spectrum | Lesson 12's comparison, bin 4, 4.39, 0.27, bin 12, bin 8 | kept | Worked by hand on one block of four; delay 8 is the reader's move |
+| A spectrum of a spectrum | Lesson 12's comparison, bin 4, 4.39, 0.27, bin 12, bin 8 | kept | Worked by hand on one block of four; the reader finds the delay behind another list (2). Tone circle, all 16 bins and the DFT figure are in a fold |
 | A spectrum of a spectrum | Lapping echo, D laps, bin D | kept | Same section, stepped figure |
 | A spectrum of a spectrum | Cepstrum, quefrency, recipe figure, Bogert, Healy, Tukey 1963 | kept | Same section. History checked at MathWorld and agilescientific.com |
 | new | One cepstrum entry as a formula beside Python | added | A spectrum of a spectrum |
 | The real call | 1,200 samples, 6.67 Hz, 600 peaks, zoomed four gains | kept | The partner's call; the zoomed gains and the 600 are dropped (the figure shows the ripple) |
 | The real call | N > 2D, with reason; 176 and 848; figure | kept | A guess at 2,048 |
-| The real call | 4,096 too weak, 8,192 with Hann, four-step recipe, 0.20, 0.08 | kept | The partner's call. "No taller than the voice's bumps" kept |
-| The real call | Voice shape, pitch at 64 "on trust", skip below 100, figure | kept | The pitch now has its reason; added that echoes under 100 samples are missed |
+| The real call | 4,096 too weak, 8,192 with Hann, four-step recipe, 0.20, 0.08 | changed | The voice has peaks too: one block loses to the voice's pitch for weak or late echoes, so the recipe averages the log spectra of many blocks. The 4,096 remark, 0.20 and 0.08 are dropped from the text |
+| The real call | Voice shape, pitch at 64 "on trust", skip below 100, figure | kept | The pitch has its reason, a sliding pitch is what averaging removes, and the limits are stated |
 | Why the cepstrum puts a peak | ω, j, five steps, spikes, mirror halves, 16 vs 64 bins, voice adds, inverse DFT note | kept | Fold "Why the peak is about α ÷ 2 tall" |
 | Why the cepstrum puts a peak | log(1 + u) series, stated | added proof | Fold "Where the series comes from" |
 | new | Complex cepstrum, one sentence | added | In the first fold |

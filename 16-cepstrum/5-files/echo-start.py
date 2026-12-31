@@ -11,16 +11,23 @@ import random
 import wave
 
 RATE = 8000
-N = 8192  # samples in the record
-LENGTH = 16000  # samples in the call
+N = 8192  # samples in one block
+LENGTH = 8 * 4096 + 4096  # samples in the call
 
 
 def make_voice():
-    """Syllables of buzz through two resonances."""
+    """Syllables of buzz, the pitch gliding."""
     noise = random.Random(1)
     x = []
+    turn = 0.0
     for n in range(LENGTH):
-        buzz = 1.0 if n % 64 == 0 else 0.0
+        pitch = (125 + 40 * math.sin(2 * math.pi * n / 11000)
+                 + 20 * math.sin(2 * math.pi * n / 4100))
+        turn += pitch / RATE
+        buzz = 0.0
+        if turn >= 1:
+            turn -= 1
+            buzz = 1.0
         hiss = 0.15 * (noise.random() - 0.5)
         loud = 1.0 if n % 2600 < 1700 else 0.02
         x.append(loud * (buzz + hiss))
@@ -57,14 +64,19 @@ def fft(x):
 
 
 def cepstrum(samples):
-    """FFT, log of each size, FFT again."""
-    block = samples[-N:]
-    soft = [s * (0.5 - 0.5 * math.cos(2 * math.pi * n / N))
-            for n, s in enumerate(block)]
-    size = [abs(v) for v in fft(soft)]
-    floor = max(size) * 1e-6
-    logs = [math.log(max(v, floor)) for v in size]
-    return [v.real / N for v in fft(logs)]
+    """Average the log spectrum of many blocks,
+    then FFT it once."""
+    total = [0.0] * N
+    starts = range(0, len(samples) - N + 1, N // 2)
+    for start in starts:
+        soft = [samples[start + n]
+                * (0.5 - 0.5 * math.cos(2 * math.pi * n / N))
+                for n in range(N)]
+        size = [abs(v) for v in fft(soft)]
+        floor = max(size) * 1e-6
+        for k, v in enumerate(size):
+            total[k] += math.log(max(v, floor))
+    return [v.real / N / len(starts) for v in fft(total)]
 
 
 def find_delay(c):
