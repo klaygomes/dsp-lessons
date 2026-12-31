@@ -7,12 +7,12 @@
   },
   "work-grid": {
     "title": "The bill for one block",
-    "caption": "One row per bin, one column per sample. The dashed outline is what the chip finishes before the next block arrives: 25,625 of the 42,230 multiplications.",
+    "caption": "One row per bin, one column per sample: 42,230 multiplications for one block.",
     "animated": true,
     "phone": true,
     "notes": [
       "Each cell of the grid is one sample turned into an arrow: 103 rows of 205.",
-      "When the next block arrives, the chip has only got as far as the dashed line.",
+      "When the next block arrives, the chip has only done what is inside the dashed line: 25,625.",
       "42,230 needed, 25,625 available."
     ]
   },
@@ -70,7 +70,7 @@
   },
   "butterfly-network": {
     "title": "The 8-sample FFT",
-    "caption": "Read from the inputs to the bins: three layers of four butterflies. Each angle says how far that leg is turned back. The thick butterfly makes bins 1 and 5.",
+    "caption": "Read from the inputs to the bins: three layers of four butterflies. An angle means that input is turned back that far before it is added and subtracted; no angle means no turn. The thick butterfly makes bins 1 and 5.",
     "animated": false,
     "phone": true
   },
@@ -82,7 +82,7 @@
   },
   "bit-reverse": {
     "title": "Bit-reversed order",
-    "caption": "Write each sample number in binary and read it backwards: that is the position it enters the network at.",
+    "caption": "Write each sample number in binary and read it backwards: that is the place it enters the network at.",
     "animated": false,
     "phone": true
   },

@@ -1,46 +1,47 @@
 <div class="lab" id="lab">
   <h3>Lab: split eight samples</h3>
-  <p class="note">Change a sample or pick a bin. You get bin k, built from its even part (E) and its turned odd part. Then it’s your guess: what is the partner, bin k + 4?</p>
+  <p class="note">One question to start with. Answer it, and the dials, the pictures and the other controls open up.</p>
   <fieldset class="rec">
     <legend>The recording, eight whole numbers from −5 to 5</legend>
     <div class="rec-cells" id="lab-rec"></div>
   </fieldset>
   <p class="err" id="lab-err" aria-live="polite"></p>
-  <div class="row" role="group" aria-label="Recording presets">
+  <div class="row" role="group" aria-label="Recording presets" data-after="first">
     <button type="button" data-preset="tone">Rough 1,000 Hz tone</button>
     <button type="button" data-preset="click">A few clicks</button>
     <button type="button" data-preset="random">Random whole numbers</button>
   </div>
-  <div class="row" role="group" aria-label="Which bin k">
+  <div class="row" role="group" aria-label="Which bin k" data-after="first">
     <span class="label">Bin k:</span>
     <button type="button" data-k="0" aria-pressed="false">0 (and 4)</button>
     <button type="button" data-k="1" aria-pressed="false">1 (and 5)</button>
     <button type="button" data-k="2" aria-pressed="false">2 (and 6)</button>
     <button type="button" data-k="3" aria-pressed="true">3 (and 7)</button>
   </div>
-  <pre class="code" id="lab-code"></pre>
-  <canvas id="lab-stage" class="stage" role="img"></canvas>
-  <div class="key">
+  <pre class="code" id="lab-code" data-after="first"></pre>
+  <canvas id="lab-stage" class="stage" role="img" data-after="first"></canvas>
+  <div class="key" data-after="first">
     <span><i class="k-ink"></i>bin k, its arrows and its parts</span>
     <span><i class="k-acc"></i>bin k + 4 (dashed): its arrows, flipped on odd samples, and the bin itself</span>
     <span><i class="k-faint"></i>odd part before its extra turn (dotted)</span>
     <span id="lab-key-pin" hidden><i class="k-pin"></i>pinned bins (dashed teal rings)</span>
   </div>
   <div id="lab-ask"></div>
-  <div class="readout" aria-live="polite">
+  <div id="lab-ask2" data-after="first"></div>
+  <div class="readout" aria-live="polite" data-after="first">
     <div class="result" id="lab-result"></div>
     <p id="lab-why"></p>
     <p class="compare" id="lab-compare" hidden></p>
   </div>
-  <div class="row" role="group" aria-label="How to compute all eight bins">
+  <div class="row" role="group" aria-label="How to compute all eight bins" data-after="first">
     <span class="label">All eight bins by:</span>
     <button type="button" data-splits="0" aria-pressed="true">slow DFT</button>
     <button type="button" data-splits="1" aria-pressed="false">split once</button>
     <button type="button" data-splits="3" aria-pressed="false">split all the way</button>
   </div>
-  <p class="bins" id="lab-bins" aria-live="polite"></p>
-  <p class="k-now" id="lab-count" aria-live="polite"></p>
-  <div class="row">
+  <p class="bins" id="lab-bins" aria-live="polite" data-after="first"></p>
+  <p class="k-now" id="lab-count" aria-live="polite" data-after="first"></p>
+  <div class="row" data-after="first">
     <button type="button" id="lab-pin">Pin these bins</button>
     <button type="button" id="lab-reset">Reset</button>
   </div>

@@ -55,10 +55,15 @@ def transform(x, splits, bins):
     return out, cost_even + cost_odd + 4 * half
 
 
+def bins_wanted(size):
+    """The old detector stops at bin 102. Any other size computes them all."""
+    return 103 if size == 205 else size
+
+
 def decode(block):
     """One key or ?, and what the block cost."""
     size = len(block)
-    spectrum, cost = transform(block, SPLITS, size // 2 + 1)
+    spectrum, cost = transform(block, SPLITS, bins_wanted(size))
 
     def share(tone):
         return abs(spectrum[round(tone * size / RATE)]) / (size / 2)

@@ -42,7 +42,7 @@ export default k => {
   const keySwatch = cls => (x, y) => rect(x + 4, y - 7, 18, 14, { cls });
   const sub = (s, n) => s + String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join('');
   const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('');
-  const W8 = j => `${j * 45}°`;
+  const W8 = j => (j ? `${j * 45}°` : '');
 
   const multiplyCost = L => {
     const ph = L.phone;
@@ -284,29 +284,28 @@ export default k => {
           line(a0x, a0y, a1x, a1y, { cls }), line(b0x, b0y, b1x, b1y, { cls }),
           line(aSx, aSy, bEx, bEy, { cls }), line(bSx, bSy, aEx, aEy, { cls }),
           ph ? text(b0x + 5, b0y + 18, W8(tw), { anchor: 'start', cls: hi ? 'k-num-accent' : 'k-num', style: 'font-size:14px' }) : text(b0x + 4, b0y - 8, W8(tw), { anchor: 'start', cls: hi ? 'k-num-accent' : 'k-num', style: 'font-size:15px' }),
-          ph ? text(b1x + 4, b1y - 6, M, { anchor: 'start', cls: 'k-tick' }) : text(b1x - 12, b1y + 14, M, { cls: 'k-tick' })));
+          ph ? text(b1x + 8, b1y - 4, M, { anchor: 'start', cls: 'k-name', style: 'font-size:18px' }) : text(b1x - 14, b1y + 18, M, { cls: 'k-name', style: 'font-size:20px' })));
       }
     }
     range(0, 3).forEach(c => range(0, 7).forEach(p => { const [x, y] = P(c, p); out.push(circle(x, y, 3, { cls: c === 3 && (p === 1 || p === 5) ? 'l13-mk-accent' : 'l13-mk' })); }));
     range(0, 7).forEach(p => {
       const [xi, yi] = P(0, p), [xo, yo] = P(3, p), hi = p === 1 || p === 5;
       if (ph) {
-        out.push(text(xi, yi - 30, String(p), { cls: 'k-tick' }), text(xi, yi - 12, `x[${BR[p]}]`, { cls: 'k-num', style: 'font-size:11px' }),
+        out.push(text(xi, yi - 12, `x[${BR[p]}]`, { cls: 'k-num', style: 'font-size:11px' }),
           text(xo, yo + 20, `X[${p}]`, { cls: hi ? 'k-num-accent' : 'k-num', style: 'font-size:11px' }));
       } else {
-        out.push(text(26, yi + 4, String(p), { cls: 'k-tick' }), text(xi - 12, yi + 4, `x[${BR[p]}]`, { anchor: 'end', cls: 'k-num' }),
+        out.push(text(xi - 12, yi + 4, `x[${BR[p]}]`, { anchor: 'end', cls: 'k-num' }),
           text(xo + 12, yo + 4, `X[${p}]`, { anchor: 'start', cls: hi ? 'k-num-accent' : 'k-num' }));
       }
     });
     if (ph) {
-      out.push(text(14, 30, 'position', { anchor: 'start', cls: 'k-tick' }));
       [1, 2, 3].forEach(l => { const y = (lay(l - 1) + lay(l)) / 2; out.push(text(6, y - 4, 'layer', { anchor: 'start', cls: 'k-tick' }), text(6, y + 10, String(l), { anchor: 'start', cls: 'k-tick' })); });
-      out.push(text(180, 600, 'inputs in a shuffled order', { cls: 'k-tick' }), text(180, 618, 'degrees: turn back this far; −: subtract', { cls: 'k-tick' }), text(180, 636, 'thickest lines: the bin 1 / bin 5 butterfly', { cls: 'k-tick' }));
+      out.push(text(180, 600, 'inputs in a shuffled order', { cls: 'k-tick' }), text(180, 618, 'an angle: turn that input back first', { cls: 'k-tick' }), text(180, 636, '−: subtracts · thick: bins 1 and 5', { cls: 'k-tick' }));
     } else {
-      out.push(text(6, 40, 'position', { anchor: 'start', cls: 'k-tick' }));
+      
       [1, 2, 3].forEach(l => out.push(text((lay(l - 1) + lay(l)) / 2, 40, `layer ${l}`, { cls: 'k-name' })));
       out.push(text(lay(0) - 12, 40, 'input', { anchor: 'end', cls: 'k-tick' }), text(lay(3) + 12, 40, 'bin', { anchor: 'start', cls: 'k-tick' }));
-      out.push(text(360, 384, 'degrees: how far that leg is turned back · −: subtract this leg', { cls: 'k-tick' }),
+      out.push(text(360, 384, 'an angle: turn that input back first · no angle: no turn · −: this output subtracts', { cls: 'k-tick' }),
         text(360, 404, 'inputs in a shuffled order · thick: the bin 1 / bin 5 butterfly', { cls: 'k-tick' }));
     }
     return out;
@@ -314,12 +313,12 @@ export default k => {
 
   const growth = L => {
     const ph = L.phone;
-    const P = ph ? plot({ x: 66, y: 46, w: 270, h: 230, xs: [3, 10], ys: [1, 7] }) : plot({ x: 110, y: 46, w: 500, h: 250, xs: [3, 10], ys: [1, 7] });
+    const P = ph ? plot({ x: 92, y: 46, w: 244, h: 222, xs: [3, 10], ys: [1, 7] }) : plot({ x: 110, y: 46, w: 500, h: 250, xs: [3, 10], ys: [1, 7] });
     const Ns = range(3, 10), dir = n => Math.log10(2 * 2 ** n * 2 ** n), fft = n => Math.log10(2 * 2 ** n * n);
     const poly = fn => path(Ns.map((n, i) => `${i ? 'L' : 'M'}${r2(P.X(n))} ${r2(P.Y(fn(n)))}`).join(''), { cls: 'k-curve' });
     const polyF = path(Ns.map((n, i) => `${i ? 'L' : 'M'}${r2(P.X(n))} ${r2(P.Y(fft(n)))}`).join(''), { cls: 'k-curve-accent' });
-    const yT = ph ? [[1, '10'], [3, '1,000'], [5, '100,000']] : [[1, '10'], [2, '100'], [3, '1,000'], [4, '10,000'], [5, '100,000'], [6, '1,000,000'], [7, '10,000,000']];
-    const xT = (ph ? [3, 5, 8, 10] : Ns).map(n => [n, n0(2 ** n)]);
+    const yT = [[1, '10'], [2, '100'], [3, '1,000'], [4, '10,000'], [5, '100,000'], [6, '1,000,000'], [7, '10,000,000']];
+    const xT = Ns.map(n => [n, n0(2 ** n)]);
     const ratio = (n, s, side) => {
       const x = P.X(n) + (side === 'left' ? -10 : 10);
       return g({}, line(x, P.Y(dir(n)) + 4, x, P.Y(fft(n)) - 4, { cls: 'l13-bracket' }),
@@ -343,7 +342,7 @@ export default k => {
     const y = i => (ph ? 76 : 70) + i * (ph ? 38 : 32);
     const lx = ph ? 120 : 250, rx = ph ? 240 : 470;
     const out = [
-      text(lx, ph ? 44 : 40, 'sample', { anchor: 'end', cls: 'k-name' }), text(rx, ph ? 44 : 40, 'position', { anchor: 'start', cls: 'k-name' }),
+      text(lx, ph ? 44 : 40, 'sample', { anchor: 'end', cls: 'k-name' }), text(rx, ph ? 44 : 40, 'place', { anchor: 'start', cls: 'k-name' }),
     ];
     range(0, 7).forEach(s => {
       const p = rev(s), hi = s === 4;
@@ -351,10 +350,10 @@ export default k => {
         text(rx, y(s) + 4, bits(s), { anchor: 'start', cls: s === 1 ? 'k-num-accent' : 'k-num' }), text(rx + 46, y(s) + 4, String(s), { anchor: 'start', cls: s === 1 ? 'k-num-accent' : 'k-num' }),
         vec(lx + 10, y(s), rx - 12, y(p), { tone: hi ? 'accent' : 'soft-solid', s: 8 }));
     });
-    if (ph) out.push(text(180, 400, 'position 1 is 001; backwards, 100 is 4', { cls: 'k-tick' }), text(180, 418, 'so sample 4 enters at position 1', { cls: 'k-tick' }));
+    if (ph) out.push(text(180, 400, 'place 1 is 001; backwards, 100 is 4', { cls: 'k-tick' }), text(180, 418, 'so sample 4 enters at place 1', { cls: 'k-tick' }));
     else out.push(text(lx - 46, y(8) + 6, 'n', { anchor: 'end', cls: 'k-tick' }), text(lx, y(8) + 6, 'binary', { anchor: 'end', cls: 'k-tick' }),
       text(rx, y(8) + 6, 'binary', { anchor: 'start', cls: 'k-tick' }), text(rx + 46, y(8) + 6, 'p', { anchor: 'start', cls: 'k-tick' }),
-      text(360, y(8) + 34, 'bits read backwards: sample 4 (100) goes to position 1 (001)', { cls: 'k-tick' }));
+      text(360, y(8) + 34, 'bits read backwards: sample 4 (100) goes to place 1 (001)', { cls: 'k-tick' }));
     return out;
   };
 
@@ -493,10 +492,11 @@ export default k => {
       step(2, 'p plus its mirror: the up-down parts cancel, leaving 1.636 on the horizontal axis',
         g({ anim: { k: 'in', d: 1 } }, vec(cx, cy, px, py, { tone: 'soft-solid', s: 8 }), vec(px, py, px + (qx - cx), py + (qy - cy), { tone: 'soft-solid', s: 8 }),
           vec(cx, cy + 3, cx + 2 * R * Math.cos(rad(th)), cy + 3, { s: 9 }),
-          text(cx + 2 * R * Math.cos(rad(th)) + 8, cy + 4, ph ? '1.636' : 'p + p̄ = 1.636', { anchor: 'start', cls: 'k-num' }))),
+          text(cx + 2 * R * Math.cos(rad(th)) + 8, cy + 4, ph ? '1.636' : 'sum: 1.636', { anchor: 'start', cls: 'k-num' }))),
       text(ph ? 20 : 24, cy + R + (ph ? 48 : 52), 'up-down parts cancel: 2 × cos 35.1°', { anchor: 'start', cls: 'k-tick' }),
     ];
-    const P = ph ? plot({ x: 54, y: 340, w: 270, h: 220, xs: [0, 204], ys: [-190, 190] }) : plot({ x: 370, y: 60, w: 310, h: 240, xs: [0, 204], ys: [-190, 190] });
+    const P = ph ? plot({ x: 54, y: 340, w: 270, h: 171, xs: [0, 204], ys: [-190, 190] }) : plot({ x: 370, y: 60, w: 310, h: 190, xs: [0, 204], ys: [-190, 190] });
+    const Q = ph ? plot({ x: 54, y: 556, w: 270, h: 27, xs: [0, 204], ys: [-30, 30] }) : plot({ x: 370, y: 300, w: 310, h: 30, xs: [0, 204], ys: [-30, 30] });
     const poly = (s, cls, anim) => path(s.map((v, n) => `${n ? 'L' : 'M'}${r2(P.X(n))} ${r2(P.Y(v))}`).join(''), { cls, ...(anim ? { pathLength: 1, anim } : {}) });
     const note = (n, v, s, dx = 0, dy = -10, anchor = 'middle') => g({}, circle(P.X(n), P.Y(v), 3, { cls: 'l13-mk' }), text(P.X(n) + dx, P.Y(v) + dy, s, { anchor, cls: 'k-num', style: 'font-size:11px' }));
     const i10 = S5.slice(0, 10).reduce((b, v, i) => (Math.abs(v) > Math.abs(S5[b]) ? i : b), 0);
@@ -509,9 +509,10 @@ export default k => {
           g({ anim: { k: 'in', d: 4.6 } }, circle(P.X(i10), P.Y(S5[i10]), 3, { cls: 'l13-mk' }), line(P.X(i10), P.Y(S5[i10]) - 5, P.X(i10), P.Y(48), { cls: 'l13-leader' }), text(P.X(i10), P.Y(48) - 6, `${M}8.5`, { cls: 'k-num', style: 'font-size:11px' }),
             note(i100, S5[i100], '90', 0, S5[i100] > 0 ? -10 : 20), circle(P.X(203), P.Y(S5[203]), 3, { cls: 'l13-mk' }), text(P.X(203) - 8, P.Y(S5[203]) + 4, `${M}158`, { anchor: 'end', cls: 'k-num', style: 'font-size:11px' }), marker('circle', P.X(204), P.Y(S5[204]))))),
       step(4, 'a tone at the wrong speed, 1,336 Hz alone, stays small',
-        g({ anim: { k: 'in', d: 5.4 } }, poly(SW, 'k-curve-soft'), marker('square', P.X(204), P.Y(SW[204]), 'soft'))),
-      ph ? key(20, 610, [[keyLine('k-curve', 'circle'), 'key 5, 770 + 1,336 Hz'], [keyLine('k-curve-soft', 'square', 'soft'), '1,336 Hz alone: wrong speed']], { cols: 1, dy: 22 })
-        : key(370, 352, [[keyLine('k-curve', 'circle'), 'key 5 (770 + 1,336 Hz), bin 20 filter'], [keyLine('k-curve-soft', 'square', 'soft'), '1,336 Hz alone: the wrong speed']], { cols: 1, dy: 22 }),
+        g({ anim: { k: 'in', d: 5.4 } }, text(Q.x0, Q.y0 - 12, '1,336 Hz alone, same scale: the wrong speed', { anchor: 'start', cls: 'k-num', style: 'font-size:11px' }), line(Q.x0, Q.Y(0), Q.x1, Q.Y(0), { cls: 'k-grid' }),
+          path(SW.map((v, n) => `${n ? 'L' : 'M'}${r2(Q.X(n))} ${r2(Q.Y(v))}`).join(''), { cls: 'k-curve-accent' }))),
+      ph ? key(20, 610, [[keyLine('k-curve', 'circle'), 'key 5, 770 + 1,336 Hz']], { cols: 1 })
+        : key(370, 368, [[keyLine('k-curve', 'circle'), 'key 5 (770 + 1,336 Hz), bin 20 filter']], { cols: 1 }),
     ];
     return [circ, plotPart];
   };
@@ -615,7 +616,7 @@ export default k => {
       'Each tile is one multiplication. A sample into an arrow costs two; an arrow turned by an arrow costs four.', multiplyCost),
     fig('work-grid', [440, 400], 'The bill for one block',
       'A grid of 103 bins by 205 samples, each cell two multiplications, 42,230 in all; by the time the next block arrives after 25.6 ms the chip has done 25,625 of them, about 61%, outlined.',
-      'One row per bin, one column per sample. The dashed outline is what the chip finishes before the next block arrives: 25,625 of the 42,230 multiplications.', workGrid, ['Each cell of the grid is one sample turned into an arrow: 103 rows of 205.', 'When the next block arrives, the chip has only got as far as the dashed line.', '42,230 needed, 25,625 available.']),
+      'One row per bin, one column per sample: 42,230 multiplications for one block.', workGrid, ['Each cell of the grid is one sample turned into an arrow: 103 rows of 205.', 'When the next block arrives, the chip has only done what is inside the dashed line: 25,625.', '42,230 needed, 25,625 available.']),
     fig('back-wheel', [330, 470], 'Turning back, in degrees and radians',
       'Turned back, clockwise, from the right: 90 degrees points down, 180 left, 270 up; in radians π/2, π and 3π/2, with 360 degrees equal to 2π and 45 degrees equal to 2π ÷ 8.',
       'Back means clockwise. Each turn is written in degrees and in radians, where a full turn is 2π.', backWheel),
@@ -632,14 +633,14 @@ export default k => {
       'An 8-sample block splits into even and odd samples, then again, down to single samples; the multiplications fall from 128 for the direct DFT to 80 after one split, 64 after two and 48 all the way, where only butterflies are left.',
       'Each level splits every block into its even and odd samples. The numbers count the multiplications if you stop splitting at that level.', splitTree, ['Eight samples, the plain DFT: 128 multiplications.', 'Split once into even and odd samples: 80.', 'Split again: 64.', 'All the way down to single samples: 48, all of it butterflies.', 'Now build back up, three layers of butterflies.']),
     fig('butterfly-network', [420, 650], 'The 8-sample FFT',
-      'Three layers of four butterflies; the inputs enter at positions 0 to 7 in a shuffled order, x[0], x[4], x[2], x[6], x[1], x[5], x[3], x[7]; each turn is labelled with its angle, and the bins X[0] to X[7] come out in order; the butterfly making bins 1 and 5 is highlighted.',
-      'Read from the inputs to the bins: three layers of four butterflies. Each angle says how far that leg is turned back. The thick butterfly makes bins 1 and 5.', network),
+      'Three layers of four butterflies; the inputs enter at from a shuffled order of inputs, x[0], x[4], x[2], x[6], x[1], x[5], x[3], x[7]; each turn is labelled with its angle, and the bins X[0] to X[7] come out in order; the butterfly making bins 1 and 5 is highlighted.',
+      'Read from the inputs to the bins: three layers of four butterflies. An angle means that input is turned back that far before it is added and subtracted; no angle means no turn. The thick butterfly makes bins 1 and 5.', network),
     fig('growth', [390, 400], 'The FFT’s gain grows with N',
       'On log scales, the direct DFT’s 2N² multiplications climb from 128 at N = 8 to 2,097,152 at 1,024, while the FFT’s 2N log₂ N climbs from 48 to 20,480: 2.7 times fewer at 8, 32 at 256, 102 at 1,024.',
       'Both axes are on log scales: going up, each grid line is ten times the one below; going right, N doubles at each tick. The gap between the lines is how many times fewer multiplications the FFT needs.', growth),
     fig('bit-reverse', [380, 430], 'Bit-reversed order',
-      'Samples 0 to 7 go to positions whose binary digits are their own read backwards: sample 4, 100, goes to position 1, 001.',
-      'Write each sample number in binary and read it backwards: that is the position it enters the network at.', bitReverse),
+      'Samples 0 to 7 go to places whose binary digits are their own read backwards: sample 4, 100, goes to place 1, 001.',
+      'Write each sample number in binary and read it backwards: that is the place it enters the network at.', bitReverse),
     fig('bins-256', [350, 600], 'The keypad tones at N = 256',
       'On a frequency axis from 650 to 1,650 Hz with a bin every 31.25 Hz, the eight keypad tones fall on bins 22, 25, 27, 30, 39, 43, 47 and 52, with an empty bin between neighbors; 770 Hz is 0.36 bin from bin 25; the 205-sample bins, 39.02 Hz apart, are drawn dashed above for comparison.',
       'Each tone lands on its own bin with at least one empty bin between neighbors. The dashed ticks are the old 205-sample bins.', bins256),

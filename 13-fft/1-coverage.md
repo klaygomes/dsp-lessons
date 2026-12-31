@@ -13,11 +13,11 @@ Every point of the first version, and where it went.
 | The DFT repeats itself | “Back” is clockwise; radians, 45° = 2π ÷ 8, back-wheel figure | kept, moved | Back in Four samples by hand; radians and the figure in the five-step fold |
 | The DFT repeats itself | Guess about bins 1 and 5 | changed | A `::: guess` with four options about which samples |
 | The DFT repeats itself | Angle table | dropped | The shared-arrows figure shows all sixteen angles, stepped |
-| The DFT repeats itself | Even samples same, odd opposite, why (180° more), even part, odd part, bin 1 and bin 5 as sum and difference, any pair half a block apart | kept | Two wheels in a hurry, Eight samples by hand, the butterfly |
+| The DFT repeats itself | Even samples same, odd opposite, why (180° more), even part, odd part, bin 1 and bin 5 as sum and difference, any pair half a block apart | kept | Bin 1 meets bin 5, Eight samples by hand, the butterfly |
 | Splitting eight samples by hand | Recording, even part as a four-sample DFT (2), odd part (2 right, 2 up, 2.83 at 45°), extra turn, 4.83 and −0.83 | kept | Eight samples by hand; the two arrow tables became two sentences and the odd-walk figure |
 | Splitting eight samples by hand | Butterfly: definition, 4 multiplications, butterfly figure, X[k], E, O, W | kept | The figure now shows words only; symbols are in the formula block |
 | Splitting eight samples by hand | Lab, act 1 | kept | Now you split one |
-| Again, and again | 128, 80, 48; split down to single samples; split-tree; layer; position; N ÷ 2 per layer; log₂; FFT; 2N log₂ N; growth figure and 1,024; bit reversal | kept | Why stop at one split?; bit reversal in a fold |
+| Again, and again | 128, 80, 48; split down to single samples; split-tree; layer; N ÷ 2 per layer; log₂; FFT; 2N log₂ N; growth figure and 1,024; bit reversal | kept | Why stop at one split?; bit reversal in a fold; “position” dropped as a word, the reader counts the layers before log₂ is named |
 | Again, and again | “one of the most used algorithms ever written” | changed | “turns up wherever there are signals” (no ranking to back), plus Cooley–Tukey and Gauss |
 | Making it fit | 205 = 5 × 41, 256, 31.25 Hz, 32 ms, bins figure, 25% bar check 77% and 15%, budget 32,000 | kept | 205 won’t halve |
 | Making it fit | Table of tone, bin, bin’s tone | dropped | The bins figure and the lab list the same |

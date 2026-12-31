@@ -62,7 +62,8 @@
 
   function act1() {
     const root = document.getElementById('lab'), $ = id => document.getElementById(`lab-${id}`);
-    const st = { x: CLICK.slice(), k: 3, method: 0, pinned: null, solved: new Map(), matched: new Set() };
+    const st = { x: CLICK.slice(), k: 3, method: 0, pinned: null, solved: new Map(), matched: new Set(), missed: new Set(), move: null };
+    const show = K.hold(root);
     const code = K.code($('code'), 'x = [{x}]\nk = {k}');
     const cells = [];
     for (let n = 0; n < 8; n++) {
@@ -143,6 +144,28 @@
       });
     }, { height: w => (w < 560 ? 520 : 360) });
 
+    $('ask').addEventListener('click', () => { if ($('ask').querySelector('.k-wrong')) st.missed.add(caseKey()); });
+
+    function askMove() {
+      const key = caseKey(), k = st.k;
+      if (!st.matched.size || st.move?.counted || st.move?.key === key) return;
+      const m = [1, 2, 3, 4, 5, 6, 7][[...key].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 3) % 7];
+      const move = st.move = { key, counted: false }, even = m % 2 === 0;
+      const why = even ? `x[${m}] is an even sample, so it sits in the even part, which bin ${k} and bin ${k + 4} both add.` : `x[${m}] is an odd sample, so it sits in the odd part, which bin ${k} adds and bin ${k + 4} subtracts.`;
+      K.ask($('ask2'), {
+        question: `Now a different one. Suppose you add 1 to x[${m}]. What happens to bins ${k} and ${k + 4}?`,
+        options: [['same', 'Both move the same way'], ['opposite', 'They move in opposite directions'], ['one', `Only bin ${k} moves`], ['none', 'Neither moves']],
+        right: even ? 'same' : 'opposite',
+        hints: {
+          same: why, opposite: why,
+          one: `Every sample goes into every bin, so bin ${k + 4} feels it too.`,
+          none: 'A changed sample changes its arrow, and every bin adds that arrow in.',
+        },
+        explain: why,
+        onSolved: how => { move.counted = !how && !$('ask2').querySelector('.k-wrong'); render(true); },
+      });
+    }
+
     const handEx = () => st.k === 1 && st.x.every((v, i) => v === TONE[i]);
     function render(keepAsk = false) {
       const p = parts(), key = caseKey(), deg = len(p.WO) < 0.005, shown = st.solved.has(key) || deg, k = st.k;
@@ -151,10 +174,11 @@
       root.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.k) === k)));
       root.querySelectorAll('[data-splits]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.splits) === st.method)));
       const ask = $('ask');
+      if (deg || st.solved.has(key)) show('first');
       if (deg) { ask.replaceChildren(); }
       else if (!keepAsk) {
         K.ask(ask, {
-          question: `Bin ${k} = E + turned odd part = ${words(p.Xk)}. Bin ${k + 4} uses the same two parts. What is bin ${k + 4}?`,
+          question: `Even part E: ${words(p.E)}. Turned odd part: ${words(p.WO)}. Bin ${k} is their sum, ${words(p.Xk)}. Bin ${k + 4} uses the same two parts. What is it?`,
           options: options(p), right: 'right',
           hints: {
             same: `That is bin ${k} itself. For bin ${k + 4} the odd samples’ arrows are flipped, so the turned odd part is subtracted, not added.`,
@@ -163,7 +187,7 @@
           },
           explain: `Bin ${k + 4} = E ${MINUS} turned odd part = ${words(p.Xk4)}, and the slow DFT agrees.`,
           solved: st.solved.get(key) || null,
-          onSolved: how => { st.solved.set(key, how ? 'shown' : 'right'); if (!how && !handEx() && !st.matched.has(recKey())) st.matched.add(recKey()); render(true); },
+          onSolved: how => { st.solved.set(key, how ? 'shown' : 'right'); if (!how && !st.missed.has(key) && !handEx()) st.matched.add(recKey()); render(true); },
         });
       }
       $('result').textContent = `E = ${words(p.E)} · turned odd = ${words(p.WO)} · bin ${k} = ${words(p.Xk)} · bin ${k + 4} = ${shown ? words(p.Xk4) : '?'}`;
@@ -179,11 +203,12 @@
       const waiting = [0, 1, 2, 3].filter(kk => !open(kk)).flatMap(kk => [kk + 4, (4 - kk + 8) % 8]);
       const hide = i => i !== k && waiting.includes(i);
       const list = [...all.re].map((v, i) => (hide(i) ? '?' : words([v, all.im[i]]))).map((s, i) => `${i}: ${s}`).join(' · ');
-      const held = waiting.some(i => i !== k) ? ' Bins marked ? wait for a prediction on this recording: a bin k + 4 you have not predicted yet, or its mirror bin, which would give it away.' : '';
+      const held = waiting.some(i => i !== k) ? ' The ? bins are waiting for your guess.' : '';
       $('bins').textContent = `${['Slow DFT', 'Split once', 'Split all the way'][[0, 1, 3].indexOf(st.method)]}, ${all.mults} multiplications. Bins ${list}. Largest difference from the slow DFT: ${diff < 0.005 ? '0.00, rounding only' : fmt(diff)}.${held}`;
-      const n = st.matched.size;
+      askMove();
+      const n = st.matched.size + (st.move?.counted ? 1 : 0);
       const note = handEx() ? ' Bin 5 on the rough tone is the hand example from the text, so it does not count here.' : st.matched.has(recKey()) ? ' This recording has already counted one.' : '';
-      $('count').textContent = n >= 3 ? 'Three predictions matched the slow DFT. You have the butterfly: the lab is yours to keep exploring.' : `Predictions that matched the slow DFT: ${n} of 3. Each one needs its own recording: edit a sample or pick a preset.${note}`;
+      $('count').textContent = n >= 3 ? 'Three right at the first try. You have the butterfly: the lab is yours to keep exploring.' : `Right at the first try: ${n} of 3. For a new bin question, change a sample or pick a preset.${note}`;
       $('key-pin').hidden = !st.pinned;
       $('compare').hidden = !st.pinned;
       if (st.pinned) {
@@ -272,7 +297,7 @@
     host.replaceChildren(document.getElementById('act2-lab').content.cloneNode(true));
     const $ = k => host.querySelector(`[data-k="${k}"]`);
     host.querySelectorAll('[data-k]').forEach(el => { el.id = `lab2-${el.dataset.k}`; });
-    const st = { caseIx: 0, N: 205, splits: 0, method: 'dft', unlocked: false, solved: false, everSolved: false, call: makeCall(), played: false, guessed: false };
+    const st = { caseIx: 0, N: 205, splits: 0, method: 'dft', solved: false, everSolved: false, call: makeCall(), guessed: false };
     let result = null;
 
     const budgetOf = N => CASES[st.caseIx].rate * N / FS;
@@ -316,30 +341,24 @@
       result = detect(st.call, st.N, st.splits, st.method, CASES[st.caseIx].rate);
       $('task-text').textContent = CASES[st.caseIx].text;
       code({ n: st.N, s: st.N === 256 && st.method === 'dft' ? st.splits : 0 });
-      host.querySelectorAll('[data-n]').forEach(b => { b.setAttribute('aria-pressed', String(Number(b.dataset.n) === st.N)); b.disabled = !st.unlocked; });
+      host.querySelectorAll('[data-n]').forEach(b => { b.setAttribute('aria-pressed', String(Number(b.dataset.n) === st.N)); });
       host.querySelectorAll('[data-method]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === st.method)));
       askSplits();
-      const canSplit = st.unlocked && st.guessed && st.N === 256 && st.method === 'dft';
+      const canSplit = st.guessed && st.N === 256 && st.method === 'dft';
       $('split').disabled = !canSplit || st.splits >= 8; $('join').disabled = !canSplit || st.splits <= 0;
       $('splits-out').textContent = st.N === 256 && st.method === 'dft' ? `${st.splits} (${2 ** st.splits} DFT${st.splits ? 's' : ''} of ${256 >> st.splits})` : '0';
       $('split-note').textContent = st.method === 'goertzel' ? 'Goertzel runs one filter per bin: nothing to split.' : st.N === 205 ? '205 = 5 × 41 cannot be halved.' : !st.guessed ? 'Answer the question above first.' : st.splits === 8 ? 'All the way: only butterflies are left.' : '';
-      $('play').disabled = !st.unlocked;
       const meter = $('meter');
-      meter.querySelector('.fill').style.width = st.unlocked ? `${pos(m) * 100}%` : '0%';
-      meter.dataset.fits = String(st.unlocked && fits);
+      meter.querySelector('.fill').style.width = `${pos(m) * 100}%`;
+      meter.dataset.fits = String(fits);
       meter.querySelector('.budget').style.left = `${pos(budget) * 100}%`;
-      meter.querySelector('output').textContent = st.unlocked ? `${n0(m)} of ${n0(budget)}${fits ? ': within the budget ✓' : ': past the budget ✗'}` : '?';
-      $('budget-cue').textContent = st.caseIx ? `New exchange, new chip: ${n0(CASES[st.caseIx].rate)} multiplications a second, so the dashed budget mark has moved to ${n0(budget)} per ${st.N}-sample block.` : '';
-      const land = [...ROWS, ...COLS].map(f => binOf(f, st.N)), distinct = new Set(land).size === 8, gaps = land.slice(1).every((b, i) => i === 3 || b - land[i] >= 2);
-      $('landings').textContent = st.unlocked ? `Keypad tones at ${st.N} samples (bins ${fmt(FS / st.N, 2)} Hz apart): ${[...ROWS, ...COLS].map((f, i) => `${n0(f)} Hz → bin ${land[i]}`).join(' · ')}. ${distinct ? `Eight different bins${gaps ? ', with an empty bin between neighbors' : ''}.` : 'Two tones share a bin.'}` : '';
-      $('meter-label').textContent = `Multiplications per ${st.N}-sample block, log scale; dashed mark: the chip’s budget, ${n0(budget)}`;
-      const what = st.method === 'goertzel' ? `eight Goertzel filters on ${st.N} samples` : st.N === 205 ? 'direct DFT, bins 0 to 102 of 205 samples' : st.splits === 0 ? 'direct DFT, all 256 bins' : st.splits === 8 ? 'full FFT, 256 samples' : `${st.splits} split${st.splits > 1 ? 's' : ''}: ${2 ** st.splits} DFTs of ${256 >> st.splits}, then butterflies`;
-      $('result').textContent = st.unlocked ? `${what} · ${n0(m)} multiplications per block · budget ${n0(budget)}` : 'Answer the question above to unlock the controls.';
-      $('why').textContent = st.unlocked ? feedback(m, budget, fits) : '';
+      meter.querySelector('output').textContent = `${n0(m)} of ${n0(budget)}${fits ? ': within the budget ✓' : ': past the budget ✗'}`;
+      $('landings').textContent = st.N === 256 ? 'At 256 samples the eight keypad tones still get eight different bins, with an empty one between neighbors.' : '';
+      $('meter-label').textContent = `Multiplications per ${st.N}-sample block (log scale). Dashed line: the budget.`;
+      $('why').textContent = feedback(m, budget, fits);
       $('methods').hidden = !st.everSolved;
       const lastPress = result.last;
-      const over = lastPress && (lastPress.pct[lastPress.r] > 1.005 || lastPress.pct[4 + lastPress.c] > 1.005);
-      $('matches').textContent = lastPress ? `Last digit, ${lastPress.key}, in its strongest block: ${n0(ROWS[lastPress.r])} Hz ${Math.round(lastPress.pct[lastPress.r] * 100)}%, ${n0(COLS[lastPress.c])} Hz ${Math.round(lastPress.pct[4 + lastPress.c] * 100)}%; the other six keypad bins at most ${Math.round(Math.max(...lastPress.pct.filter((_, i) => i !== lastPress.r && i !== 4 + lastPress.c)) * 100)}%, against the lab’s 25% bar.${over ? ' A score can pass 100% by a point or two: a perfect on-bin tone alone scores 100%, and the key’s other tone spills a little into this bin as well.' : ''}` : '';
+      $('matches').textContent = lastPress ? `Last digit, ${lastPress.key}: its two bins read ${Math.round(lastPress.pct[lastPress.r] * 100)}% and ${Math.round(lastPress.pct[4 + lastPress.c] * 100)}%, and the bar is 25%.` : '';
       $('stage').setAttribute('aria-label', `Timeline: the caller presses ${st.call.digits.join(' ')}; the detector reports ${result.events.map(e => `${e.key} at ${fmt(e.at, 2)} s`).join(', ')}.`);
       $('another').hidden = !st.solved;
       $('another').textContent = st.caseIx === CASES.length - 1 ? 'Back to your own line' : 'Try another exchange';
@@ -356,10 +375,10 @@
         if (!fits) return `${n0(m)} per block is over the budget of ${n0(budget)}.`;
         return `${n0(m)} per block, well under ${n0(budget)}, and the digits come out live. But eight filters read only eight bins: they can’t see a voice’s energy everywhere else, so they can’t reject a voice that fakes a key. Your line keeps the FFT.`;
       }
-      if (st.N === 205) return `${n0(m)} per block against ${n0(budget)}: ${Math.round((m / budget - 1) * 100)}% over. Each second of sound takes ${fmt(m / budget, 2)} s to process, so the detector falls ${perMin} s further behind every minute and the digits come out late. And 205 = 5 × 41 can’t be halved even once.`;
+      if (st.N === 205) return `${n0(m)} per block against ${n0(budget)}: ${Math.round((m / budget - 1) * 100)}% over. Each second of sound takes ${fmt(m / budget, 2)} s to process, so the detector falls ${perMin} seconds further behind with every minute of call, and the digits come out late. And 205 = 5 × 41 can’t be halved even once.`;
       if (!fits) {
         const head = st.splits === 0 ? `${n0(m)} per block: worse than at 205, because this direct DFT computes all 256 bins.` : st.splits === 1 ? `One split: two DFTs of 128 plus 128 butterflies, ${n0(m)} per block.` : `${st.splits} splits: ${n0(m)} per block.`;
-        return `${head} That is ${n0(over)} over the budget of ${n0(budget)}, so the detector falls ${perMin} s further behind every minute.`;
+        return `${head} That is ${n0(over)} over the budget of ${n0(budget)}, so the detector falls ${perMin} seconds further behind with every minute of call.`;
       }
       st.solved = true;
       const spare = `under the budget of ${n0(budget)}, with ${n0(budget - m)} to spare`;
@@ -371,8 +390,7 @@
     }
 
     function nowText() {
-      if (!st.unlocked) return '';
-      if (!audio.playing) return 'Not playing. Play the call to hear the keys, and a click each time the detector reports a digit.';
+      if (!audio.playing) return '';
       const late = result.events.some(e => e.delay > result.T + 1e-6);
       return `Playing the keys and the detector’s clicks: ${late ? 'the clicks lag further and further behind the keys' : 'each click lands right after its key'}.`;
     }
@@ -395,7 +413,7 @@
     });
 
     function askSplits() {
-      if (!st.unlocked || st.guessed || st.N !== 256 || st.method !== 'dft' || $('ask').querySelector('[data-q="splits"]')) return;
+      if (st.guessed || st.N !== 256 || st.method !== 'dft' || $('ask').querySelector('[data-q="splits"]')) return;
       const b = budgetOf(256), need = minSplits(b), lo = Math.max(0, Math.min(need - 1 - (st.caseIx % 2), 5));
       const q = document.createElement('div'); q.dataset.q = 'splits'; $('ask').append(q);
       const say = v => `${v} split${v === 1 ? '' : 's'}`;
@@ -405,7 +423,7 @@
         hints: Object.fromEntries([lo, lo + 1, lo + 2, lo + 3].filter(v => v !== need).map(v => [String(v), v < need
           ? `Count it out: with ${say(v)} the small DFTs left are still big, and the total does not fit under ${n0(b)}.`
           : `${say(v)} would fit, but check whether fewer would as well.`])),
-        explain: `${say(need)}: ${n0(cost(256, need, 'dft'))} per block, under ${n0(b)}, while ${say(need - 1)} still cost ${n0(cost(256, need - 1, 'dft'))}. The split button is yours.`,
+        explain: `${say(need)}: ${n0(cost(256, need, 'dft'))} per block, under ${n0(b)}, while ${say(need - 1)} still ${need === 2 ? 'costs' : 'cost'} ${n0(cost(256, need - 1, 'dft'))}. The split button is yours.`,
         onSolved: () => { st.guessed = true; render(); }, focusAfter: () => $('split'),
       });
     }
@@ -413,15 +431,6 @@
     function buildAsk() {
       $('ask').replaceChildren();
       st.guessed = false;
-      if (st.caseIx !== 0 || st.unlocked) { st.unlocked = true; return; }
-      const q = document.createElement('div'); $('ask').append(q);
-      K.ask(q, {
-        question: 'Before you change anything: at 205 samples the detector needs 42,230 multiplications per block and the chip gives it 25,625. After one minute of live call, how far behind the sound is it?',
-        options: [['0.65', 'About 0.65 s'], ['39', 'About 39 s'], ['0', 'Not at all: it only works hard during key presses']], right: '39',
-        hints: { '0.65': 'That is the lag after one second of sound. The lag keeps growing for as long as the call lasts.', 0: 'The detector runs the DFT on every block, key or no key: the cost is per block, not per press.' },
-        explain: 'Each second of sound takes 42,230 ÷ 25,625 = 1.65 s of chip time, so the detector loses 0.65 s every second: about 39 s behind after a minute. The controls are yours: make it keep up.',
-        onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => host.querySelector('[data-n="256"]'),
-      });
     }
 
     host.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { st.N = Number(b.dataset.n); if (st.N === 205) st.splits = 0; render(); }));
@@ -451,6 +460,6 @@
     mount.replaceChildren(host);
     act2(host);
     host.prepend(h);
-    host.querySelector('.k-ask button').focus();
+    host.querySelector('[data-n="256"]').focus();
   });
 })();

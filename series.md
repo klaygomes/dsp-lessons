@@ -121,7 +121,6 @@ The course follows the book in order. Each lesson assumes only the lessons befor
 - even part / odd part: the turned even samples added up once, and the turned odd samples added up once (lesson 13)
 - butterfly: turns the odd part by one arrow of the test wheel, then adds it to the even part for bin k and subtracts it for bin k + N ÷ 2; four multiplications (lesson 13)
 - layer: all the butterflies that combine small DFTs of one size into DFTs twice that size (lesson 13)
-- position: one of the N places the numbers sit in between layers (lesson 13)
 - FFT (fast Fourier transform): the DFT split into even and odd samples again and again until only butterflies are left; (N ÷ 2) × log₂ N butterflies (lesson 13)
 - Goertzel: a filter with a pole pair on the unit circle at one bin's point, run for N samples, whose last two outputs give that one bin (lesson 13)
 - leakage: the part of a tone that shows up in bins beyond the one or two nearest it; it happens because the block ends partway through a turn (lesson 14)
