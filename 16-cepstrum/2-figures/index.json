@@ -7,7 +7,7 @@
   },
   "gain-ripple": {
     "title": "The echo’s gain ripples",
-    "caption": "The gain of the 4-sample echo at every tone from 0 to 4,000 Hz, with the six values from the table as dots. It peaks every 2,000 Hz.",
+    "caption": "The gain of the 4-sample echo at every tone from 0 to 4,000 Hz, with six of the values as dots. It peaks every 2,000 Hz.",
     "animated": false,
     "phone": true
   },
@@ -15,7 +15,13 @@
     "title": "The echo arrow swings round",
     "caption": "At each tone the echo arrow sits 4 per-sample steps behind the original: 90° at 500 Hz, 180° at 1,000 Hz, a full lap at 2,000 Hz. The sum arrow’s length is the gain.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "500 Hz: the echo sits 90° behind, at a right angle, and the sum is 1.12 long.",
+      "1,000 Hz: it sits 180° behind, pointing straight back, and only 0.50 is left.",
+      "2,000 Hz: it sits a full lap behind, on top, and the sum is 1.50.",
+      "Join the lengths tone after tone and you have the ripple."
+    ]
   },
   "delay-vs-ripple": {
     "title": "A longer delay makes a finer ripple",
@@ -45,7 +51,13 @@
     "title": "The echo laps the tone D times",
     "caption": "Once round the circle, the 4-sample echo laps the tone 4 times, so the log ripple has 4 bumps and the match lands on bin 4.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "At 2,000 Hz the tone’s dot is a quarter of the way round, and the echo’s dot has lapped it once: one bump.",
+      "At 4,000 Hz: halfway round, two laps, two bumps.",
+      "At 6,000 Hz: three laps, three bumps.",
+      "At 8,000 Hz the tone is home. Four laps, four bumps."
+    ]
   },
   "cepstrum": {
     "title": "The cepstrum: a spectrum of a spectrum",
@@ -61,7 +73,7 @@
   },
   "real-cepstrum": {
     "title": "The cepstrum of the real call",
-    "caption": "Everything below 100 is the voice’s shape; the bumps at 64 and its multiples are its pitch. Beyond that, the tallest peak is the echo, with its dip at twice the delay.",
+    "caption": "Near 0 is the voice’s shape; the bumps at 64 and its multiples are its pitch. Beyond that, the tallest peak is the echo, with its dip at twice the delay.",
     "animated": false,
     "phone": true
   },

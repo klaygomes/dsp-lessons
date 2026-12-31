@@ -231,3 +231,18 @@
       where: "Disguise the callers"
     - goal: "Predict the ghost a gain other than 1 leaves"
       where: "What a short filter can’t do"
+16-cepstrum:
+  subject: "How an echo of unknown delay shows up as a ripple in the log spectrum, and how the cepstrum reads it so you can cancel it"
+  goals:
+    - goal: "Say by hand which tones an echo makes louder and which quieter"
+      where: "An echo small enough for a pencil"
+    - goal: "Explain why an echo D samples late ripples the gain every 8,000 ÷ D Hz"
+      where: "Why the gain goes up and down"
+    - goal: "Use the log to turn voice times ripple into voice plus ripple"
+      where: "The voice gets in the way"
+    - goal: "Say why the DFT of the log spectrum lights up at the delay"
+      where: "A spectrum of a spectrum"
+    - goal: "Choose a record long enough, and read the delay off a real call's cepstrum"
+      where: "The partner’s call"
+    - goal: "Cancel the echo with a shifted copy of the canceller's own output"
+      where: "Fix the line"

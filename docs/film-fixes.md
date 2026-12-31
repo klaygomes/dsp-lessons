@@ -46,3 +46,6 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 14 | `4-video/storyboard.md`, “Departures” | old section names and sentences | rewritten |
 | 15 | `4-video/vo.txt`, line 3 | multiplies 1,000 by 300 Hz over eight samples | the page does 2,000 by 1,000 Hz by hand |
 | 15 | `4-video/storyboard.md`, “Departures” | old section names and wording | rewritten |
+| 16 | `4-video/vo.txt`, line 10 | “The echo told you its own address” | the page no longer says it |
+| 16 | `4-video/vo.txt`, line 11 | “One click, a wheel that never left…” | the page has a new ending, “The line you built” |
+| 16 | `4-video/storyboard.md`, “Departures” | “the real call”, old sentences | “The partner’s call”, rewritten |

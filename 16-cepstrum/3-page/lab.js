@@ -72,19 +72,6 @@
   function yTicks(s, P, ticks) { ticks.forEach(([v, label]) => s.pen.text(label, P.x - 6, P.Y(v) + 4, { color: s.c.soft, size: 10, align: 'right' })); }
   function title(s, text, x, y) { s.pen.text(text, x, y, { align: 'left', color: s.c.ink, size: 13, font: 'body', weight: 600 }); }
 
-  let toneDone = false;
-  K.ask($('predict-every-tone'), {
-    question: 'Does every tone come out 1.5 times as loud?',
-    options: [['all', 'Yes, every tone'], ['some', 'No: some louder, some quieter'], ['none', 'No: every tone quieter']],
-    right: 'some',
-    hints: {
-      all: 'Take 1,000 Hz, which repeats every 8 samples. Where was it 4 samples back, compared with where it is now?',
-      none: 'Take 2,000 Hz, which repeats every 4 samples. Where was it 4 samples back?',
-    },
-    explain: 'It depends on where the tone was 4 samples back. Where it was in the same place, the echo adds; where it was on the opposite side, the echo pulls against it. Here are two tones worked out.',
-    onSolved: () => { document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-every-tone' })); if (!toneDone) { toneDone = true; ask1(); a1Render(); } },
-  });
-
   const N1 = 65536, fft1 = makeFFT(N1), COS1 = Float64Array.from({ length: N1 }, (_, i) => Math.cos(2 * Math.PI * i / N1));
   const gainAt = (f, D, a) => Math.sqrt(Math.max(1e-12, 1 + 2 * a * Math.cos(2 * Math.PI * f * D / FS) + a * a));
   const gainRange = (D, a, log = false) => (f0, f1) => {
@@ -110,6 +97,7 @@
   const SWEEP_LEN = 4 * FS;
   const SWEEP = (() => { const x = new Float32Array(SWEEP_LEN); let ph = 0; for (let n = 0; n < SWEEP_LEN; n++) { x[n] = Math.cos(ph); ph += 2 * Math.PI * (4000 * n / SWEEP_LEN) / FS; } return x; })();
 
+  const TARGET = 80;
   const a1 = { stage: 0, D: 4, a: 0.5, zoom: false, echo: true, pinned: null, sweepF: null };
   const zoomOK = () => a1.D >= 16;
   const xRange = () => (a1.zoom && zoomOK() ? [1000, Math.min(4000, 1000 + 4 * FS / a1.D)] : [0, 4000]);
@@ -117,7 +105,6 @@
   const stage1 = K.stage($('a1-stage'), s => {
     const { c, w, pen } = s, phone = w < 560;
     const left = phone ? 40 : 52, pw = w - left - 14, ph = phone ? 108 : 112, gap = phone ? 176 : 172;
-    if (!toneDone) { pen.text('The plots open once you answer the question', w / 2, s.h / 2 - 9, { color: c.soft, size: 12 }); pen.text('in “A tiny echo, sample by sample”.', w / 2, s.h / 2 + 9, { color: c.soft, size: 12 }); return; }
     const xs = xRange(), period = FS / a1.D;
     const G = frame(left, 30, pw, ph, xs, [0, 1.95]);
     const Lg = frame(left, 30 + gap, pw, ph, xs, [-2.45, 0.75]);
@@ -128,28 +115,27 @@
     pen.line([[G.x, G.Y(1)], [G.x + G.w, G.Y(1)]], c.rule, 1);
     xAxis(s, G, ticks, 'tone (Hz)', G.Y(0));
     envelope(s, G, xs, f => gainAt(f, a1.D, a1.a), c.ink, { period, rangeAt: gainRange(a1.D, a1.a) });
-    if (a1.pinned && a1.stage >= 1) envelope(s, G, xs, f => gainAt(f, a1.pinned.D, a1.pinned.a), c.input, { dash: [6, 4], width: 1.6, period: FS / a1.pinned.D, rangeAt: gainRange(a1.pinned.D, a1.pinned.a) });
+    if (a1.pinned) envelope(s, G, xs, f => gainAt(f, a1.pinned.D, a1.pinned.a), c.input, { dash: [6, 4], width: 1.6, period: FS / a1.pinned.D, rangeAt: gainRange(a1.pinned.D, a1.pinned.a) });
+    if (a1.stage >= 1) {
     title(s, 'log of the gain', 0, Lg.y - 14);
     yTicks(s, Lg, [[0, '0'], [-1, `${MINUS}1`], [-2, `${MINUS}2`]]);
     xAxis(s, Lg, ticks, 'tone (Hz)', Lg.Y(0));
     envelope(s, Lg, xs, f => Math.log(gainAt(f, a1.D, a1.a)), c.ink, { period, rangeAt: gainRange(a1.D, a1.a, true) });
-    if (a1.pinned && a1.stage >= 1) envelope(s, Lg, xs, f => Math.log(gainAt(f, a1.pinned.D, a1.pinned.a)), c.input, { dash: [6, 4], width: 1.6, period: FS / a1.pinned.D, rangeAt: gainRange(a1.pinned.D, a1.pinned.a, true) });
+    if (a1.pinned) envelope(s, Lg, xs, f => Math.log(gainAt(f, a1.pinned.D, a1.pinned.a)), c.input, { dash: [6, 4], width: 1.6, period: FS / a1.pinned.D, rangeAt: gainRange(a1.pinned.D, a1.pinned.a, true) });
+    }
     if (a1.sweepF !== null && a1.sweepF >= xs[0] && a1.sweepF <= xs[1]) {
       const x = G.X(a1.sweepF);
       pen.line([[x, G.y], [x, G.y + G.h]], c.soft, 1.5, [2, 3]);
-      pen.line([[x, Lg.y], [x, Lg.y + Lg.h]], c.soft, 1.5, [2, 3]);
+      if (a1.stage >= 1) pen.line([[x, Lg.y], [x, Lg.y + Lg.h]], c.soft, 1.5, [2, 3]);
       pen.dot(x, G.Y(gainAt(a1.sweepF, a1.D, a1.echo ? a1.a : 0)), 4, c.ink);
     }
     const Cy = 30 + 2 * gap;
-    title(s, phone ? 'cepstrum (explained below)' : 'cepstrum: which periods the log of the gain repeats with (explained below)', 0, Cy - 14);
-    if (a1.stage < 2) {
-      pen.text('this plot opens after the questions above the plots', left + pw / 2, Cy + ph / 2, { color: c.soft, size: 12 });
-      return;
-    }
+    if (a1.stage < 1) return;
+    title(s, phone ? 'cepstrum of the log above' : 'cepstrum: which periods the log of the gain repeats with', 0, Cy - 14);
     const Q = qRangeFor(a1.D), C = frame(left, Cy, pw, ph, [0, Q], [-0.25, 0.5]);
     yTicks(s, C, [[0.4, '0.4'], [0.2, '0.2'], [0, '0'], [-0.2, `${MINUS}0.2`]]);
     const div = phone ? 2 : Q === 8000 ? 4 : 5;
-    xAxis(s, C, Array.from({ length: div + 1 }, (_, i) => [(Q * i) / div, hz((Q * i) / div)]), 'position (samples)', C.Y(0));
+    xAxis(s, C, Array.from({ length: div + 1 }, (_, i) => [(Q * i) / div, hz((Q * i) / div)]), 'quefrency (samples)', C.Y(0));
     const stemsOf = (cc, color, dash, peakD) => {
       for (let q = 1; q <= Q; q++) {
         const v = cc[q];
@@ -166,7 +152,7 @@
       const label = `peak at ${hz(a1.D)}`, x = C.X(a1.D), right = x + 8 + label.length * 6.6 < C.x + C.w;
       pen.text(label, right ? x + 8 : x - 8, C.Y(cc[a1.D]) + 4, { align: right ? 'left' : 'right', color: c.accentInk, size: 11 });
     }
-  }, { height: w => (w < 560 ? 546 : 540) });
+  }, { height: w => (a1.stage < 1 ? 190 : w < 560 ? 546 : 540) });
 
   const sweepLoop = K.loop($('lab'), () => {
     if (!audio1.playing) return;
@@ -183,13 +169,13 @@
     else if (D === 2) parts.push('Delay 2: a peak at 0 Hz, a dip at 2,000 Hz, and the next peak right at the limit, 4,000 Hz.');
     else if (D <= 40) parts.push(`A peak every ${perText(D)} Hz: ${D % 2 ? `${(D / 2).toFixed(1)}` : D / 2} ripples between 0 and 4,000 Hz.`);
     else parts.push(`A peak every ${perText(D)} Hz: ${hz(Math.floor(D / 2))} ripples below the limit, 4,000 Hz${period1px() ? ', too fine to draw one by one, so the plots fill in. Zoom in on four ripples to see them' : ''}.`);
-    if (a1.stage >= 3) {
+    if (a1.stage >= 2) {
       const up = Math.log(1 + a), down = Math.log(1 - a);
       parts.push(`In the log, the peaks reach ${fmt(up)} and the dips sink to ${fmt(down)}${a >= 0.7 ? ': the dips run far deeper than the peaks rise' : ''}.`);
     }
-    if (a1.stage >= 2) parts.push(`The tall peak sits at position ${hz(D)}: the delay.`);
+    parts.push(`The cepstrum’s tall peak sits at quefrency ${hz(D)}: the delay.`);
     if (D === 2400) parts.push('That is the slider’s end.');
-    if (a1.stage === 2) parts.push('The strength slider opens after the question above the plots.');
+    if (a1.stage === 1) parts.push('The strength slider opens after the question above the plots.');
     return parts.join(' ');
   }
   const period1px = () => { const r = xRange(); return (FS / a1.D) / ((r[1] - r[0]) / Math.max(200, $('a1-stage').clientWidth)) < 3; };
@@ -212,21 +198,22 @@
     $('a1-delay').value = a1.D; $('a1-delay-out').textContent = samples(a1.D);
     $('a1-strength').value = a1.a; $('a1-strength-out').textContent = a1.a.toFixed(2);
     const free = a1.stage >= 2;
-    ['a1-delay', 'a1-half', 'a1-double', 'a1-play', 'a1-echo', 'a1-pin'].forEach(id => { $(id).disabled = !free; });
-    $('a1-half').disabled = !free || a1.D <= 1; $('a1-double').disabled = !free || a1.D * 2 > 2400;
-    $('a1-strength').disabled = a1.stage < 3;
+    ['a1-play', 'a1-echo', 'a1-pin', 'a1-strength'].forEach(id => { $(id).disabled = !free; });
+    $('a1-minus').disabled = a1.D <= 1; $('a1-plus').disabled = a1.D >= 2400;
+    $('a1-half').disabled = a1.D <= 1; $('a1-double').disabled = a1.D * 2 > 2400;
     $('a1-zoom').disabled = !free || !zoomOK();
     $('a1-zoom').title = zoomOK() ? '' : 'Needs a delay of 16 samples or more';
     $('a1-zoom').setAttribute('aria-pressed', String(a1.zoom && zoomOK()));
     $('a1-echo').setAttribute('aria-pressed', String(a1.echo));
-    $('a1-key-pin').hidden = !a1.pinned; $('a1-key-peak').hidden = a1.stage < 2; $('a1-key-sweep').hidden = !audio1.playing || reducedNow();
+    $('a1-key-pin').hidden = !a1.pinned; $('a1-key-peak').hidden = a1.stage < 1; $('a1-key-sweep').hidden = !audio1.playing || reducedNow();
     const res = $('a1-result');
-    res.textContent = `delay ${samples(a1.D)} (${ms(a1.D)}) · strength ${a1.a.toFixed(2)} · peak every ${perText(a1.D)} Hz`;
-    if (a1.stage >= 2 && a1.a > 0) { const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = ` · peak at ${hz(a1.D)}`; res.append(sp); }
-    $('a1-why').textContent = !toneDone ? 'Answer the question in “A tiny echo, sample by sample” first.' : a1.stage === 0 ? 'Answer the question above to move on.' : a1.stage === 1 ? 'Delay 8 now. One more question opens the cepstrum and the delay slider.' : a1Why();
+    res.textContent = `delay ${samples(a1.D)} (${ms(a1.D)}) · strength ${a1.a.toFixed(2)}`;
+    if (a1.stage >= 1) res.append(` · gain peaks every ${perText(a1.D)} Hz`);
+    if (a1.stage >= 1 && a1.a > 0) { const sp = document.createElement('span'); sp.className = 'changed'; sp.textContent = ` · cepstrum peak at ${hz(a1.D)}`; res.append(sp); }
+    $('a1-why').textContent = a1.stage >= 1 ? a1Why() : a1.D === 4 ? 'This is the tiny echo: two ripples between 0 and 4,000 Hz. Change the delay.' : a1.D < TARGET ? 'Not yet: the peaks are still further apart than 100 Hz.' : 'Not yet: now the peaks are closer together than 100 Hz.';
     $('a1-compare').hidden = !a1.pinned;
     if (a1.pinned) $('a1-compare').textContent = a1Compare();
-    $('a1-stage').setAttribute('aria-label', !toneDone ? 'The lab’s plots, not open yet.' : `Delay ${a1.D} samples, strength ${a1.a.toFixed(2)}: the gain peaks every ${perText(a1.D)} Hz between ${fmt(Math.abs(1 - a1.a))} and ${fmt(1 + a1.a)}${a1.stage >= 2 && a1.a > 0 ? `; the cepstrum's tallest peak is at position ${a1.D}` : ''}.`);
+    $('a1-stage').setAttribute('aria-label', a1.stage < 1 ? `The echo’s gain against tone, delay ${a1.D} samples.` : `Delay ${a1.D} samples, strength ${a1.a.toFixed(2)}: the gain peaks every ${perText(a1.D)} Hz between ${fmt(Math.abs(1 - a1.a))} and ${fmt(1 + a1.a)}${a1.a > 0 ? `; the cepstrum's tallest peak is at quefrency ${a1.D}` : ''}.`);
     stage1.redraw();
     if (audio1.playing) audio1.refresh();
     $('a1-now').textContent = now1();
@@ -250,55 +237,38 @@
     $('a1-now').textContent = now1();
   } });
 
+  const show1 = K.hold($('lab'));
   const askBox = () => { const d = document.createElement('div'); $('a1-ask').append(d); return d; };
-  function ask3() {
+  function askStrength() {
     K.ask(askBox(), {
-      question: 'Before you touch the strength: raise it from 0.5 to 0.9. In the log of the gain, what happens?',
+      question: 'Two new plots. Before you touch the strength: raise it from 0.5 to 0.9. In the log of the gain, what happens?',
       options: [['same', 'The peaks rise as much as the dips sink'], ['dips', 'The dips sink much further than the peaks rise'], ['peaks', 'The peaks rise much further than the dips sink']],
       right: 'dips',
       hints: {
         same: 'In the gain itself that is true: the peaks go from 1.5 to 1.9 and the dips from 0.5 to 0.1. Now take the log of 0.1.',
         peaks: 'The peaks go from 1.5 to 1.9 and the dips from 0.5 to 0.1. Which of those changes more in the log?',
       },
-      explain: 'The gain’s peaks go from 1.5 to 1.9 and its dips from 0.5 to 0.1. In the log the peaks only reach 0.64, but the dips sink to −2.30. Watch the small spikes further out grow too. The strength slider is yours.',
-      onSolved: () => { a1.stage = 3; a1.a = 0.9; a1Render(); },
+      explain: 'The gain’s peaks go from 1.5 to 1.9 and its dips from 0.5 to 0.1. In the log the peaks only reach 0.64, but the dips sink to −2.30. Look at the cepstrum too: the small spikes past the tall peak have grown. All the controls are yours.',
+      onSolved: () => { a1.stage = 2; a1.a = 0.9; show1('free'); a1Render(); },
       focusAfter: () => $('a1-strength'),
     });
   }
-  function ask2() {
-    K.ask(askBox(), {
-      question: 'The third plot is the cepstrum: it takes the log of the gain as a list round the whole circle of tones, 0 to 8,000 Hz, and asks which periods it repeats with, the way lesson 12’s DFT reads a list. With the delay at 8, where will its tall peak be?',
-      options: [['1000', 'At 1,000'], ['8', 'At 8'], ['125', 'At 125'], ['0', 'At 0']],
-      right: '8',
-      hints: {
-        1000: '1,000 Hz is how far apart the peaks are. The DFT counts something else: how many times the pattern goes round across the whole list.',
-        125: 'That is 1,000 divided by 8. Count instead: how many 1,000 Hz ripples fit in 8,000 Hz?',
-        0: 'Position 0 holds the list’s average. The ripple is about repeating.',
-      },
-      explain: '8,000 Hz round the circle holds eight 1,000 Hz ripples, so the peak sits at position 8: the delay itself. The next sections show why. The delay slider is yours: double it again and watch.',
-      onSolved: () => { a1.stage = 2; a1Render(); ask3(); },
-      focusAfter: () => $('a1-ask').querySelectorAll('.k-ask')[2]?.querySelector('button'),
-    });
+  const task = document.createElement('div');
+  task.innerHTML = '<p class="k-q">Your tiny echo has its peaks 2,000 Hz apart. Change the delay until they are 100 Hz apart.</p><div class="row"><button type="button" class="quiet">Show me the delay</button></div><p class="k-feedback" tabindex="-1" aria-live="polite"></p>';
+  $('a1-ask').append(task);
+  function solveTask(shown) {
+    a1.stage = 1;
+    task.querySelector('.row').hidden = true;
+    task.querySelector('.k-feedback').textContent = `${shown ? 'The delay is' : 'You found it:'} ${TARGET} samples, because 8,000 ÷ 100 = ${TARGET}.`;
+    show1('strength');
+    askStrength();
+    stage1.resize();
   }
-  function ask1() {
-  $('a1-ask').replaceChildren();
-  K.ask(askBox(), {
-    question: 'The lab starts at delay 4, a peak every 2,000 Hz. Double the delay to 8. Where is the first peak above 0 Hz?',
-    options: [['4000', 'At 4,000 Hz'], ['2000', 'Still at 2,000 Hz'], ['1000', 'At 1,000 Hz'], ['500', 'At 500 Hz']],
-    right: '1000',
-    hints: {
-      4000: 'A longer delay puts the echo further behind at every tone. Does it then come back round to the top sooner or later as the tone climbs?',
-      2000: '2,000 Hz is a peak again, but is it the first? At 1,000 Hz each per-sample step is 45°: how far behind do eight of them put the echo?',
-      500: 'At 500 Hz each step is 22.5°, so eight of them put the echo 180° behind: a dip, not a peak.',
-    },
-    explain: 'At 1,000 Hz, eight steps of 45° make 360°: a full lap, so the echo lands on top. The peaks now come every 1,000 Hz, twice as close. The plots show delay 8.',
-    onSolved: () => { a1.stage = 1; a1.D = 8; a1Render(); ask2(); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'a1-q1' })); },
-    focusAfter: () => $('a1-ask').querySelectorAll('.k-ask')[1]?.querySelector('button'),
-  });
-  }
-  $('a1-ask').innerHTML = '<p class="note">The lab opens once you answer the question in <a href="#a-tiny-echo-sample-by-sample">A tiny echo, sample by sample</a>.</p>';
+  task.querySelector('button').addEventListener('click', () => { a1.D = TARGET; solveTask(true); a1Render(); task.querySelector('.k-feedback').focus(); });
 
-  const setDelay = D => { a1.D = Math.max(1, Math.min(2400, D)); if (!zoomOK()) a1.zoom = false; a1Schedule(); };
+  const setDelay = D => { a1.D = Math.max(1, Math.min(2400, D)); if (!zoomOK()) a1.zoom = false; if (a1.stage === 0 && a1.D === TARGET) solveTask(false); a1Schedule(); };
+  $('a1-minus').addEventListener('click', () => setDelay(a1.D - 1));
+  $('a1-plus').addEventListener('click', () => setDelay(a1.D + 1));
   $('a1-delay').addEventListener('input', () => setDelay(Number($('a1-delay').value)));
   $('a1-strength').addEventListener('input', () => { a1.a = Number($('a1-strength').value); a1Schedule(); });
   $('a1-half').addEventListener('click', () => setDelay(Math.max(1, Math.round(a1.D / 2))));
@@ -309,7 +279,7 @@
   $('a1-play').addEventListener('click', () => (audio1.playing ? audio1.stop() : audio1.play(render1)));
   $('a1-reset').addEventListener('click', () => {
     audio1.stop();
-    Object.assign(a1, { D: a1.stage >= 1 ? 8 : 4, a: a1.stage >= 3 ? 0.9 : 0.5, zoom: false, echo: true, pinned: null });
+    Object.assign(a1, { D: a1.stage >= 1 ? TARGET : 4, a: a1.stage >= 2 ? 0.9 : 0.5, zoom: false, echo: true, pinned: null });
     a1Render(); $('a1-reset').focus();
   });
   K.reduced.addEventListener('change', a1Render);

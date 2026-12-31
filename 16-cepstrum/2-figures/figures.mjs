@@ -317,7 +317,7 @@ export default k => {
       return [
         step(i, `${hz(2000 * i)} Hz: the tone's dot has gone ${i} quarter${i > 1 ? 's' : ''} round; the echo's dot, 4 per-sample steps behind it, has lapped it ${i} time${i > 1 ? 's' : ''} and sits on it again`,
           g({ anim: { k: 'in', d, len: 0.3 } },
-            g(i < 4 ? { cls: 'k-faint', anim: { k: 'fade', o0: 1, d: d + 2, len: 0.4 } } : {},
+            g({},
               g(turnAt(cx, cy, -270, { d, len: 1.8 }), circle(tx, ty, 9, { cls: 'c-echo-dot' })), g(turnAt(cx, cy, 90, { d, len: 1.8 }), circle(tx, ty, 5, { cls: 'c-tone-dot' }))))),
         step(i, `the log of the gain from ${hz(2000 * (i - 1))} to ${hz(2000 * i)} Hz: one bump, lap ${i}`,
           g({}, curve(P, f => logGain(f, 4), { from: 2000 * (i - 1), to: 2000 * i, n: 80, anim: { k: 'draw', d, len: 1.8 } }),
@@ -504,7 +504,7 @@ export default k => {
     ];
   };
 
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, css: CSS, eyebrow: 'Lesson 16 · the cepstrum', body: (kk, L) => body(L) });
+  const fig = (name, size, title, desc, caption, body, steps = 0, notes) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, notes, css: CSS, eyebrow: 'Lesson 16 · the cepstrum', body: (kk, L) => body(L) });
 
   return [
     fig('echo-samples', [400, 730], 'Same echo, louder here, quieter there',
@@ -512,10 +512,15 @@ export default k => {
       'The echo is half a copy of each tone, 4 samples late. For 2,000 Hz it lands on top of the tone; for 1,000 Hz it pulls against it.', echoSamples),
     fig('gain-ripple', [340, 330], 'The echo’s gain ripples',
       'Gain against tone from 0 to 4,000 Hz for an echo 4 samples late at strength 0.5: a smooth curve between 0.5 and 1.5, with dots at 0, 500, 1,000, 2,000, 3,000 and 4,000 Hz reading 1.5, 1.12, 0.5, 1.5, 0.5 and 1.5. It peaks every 2,000 Hz.',
-      'The gain of the 4-sample echo at every tone from 0 to 4,000 Hz, with the six values from the table as dots. It peaks every 2,000 Hz.', gainRipple),
+      'The gain of the 4-sample echo at every tone from 0 to 4,000 Hz, with six of the values as dots. It peaks every 2,000 Hz.', gainRipple),
     fig('echo-wheel', [470, 690], 'The echo arrow swings round',
       'The original arrow, length 1, with the echo’s half-length arrow hanging off its tip, set back by 4 per-sample steps. At 500 Hz the echo sits 90 degrees behind and the sum is 1.12 long; at 1,000 Hz 180 degrees, sum 0.5; at 2,000 Hz 360 degrees, sum 1.5. Below, the sum’s length against tone traces the gain curve.',
-      'At each tone the echo arrow sits 4 per-sample steps behind the original: 90° at 500 Hz, 180° at 1,000 Hz, a full lap at 2,000 Hz. The sum arrow’s length is the gain.', echoWheel, 4),
+      'At each tone the echo arrow sits 4 per-sample steps behind the original: 90° at 500 Hz, 180° at 1,000 Hz, a full lap at 2,000 Hz. The sum arrow’s length is the gain.', echoWheel, 4, [
+      '500 Hz: the echo sits 90° behind, at a right angle, and the sum is 1.12 long.',
+      '1,000 Hz: it sits 180° behind, pointing straight back, and only 0.50 is left.',
+      '2,000 Hz: it sits a full lap behind, on top, and the sum is 1.50.',
+      'Join the lengths tone after tone and you have the ripple.',
+    ]),
     fig('delay-vs-ripple', [360, 360], 'A longer delay makes a finer ripple',
       'Two gain curves from 0 to 4,000 Hz at strength 0.5: delay 4, solid, with a peak every 2,000 Hz, two wide humps; delay 40, dashed, with a peak every 200 Hz, twenty narrow humps.',
       'Two wide humps against twenty narrow ones. Ten times the delay, a ripple ten times tighter.', delayVsRipple),
@@ -530,7 +535,12 @@ export default k => {
       'The list repeats every 4 bins, so it goes round 4 times across all 16, and the FFT lights up bin 4: the delay. Bin 12 is its mirror.', listDft),
     fig('lapping-echo', [490, 700], 'The echo laps the tone D times',
       'Left: the unit circle. As the tone climbs from 0 to 8,000 Hz its dot goes once round, a quarter every 2,000 Hz; the echo’s dot, 4 per-sample steps behind, laps it 4 times, landing back on the tone’s dot every 2,000 Hz. Right: the log of the gain draws one bump per lap, 4 bumps. Below, five stops at 0, 2,000, 4,000, 6,000 and 8,000 Hz with 0 to 4 laps.',
-      'Once round the circle, the 4-sample echo laps the tone 4 times, so the log ripple has 4 bumps and the match lands on bin 4.', lappingEcho, 4),
+      'Once round the circle, the 4-sample echo laps the tone 4 times, so the log ripple has 4 bumps and the match lands on bin 4.', lappingEcho, 4, [
+      'At 2,000 Hz the tone’s dot is a quarter of the way round, and the echo’s dot has lapped it once: one bump.',
+      'At 4,000 Hz: halfway round, two laps, two bumps.',
+      'At 6,000 Hz: three laps, three bumps.',
+      'At 8,000 Hz the tone is home. Four laps, four bumps.',
+    ]),
     fig('cepstrum', [330, 770], 'The cepstrum: a spectrum of a spectrum',
       'Three panels. A call with an echo 1,200 samples late against time in samples; an arrow labelled FFT, then log; its log spectrum against tone, fuzzy with a ripple every 6.67 Hz; an arrow labelled FFT; its cepstrum against quefrency in samples, with one peak at 1,200 samples, 0.15 s.',
       'The recipe at a glance.', cepstrumFig),
@@ -539,7 +549,7 @@ export default k => {
       'More than two bins per ripple, or the peak lands at a false quefrency: 176 and 848 for records too short, 1,200 for 8,192 samples.', binsVsRipple),
     fig('real-cepstrum', [380, 380], 'The cepstrum of the real call',
       'The cepstrum of a voice with an echo 1,200 samples late at strength 0.5, from quefrency 0 to 2,500 samples. Near 0 the voice’s shape runs off the top; pitch bumps sit at 64 and its multiples; a dashed line marks the cutoff at 100; the echo’s peak is at 1,200, 0.20 tall; a dip at 2,400 reads −0.04; the voice’s other bumps stay under about 0.08.',
-      'Everything below 100 is the voice’s shape; the bumps at 64 and its multiples are its pitch. Beyond that, the tallest peak is the echo, with its dip at twice the delay.', realCepstrum),
+      'Near 0 is the voice’s shape; the bumps at 64 and its multiples are its pitch. Beyond that, the tallest peak is the echo, with its dip at twice the delay.', realCepstrum),
     fig('lopsided-log', [370, 670], 'The lopsided ripple',
       'Left: the log of the gain for a 4-sample echo at strength 0.5, with peaks of 0.41 and dips of −0.69, beside a pure cosine of size 0.5. Right: three cosines, 0.5 cos, −0.125 cos at twice the speed and 0.042 cos at three times, and their sum, which matches the lopsided log.',
       'The log squashes the peaks and stretches the dips. Describing that lopsided ripple takes cosines at two and three times the speed: the smaller spikes at 2D and 3D.', lopsidedLog),

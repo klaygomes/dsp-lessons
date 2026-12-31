@@ -133,7 +133,7 @@ The course follows the book in order. Each lesson assumes only the lessons befor
 - strength: how big the copy is compared with the original (lesson 16)
 - ripple: the gain rises and falls in a regular pattern as you walk up through the tones (lesson 16)
 - log spectrum: the logarithm of the size of every bin of the spectrum (lesson 16)
-- cepstrum: the FFT of the log spectrum; it shows which periods the log spectrum repeats with, and a peak at position D means an echo D samples late (lesson 16)
+- cepstrum: the DFT of the log spectrum, divided by N; a peak at position D means an echo D samples late (lesson 16)
 - quefrency: a position in the cepstrum, counted in samples or in seconds (lesson 16)
 
 ## Next bug

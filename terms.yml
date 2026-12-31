@@ -1290,3 +1290,32 @@ single sideband:
   lesson: 15
   only: ["15"]
   tip: "The turn per sample in radians, so that π means 4,000 Hz."
+strength:
+  kind: idea
+  lesson: 16
+  tip: "How big an echo’s copy is compared with the original: 0.5 means half as big."
+ripple:
+  also: [ripples]
+  kind: idea
+  lesson: 16
+  tip: "The gain rising and falling in a regular pattern as you walk up through the tones."
+log spectrum:
+  kind: idea
+  lesson: 16
+  tip: "The logarithm of the size of every bin of the spectrum."
+cepstrum:
+  also: [cepstra]
+  kind: idea
+  lesson: 16
+  tip: "The DFT of the log spectrum, divided by N. A peak at position D means an echo D samples late."
+quefrency:
+  also: [quefrencies]
+  kind: idea
+  lesson: 16
+  tip: "A position in the cepstrum, counted in samples or in seconds."
+"formula 360":
+  tex: \log(a \times b) = \log a + \log b
+  kind: symbol
+  lesson: 16
+  only: ["16"]
+  tip: "The log turns a product into a sum."
