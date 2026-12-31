@@ -2,7 +2,7 @@
 
 ## The digits arrive late
 
-Your key detector doesn’t fall for voices anymore, because it now looks at every bin before it believes in a key. Then you put it on the line’s cheap chip, and something new goes wrong. A caller types a code, the right digits come out, but they come out late, and the longer the call lasts, the later they get.
+Your key detector doesn’t fall for voices anymore, because it now looks at every bin before it believes in a key. But the line’s cheap chip can’t keep up with it. A caller types a code, the right digits come out, but they come out late, and the longer the call lasts, the later they get.
 
 The reason is plain arithmetic. To look at every bin, the detector needs about 1.65 million multiplications a second, and the chip can do about a million. Nothing is broken. There’s simply more work than time, so each second of sound has to wait in line behind the one before it.
 

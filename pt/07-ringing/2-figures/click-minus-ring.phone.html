@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O notch é um estalo menos um som que fica</title>
+<style>@font-face { font-family: "Rubik"; src: url("../../../site/fonts/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../../../site/fonts/literata-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../../../site/fonts/literata-latin-opsz-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../site/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #FBFAF7;
+  --panel: #FFFFFF;
+  --paper-2: #F1EEF4;
+  --ink: #1F1A24;
+  --ink-soft: #635B6C;
+  --ink-caption: #6B6373;
+  --ink-side: #555554;
+  --math-inline: rgb(126 35 179 / 0.11);
+  --math-inline-ink: #480F7B;
+  --code-inline: #E3F0CF;
+  --code-inline-ink: #315509;
+  --rule: #DDD3E4;
+  --accent: #B96F00;
+  --accent-ink: #8A4F00;
+  --accent-soft: #FBF0D3;
+  --input: #2456B3;
+  --input-soft: #DFE7F8;
+  --ok: #2C743C;
+  --ok-soft: #E4F1D3;
+  --brand: #480F7B;
+  --brand-2: #7E23B3;
+  --lilac: #EEE6F5;
+  --lilac-strong: #DED0EA;
+  --magenta: #B61A54;
+  --magenta-2: #C63F75;
+  --yellow: #FAD30B;
+  --brand-fill: #480F7B;
+  --brand-fill-ink: #FAD30B;
+  --link: var(--magenta);
+  --selection: var(--yellow);
+  --selection-ink: #25063C;
+  --tone-romanesco: var(--lilac);
+  --tone-romanesco-ink: var(--brand);
+  --tone-broccoli: #E4F1D3;
+  --tone-broccoli-ink: #2F5208;
+  --tone-cauliflower: #FBF0D3;
+  --tone-cauliflower-ink: #6B4A00;
+  --code-bg: #002B36;
+  --code-text: #D5DEDC;
+  --code-keyword: #B5C334;
+  --code-string: #8FD6B0;
+  --code-number: #4FC4BA;
+  --code-function: #6FBDF5;
+  --code-call: #A9CFF0;
+  --code-builtin: #E0AD1C;
+  --code-comment: #A3B1B1;
+  --code-faded: #6F878E;
+  --code-lit: #1D4A52;
+  --ink-faded: #A59DAD;
+  --lit: #FBE88F;
+  --lit-edge: #B96F00;
+
+  --font-body: "Literata", Georgia, serif;
+  --font-title: "Rubik", system-ui, sans-serif;
+  --font-ui: "Rubik", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-math: "Literata", "STIX Two Math", serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --weight-title: 700;
+  --weight-display: 800;
+
+  --text-fig: 12px;
+  --text-fig-tick: 12.5px;
+  --text-fig-name: 15px;
+  --text-fig-note: 17px;
+  --text-fig-math: 18px;
+  --text-micro: 14px;
+  --text-side: 15.725px;
+  --text-small: 15.3px;
+  --text-caption: 15.3px;
+  --text-ui: 17px;
+  --text-body: 19.125px;
+  --text-h3: 21.25px;
+  --text-result: 19px;
+  --text-lead: clamp(21.25px, 2.4vw, 23.375px);
+  --text-banner-lead: 25.5px;
+  --text-h2: 31.875px;
+  --text-h1: clamp(38.25px, 5vw, 63.75px);
+  --text-table: 16.15px;
+  --text-code: 14.875px;
+  --text-math: 1.02em;
+  --text-math-display: 1.12em;
+
+  --leading-body: 1.75;
+  --leading-ui: 1.55;
+  --leading-caption: 1.5;
+  --leading-code: 1.65;
+  --leading-heading: 1.2;
+  --leading-title: 1;
+  --tracking-title: -0.03em;
+  --tracking-heading: -0.02em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-18: 72px;
+  --space-20: 80px;
+
+  --space-gutter: 25px;
+  --space-block: var(--space-6);
+  --space-section: var(--space-14);
+  --space-heading-after: var(--space-4);
+  --space-header-gap: var(--space-3);
+  --space-header-top: 42px;
+  --space-header-after: var(--space-20);
+  --space-page-bottom: var(--space-20);
+  --space-list: var(--space-2);
+  --space-lab: var(--space-5);
+  --space-panel-x: var(--space-6);
+  --space-control: var(--space-3);
+  --space-cell-x: var(--space-5);
+  --space-cell-y: var(--space-2);
+
+  --layout-measure: 778px;
+  --layout-breakout: 778px;
+  --layout-side: 226px;
+  --layout-onpage: 226px;
+  --layout-bar: 74px;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --line-hair: 1px;
+  --line-strong: 2px;
+  --line-mark: 4px;
+  --focus-ring: 3px;
+  --shadow-card: 0 1px 2px rgb(72 15 123 / 0.08), 0 8px 24px -12px rgb(72 15 123 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(72 15 123 / 0.1), 0 18px 40px -16px rgb(72 15 123 / 0.35);
+  --motion-step: 650ms;
+
+  --measure: var(--layout-measure);
+  --column: var(--layout-breakout);
+  --block-gap: var(--space-block);
+  --section-gap: var(--space-section);
+}
+
+@media (max-width: 520px) {
+  :root {
+    --text-table: 12.5px;
+    --text-math-display: 0.77em;
+    --space-cell-x: var(--space-3);
+    --space-header-top: var(--space-6);
+    --space-header-after: var(--space-6);
+    --space-lab: var(--space-4);
+    --space-panel-x: var(--space-4);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-6); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: var(--leading-body); font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "kern", "liga"; }
+::selection { background: var(--selection); color: var(--selection-ink); }
+:focus-visible { outline: var(--focus-ring) solid var(--brand-2); outline-offset: var(--space-1); border-radius: 2px; }
+input, textarea { caret-color: var(--input); }
+a { color: var(--link); text-decoration-thickness: var(--line-hair); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: var(--line-strong); }
+strong, b { font-weight: var(--weight-bold); }
+code, .num { font-family: var(--font-mono); font-size: 0.85em; font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+:not(pre) > code { padding: 0.1em 0.4em; border-radius: 6.4px; background: var(--code-inline); color: var(--code-inline-ink); font-weight: var(--weight-medium); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+code.math { background: var(--math-inline); color: var(--math-inline-ink); }
+code[data-short], code.math > span { white-space: nowrap; }
+p { margin: 0; max-width: var(--measure); }
+p, li { text-wrap: pretty; hanging-punctuation: first; overflow-wrap: break-word; }
+li::marker { color: var(--magenta-2); font-weight: var(--weight-bold); }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-family: var(--font-title); font-weight: var(--weight-title); }
+
+.wrap { max-width: calc(var(--measure) + 2 * var(--space-gutter)); margin: 0 auto; padding: 0 max(var(--space-gutter), env(safe-area-inset-right, 0px)) var(--space-page-bottom) max(var(--space-gutter), env(safe-area-inset-left, 0px)); }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-ui); color: var(--brand); }
+.crumbs a { color: var(--brand); }
+header { display: grid; gap: var(--space-header-gap); }
+h1 { font-size: var(--text-h1); line-height: var(--leading-title); letter-spacing: var(--tracking-title); font-weight: var(--weight-bold); color: var(--brand); }
+.question { font-size: var(--text-banner-lead); line-height: 1.35; color: var(--magenta); }
+
+section { margin-top: var(--space-section); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-block); }
+section > *, figure > * { min-width: 0; }
+section > h2 { font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); color: var(--magenta); margin-bottom: calc(var(--space-heading-after) - var(--space-block)); }
+section h3 { font-size: var(--text-h3); line-height: var(--leading-ui); color: var(--brand-2); }
+section h4 { font-size: var(--text-body); line-height: var(--leading-ui); color: var(--brand-2); }
+section ul, section ol { margin: 0; padding-left: 1.3em; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-list); max-width: var(--measure); }
+
+figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+figcaption { font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--ink-caption); max-width: var(--measure); text-wrap: pretty; }
+.diagram { overflow-x: auto; }
+
+.lab { --paper: var(--panel); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); border-radius: var(--radius-lg); padding: var(--space-lab); background: var(--panel); box-shadow: var(--shadow-card); font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.lab p { max-width: none; }
+.ask { display: grid; gap: var(--space-2); }
+.ask p { font-weight: var(--weight-bold); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+button { font: var(--weight-bold) var(--text-ui)/1.25 var(--font-ui); color: var(--brand); background: var(--lilac); border: var(--line-strong) solid transparent; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); min-height: var(--space-10); cursor: pointer; }
+button:hover { background: var(--lilac-strong); }
+button[aria-pressed="true"] { background: var(--input-soft); border-color: var(--input); color: var(--ink); }
+button.quiet { background: transparent; border-color: var(--rule); color: var(--ink-soft); font-weight: var(--weight-medium); }
+button.quiet:hover { background: var(--paper-2); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+select, input[type="text"], input[type="number"] { font: inherit; color: var(--ink); background: var(--paper); border: var(--line-hair) solid var(--rule); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); max-width: 100%; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--input); }
+canvas.stage { width: 100%; display: block; background: var(--panel); border-block: var(--line-hair) solid var(--rule); }
+.key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); font-size: var(--text-caption); color: var(--ink-soft); }
+.control { display: grid; gap: var(--space-1); }
+.control label { font-weight: var(--weight-bold); }
+.control output { font-family: var(--font-mono); color: var(--input); }
+input[type="range"] { width: 100%; min-height: var(--space-8); accent-color: var(--input); }
+.readout { display: grid; gap: var(--space-1); }
+.readout .result { font-family: var(--font-mono); font-size: var(--text-result); font-variant-numeric: tabular-nums; }
+.readout .result .changed { color: var(--accent-ink); }
+.readout .compare { color: var(--ink-soft); }
+
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: var(--space-3); }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: var(--space-8) 1fr; gap: var(--space-3); }
+ol.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: var(--text-caption); width: var(--space-8); height: var(--space-8); border-radius: 50%; background: var(--brand-fill); color: var(--brand-fill-ink); display: grid; place-items: center; }
+
+.table { overflow-x: auto; max-width: 100%; }
+table.alt { border-collapse: collapse; width: 100%; font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+table.alt th { text-align: left; font-size: var(--text-small); font-weight: var(--weight-bold); color: var(--magenta); }
+table.alt th, table.alt td { padding: var(--space-cell-y) var(--space-cell-x) var(--space-cell-y) 0; border-bottom: var(--line-hair) solid var(--rule); vertical-align: top; }
+table.alt td:last-child, table.alt th:last-child { padding-right: 0; }
+table.alt .changed { color: var(--accent-ink); font-weight: var(--weight-bold); }
+
+.myth { border-left: var(--line-mark) solid var(--accent); padding-left: var(--space-4); display: grid; gap: var(--space-2); }
+.myth b { color: var(--accent-ink); }
+
+footer { margin-top: var(--space-section); border-top: var(--line-hair) solid var(--rule); padding-top: var(--space-4); max-width: var(--measure); font-family: var(--font-ui); font-size: var(--text-small); line-height: var(--leading-caption); color: var(--ink-soft); display: grid; gap: var(--space-1); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } html { scroll-behavior: auto; } }
+
+.k-fig { display: block; width: 100%; height: auto; --k-step: var(--motion-step); }
+.k-fig.k-narrow { display: none; max-width: 440px; margin: 0 auto; }
+@container k-fig (max-width: 600px) {
+  .k-fig.k-wide { display: none; }
+  .k-fig.k-narrow { display: block; }
+}
+.k-fig .k-bg { fill: var(--paper); }
+.k-fig .k-axis { stroke: var(--ink-soft); stroke-width: 1; }
+.k-fig .k-grid { stroke: var(--rule); stroke-width: 1; }
+.k-fig .k-frame { stroke: var(--rule); stroke-width: 1; }
+.k-fig .k-line { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.k-fig .k-guide { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+.k-fig .k-band { fill: var(--input-soft); }
+.k-fig .k-edge { stroke: var(--input); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.k-fig .k-curve { stroke: var(--ink); stroke-width: 2; fill: none; }
+.k-fig .k-curve-soft { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; }
+.k-fig .k-curve-faint { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; opacity: 0.35; }
+.k-fig .k-curve-accent { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; fill: none; }
+.k-fig .k-curve-input { stroke: var(--input); stroke-width: 2; fill: none; }
+.k-fig .k-fill { fill: var(--paper-2); }
+.k-fig .k-stem { stroke: var(--ink); stroke-width: 2; }
+.k-fig .k-stem-dot { fill: var(--ink); }
+.k-fig .k-stem-soft { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.k-fig .k-stem-soft-dot { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.5; }
+.k-fig .k-stem-accent { stroke: var(--accent); stroke-width: 2.5; }
+.k-fig .k-stem-accent-dot { fill: var(--accent); }
+.k-fig .k-stem-input { stroke: var(--input); stroke-width: 2; }
+.k-fig .k-stem-input-dot { fill: var(--input); }
+.k-fig .k-hollow { fill: var(--paper); stroke-width: 1.5; }
+.k-fig .k-stem-dot.k-hollow { stroke: var(--ink); }
+.k-fig .k-bar { fill: var(--ink); }
+.k-fig .k-bar-soft { fill: var(--ink-soft); }
+.k-fig .k-ring-missing { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.k-fig .k-row-tint { fill: var(--paper-2); }
+.k-fig .k-muted { opacity: 0.55; }
+.k-fig .k-bar-accent { fill: var(--accent); }
+.k-fig .k-bar-hatch { stroke: var(--accent); stroke-width: 1.5; }
+.k-fig .k-hatch-bg { fill: var(--accent-soft); }
+.k-fig .k-hatch { stroke: var(--accent); stroke-width: 2; }
+.k-fig .k-arrow { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.k-fig .k-arrow.k-accent { stroke: var(--accent); }
+.k-fig .k-arrow.k-input { stroke: var(--input); }
+.k-fig .k-head { fill: var(--ink-soft); }
+.k-fig .k-head-accent { fill: var(--accent); }
+.k-fig .k-head-input { fill: var(--input); }
+.k-fig .k-vec { stroke: var(--ink); stroke-width: 2; }
+.k-fig .k-wheel { stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .k-stop { fill: var(--ink-soft); }
+.k-fig .k-dot { fill: var(--accent); }
+.k-fig .k-spoke-line { stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.k-fig .k-mask { fill: var(--paper); }
+.k-fig .k-mask-box { fill: var(--paper); }
+.k-fig .k-box { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .k-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.k-fig .k-box-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; }
+.k-fig .k-name-ok { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--ok); }
+.k-fig .k-num-ok { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ok); font-weight: var(--weight-medium); }
+.k-fig .k-mark-ok { stroke: var(--input); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.k-fig .k-mark-bad { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.k-fig text { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink-soft); }
+.k-fig .k-label { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink-soft); }
+.k-fig .k-tick { font-family: var(--font-mono); font-size: var(--text-fig-tick); fill: var(--ink-soft); }
+.k-fig .k-num { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.k-fig .k-num-accent { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--accent-ink); font-weight: var(--weight-medium); }
+.k-fig .k-num-input { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--input); font-weight: var(--weight-medium); }
+.k-fig .k-name { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--ink); }
+.k-fig .k-name-accent { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--accent-ink); }
+.k-fig .k-note { font-family: var(--font-body); font-style: italic; font-size: var(--text-fig-note); fill: var(--ink-soft); }
+.k-fig .k-note-accent { font-family: var(--font-body); font-style: italic; font-size: var(--text-fig-note); fill: var(--accent-ink); }
+.k-fig .k-math { font-family: var(--font-math); font-style: italic; font-size: var(--text-fig-math); fill: var(--ink); }
+
+.k-fig [class*="k-a-"] {
+  animation-duration: calc(var(--len, 1) * var(--k-step));
+  animation-delay: calc(var(--d, 0) * var(--k-step));
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+.k-fig .k-a-in { animation-name: k-in; }
+.k-fig .k-a-fade { animation-name: k-fade; }
+.k-fig .k-a-flash { animation-name: k-flash; animation-timing-function: linear; }
+.k-fig .k-a-move { animation-name: k-move; }
+.k-fig .k-a-scale { animation-name: k-scale; transform-box: view-box; }
+.k-fig .k-a-turn { animation-name: k-turn; transform-box: view-box; animation-timing-function: steps(var(--steps), jump-none); }
+.k-fig .k-a-draw { animation-name: k-draw; stroke-dasharray: 1; animation-timing-function: ease-in-out; }
+@keyframes k-in { from { opacity: 0; } }
+@keyframes k-fade { from { opacity: var(--o0, 1); } }
+@keyframes k-flash { 0% { opacity: 0; } 12%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes k-move { from { transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+@keyframes k-scale { from { transform: scale(var(--sx, 1), var(--sy, 1)); } }
+@keyframes k-turn { from { transform: rotate(var(--r0, 0deg)); } }
+@keyframes k-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.k-fig.k-wait [class*="k-a-"] { animation-play-state: paused; }
+.k-fig.k-reset [class*="k-a-"], .k-fig.k-done [class*="k-a-"] { animation-name: none; }
+@media (prefers-reduced-motion: reduce) {
+  .k-fig [class*="k-a-"] { animation: none !important; }
+}
+@media print {
+  .k-fig [class*="k-a-"] { animation: none !important; }
+}
+.diagram { container: k-fig / inline-size; }
+.k-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.k-figure .diagram { --paper: var(--panel); background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-4); }
+.k-replay { justify-self: start; font-size: var(--text-small); padding: var(--space-2) var(--space-3); }
+@media (prefers-reduced-motion: reduce) { .k-replay { display: none; } }
+.k-fig .k-ghost { opacity: 0; }
+.k-fig .k-faint { opacity: 0.4; }
+.k-fig .k-legend-line { stroke-width: 2; }
+.k-fig .k-unseen { opacity: 0 !important; }
+.k-fig [data-motion-item] { transition: opacity 0.25s; }
+.k-notes { margin: 0; padding-left: 1.4em; font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.k-stepper { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-3); font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.k-stepper button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.k-stepper .k-count { font-family: var(--font-mono); font-size: var(--text-small); color: var(--ink-soft); }
+.k-stepper .k-note-line { grid-column: 1 / -1; max-width: none; min-height: 3em; }
+@media (prefers-reduced-motion: reduce) { .k-fig [data-motion-item] { transition: none; } }
+.k-fig .k-current .k-hold { opacity: 1; }
+
+body { padding: 40px 16px; }
+.frame { max-width: 400px; margin: 0 auto; display: grid; gap: 16px; }
+.frame .k-fig { display: block; max-width: none; }
+.frame h1 { font-size: 30px; }</style>
+<style id="fig-click-minus-ring-style">.k-fig .r7-s90 { stroke: var(--ink); stroke-width: 2; fill: none; } .k-fig .r7-s95 { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 9 3 2 3; fill: none; } .k-fig .r7-s98 { stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 0.5 4; stroke-linecap: round; fill: none; } .k-fig .r7-m { fill: var(--ink); stroke: var(--paper); stroke-width: 1; } .k-fig .r7-m-accent { fill: var(--accent); stroke: var(--paper); stroke-width: 1; } .k-fig .r7-m-hollow { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; } .k-fig .r7-pole { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; } .k-fig .r7-zero { fill: var(--paper); stroke: var(--ink); stroke-width: 2; } .k-fig .r7-rim { stroke: var(--ink-soft); stroke-width: 1.2; fill: none; } .k-fig .r7-bracket { stroke: var(--ink); stroke-width: 1.4; fill: none; } .k-fig .r7-bracket-accent { stroke: var(--accent); stroke-width: 1.8; fill: none; } .k-fig .r7-result { stroke: var(--accent); stroke-width: 2.5; fill: none; } .k-fig .r7-result-dot { fill: var(--accent); } .k-fig .r7-shade { fill: var(--paper-2); } .k-fig .r7-click { stroke: var(--ink); stroke-width: 4.5; } .k-fig .r7-spiral { stroke: var(--ink); stroke-width: 1.6; fill: none; } .k-fig .r7-drop { stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 2 3; } .k-fig .r7-env { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; } .k-fig .r7-level { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 4; } .k-fig .r7-hatch-line { stroke: var(--accent); stroke-width: 1.5; } .k-fig .r7-span { fill: var(--ink-soft); opacity: 0.35; } .k-fig .r7-answer { fill: var(--input-soft); stroke: var(--input); stroke-width: 1.2; } .k-fig .r7-turn { stroke: var(--ink-soft); stroke-width: 1.6; fill: none; } .k-fig .r7-head-soft { fill: var(--ink-soft); } .k-fig .r7-outline { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; } .k-fig .r7-plate { fill: var(--paper-2); } .k-fig .r7-softline { stroke: var(--ink-soft); stroke-width: 1.8; fill: none; } .k-fig .r7-op { font-family: var(--font-body); font-weight: 500; font-size: 26px; fill: var(--ink); }</style>
+</head>
+<body>
+<div class="frame">
+<p class="topic">Lição 7 · por quanto tempo um filtro fica soando</p>
+<h1>O notch é um estalo menos um som que fica</h1>
+<div class="diagram"><svg class="k-fig k-narrow" id="fig-click-minus-ring-phone" viewBox="0 0 360 1200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="click-minus-ring-phone-title click-minus-ring-phone-desc" data-motion-root data-motion-mode="reveal" data-step-count="4"><title id="click-minus-ring-phone-title">O notch é um estalo menos um som que fica</title><desc id="click-minus-ring-phone-desc">No tempo, um estalo de 1,117 menos a espiral vezes 0,212 dá a resposta do notch, 0,905, 0, 0,172. Nos tons, uma reta em 1,117 menos um pico estreito e hachurado que chega a 1,117 em 2.000 Hz deixa o notch, que desce a 0 em 2.000 Hz.</desc><defs><marker id="click-minus-ring-phone-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head" points="0 0, 8 3, 0 6"/></marker><marker id="click-minus-ring-phone-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head-accent" points="0 0, 8 3, 0 6"/></marker><marker id="click-minus-ring-phone-arrow-input" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head-input" points="0 0, 8 3, 0 6"/></marker><pattern id="click-minus-ring-phone-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="k-hatch-bg"/><line x1="0" y1="0" x2="0" y2="6" class="k-hatch"/></pattern></defs><rect class="k-bg" width="360" height="1200"/><g ><text class="k-label" x="20" y="26" text-anchor="start">no tempo: subtraia amostra por amostra</text><text class="k-label" x="20" y="586" text-anchor="start">em tons, de 0 a 4.000 Hz</text><text class="k-note-accent" x="20" y="606" text-anchor="start">o que se subtrai são as setas, não as alturas</text></g><g data-motion-item="" data-step="1" aria-label="o estalo de 1,117: uma amostra no tempo, uma reta nos tons"><g ><text class="k-name" x="20" y="70" text-anchor="start">o estalo, × 1,117</text><g ><line class="k-axis" x1="56" y1="168.65" x2="326" y2="168.65"/><text class="k-tick" x="48" y="108.13" text-anchor="end">1</text><text class="k-tick" x="68.27" y="206" text-anchor="middle">n = 0</text><text class="k-tick" x="313.73" y="206" text-anchor="middle">12</text></g><g ><g ><circle class="k-stem-dot" cx="88.73" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="109.18" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="129.64" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="150.09" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="170.55" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="191" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="211.45" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="231.91" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="252.36" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="272.82" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="293.27" cy="168.65" r="1.8"/><circle class="k-stem-dot" cx="313.73" cy="168.65" r="1.8"/></g><g ><g ><line class="k-stem" x1="68.27" y1="168.65" x2="68.27" y2="96.56"/><circle class="k-stem-dot" cx="68.27" cy="96.56" r="3"/></g></g></g></g><g ><text class="k-name" x="20" y="642" text-anchor="start">o estalo</text><g ><line class="k-axis" x1="56" y1="760" x2="326" y2="760"/><text class="k-tick" x="48" y="674.62" text-anchor="end">1,117</text><text class="k-tick" x="48" y="764" text-anchor="end">0</text><text class="k-tick" x="56" y="778" text-anchor="middle">0</text><text class="k-tick" x="191" y="778" text-anchor="middle">2.000</text><text class="k-tick" x="326" y="778" text-anchor="middle">4.000</text></g><line class="k-curve" x1="56" y1="670.62" x2="326" y2="670.62"/></g></g><g data-motion-item="" data-step="2" aria-label="a espiral vezes 0,212: no tempo, uma sombra que some; nos tons, um pico estreito"><g class="k-a-in" style="--d:1;--len:0.6"><text class="k-name" x="20" y="245" text-anchor="start">a espiral, × 0,212</text><g ><line class="k-axis" x1="56" y1="343.65" x2="326" y2="343.65"/><text class="k-tick" x="48" y="283.13" text-anchor="end">1</text><text class="k-tick" x="68.27" y="381" text-anchor="middle">n = 0</text><text class="k-tick" x="313.73" y="381" text-anchor="middle">12</text></g><g ><g ><circle class="k-stem-dot" cx="88.73" cy="343.65" r="1.8"/><circle class="k-stem-dot" cx="129.64" cy="343.65" r="1.8"/><circle class="k-stem-dot" cx="170.55" cy="343.65" r="1.8"/><circle class="k-stem-dot" cx="211.45" cy="343.65" r="1.8"/><circle class="k-stem-dot" cx="252.36" cy="343.65" r="1.8"/><circle class="k-stem-dot" cx="293.27" cy="343.65" r="1.8"/></g><g ><g ><line class="k-stem-accent" x1="68.27" y1="343.65" x2="68.27" y2="329.95"/><circle class="k-stem-accent-dot" cx="68.27" cy="329.95" r="3"/></g><g ><line class="k-stem-accent" x1="109.18" y1="343.65" x2="109.18" y2="354.74"/><circle class="k-stem-accent-dot" cx="109.18" cy="354.74" r="3"/></g><g ><line class="k-stem-accent" x1="150.09" y1="343.65" x2="150.09" y2="334.66"/><circle class="k-stem-accent-dot" cx="150.09" cy="334.66" r="3"/></g><g ><line class="k-stem-accent" x1="191" y1="343.65" x2="191" y2="350.92"/><circle class="k-stem-accent-dot" cx="191" cy="350.92" r="3"/></g><g ><line class="k-stem-accent" x1="231.91" y1="343.65" x2="231.91" y2="337.75"/><circle class="k-stem-accent-dot" cx="231.91" cy="337.75" r="3"/></g><g ><line class="k-stem-accent" x1="272.82" y1="343.65" x2="272.82" y2="348.42"/><circle class="k-stem-accent-dot" cx="272.82" cy="348.42" r="3"/></g><g ><line class="k-stem-accent" x1="313.73" y1="343.65" x2="313.73" y2="339.78"/><circle class="k-stem-accent-dot" cx="313.73" cy="339.78" r="3"/></g></g></g></g><g class="k-a-in" style="--d:1.4;--len:0.6"><text class="k-name" x="20" y="817" text-anchor="start">o som que fica</text><g ><line class="k-axis" x1="56" y1="935" x2="326" y2="935"/><text class="k-tick" x="48" y="849.62" text-anchor="end">1,117</text><text class="k-tick" x="48" y="939" text-anchor="end">0</text><text class="k-tick" x="56" y="953" text-anchor="middle">0</text><text class="k-tick" x="191" y="953" text-anchor="middle">2.000</text><text class="k-tick" x="326" y="953" text-anchor="middle">4.000</text></g><path class="r7-hatch-line" d="M56 935L56 925.62L57.35 925.62L58.7 925.61L60.05 925.61L61.4 925.6L62.75 925.59L64.1 925.58L65.45 925.56L66.8 925.54L68.15 925.52L69.5 925.5L70.85 925.48L72.2 925.45L73.55 925.42L74.9 925.39L76.25 925.35L77.6 925.32L78.95 925.28L80.3 925.23L81.65 925.19L83 925.14L84.35 925.09L85.7 925.03L87.05 924.98L88.4 924.92L89.75 924.85L91.1 924.79L92.45 924.72L93.8 924.64L95.15 924.56L96.5 924.48L97.85 924.4L99.2 924.31L100.55 924.22L101.9 924.12L103.25 924.02L104.6 923.91L105.95 923.8L107.3 923.68L108.65 923.56L110 923.44L111.35 923.3L112.7 923.16L114.05 923.02L115.4 922.87L116.75 922.71L118.1 922.54L119.45 922.37L120.8 922.19L122.15 922L123.5 921.8L124.85 921.59L126.2 921.38L127.55 921.15L128.9 920.91L130.25 920.66L131.6 920.4L132.95 920.12L134.3 919.83L135.65 919.52L137 919.2L138.35 918.86L139.7 918.5L141.05 918.12L142.4 917.72L143.75 917.3L145.1 916.85L146.45 916.37L147.8 915.87L149.15 915.33L150.5 914.76L151.85 914.14L153.2 913.49L154.55 912.79L155.9 912.04L157.25 911.23L158.6 910.36L159.95 909.42L161.3 908.41L162.65 907.3L164 906.11L165.35 904.8L166.7 903.37L168.05 901.8L169.4 900.07L170.75 898.17L172.1 896.06L173.45 893.73L174.8 891.13L176.15 888.23L177.5 885L178.85 881.41L180.2 877.42L181.55 873.03L182.9 868.28L184.25 863.26L185.6 858.18L186.95 853.37L188.3 849.32L189.65 846.58L191 845.61L192.35 846.58L193.7 849.32L195.05 853.37L196.4 858.18L197.75 863.26L199.1 868.28L200.45 873.03L201.8 877.42L203.15 881.41L204.5 885L205.85 888.23L207.2 891.13L208.55 893.73L209.9 896.06L211.25 898.17L212.6 900.07L213.95 901.8L215.3 903.37L216.65 904.8L218 906.11L219.35 907.3L220.7 908.41L222.05 909.42L223.4 910.36L224.75 911.23L226.1 912.04L227.45 912.79L228.8 913.49L230.15 914.14L231.5 914.76L232.85 915.33L234.2 915.87L235.55 916.37L236.9 916.85L238.25 917.3L239.6 917.72L240.95 918.12L242.3 918.5L243.65 918.86L245 919.2L246.35 919.52L247.7 919.83L249.05 920.12L250.4 920.4L251.75 920.66L253.1 920.91L254.45 921.15L255.8 921.38L257.15 921.59L258.5 921.8L259.85 922L261.2 922.19L262.55 922.37L263.9 922.54L265.25 922.71L266.6 922.87L267.95 923.02L269.3 923.16L270.65 923.3L272 923.44L273.35 923.56L274.7 923.68L276.05 923.8L277.4 923.91L278.75 924.02L280.1 924.12L281.45 924.22L282.8 924.31L284.15 924.4L285.5 924.48L286.85 924.56L288.2 924.64L289.55 924.72L290.9 924.79L292.25 924.85L293.6 924.92L294.95 924.98L296.3 925.03L297.65 925.09L299 925.14L300.35 925.19L301.7 925.23L303.05 925.28L304.4 925.32L305.75 925.35L307.1 925.39L308.45 925.42L309.8 925.45L311.15 925.48L312.5 925.5L313.85 925.52L315.2 925.54L316.55 925.56L317.9 925.58L319.25 925.59L320.6 925.6L321.95 925.61L323.3 925.61L324.65 925.62L326 925.62L326 935Z" fill="url(#click-minus-ring-phone-hatch)"/></g></g><g data-motion-item="" data-step="3" aria-label="o notch: no tempo, o estalo menos a espiral; nos tons, o que sobra"><g class="k-a-in" style="--d:2.4;--len:0.6"><text class="r7-op" x="20" y="219" text-anchor="start">−</text><text class="r7-op" x="20" y="394" text-anchor="start">=</text><text class="k-name" x="20" y="420" text-anchor="start">o notch</text><g ><line class="k-axis" x1="56" y1="518.65" x2="326" y2="518.65"/><text class="k-tick" x="48" y="458.13" text-anchor="end">1</text><text class="k-tick" x="68.27" y="556" text-anchor="middle">n = 0</text><text class="k-tick" x="313.73" y="556" text-anchor="middle">12</text></g><g ><g ><circle class="k-stem-dot" cx="88.73" cy="518.65" r="1.8"/><circle class="k-stem-dot" cx="129.64" cy="518.65" r="1.8"/><circle class="k-stem-dot" cx="170.55" cy="518.65" r="1.8"/><circle class="k-stem-dot" cx="211.45" cy="518.65" r="1.8"/><circle class="k-stem-dot" cx="252.36" cy="518.65" r="1.8"/><circle class="k-stem-dot" cx="293.27" cy="518.65" r="1.8"/></g><g ><g ><line class="k-stem" x1="68.27" y1="518.65" x2="68.27" y2="460.26"/><circle class="k-stem-dot" cx="68.27" cy="460.26" r="3"/></g><g ><line class="k-stem" x1="109.18" y1="518.65" x2="109.18" y2="507.55"/><circle class="k-stem-dot" cx="109.18" cy="507.55" r="3"/></g><g ><line class="k-stem" x1="150.09" y1="518.65" x2="150.09" y2="527.63"/><circle class="k-stem-dot" cx="150.09" cy="527.63" r="3"/></g><g ><line class="k-stem" x1="191" y1="518.65" x2="191" y2="511.37"/><circle class="k-stem-dot" cx="191" cy="511.37" r="3"/></g><g ><line class="k-stem" x1="231.91" y1="518.65" x2="231.91" y2="524.54"/><circle class="k-stem-dot" cx="231.91" cy="524.54" r="3"/></g><g ><line class="k-stem" x1="272.82" y1="518.65" x2="272.82" y2="513.87"/><circle class="k-stem-dot" cx="272.82" cy="513.87" r="3"/></g><g ><line class="k-stem" x1="313.73" y1="518.65" x2="313.73" y2="522.51"/><circle class="k-stem-dot" cx="313.73" cy="522.51" r="3"/></g></g></g></g><g class="k-a-in" style="--d:2.8;--len:0.6"><text class="k-name" x="20" y="992" text-anchor="start">o notch</text><g ><line class="k-axis" x1="56" y1="1110" x2="326" y2="1110"/><text class="k-tick" x="48" y="1024.62" text-anchor="end">1,117</text><text class="k-tick" x="48" y="1114" text-anchor="end">0</text><text class="k-tick" x="56" y="1128" text-anchor="middle">0</text><text class="k-tick" x="191" y="1128" text-anchor="middle">2.000</text><text class="k-tick" x="326" y="1128" text-anchor="middle">4.000</text></g><line class="r7-softline" x1="56" y1="1020.62" x2="326" y2="1020.62"/><path class="k-curve" d="M56 1030L56.68 1030L57.35 1030L58.03 1030L58.7 1030L59.38 1030L60.05 1030L60.73 1030L61.4 1030L62.08 1030L62.75 1030L63.43 1030L64.1 1030L64.78 1030L65.45 1030.01L66.13 1030.01L66.8 1030.01L67.47 1030.01L68.15 1030.01L68.83 1030.01L69.5 1030.01L70.18 1030.01L70.85 1030.01L71.53 1030.01L72.2 1030.02L72.88 1030.02L73.55 1030.02L74.22 1030.02L74.9 1030.02L75.58 1030.02L76.25 1030.03L76.93 1030.03L77.6 1030.03L78.28 1030.03L78.95 1030.03L79.63 1030.04L80.3 1030.04L80.97 1030.04L81.65 1030.04L82.33 1030.04L83 1030.05L83.68 1030.05L84.35 1030.05L85.03 1030.05L85.7 1030.06L86.38 1030.06L87.05 1030.06L87.73 1030.07L88.4 1030.07L89.08 1030.07L89.75 1030.08L90.43 1030.08L91.1 1030.08L91.78 1030.09L92.45 1030.09L93.13 1030.09L93.8 1030.1L94.48 1030.1L95.15 1030.11L95.82 1030.11L96.5 1030.11L97.18 1030.12L97.85 1030.12L98.53 1030.13L99.2 1030.13L99.88 1030.14L100.55 1030.14L101.23 1030.15L101.9 1030.15L102.57 1030.16L103.25 1030.17L103.93 1030.17L104.6 1030.18L105.28 1030.18L105.95 1030.19L106.63 1030.2L107.3 1030.2L107.98 1030.21L108.65 1030.22L109.33 1030.22L110 1030.23L110.68 1030.24L111.35 1030.25L112.03 1030.26L112.7 1030.26L113.38 1030.27L114.05 1030.28L114.73 1030.29L115.4 1030.3L116.08 1030.31L116.75 1030.32L117.43 1030.33L118.1 1030.34L118.78 1030.35L119.45 1030.36L120.13 1030.37L120.8 1030.39L121.48 1030.4L122.15 1030.41L122.83 1030.42L123.5 1030.44L124.18 1030.45L124.85 1030.47L125.53 1030.48L126.2 1030.5L126.88 1030.51L127.55 1030.53L128.23 1030.54L128.9 1030.56L129.57 1030.58L130.25 1030.6L130.93 1030.62L131.6 1030.64L132.27 1030.66L132.95 1030.68L133.63 1030.7L134.3 1030.72L134.98 1030.75L135.65 1030.77L136.32 1030.8L137 1030.82L137.68 1030.85L138.35 1030.88L139.03 1030.91L139.7 1030.94L140.38 1030.97L141.05 1031L141.73 1031.04L142.4 1031.07L143.07 1031.11L143.75 1031.15L144.43 1031.19L145.1 1031.23L145.78 1031.28L146.45 1031.32L147.13 1031.37L147.8 1031.42L148.48 1031.47L149.15 1031.53L149.82 1031.59L150.5 1031.65L151.18 1031.71L151.85 1031.78L152.52 1031.85L153.2 1031.92L153.88 1032L154.55 1032.08L155.23 1032.16L155.9 1032.25L156.57 1032.35L157.25 1032.45L157.93 1032.56L158.6 1032.67L159.28 1032.79L159.95 1032.92L160.63 1033.05L161.3 1033.2L161.98 1033.35L162.65 1033.51L163.32 1033.69L164 1033.87L164.68 1034.07L165.35 1034.29L166.02 1034.51L166.7 1034.76L167.38 1035.02L168.05 1035.31L168.73 1035.62L169.4 1035.95L170.08 1036.31L170.75 1036.7L171.43 1037.13L172.1 1037.59L172.78 1038.09L173.45 1038.64L174.13 1039.25L174.8 1039.91L175.48 1040.64L176.15 1041.44L176.83 1042.33L177.5 1043.32L178.18 1044.41L178.85 1045.62L179.53 1046.97L180.2 1048.47L180.88 1050.15L181.55 1052.02L182.23 1054.12L182.9 1056.47L183.58 1059.09L184.25 1062.01L184.93 1065.26L185.6 1068.87L186.28 1072.85L186.95 1077.22L187.63 1081.96L188.3 1087.06L188.98 1092.48L189.65 1098.16L190.33 1104.03L191 1110L191.68 1104.03L192.35 1098.16L193.02 1092.48L193.7 1087.06L194.38 1081.96L195.05 1077.22L195.73 1072.85L196.4 1068.87L197.08 1065.26L197.75 1062.01L198.43 1059.09L199.1 1056.47L199.78 1054.12L200.45 1052.02L201.13 1050.15L201.8 1048.47L202.48 1046.97L203.15 1045.62L203.83 1044.41L204.5 1043.32L205.18 1042.33L205.85 1041.44L206.53 1040.64L207.2 1039.91L207.88 1039.25L208.55 1038.64L209.23 1038.09L209.9 1037.59L210.58 1037.13L211.25 1036.7L211.93 1036.31L212.6 1035.95L213.28 1035.62L213.95 1035.31L214.63 1035.02L215.3 1034.76L215.98 1034.51L216.65 1034.29L217.33 1034.07L218 1033.87L218.68 1033.69L219.35 1033.51L220.03 1033.35L220.7 1033.2L221.38 1033.05L222.05 1032.92L222.73 1032.79L223.4 1032.67L224.08 1032.56L224.75 1032.45L225.43 1032.35L226.1 1032.25L226.77 1032.16L227.45 1032.08L228.13 1032L228.8 1031.92L229.48 1031.85L230.15 1031.78L230.83 1031.71L231.5 1031.65L232.18 1031.59L232.85 1031.53L233.53 1031.47L234.2 1031.42L234.88 1031.37L235.55 1031.32L236.23 1031.28L236.9 1031.23L237.58 1031.19L238.25 1031.15L238.93 1031.11L239.6 1031.07L240.28 1031.04L240.95 1031L241.63 1030.97L242.3 1030.94L242.98 1030.91L243.65 1030.88L244.33 1030.85L245 1030.82L245.68 1030.8L246.35 1030.77L247.03 1030.75L247.7 1030.72L248.38 1030.7L249.05 1030.68L249.73 1030.66L250.4 1030.64L251.08 1030.62L251.75 1030.6L252.43 1030.58L253.1 1030.56L253.78 1030.54L254.45 1030.53L255.13 1030.51L255.8 1030.5L256.48 1030.48L257.15 1030.47L257.83 1030.45L258.5 1030.44L259.17 1030.42L259.85 1030.41L260.52 1030.4L261.2 1030.39L261.88 1030.37L262.55 1030.36L263.23 1030.35L263.9 1030.34L264.58 1030.33L265.25 1030.32L265.92 1030.31L266.6 1030.3L267.27 1030.29L267.95 1030.28L268.63 1030.27L269.3 1030.26L269.98 1030.26L270.65 1030.25L271.33 1030.24L272 1030.23L272.68 1030.22L273.35 1030.22L274.02 1030.21L274.7 1030.2L275.38 1030.2L276.05 1030.19L276.73 1030.18L277.4 1030.18L278.08 1030.17L278.75 1030.17L279.43 1030.16L280.1 1030.15L280.77 1030.15L281.45 1030.14L282.13 1030.14L282.8 1030.13L283.48 1030.13L284.15 1030.12L284.83 1030.12L285.5 1030.11L286.18 1030.11L286.85 1030.11L287.52 1030.1L288.2 1030.1L288.88 1030.09L289.55 1030.09L290.23 1030.09L290.9 1030.08L291.58 1030.08L292.25 1030.08L292.92 1030.07L293.6 1030.07L294.27 1030.07L294.95 1030.06L295.63 1030.06L296.3 1030.06L296.98 1030.05L297.65 1030.05L298.33 1030.05L299 1030.05L299.67 1030.04L300.35 1030.04L301.02 1030.04L301.7 1030.04L302.38 1030.04L303.05 1030.03L303.73 1030.03L304.4 1030.03L305.08 1030.03L305.75 1030.03L306.43 1030.02L307.1 1030.02L307.77 1030.02L308.45 1030.02L309.13 1030.02L309.8 1030.02L310.48 1030.01L311.15 1030.01L311.83 1030.01L312.5 1030.01L313.18 1030.01L313.85 1030.01L314.52 1030.01L315.2 1030.01L315.88 1030.01L316.55 1030.01L317.23 1030L317.9 1030L318.58 1030L319.25 1030L319.93 1030L320.6 1030L321.28 1030L321.95 1030L322.63 1030L323.3 1030L323.98 1030L324.65 1030L325.33 1030L326 1030" fill="none"/></g></g><g data-motion-item="" data-step="4" aria-label="em 2.000 Hz as duas setas são iguais, então não sobra nada"><g class="k-a-in" style="--d:4;--len:0.6"><circle class="r7-m-hollow" cx="191" cy="1110" r="4.5"/><text class="k-num" x="201" y="1060.4" text-anchor="start">1,117</text><text class="k-num" x="201" y="1075.4" text-anchor="start">− 1,117</text><text class="k-num" x="201" y="1090.4" text-anchor="start">= 0</text></g></g><g ><g ><rect class="k-bar-hatch" x="32" y="1131" width="18" height="14" fill="url(#click-minus-ring-phone-hatch)"/><text class="k-label" x="64" y="1142" text-anchor="start">o som que fica, da realimentação</text></g><g ><g ><line class="r7-softline" x1="30" y1="1160" x2="56" y2="1160"/></g><text class="k-label" x="64" y="1164" text-anchor="start">a reta do estalo</text></g><g ><g ><line class="k-curve" x1="30" y1="1182" x2="56" y2="1182"/></g><text class="k-label" x="64" y="1186" text-anchor="start">o notch</text></g></g></svg></div>
+</div>
+</body>
+</html>

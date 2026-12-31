@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No tempo, um par de polos é uma espiral</title>
+<style>@font-face { font-family: "Rubik"; src: url("../../../site/fonts/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../../../site/fonts/literata-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../../../site/fonts/literata-latin-opsz-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../site/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #FBFAF7;
+  --panel: #FFFFFF;
+  --paper-2: #F1EEF4;
+  --ink: #1F1A24;
+  --ink-soft: #635B6C;
+  --ink-caption: #6B6373;
+  --ink-side: #555554;
+  --math-inline: rgb(126 35 179 / 0.11);
+  --math-inline-ink: #480F7B;
+  --code-inline: #E3F0CF;
+  --code-inline-ink: #315509;
+  --rule: #DDD3E4;
+  --accent: #B96F00;
+  --accent-ink: #8A4F00;
+  --accent-soft: #FBF0D3;
+  --input: #2456B3;
+  --input-soft: #DFE7F8;
+  --ok: #2C743C;
+  --ok-soft: #E4F1D3;
+  --brand: #480F7B;
+  --brand-2: #7E23B3;
+  --lilac: #EEE6F5;
+  --lilac-strong: #DED0EA;
+  --magenta: #B61A54;
+  --magenta-2: #C63F75;
+  --yellow: #FAD30B;
+  --brand-fill: #480F7B;
+  --brand-fill-ink: #FAD30B;
+  --link: var(--magenta);
+  --selection: var(--yellow);
+  --selection-ink: #25063C;
+  --tone-romanesco: var(--lilac);
+  --tone-romanesco-ink: var(--brand);
+  --tone-broccoli: #E4F1D3;
+  --tone-broccoli-ink: #2F5208;
+  --tone-cauliflower: #FBF0D3;
+  --tone-cauliflower-ink: #6B4A00;
+  --code-bg: #002B36;
+  --code-text: #D5DEDC;
+  --code-keyword: #B5C334;
+  --code-string: #8FD6B0;
+  --code-number: #4FC4BA;
+  --code-function: #6FBDF5;
+  --code-call: #A9CFF0;
+  --code-builtin: #E0AD1C;
+  --code-comment: #A3B1B1;
+  --code-faded: #6F878E;
+  --code-lit: #1D4A52;
+  --ink-faded: #A59DAD;
+  --lit: #FBE88F;
+  --lit-edge: #B96F00;
+
+  --font-body: "Literata", Georgia, serif;
+  --font-title: "Rubik", system-ui, sans-serif;
+  --font-ui: "Rubik", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-math: "Literata", "STIX Two Math", serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --weight-title: 700;
+  --weight-display: 800;
+
+  --text-fig: 12px;
+  --text-fig-tick: 12.5px;
+  --text-fig-name: 15px;
+  --text-fig-note: 17px;
+  --text-fig-math: 18px;
+  --text-micro: 14px;
+  --text-side: 15.725px;
+  --text-small: 15.3px;
+  --text-caption: 15.3px;
+  --text-ui: 17px;
+  --text-body: 19.125px;
+  --text-h3: 21.25px;
+  --text-result: 19px;
+  --text-lead: clamp(21.25px, 2.4vw, 23.375px);
+  --text-banner-lead: 25.5px;
+  --text-h2: 31.875px;
+  --text-h1: clamp(38.25px, 5vw, 63.75px);
+  --text-table: 16.15px;
+  --text-code: 14.875px;
+  --text-math: 1.02em;
+  --text-math-display: 1.12em;
+
+  --leading-body: 1.75;
+  --leading-ui: 1.55;
+  --leading-caption: 1.5;
+  --leading-code: 1.65;
+  --leading-heading: 1.2;
+  --leading-title: 1;
+  --tracking-title: -0.03em;
+  --tracking-heading: -0.02em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-18: 72px;
+  --space-20: 80px;
+
+  --space-gutter: 25px;
+  --space-block: var(--space-6);
+  --space-section: var(--space-14);
+  --space-heading-after: var(--space-4);
+  --space-header-gap: var(--space-3);
+  --space-header-top: 42px;
+  --space-header-after: var(--space-20);
+  --space-page-bottom: var(--space-20);
+  --space-list: var(--space-2);
+  --space-lab: var(--space-5);
+  --space-panel-x: var(--space-6);
+  --space-control: var(--space-3);
+  --space-cell-x: var(--space-5);
+  --space-cell-y: var(--space-2);
+
+  --layout-measure: 778px;
+  --layout-breakout: 778px;
+  --layout-side: 226px;
+  --layout-onpage: 226px;
+  --layout-bar: 74px;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --line-hair: 1px;
+  --line-strong: 2px;
+  --line-mark: 4px;
+  --focus-ring: 3px;
+  --shadow-card: 0 1px 2px rgb(72 15 123 / 0.08), 0 8px 24px -12px rgb(72 15 123 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(72 15 123 / 0.1), 0 18px 40px -16px rgb(72 15 123 / 0.35);
+  --motion-step: 650ms;
+
+  --measure: var(--layout-measure);
+  --column: var(--layout-breakout);
+  --block-gap: var(--space-block);
+  --section-gap: var(--space-section);
+}
+
+@media (max-width: 520px) {
+  :root {
+    --text-table: 12.5px;
+    --text-math-display: 0.77em;
+    --space-cell-x: var(--space-3);
+    --space-header-top: var(--space-6);
+    --space-header-after: var(--space-6);
+    --space-lab: var(--space-4);
+    --space-panel-x: var(--space-4);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-6); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: var(--leading-body); font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "kern", "liga"; }
+::selection { background: var(--selection); color: var(--selection-ink); }
+:focus-visible { outline: var(--focus-ring) solid var(--brand-2); outline-offset: var(--space-1); border-radius: 2px; }
+input, textarea { caret-color: var(--input); }
+a { color: var(--link); text-decoration-thickness: var(--line-hair); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: var(--line-strong); }
+strong, b { font-weight: var(--weight-bold); }
+code, .num { font-family: var(--font-mono); font-size: 0.85em; font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+:not(pre) > code { padding: 0.1em 0.4em; border-radius: 6.4px; background: var(--code-inline); color: var(--code-inline-ink); font-weight: var(--weight-medium); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+code.math { background: var(--math-inline); color: var(--math-inline-ink); }
+code[data-short], code.math > span { white-space: nowrap; }
+p { margin: 0; max-width: var(--measure); }
+p, li { text-wrap: pretty; hanging-punctuation: first; overflow-wrap: break-word; }
+li::marker { color: var(--magenta-2); font-weight: var(--weight-bold); }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-family: var(--font-title); font-weight: var(--weight-title); }
+
+.wrap { max-width: calc(var(--measure) + 2 * var(--space-gutter)); margin: 0 auto; padding: 0 max(var(--space-gutter), env(safe-area-inset-right, 0px)) var(--space-page-bottom) max(var(--space-gutter), env(safe-area-inset-left, 0px)); }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-ui); color: var(--brand); }
+.crumbs a { color: var(--brand); }
+header { display: grid; gap: var(--space-header-gap); }
+h1 { font-size: var(--text-h1); line-height: var(--leading-title); letter-spacing: var(--tracking-title); font-weight: var(--weight-bold); color: var(--brand); }
+.question { font-size: var(--text-banner-lead); line-height: 1.35; color: var(--magenta); }
+
+section { margin-top: var(--space-section); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-block); }
+section > *, figure > * { min-width: 0; }
+section > h2 { font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); color: var(--magenta); margin-bottom: calc(var(--space-heading-after) - var(--space-block)); }
+section h3 { font-size: var(--text-h3); line-height: var(--leading-ui); color: var(--brand-2); }
+section h4 { font-size: var(--text-body); line-height: var(--leading-ui); color: var(--brand-2); }
+section ul, section ol { margin: 0; padding-left: 1.3em; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-list); max-width: var(--measure); }
+
+figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+figcaption { font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--ink-caption); max-width: var(--measure); text-wrap: pretty; }
+.diagram { overflow-x: auto; }
+
+.lab { --paper: var(--panel); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); border-radius: var(--radius-lg); padding: var(--space-lab); background: var(--panel); box-shadow: var(--shadow-card); font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.lab p { max-width: none; }
+.ask { display: grid; gap: var(--space-2); }
+.ask p { font-weight: var(--weight-bold); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+button { font: var(--weight-bold) var(--text-ui)/1.25 var(--font-ui); color: var(--brand); background: var(--lilac); border: var(--line-strong) solid transparent; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); min-height: var(--space-10); cursor: pointer; }
+button:hover { background: var(--lilac-strong); }
+button[aria-pressed="true"] { background: var(--input-soft); border-color: var(--input); color: var(--ink); }
+button.quiet { background: transparent; border-color: var(--rule); color: var(--ink-soft); font-weight: var(--weight-medium); }
+button.quiet:hover { background: var(--paper-2); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+select, input[type="text"], input[type="number"] { font: inherit; color: var(--ink); background: var(--paper); border: var(--line-hair) solid var(--rule); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); max-width: 100%; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--input); }
+canvas.stage { width: 100%; display: block; background: var(--panel); border-block: var(--line-hair) solid var(--rule); }
+.key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); font-size: var(--text-caption); color: var(--ink-soft); }
+.control { display: grid; gap: var(--space-1); }
+.control label { font-weight: var(--weight-bold); }
+.control output { font-family: var(--font-mono); color: var(--input); }
+input[type="range"] { width: 100%; min-height: var(--space-8); accent-color: var(--input); }
+.readout { display: grid; gap: var(--space-1); }
+.readout .result { font-family: var(--font-mono); font-size: var(--text-result); font-variant-numeric: tabular-nums; }
+.readout .result .changed { color: var(--accent-ink); }
+.readout .compare { color: var(--ink-soft); }
+
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: var(--space-3); }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: var(--space-8) 1fr; gap: var(--space-3); }
+ol.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: var(--text-caption); width: var(--space-8); height: var(--space-8); border-radius: 50%; background: var(--brand-fill); color: var(--brand-fill-ink); display: grid; place-items: center; }
+
+.table { overflow-x: auto; max-width: 100%; }
+table.alt { border-collapse: collapse; width: 100%; font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+table.alt th { text-align: left; font-size: var(--text-small); font-weight: var(--weight-bold); color: var(--magenta); }
+table.alt th, table.alt td { padding: var(--space-cell-y) var(--space-cell-x) var(--space-cell-y) 0; border-bottom: var(--line-hair) solid var(--rule); vertical-align: top; }
+table.alt td:last-child, table.alt th:last-child { padding-right: 0; }
+table.alt .changed { color: var(--accent-ink); font-weight: var(--weight-bold); }
+
+.myth { border-left: var(--line-mark) solid var(--accent); padding-left: var(--space-4); display: grid; gap: var(--space-2); }
+.myth b { color: var(--accent-ink); }
+
+footer { margin-top: var(--space-section); border-top: var(--line-hair) solid var(--rule); padding-top: var(--space-4); max-width: var(--measure); font-family: var(--font-ui); font-size: var(--text-small); line-height: var(--leading-caption); color: var(--ink-soft); display: grid; gap: var(--space-1); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } html { scroll-behavior: auto; } }
+
+.k-fig { display: block; width: 100%; height: auto; --k-step: var(--motion-step); }
+.k-fig.k-narrow { display: none; max-width: 440px; margin: 0 auto; }
+@container k-fig (max-width: 600px) {
+  .k-fig.k-wide { display: none; }
+  .k-fig.k-narrow { display: block; }
+}
+.k-fig .k-bg { fill: var(--paper); }
+.k-fig .k-axis { stroke: var(--ink-soft); stroke-width: 1; }
+.k-fig .k-grid { stroke: var(--rule); stroke-width: 1; }
+.k-fig .k-frame { stroke: var(--rule); stroke-width: 1; }
+.k-fig .k-line { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.k-fig .k-guide { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+.k-fig .k-band { fill: var(--input-soft); }
+.k-fig .k-edge { stroke: var(--input); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.k-fig .k-curve { stroke: var(--ink); stroke-width: 2; fill: none; }
+.k-fig .k-curve-soft { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; }
+.k-fig .k-curve-faint { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; opacity: 0.35; }
+.k-fig .k-curve-accent { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; fill: none; }
+.k-fig .k-curve-input { stroke: var(--input); stroke-width: 2; fill: none; }
+.k-fig .k-fill { fill: var(--paper-2); }
+.k-fig .k-stem { stroke: var(--ink); stroke-width: 2; }
+.k-fig .k-stem-dot { fill: var(--ink); }
+.k-fig .k-stem-soft { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.k-fig .k-stem-soft-dot { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.5; }
+.k-fig .k-stem-accent { stroke: var(--accent); stroke-width: 2.5; }
+.k-fig .k-stem-accent-dot { fill: var(--accent); }
+.k-fig .k-stem-input { stroke: var(--input); stroke-width: 2; }
+.k-fig .k-stem-input-dot { fill: var(--input); }
+.k-fig .k-hollow { fill: var(--paper); stroke-width: 1.5; }
+.k-fig .k-stem-dot.k-hollow { stroke: var(--ink); }
+.k-fig .k-bar { fill: var(--ink); }
+.k-fig .k-bar-soft { fill: var(--ink-soft); }
+.k-fig .k-ring-missing { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.k-fig .k-row-tint { fill: var(--paper-2); }
+.k-fig .k-muted { opacity: 0.55; }
+.k-fig .k-bar-accent { fill: var(--accent); }
+.k-fig .k-bar-hatch { stroke: var(--accent); stroke-width: 1.5; }
+.k-fig .k-hatch-bg { fill: var(--accent-soft); }
+.k-fig .k-hatch { stroke: var(--accent); stroke-width: 2; }
+.k-fig .k-arrow { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.k-fig .k-arrow.k-accent { stroke: var(--accent); }
+.k-fig .k-arrow.k-input { stroke: var(--input); }
+.k-fig .k-head { fill: var(--ink-soft); }
+.k-fig .k-head-accent { fill: var(--accent); }
+.k-fig .k-head-input { fill: var(--input); }
+.k-fig .k-vec { stroke: var(--ink); stroke-width: 2; }
+.k-fig .k-wheel { stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .k-stop { fill: var(--ink-soft); }
+.k-fig .k-dot { fill: var(--accent); }
+.k-fig .k-spoke-line { stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.k-fig .k-mask { fill: var(--paper); }
+.k-fig .k-mask-box { fill: var(--paper); }
+.k-fig .k-box { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.5; }
+.k-fig .k-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.k-fig .k-box-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; }
+.k-fig .k-name-ok { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--ok); }
+.k-fig .k-num-ok { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ok); font-weight: var(--weight-medium); }
+.k-fig .k-mark-ok { stroke: var(--input); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.k-fig .k-mark-bad { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.k-fig text { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink-soft); }
+.k-fig .k-label { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink-soft); }
+.k-fig .k-tick { font-family: var(--font-mono); font-size: var(--text-fig-tick); fill: var(--ink-soft); }
+.k-fig .k-num { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.k-fig .k-num-accent { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--accent-ink); font-weight: var(--weight-medium); }
+.k-fig .k-num-input { font-family: var(--font-mono); font-size: var(--text-fig); fill: var(--input); font-weight: var(--weight-medium); }
+.k-fig .k-name { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--ink); }
+.k-fig .k-name-accent { font-family: var(--font-ui); font-weight: var(--weight-bold); font-size: var(--text-fig-name); fill: var(--accent-ink); }
+.k-fig .k-note { font-family: var(--font-body); font-style: italic; font-size: var(--text-fig-note); fill: var(--ink-soft); }
+.k-fig .k-note-accent { font-family: var(--font-body); font-style: italic; font-size: var(--text-fig-note); fill: var(--accent-ink); }
+.k-fig .k-math { font-family: var(--font-math); font-style: italic; font-size: var(--text-fig-math); fill: var(--ink); }
+
+.k-fig [class*="k-a-"] {
+  animation-duration: calc(var(--len, 1) * var(--k-step));
+  animation-delay: calc(var(--d, 0) * var(--k-step));
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+.k-fig .k-a-in { animation-name: k-in; }
+.k-fig .k-a-fade { animation-name: k-fade; }
+.k-fig .k-a-flash { animation-name: k-flash; animation-timing-function: linear; }
+.k-fig .k-a-move { animation-name: k-move; }
+.k-fig .k-a-scale { animation-name: k-scale; transform-box: view-box; }
+.k-fig .k-a-turn { animation-name: k-turn; transform-box: view-box; animation-timing-function: steps(var(--steps), jump-none); }
+.k-fig .k-a-draw { animation-name: k-draw; stroke-dasharray: 1; animation-timing-function: ease-in-out; }
+@keyframes k-in { from { opacity: 0; } }
+@keyframes k-fade { from { opacity: var(--o0, 1); } }
+@keyframes k-flash { 0% { opacity: 0; } 12%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes k-move { from { transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+@keyframes k-scale { from { transform: scale(var(--sx, 1), var(--sy, 1)); } }
+@keyframes k-turn { from { transform: rotate(var(--r0, 0deg)); } }
+@keyframes k-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.k-fig.k-wait [class*="k-a-"] { animation-play-state: paused; }
+.k-fig.k-reset [class*="k-a-"], .k-fig.k-done [class*="k-a-"] { animation-name: none; }
+@media (prefers-reduced-motion: reduce) {
+  .k-fig [class*="k-a-"] { animation: none !important; }
+}
+@media print {
+  .k-fig [class*="k-a-"] { animation: none !important; }
+}
+.diagram { container: k-fig / inline-size; }
+.k-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.k-figure .diagram { --paper: var(--panel); background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-4); }
+.k-replay { justify-self: start; font-size: var(--text-small); padding: var(--space-2) var(--space-3); }
+@media (prefers-reduced-motion: reduce) { .k-replay { display: none; } }
+.k-fig .k-ghost { opacity: 0; }
+.k-fig .k-faint { opacity: 0.4; }
+.k-fig .k-legend-line { stroke-width: 2; }
+.k-fig .k-unseen { opacity: 0 !important; }
+.k-fig [data-motion-item] { transition: opacity 0.25s; }
+.k-notes { margin: 0; padding-left: 1.4em; font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.k-stepper { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-3); font-family: var(--font-ui); font-size: var(--text-ui); line-height: var(--leading-ui); }
+.k-stepper button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.k-stepper .k-count { font-family: var(--font-mono); font-size: var(--text-small); color: var(--ink-soft); }
+.k-stepper .k-note-line { grid-column: 1 / -1; max-width: none; min-height: 3em; }
+@media (prefers-reduced-motion: reduce) { .k-fig [data-motion-item] { transition: none; } }
+.k-fig .k-current .k-hold { opacity: 1; }
+
+body { padding: 40px 16px; }
+.frame { max-width: 400px; margin: 0 auto; display: grid; gap: 16px; }
+.frame .k-fig { display: block; max-width: none; }
+.frame h1 { font-size: 30px; }</style>
+<style id="fig-spiral-style">.k-fig .r7-s90 { stroke: var(--ink); stroke-width: 2; fill: none; } .k-fig .r7-s95 { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 9 3 2 3; fill: none; } .k-fig .r7-s98 { stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 0.5 4; stroke-linecap: round; fill: none; } .k-fig .r7-m { fill: var(--ink); stroke: var(--paper); stroke-width: 1; } .k-fig .r7-m-accent { fill: var(--accent); stroke: var(--paper); stroke-width: 1; } .k-fig .r7-m-hollow { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; } .k-fig .r7-pole { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; } .k-fig .r7-zero { fill: var(--paper); stroke: var(--ink); stroke-width: 2; } .k-fig .r7-rim { stroke: var(--ink-soft); stroke-width: 1.2; fill: none; } .k-fig .r7-bracket { stroke: var(--ink); stroke-width: 1.4; fill: none; } .k-fig .r7-bracket-accent { stroke: var(--accent); stroke-width: 1.8; fill: none; } .k-fig .r7-result { stroke: var(--accent); stroke-width: 2.5; fill: none; } .k-fig .r7-result-dot { fill: var(--accent); } .k-fig .r7-shade { fill: var(--paper-2); } .k-fig .r7-click { stroke: var(--ink); stroke-width: 4.5; } .k-fig .r7-spiral { stroke: var(--ink); stroke-width: 1.6; fill: none; } .k-fig .r7-drop { stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 2 3; } .k-fig .r7-env { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; } .k-fig .r7-level { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 4; } .k-fig .r7-hatch-line { stroke: var(--accent); stroke-width: 1.5; } .k-fig .r7-span { fill: var(--ink-soft); opacity: 0.35; } .k-fig .r7-answer { fill: var(--input-soft); stroke: var(--input); stroke-width: 1.2; } .k-fig .r7-turn { stroke: var(--ink-soft); stroke-width: 1.6; fill: none; } .k-fig .r7-head-soft { fill: var(--ink-soft); } .k-fig .r7-outline { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; } .k-fig .r7-plate { fill: var(--paper-2); } .k-fig .r7-softline { stroke: var(--ink-soft); stroke-width: 1.8; fill: none; } .k-fig .r7-op { font-family: var(--font-body); font-weight: 500; font-size: 26px; fill: var(--ink); }</style>
+</head>
+<body>
+<div class="frame">
+<p class="topic">Lição 7 · por quanto tempo um filtro fica soando</p>
+<h1>No tempo, um par de polos é uma espiral</h1>
+<div class="diagram"><svg class="k-fig k-narrow" id="fig-spiral-phone" viewBox="0 0 360 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="spiral-phone-title spiral-phone-desc" data-motion-root data-motion-mode="reveal" data-step-count="5"><title id="spiral-phone-title">No tempo, um par de polos é uma espiral</title><desc id="spiral-phone-desc">Um ponto começa no círculo unitário com raio 1 e, a cada amostra, gira 90 graus e encolhe para 0,9; a sombra horizontal dele é 1, 0, −0,81, 0, 0,656. Uma espiral pontilhada com raio 0,98 encolhe muito mais devagar.</desc><defs><marker id="spiral-phone-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head" points="0 0, 8 3, 0 6"/></marker><marker id="spiral-phone-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head-accent" points="0 0, 8 3, 0 6"/></marker><marker id="spiral-phone-arrow-input" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="k-head-input" points="0 0, 8 3, 0 6"/></marker><pattern id="spiral-phone-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="k-hatch-bg"/><line x1="0" y1="0" x2="0" y2="6" class="k-hatch"/></pattern></defs><rect class="k-bg" width="360" height="680"/><line class="k-axis" x1="36" y1="175" x2="324" y2="175"/><line class="k-grid" x1="180" y1="31" x2="180" y2="319"/><circle class="r7-rim" cx="180" cy="175" r="130" fill="none"/><text class="k-tick" x="316" y="193" text-anchor="start">1</text><g ><line class="k-axis" x1="44" y1="556" x2="344" y2="556"/><text class="k-tick" x="36" y="487.27" text-anchor="end">1</text><text class="k-tick" x="36" y="632.73" text-anchor="end">−1</text><text class="k-tick" x="54.47" y="654" text-anchor="middle">n = 0</text><text class="k-tick" x="124.23" y="654" text-anchor="middle">4</text><text class="k-tick" x="194" y="654" text-anchor="middle">8</text><text class="k-tick" x="263.77" y="654" text-anchor="middle">12</text><text class="k-tick" x="333.53" y="654" text-anchor="middle">16</text></g><text class="k-name" x="44" y="462" text-anchor="start">a sombra, amostra por amostra</text><g data-motion-item="" data-step="1" aria-label="o ponto começa na borda, com raio 1, e a sombra dele é 1"><g class="k-a-in" style="--d:0.2;--len:0.3"><circle class="r7-m" cx="310" cy="175" r="5.5"/><g ><g ><line class="k-stem" x1="54.47" y1="556" x2="54.47" y2="483.27"/><circle class="k-stem-dot" cx="54.47" cy="483.27" r="3.5"/></g></g></g><text class="k-tick" x="318" y="153" text-anchor="start">n = 0</text></g><g data-motion-item="" data-step="2" aria-label="a cada amostra ele gira 90 graus e encolhe para 0,90: sombras 0, −0,81, 0, 0,656"><g ><g class="k-a-in" style="--d:0.72;--len:0.3"><line class="r7-drop" x1="180" y1="58" x2="180" y2="175"/><circle class="r7-m" cx="180" cy="58" r="3.8"/><g ><circle class="k-stem-dot" cx="71.91" cy="556" r="2.2"/></g></g><g class="k-a-in" style="--d:1.04;--len:0.3"><circle class="r7-m" cx="74.7" cy="175" r="3.8"/><g ><g ><line class="k-stem" x1="89.35" y1="556" x2="89.35" y2="614.91"/><circle class="k-stem-dot" cx="89.35" cy="614.91" r="3.5"/></g></g></g><g class="k-a-in" style="--d:1.3599999999999999;--len:0.3"><line class="r7-drop" x1="180" y1="269.77" x2="180" y2="175"/><circle class="r7-m" cx="180" cy="269.77" r="3.8"/><g ><circle class="k-stem-dot" cx="106.79" cy="556" r="2.2"/></g></g><g class="k-a-in" style="--d:1.6800000000000002;--len:0.3"><circle class="r7-m" cx="265.29" cy="175" r="3.8"/><g ><g ><line class="k-stem" x1="124.23" y1="556" x2="124.23" y2="508.28"/><circle class="k-stem-dot" cx="124.23" cy="508.28" r="3.5"/></g></g></g></g><g class="k-a-in" style="--d:0.72;--len:0.5"><text class="k-note" x="180" y="339" text-anchor="middle">por amostra: gira 90° e encolhe para 0,90</text></g></g><g data-motion-item="" data-step="3" aria-label="ele continua descendo em espiral, e a sombra oscila cada vez menos"><g ><g class="k-a-in" style="--d:2;--len:0.3"><line class="r7-drop" x1="180" y1="98.24" x2="180" y2="175"/><circle class="r7-m" cx="180" cy="98.24" r="3.8"/><g ><circle class="k-stem-dot" cx="141.67" cy="556" r="2.2"/></g></g><g class="k-a-in" style="--d:2.32;--len:0.3"><circle class="r7-m" cx="110.91" cy="175" r="3.8"/><g ><g ><line class="k-stem" x1="159.12" y1="556" x2="159.12" y2="594.65"/><circle class="k-stem-dot" cx="159.12" cy="594.65" r="3.5"/></g></g></g><g class="k-a-in" style="--d:2.64;--len:0.3"><line class="r7-drop" x1="180" y1="237.18" x2="180" y2="175"/><circle class="r7-m" cx="180" cy="237.18" r="3.8"/><g ><circle class="k-stem-dot" cx="176.56" cy="556" r="2.2"/></g></g><g class="k-a-in" style="--d:2.96;--len:0.3"><circle class="r7-m" cx="235.96" cy="175" r="3.8"/><g ><g ><line class="k-stem" x1="194" y1="556" x2="194" y2="524.69"/><circle class="k-stem-dot" cx="194" cy="524.69" r="3.5"/></g></g></g><g class="k-a-in" style="--d:3.28;--len:0.3"><line class="r7-drop" x1="180" y1="124.64" x2="180" y2="175"/><circle class="r7-m" cx="180" cy="124.64" r="3.8"/><g ><circle class="k-stem-dot" cx="211.44" cy="556" r="2.2"/></g></g><g class="k-a-in" style="--d:3.6;--len:0.3"><circle class="r7-m" cx="134.67" cy="175" r="3.8"/><g ><g ><line class="k-stem" x1="228.88" y1="556" x2="228.88" y2="581.36"/><circle class="k-stem-dot" cx="228.88" cy="581.36" r="3.5"/></g></g></g><g class="k-a-in" style="--d:3.92;--len:0.3"><line class="r7-drop" x1="180" y1="215.8" x2="180" y2="175"/><circle class="r7-m" cx="180" cy="215.8" r="3.8"/><g ><circle class="k-stem-dot" cx="246.33" cy="556" r="2.2"/></g></g><g class="k-a-in" style="--d:4.24;--len:0.3"><circle class="r7-m" cx="216.72" cy="175" r="3.8"/><g ><g ><line class="k-stem" x1="263.77" y1="556" x2="263.77" y2="535.46"/><circle class="k-stem-dot" cx="263.77" cy="535.46" r="3.5"/></g></g></g><g class="k-a-in" style="--d:4.5600000000000005;--len:0.3"><line class="r7-drop" x1="180" y1="141.96" x2="180" y2="175"/><circle class="r7-m" cx="180" cy="141.96" r="3.8"/><g ><circle class="k-stem-dot" cx="281.21" cy="556" r="2.2"/></g></g><g class="k-a-in" style="--d:4.880000000000001;--len:0.3"><circle class="r7-m" cx="150.26" cy="175" r="3.8"/><g ><g ><line class="k-stem" x1="298.65" y1="556" x2="298.65" y2="572.64"/><circle class="k-stem-dot" cx="298.65" cy="572.64" r="3.5"/></g></g></g><g class="k-a-in" style="--d:5.2;--len:0.3"><line class="r7-drop" x1="180" y1="201.77" x2="180" y2="175"/><circle class="r7-m" cx="180" cy="201.77" r="3.8"/><g ><circle class="k-stem-dot" cx="316.09" cy="556" r="2.2"/></g></g><g class="k-a-in" style="--d:5.5200000000000005;--len:0.3"><circle class="r7-m" cx="204.09" cy="175" r="3.8"/><g ><g ><line class="k-stem" x1="333.53" y1="556" x2="333.53" y2="542.52"/><circle class="k-stem-dot" cx="333.53" cy="542.52" r="3.5"/></g></g></g></g></g><g data-motion-item="" data-step="4" aria-label="o caminho do ponto, uma espiral rumo ao centro"><g class="k-a-in" style="--d:5.720000000000001;--len:1.2"><path class="r7-spiral" d="M310 175L307.76 158.18L303.38 141.94L296.98 126.54L288.7 112.24L278.71 99.26L267.21 87.79L254.42 78.01L240.59 70.05L225.97 64.02L210.82 59.98L195.41 57.98L180 58L164.86 60.01L150.25 63.95L136.39 69.72L123.52 77.17L111.83 86.16L101.51 96.51L92.71 108.02L85.55 120.47L80.12 133.63L76.49 147.26L74.68 161.13L74.7 175L76.51 188.62L80.06 201.78L85.24 214.25L91.95 225.83L100.05 236.35L109.36 245.64L119.72 253.56L130.92 260.01L142.77 264.89L155.04 268.16L167.52 269.79L180 269.77L192.26 268.14L204.1 264.95L215.32 260.28L225.75 254.24L235.21 246.96L243.57 238.57L250.7 229.25L256.51 219.17L260.9 208.51L263.85 197.47L265.31 186.23L265.29 175L263.82 163.96L260.95 153.31L256.75 143.21L251.32 133.83L244.76 125.31L237.22 117.78L228.83 111.37L219.75 106.14L210.16 102.19L200.22 99.54L190.11 98.22L180 98.24L170.07 99.56L160.48 102.14L151.39 105.92L142.94 110.81L135.28 116.71L128.51 123.51L122.73 131.05L118.03 139.22L114.47 147.86L112.08 156.8L110.9 165.9L110.91 175L112.1 183.94L114.43 192.57L117.83 200.75L122.23 208.35L127.54 215.25L133.65 221.35L140.45 226.54L147.8 230.77L155.57 233.98L163.62 236.12L171.81 237.19L180 237.18L188.04 236.11L195.81 234.01L203.18 230.95L210.02 226.99L216.23 222.21L221.71 216.71L226.39 210.6L230.2 203.98L233.08 196.99L235.01 189.74L235.97 182.37L235.96 175L235 167.76L233.11 160.77L230.36 154.14L226.79 147.99L222.49 142.4L217.54 137.46L212.04 133.25L206.08 129.82L199.79 127.23L193.27 125.49L186.63 124.63L180 124.64L173.48 125.5L167.19 127.2L161.23 129.68L155.69 132.89L150.66 136.76L146.21 141.21L142.42 146.17L139.34 151.53L137 157.19L135.44 163.06L134.66 169.03L134.67 175L135.45 180.86L136.98 186.53L139.21 191.9L142.1 196.88L145.58 201.41L149.59 205.41L154.05 208.82L158.87 211.59L163.97 213.7L169.25 215.1L174.63 215.8L180 215.8L185.28 215.09L190.37 213.72L195.21 211.71L199.69 209.11L203.77 205.98L207.37 202.37L210.44 198.35L212.93 194.01L214.83 189.43L216.09 184.67L216.72 179.83L216.72 175L216.08 170.25L214.85 165.66L213.04 161.31L210.7 157.28L207.88 153.61L204.63 150.37L201.02 147.61L197.11 145.36L192.98 143.66L188.7 142.52L184.35 141.95L180 141.96L175.72 142.52L171.6 143.64L167.68 145.26L164.05 147.37L160.75 149.91L157.83 152.83L155.35 156.08L153.32 159.6L151.79 163.32L150.76 167.17L150.25 171.08L150.26 175L150.77 178.85L151.77 182.56L153.24 186.09L155.13 189.36L157.42 192.33L160.05 194.95L162.97 197.19L166.14 199.01L169.48 200.39L172.95 201.31L176.48 201.77L180 201.77L183.46 201.3L186.81 200.4L189.98 199.09L192.92 197.38L195.59 195.32L197.96 192.96L199.97 190.32L201.61 187.48L202.85 184.46L203.68 181.35L204.09 178.17L204.09 175" fill="none"/></g></g><g data-motion-item="" data-step="5" aria-label="um polo com raio 0,98 faz uma espiral que encolhe muito mais devagar"><g class="k-a-in" style="--d:7.32;--len:0.8"><path class="r7-s98" d="M310 175L308.67 158.06L305.15 141.47L299.5 125.5L291.83 110.44L282.27 96.52L271 84L258.21 73.07L244.13 63.92L229 56.7L213.08 51.53L196.66 48.48L180 47.6L163.4 48.9L147.14 52.35L131.49 57.89L116.73 65.41L103.09 74.77L90.82 85.82L80.11 98.35L71.14 112.15L64.07 126.98L59 142.58L56.01 158.68L55.15 175L56.42 191.27L59.81 207.21L65.23 222.54L72.6 237.01L81.78 250.37L92.6 262.4L104.89 272.89L118.41 281.68L132.94 288.61L148.23 293.58L164 296.51L180 297.35L195.94 296.1L211.56 292.79L226.59 287.47L240.77 280.25L253.86 271.26L265.65 260.65L275.93 248.61L284.54 235.36L291.34 221.12L296.21 206.14L299.08 190.68L299.91 175L298.68 159.38L295.43 144.07L290.22 129.34L283.15 115.45L274.33 102.62L263.94 91.06L252.14 80.99L239.15 72.55L225.2 65.89L210.52 61.11L195.36 58.3L180 57.49L164.69 58.69L149.69 61.88L135.26 66.98L121.64 73.92L109.06 82.55L97.74 92.74L87.87 104.3L79.6 117.03L73.07 130.71L68.39 145.09L65.63 159.94L64.84 175L66.02 190.01L69.14 204.71L74.14 218.85L80.94 232.19L89.4 244.52L99.39 255.61L110.72 265.29L123.19 273.4L136.59 279.79L150.69 284.38L165.24 287.08L180 287.86L194.71 286.7L209.11 283.64L222.97 278.74L236.05 272.08L248.13 263.78L259 254L268.49 242.9L276.43 230.67L282.7 217.54L287.19 203.72L289.84 189.46L290.6 175" fill="none"/></g></g><g ><line class="r7-pole" x1="173" y1="51" x2="187" y2="65"/><line class="r7-pole" x1="173" y1="65" x2="187" y2="51"/></g><text class="k-label" x="180" y="21" text-anchor="middle">polo: raio 0,90, em 90°</text><g ><g ><g ><line class="r7-spiral" x1="40" y1="386" x2="66" y2="386"/></g><text class="k-label" x="74" y="390" text-anchor="start">raio 0,90</text></g><g ><g ><line class="r7-s98" x1="40" y1="408" x2="66" y2="408"/></g><text class="k-label" x="74" y="412" text-anchor="start">raio 0,98: encolhe devagar</text></g></g></svg></div>
+</div>
+</body>
+</html>

@@ -23,7 +23,7 @@ Aqui, `call` é a ligação como saiu da boca de quem falou, e `heard` é o que 
 ::: guess
 O eco soma meia cópia a cada tom. Será que todo tom sai com 1,5 vez o tamanho?
 - Sim, porque é meia cópia a mais: Seria assim se a cópia sempre chegasse alinhada com o original. Pense em onde o tom estava 4 amostras atrás.
-+ Não, uns ficam maiores e outros menores: Isso! Depende de onde o tom estava 4 amostras atrás.
++ Não, uns ficam maiores e outros menores: Isso. Depende de onde o tom estava 4 amostras atrás.
 - Não, todos ficam menores: Alguns encolhem mesmo. Mas pegue um tom que se repete a cada 4 amostras e veja onde a cópia dele cai.
 ---
 Comece pelo tom de 2.000 Hz, que faz 1, 0, −1, 0 e se repete a cada quatro amostras. Quatro amostras atrás ele estava exatamente onde está agora, então a cópia cai bem em cima dele:
@@ -102,13 +102,13 @@ print(round(gain, 2))
   Here: 0,5, o tom de 1.000 Hz com metade do tamanho.
 :::
 
-Agora vá subindo pelos tons. Cada 1.000 Hz a mais acrescenta 45° a cada passo da roda, e por isso acrescenta 180° ao atraso do eco. A cada 2.000 Hz, o eco completa mais uma volta, e o desenho começa de novo. Na lição 10, um ganho que oscila ganhou o nome de *ripple*, ou ondulação. Aqui a oscilação é perfeitamente regular, subindo e descendo em passos iguais conforme você sobe pelos tons, então vamos chamar o desenho inteiro de **ondulação**. Esta tem os picos a 2.000 Hz um do outro, e esses 2.000 vieram do atraso.
+Agora vá subindo pelos tons. Cada 1.000 Hz a mais acrescenta 45° a cada passo da roda, e por isso acrescenta 180° ao atraso do eco. A cada 2.000 Hz, o eco completa mais uma volta, e o desenho começa de novo. Esse sobe e desce de um ganho você já conhece da lição 10, com o nome de *ripple*. Aqui ele é perfeitamente regular, subindo e descendo em passos iguais conforme você sobe pelos tons, e o desenho inteiro é uma **ondulação**. Esta tem os picos a 2.000 Hz um do outro, e esses 2.000 vieram do atraso.
 
 ::: guess
 Faça o eco chegar com 8 amostras de atraso em vez de 4. Qual é a distância entre os picos agora?
 - 4.000 Hz: Um atraso maior deixa o eco mais para trás em todos os tons. Então ele completa uma volta mais cedo ou mais tarde conforme o tom sobe?
 - Continua 2.000 Hz: 2.000 Hz é um pico de novo, mas experimente 1.000 Hz. Quanto o eco fica para trás ali?
-+ 1.000 Hz: Isso! Com o dobro do atraso, cada volta se completa com a metade dos hertz.
++ 1.000 Hz: Isso. Com o dobro do atraso, cada volta se completa com a metade dos hertz.
 - 500 Hz: Em 500 Hz o ponto gira 22,5° por amostra, e oito passos desses dão meia volta. Ali é um vale.
 ---
 Em 1.000 Hz, oito passos de 45° dão uma volta inteira. Ou seja, o eco volta a ficar em cima do original já na metade do caminho até 2.000 Hz.
@@ -326,7 +326,7 @@ O que separa uma coisa da outra é o resto da ligação. O equipamento da rede p
 ::: guess
 Você divide a ligação em 8 blocos, calcula o espectro em log de cada um e tira a média. O que acontece com os picos do cepstro?
 - Tudo encolhe junto: A média só encolhe o que muda de um bloco para outro. Será que tudo muda?
-+ O pico do eco fica, e os picos da voz somem: Isso! Só um deles está no mesmo lugar todas as vezes.
++ O pico do eco fica, e os picos da voz somem: Isso. Só um deles está no mesmo lugar todas as vezes.
 - Tudo cresce: É uma média, e não uma soma, então nada pode ficar mais alto do que já era em algum bloco.
 ---
 O pico do eco fica em 1.200 em todos os blocos, então a média dele continua alta como sempre. Já os picos que vêm da altura da voz caem num lugar diferente a cada bloco, então cada um é dividido entre os blocos e afunda.
@@ -343,7 +343,7 @@ Com isso, a receita está completa. Em vez de calcular um cepstro por bloco e ti
 3. Tire a média dessas listas, calcule a FFT da média e divida por 8.192.
 4. Procure o pico mais alto entre a quefrência 100 e a metade do bloco, 4.096.
 
-Por que começar em 100? Abaixo disso mora o formato geral do espectro da voz, com alguns morros e vales, que é uma ondulação muito lenta. E por que parar na metade? Porque a outra metade é o espelho.
+Por que começar em 100? Abaixo disso fica o formato geral do espectro da voz, com alguns morros e vales, que é uma ondulação muito lenta. E por que parar na metade? Porque a outra metade é o espelho.
 
 [[diagram:cepstrum]]
 
@@ -472,7 +472,7 @@ print(cancel([1, 0, 0, 0.5, 0], 3, 0.5))
 
 Esse era o último chamado. Antes de desligar, lembre do dia em que a voz de quem fala alto começou a sair com zumbido, quando tudo o que você sabia sobre a própria linha era que uma lista de números entrava por uma ponta.
 
-Agora você consegue mandar um estalo por um sistema e saber o que ele vai fazer com qualquer voz. Também enxerga por que um tom sai maior ou atrasado, ou volta com outra altura porque ninguém filtrou antes da amostragem. Você sabe mudar a taxa de amostragem de uma ligação sem deixar cópias para trás, colocar um zero onde mora um apito, projetar um filtro e acompanhar o que o arredondamento faz com ele. Sabe dizer que tecla alguém apertou, fazer um chip pequeno dar conta do serviço, explicar por que uma gravação curta espalha um tom pelos vizinhos e subir a altura de uma voz sem deixar um fantasma. Para completar, hoje você descobriu um atraso só com a gravação na mão.
+Agora você consegue mandar um estalo por um sistema e saber o que ele vai fazer com qualquer voz. Também enxerga por que um tom sai maior ou atrasado, ou volta com outra altura porque ninguém filtrou antes da amostragem. Você sabe mudar a taxa de amostragem de uma ligação sem deixar cópias para trás, colocar um zero em cima de um apito, copiar o som de uma central antiga num filtro digital, projetar um filtro e acompanhar o que o arredondamento faz com ele. Sabe dizer que tecla alguém apertou, fazer um chip pequeno dar conta do serviço, explicar por que uma gravação curta espalha um tom pelos vizinhos e subir a altura de uma voz sem deixar um fantasma. Para completar, hoje você descobriu um atraso só com a gravação na mão.
 
 Se quiser continuar, o livro que este curso segue é o *Discrete-Time Signal Processing*, de Oppenheim e Schafer. Na edição de 1989, a que o curso usa, o capítulo 12 leva o truque de hoje até o cepstro complexo, que consegue separar dois sinais, além de medir o atraso entre eles. (Na terceira edição é o capítulo 13.) Aqui vão também três lugares gratuitos, todos em inglês:
 

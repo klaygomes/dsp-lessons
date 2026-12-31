@@ -4,7 +4,7 @@
 
 You lowered the detector’s bar from 25% to 12% so that faint callers could get in, and for a week all was well. Then people who press 4 loudly start being ignored, because the row of 7 clears the new bar along with 4’s own row, and two rows at once means no key at all.
 
-The faint callers on the long rural line still aren’t getting in either. What’s odd is that you can see their keys on the engineers’ spectrum screen, which draws the match at every bin, not only at the eight the keypad needs.
+The faint callers on the long rural line still aren’t getting in either. What’s odd is that you can see their keys on the engineers’ spectrum screen (a spectrum is how much of each tone is in there), which draws the match at every bin, not only at the eight the keypad needs.
 
 [[diagram:spectrum-screen]]
 

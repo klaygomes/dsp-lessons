@@ -253,7 +253,7 @@ O enunciado exato e a demonstração estão no item recolhido logo abaixo. São 
 
 \[ T\{x[n]\} = \sum_{k} x[k]\, h[n - k]. \]
 
-*Demonstração.*
+*Prova.*
 
 ::: steps
 A entrada é um monte de estalos:
@@ -269,7 +269,7 @@ Cada estalo atrasado dá um h atrasado:
 Why: T é invariante no tempo, e h é o que sai quando entra δ.
 :::
 
-Coloque isso no segundo passo, e aí está o enunciado.
+Coloque isso no segundo passo, e o que aparece é o enunciado.
 
 \(\blacksquare\)
 

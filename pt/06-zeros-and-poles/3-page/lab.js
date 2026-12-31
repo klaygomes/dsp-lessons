@@ -182,7 +182,7 @@
       if (!state.unlocked) return 'Primeiro responda à pergunta lá em cima. Depois dá para mexer no par de zeros.';
       if (offChart(F)) return `Os seus zeros enfraquecem muito o 0 Hz, e todo tom é medido em relação a ele. Por isso as porcentagens passam de 100%. Leve os zeros na direção do apito.${state.heard ? '' : ' Toque a ligação: depois de ouvida, o medidor de frequência marca o apito.'}`;
       if (!F.stable) return state.r > 1
-        ? `Polos em ${fmt(state.r)}, fora do círculo: a cada amostra, todo eco é multiplicado por cerca de ${fmt(state.r)}. O filtro estoura. Traga os polos de volta para dentro.`
+        ? `Polos em ${fmt(state.r)}, fora do círculo: a cada amostra, o resto de som é multiplicado por cerca de ${fmt(state.r)}. O filtro estoura. Traga os polos de volta para dentro.`
         : 'Polos exatamente no círculo caem em cima dos zeros. No papel eles se cancelam, e sobra um filtro estável que não faz nada. Mas o loop do seu programa continua na borda, e ele nunca esquece nada. Traga os polos para dentro.';
       if (!F.known) return 'Os seus zeros estão em 0 Hz, então o 0 Hz é removido e não sobra nada para comparar. O apito não está aí embaixo.';
       const whine = F.gain(state.whine);
@@ -200,7 +200,7 @@
         if (state.r < 0.7) return `O apito sumiu, e a voz já subiu para ${voiceText(F.voice)}. Tão longe da borda, o polo fica longe demais do zero para compensar o efeito dele.`;
         return `A voz fica com ${voiceText(F.voice)}, e você precisa de 90%. Os tons perto do apito ainda sentem mais os zeros que os polos.`;
       }
-      return `Consertado! Do apito de ${hz(state.whine)} Hz passa 0%, e a voz fica com ${voiceText(F.voice)}. Os polos estão em ${fmt(state.r)}, dentro do círculo, então todo eco vai sumindo.`;
+      return `Consertado! Do apito de ${hz(state.whine)} Hz passa 0%, e a voz fica com ${voiceText(F.voice)}. Os polos estão em ${fmt(state.r)}, dentro do círculo, então o que sobra vai sumindo.`;
     }
 
     function nowText() {

@@ -198,6 +198,8 @@ Tem uma coisa que parece errada. São oito bins para N = 8, mas o bin 6 ficaria 
 
 [[diagram:dft-bars]]
 
+Com isso dá para cumprir uma promessa da lição 1, a de que uma voz é um monte de tons somados e de que você ia ver isso com os próprios olhos. Pegue um bloco de voz, calcule a DFT dele, e os comprimentos das setas mostram quanto a gravação combina com cada uma das rodas.
+
 ::: fold Como o livro escreve isso
 O livro que este curso segue, *Discrete-Time Signal Processing* (1989), de Oppenheim e Schafer, escreve a mesma caminhada numa fórmula só, no capítulo 8. Cada amostra ganha a seta \(e^{-j 2\pi k n / N}\), e X[k] é onde a caminhada termina. Essa é a seta da DFT, e a semelhança é o comprimento dela.
 
@@ -295,7 +297,7 @@ Com N = 40, os bins ficam a 200 Hz um do outro. Os tons de 770 Hz e 852 Hz, que 
 
 A figura mostra três tamanhos de bloco. Com 100 amostras, cada tom de fileira tem um bin só dele, mas esses bins são vizinhos de porta. Será que vale a pena aumentar o bloco, para sobrar um bin vazio entre eles?
 
-Isso depende do que um tom faz com um bin em que ele não está. Pegue um tom exatamente no meio de dois bins. Nenhuma das duas rodas dá o número certo de voltas, então nenhuma das duas caminhadas se acumula por inteiro, e nenhuma se fecha. Num bloco comprido, e longe de 0 e de 4.000 Hz, cada um dos dois bins fica com cerca de 64% de uma semelhança cheia. Essa parte que vai parar nos outros bins se chama **respingo**, e ele fica mais fraco quanto mais longe o bin está:
+Isso depende do que um tom faz com um bin em que ele não está. Pegue um tom exatamente no meio de dois bins. Nenhuma das duas rodas dá o número certo de voltas, então nenhuma das duas caminhadas se acumula por inteiro, e nenhuma se fecha. Num bloco comprido, e longe de 0 e de 4.000 Hz, cada um dos dois bins fica com cerca de 64% de uma semelhança completa. Essa parte que vai parar nos outros bins se chama **respingo**, e ele fica mais fraco quanto mais longe o bin está:
 
 [[diagram:spill]]
 
@@ -313,7 +315,7 @@ Num bloco comprido, isso dá cerca de 64% em d = 0,5, 21% em 1,5 e 13% em 2,5, e
 
 Cada vez que alguém aperta uma tecla, isso é um **toque**, mas na maior parte do tempo ninguém está apertando nada, e a regra “pegue a fileira mais forte e a coluna mais forte” ainda assim apontaria uma tecla, porque num bloco de chiado fraquinho algum bin sempre é o mais forte. Então dê ao detector uma **nota de corte**: um tom só conta quando a semelhança do bin dele passa dessa nota, e uma tecla só conta quando exatamente uma fileira e exatamente uma coluna passam. No silêncio, nada passa.
 
-Daqui em diante, leia toda semelhança como uma fração da semelhança cheia, o N ÷ 2 que um tom de tamanho 1 alcança quando está bem em cima do seu bin. Onde a nota de corte deve ficar? Abaixo do que os bins da própria tecla recebem, cerca de 64% ou mais, e acima do respingo que passa de um bin vazio, cerca de 21%. O outro tom da tecla ainda acrescenta alguns por cento por cima disso, então **25%** fica acima dos respingos, sem muita sobra. Como os bins da própria tecla recebem muito mais que isso, até um toque fraco passa da nota de corte.
+Daqui em diante, leia toda semelhança como uma fração da semelhança completa, o N ÷ 2 que um tom de tamanho 1 alcança quando está bem em cima do seu bin. Onde a nota de corte deve ficar? Abaixo do que os bins da própria tecla recebem, cerca de 64% ou mais, e acima do respingo que passa de um bin vazio, cerca de 21%. O outro tom da tecla ainda acrescenta alguns por cento por cima disso, então **25%** fica acima dos respingos, sem muita sobra. Como os bins da própria tecla recebem muito mais que isso, até um toque fraco passa da nota de corte.
 
 ## Leia o número da conta
 
@@ -331,11 +333,11 @@ Algum toque não dá para ler? Veja o número embaixo de cada triângulo. Dois t
 
 Vários tamanhos funcionam, como você viu no laboratório. Então por que **205** amostras é a escolha clássica para detectores de teclado? Quase todo tamanho com um bin vazio entre os tons consegue separar um tom do outro. Só que, a 8.000 amostras por segundo, 205 também deixa os oito tons perto do meio dos seus bins, onde eles respingam menos (o [exemplo da MathWorks](https://www.mathworks.com/help/signal/ug/dft-estimation-with-the-goertzel-algorithm.html) escolhe esse número por isso). Eles caem nos bins 18, 20, 22, 24 e 31, 34, 38, 42, e o bloco dura 25,6 ms. Um receptor precisa aceitar toques curtos, de mais ou menos 40 ms, então o bloco cabe num toque.
 
-Agora um cliente aperta o 5. A sua linha pega 205 amostras de 770 Hz mais 1.336 Hz, cada tom com tamanho 1, os dois começando à direita da roda, e faz a caminhada delas só contra os oito bins que interessam. Uma semelhança cheia é N ÷ 2 = 102,5.
+Agora um cliente aperta o 5. A sua linha pega 205 amostras de 770 Hz mais 1.336 Hz, cada tom com tamanho 1, os dois começando à direita da roda, e faz a caminhada delas só contra os oito bins que interessam. Uma semelhança completa é N ÷ 2 = 102,5.
 
 O bin 20, o dos 770 Hz, dá 90%. O bin 34, o dos 1.336 Hz, dá 92%. Nenhum dos outros seis passa de 13%. Fileira 770, coluna 1.336: aí está o seu 5. Quando os dois tons começam um quarto de volta atrasados, os vencedores marcam 88% e 91%, ou seja, a fase quase não faz diferença.
 
-Por que não 100%? Um tom de 770 Hz dá cerca de 19,7 voltas em 205 amostras, que não é um número inteiro, então ele fica um pouco fora do bin e respinga: o bin 19 recebe 32% e o bin 21 recebe 20%. (O nome desse respingo é vazamento, *leakage* em inglês, e ele volta a aparecer mais para a frente.)
+Por que não 100%? Um tom de 770 Hz dá cerca de 19,7 voltas em 205 amostras, que não é um número inteiro, então ele fica um pouco fora do bin e respinga: o bin 19 recebe 32% e o bin 21 recebe 20%. (O nome desse respingo é vazamento, *leakage* em inglês. A lição 10 usou a palavra para o que atravessa um filtro, e ela volta a aparecer mais para a frente.)
 
 ::: fold As oito semelhanças
 | tom | bin | fração de 102,5 |
@@ -364,7 +366,7 @@ O detector só confere os oito bins do teclado. O bin 19 passa da nota de corte 
 Um detector numa linha em funcionamento pega um bloco atrás do outro, e não tem como saber quando alguém vai apertar uma tecla. Só que um toque de 40 ms tem 320 amostras, então, caiam onde caírem os blocos, pelo menos um deles pega 160 amostras ou mais do toque, o que é mais de três quartos do bloco. Uma simulação das dezesseis teclas com força total, com 200 pares de fases sorteadas para cada uma e um bloco que tem 160 amostras do toque e silêncio no resto, lê todas corretamente: os bins da própria tecla ficaram em 69% ou mais, e os outros bins do teclado, em 21% ou menos.
 :::
 
-::: fold A DFT mora no círculo unitário da lição 6
+::: fold A DFT no círculo unitário da lição 6
 A lição 6 apresentou H(z), o número pelo qual um tom \(z^n\) é multiplicado. Uma gravação tem uma coisa parecida, a transformada z que a lição 6 mencionou: some \(x[n]\, z^{-n}\) para todas as amostras. Faça \(z = e^{j 2\pi k / N}\), um de N pontos igualmente espaçados no círculo unitário, e a soma é exatamente X[k]. Então os bins são N leituras em volta do círculo onde você colocou os seus zeros e polos.
 
 [[diagram:circle-bins]]
@@ -449,6 +451,6 @@ Um bin custa duas multiplicações por amostra. Quantas são num bloco de 205 am
 
 O detector lê os números de conta, e o financeiro fica feliz por mais ou menos uma semana. Aí chega a reclamação de que algumas pessoas são transferidas no meio de uma frase. De vez em quando uma voz tem, por acaso, energia num tom de fileira e num tom de coluna ao mesmo tempo, e o seu detector ouve uma tecla que ninguém apertou.
 
-Um toque de verdade tem pouca coisa além dos seus dois tons, mas uma voz tem energia espalhada por todo lado, então dá para separar um do outro olhando todos os bins, de 0 a 102. Cada um desses 103 bins custa 2 multiplicações para cada uma das 205 amostras, o que dá 42.230 por bloco, e, com cerca de 39 blocos por segundo, o total chega a 1,65 milhão. Só que o chip barato da lição 9 faz apenas cerca de um milhão de multiplicações por segundo.
+Um toque de verdade tem pouca coisa além dos seus dois tons, mas uma voz tem energia espalhada por todo lado, então dá para separar um do outro olhando todos os bins, de 0 a 102. Cada um desses 103 bins custa 2 multiplicações para cada uma das 205 amostras, o que dá 42.230 por bloco, e, com cerca de 39 blocos por segundo, o total chega a 1,65 milhão. E aqui vai um número de que ninguém tinha precisado até hoje: o chip barato da lição 9 faz apenas cerca de um milhão de multiplicações por segundo.
 
 Então o chip fica mais atrasado a cada ligação. Mas será que são mesmo 1,65 milhão de multiplicações *diferentes*?

@@ -1,0 +1,3 @@
+- sombra: onde cai, no eixo horizontal, uma reta traçada do ponto, ou seja, a posição horizontal dele; R cos θ para um ponto no ângulo θ, a uma distância R do centro (lição 7)
+- tempo de decaimento: quanto tempo o som que fica leva para encolher até 1% do tamanho que tinha no começo (lição 7)
+- largura de banda: a largura do notch, em Hz, entre os dois tons, um de cada lado dele, que o notch deixa passar com 71% (lição 7)

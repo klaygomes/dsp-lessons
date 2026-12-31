@@ -6,7 +6,7 @@ Os seus filtros agora rodam em dez mil chips baratos de 8 bits, um em cada centr
 
 O filtro novo existe porque o apito voltou, e desta vez ele não fica parado em 2.000 Hz. Ele passeia entre 1.900, 2.000 e 2.100 Hz, conforme esquenta o relógio da central. Um filtro notch estreito o bastante para poupar as vozes não dá conta dos três, então a sua equipe fez três filtros notch, um para cada altura.
 
-Você já conhece a receita da lição 6. Um tom mora no círculo unitário, no ângulo 360° × tom ÷ 8.000, então 2.000 Hz fica bem no alto. Um par de zeros em cima do círculo remove o tom, e um par de polos logo por dentro, no mesmo ângulo, deixa o notch estreito. A sua equipe usou raio de polo 0,98 nos três, para que os tons da voz que ficam longe do apito, como 1.500 Hz, passem quase sem um arranhão. (Com esse raio, o filtro fica soando por mais tempo do que com o 0,85 da lição 7. Mas três notches largos como aquele, lado a lado, iam arrancar um belo pedaço da voz.)
+Você já conhece a receita da lição 6. Um tom fica no círculo unitário, no ângulo 360° × tom ÷ 8.000, então 2.000 Hz fica bem no alto. Um par de zeros em cima do círculo remove o tom, e um par de polos logo por dentro, no mesmo ângulo, deixa o notch estreito. A sua equipe usou raio de polo 0,98 nos três, para que os tons da voz que ficam longe do apito, como 1.500 Hz, passem quase sem um arranhão. (Com esse raio, o filtro fica soando por mais tempo do que com o 0,85 da lição 7. Mas três notches largos como aquele, lado a lado, iam arrancar um belo pedaço da voz.)
 
 [[diagram:three-notches]]
 
@@ -162,7 +162,7 @@ O computador encontra os pontos em que a parte de baixo do H(z) do chip, com os 
 
 [[diagram:pole-drift]]
 
-Os dois pares de fora saíram do círculo. Pela lição 6, você sabe o que isso quer dizer: o raio de um polo é quanto de um eco sobrevive a cada amostra, e com 1,0567 sobrevive *mais do que o eco inteiro*. O eco de um estalo cresce 5,7% a cada amostra. Depois de 50 amostras, cerca de 6 ms, ele está 15,8 vezes maior. Depois de 50 ms, quase quatro bilhões de vezes.
+Os dois pares de fora saíram do círculo. Pela lição 6, você sabe o que isso quer dizer: o raio de um polo é quanto do som que fica sobrevive a cada amostra, e com 1,0567 sobrevive *mais do que o som inteiro*. O som que fica depois de um estalo cresce 5,7% a cada amostra. Depois de 50 amostras, cerca de 6 ms, ele está 15,8 vezes maior. Depois de 50 ms, quase quatro bilhões de vezes.
 
 Um filtro assim é instável, ou, como se diz, ele estoura. Se ele começa em repouso e não tem um teto, a saída passa de qualquer número que você disser. Se entra silêncio, continua saindo silêncio. Mas um estalo, uma respiração ou uma sílaba já bastam para começar.
 
@@ -390,7 +390,7 @@ As três cutucadas são negativas. Os cinco fatores \((p_1 - p_k)\), multiplicad
 O empurrão é −E dividido por isso: um número positivo dividido por uma coisa a 90°, o que cai em −90°, bem para baixo. São três empurrões na direção do centro, de mais ou menos 0,29, 0,12 e 0,24, que somam 0,65.
 :::
 
-## Um quarto para cada par
+## Cada par no seu canto
 
 Como o problema vem de amontoar os seis polos numa regra só, o conserto é manter os polos separados. Monte um notch de cada vez, como na lição 6, e nunca multiplique um pelo outro.
 
@@ -537,7 +537,7 @@ Muito menos. As distâncias dele agora são 0,154, 1,95 e 1,96, um produto de 0,
 
 ## Achou o bug?
 
-Um colega confere o seu arredondamento antes do próximo pedido de chips. “Todos os números a menos de meio passo”, ele diz. “Pode mandar.”
+Um colega confere o seu arredondamento antes do próximo pedido de chips. “Todos os números erram menos de meio passo”, ele diz. “Pode mandar.”
 
 ```python
 def chip(c, step=1/128):

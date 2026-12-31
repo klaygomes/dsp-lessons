@@ -2,9 +2,9 @@
 
 ## Um 4 forte, descartado
 
-Você baixou a nota de corte do detector de 25% para 12% para que quem liga e chega fraquinho conseguisse passar, e durante uma semana ficou tudo bem. Só que depois o detector começou a ignorar o cliente forte, aquele cujas teclas chegam com bastante volume, quando ele aperta o 4, porque a fileira do 7 passa da nova nota de corte junto com a fileira do próprio 4, e duas fileiras ao mesmo tempo querem dizer tecla nenhuma.
+Você baixou a nota de corte do detector de 25% para 12% para que as ligações fracas passassem, e durante uma semana ficou tudo bem. Só que depois o detector começou a ignorar o cliente de volume alto, aquele cujas teclas chegam bem fortes, quando ele aperta o 4, porque a fileira do 7 passa da nova nota de corte junto com a fileira do próprio 4, e duas fileiras ao mesmo tempo querem dizer tecla nenhuma.
 
-Além disso, quem liga pela longa linha rural, e chega fraquinho, continua sem conseguir. O estranho é que dá para ver as teclas dessas pessoas na tela de espectro dos engenheiros, que desenha a semelhança em todos os bins, e não só nos oito de que o teclado precisa.
+Além disso, quem liga pela longa linha rural, e chega fraquinho, continua sem conseguir. O estranho é que dá para ver as teclas dessas pessoas na tela de espectro dos engenheiros (o espectro é quanto tem de cada tom ali dentro), que desenha a semelhança em todos os bins, e não só nos oito de que o teclado precisa.
 
 [[diagram:spectrum-screen]]
 
@@ -51,7 +51,7 @@ Com oito amostras são cinco bins, separados por 1.000 Hz, de 0 a 4.000. Um tom 
 
 [[diagram:leakage]]
 
-Você viu isso na lição 12, onde a gente chamou de respingo tudo o que vai parar em outros bins e avisou que o nome mais usado ia voltar. **Vazamento** (*leakage*) é a parte que interessa aqui: o que um tom deixa nos bins além de um ou dois mais próximos dele. Ele acontece porque o bloco termina no meio de uma volta.
+Você viu isso na lição 12, onde a gente chamou de respingo tudo o que vai parar em outros bins e contou que o nome mais usado para ele é vazamento. Aqui o que interessa é a parte desse respingo que vai mais longe, então é nesse sentido que a gente vai usar o nome. **Vazamento** (*leakage*) é o que um tom deixa nos bins além de um ou dois mais próximos dele. Ele acontece porque o bloco termina no meio de uma volta.
 
 Dá para ver essa última parte acompanhando os dois pontos. Em oito amostras, o ponto de 1.000 Hz dá exatamente uma volta e está de novo onde começou. Já o de 1.500 Hz dá uma volta e meia, então o bloco para quando o ponto está do outro lado.
 
@@ -61,7 +61,7 @@ Mas por que o lugar onde o tom para faria diferença para um bin? Vamos ver o qu
 
 ## A seta que sobra
 
-Um tom de verdade são duas setas de meio tamanho girando em sentidos opostos: a **seta direta** no sentido anti-horário e a **seta espelhada** no sentido horário, como na lição 6. As partes verticais das duas se cancelam, e as horizontais somadas dão a amostra que você ouve.
+Lembre da lição 6 que um tom de verdade são a **seta direta** e a **seta espelhada**, duas setas de meio tamanho girando em sentidos opostos.
 
 [[diagram:two-arrows]]
 
@@ -222,7 +222,7 @@ Agora coloque as teclas da linha rural na mesma escala. Elas chegam com um déci
 
 [[diagram:bar-seesaw]]
 
-Para ouvir todas as teclas da linha rural, a nota de corte precisa ficar abaixo de 7,7%. Para manter todo 4 forte fora da fileira do 7, ela precisa ficar em 14,6% ou mais. **O tom verdadeiro de uma tecla fraca pode ser menor que o vazamento de uma tecla forte**, e nesse caso não existe nota de corte que funcione. Então mexer nela não resolve.
+Para ouvir todas as teclas da linha rural, a nota de corte precisa ficar abaixo de 7,7%. Para manter todo 4 forte fora da fileira do 7, ela precisa ficar em 14,6% ou mais. **O próprio tom de uma tecla fraca pode ser menor que o vazamento de uma tecla forte**, e nesse caso não existe nota de corte que funcione. Então mexer nela não resolve.
 
 ## Suavize as pontas
 
@@ -339,7 +339,7 @@ Quase nunca. O bloco mais comprido que cabe num toque, de 320 amostras sem janel
 
 ## Alguns toques ainda somem
 
-Uma semana depois o cliente forte volta: “De vez em quando um toque rápido simplesmente desaparece.” A janela está lá e a nota de corte está certa. O que você ainda não olhou foi onde os blocos caem.
+Uma semana depois o cliente de volume alto volta: “De vez em quando um toque rápido simplesmente desaparece.” A janela está lá e a nota de corte está certa. O que você ainda não olhou foi onde os blocos caem.
 
 O seu detector pega um bloco depois do outro, um novo a cada 256 amostras, e um toque pode durar só 320. Quando nenhum bloco fica inteiro dentro do toque, o toque se divide entre blocos, e cada um fica com um pedaço. Um bloco assim tem o começo ou o fim do toque em algum lugar no meio dele: uma borda brusca que a janela não suaviza. Então ele vaza, e um toque forte acaba descartado. Numa simulação com 4.000 toques fortes de 40 ms, cerca de um terço nunca foi lido.
 
@@ -373,7 +373,7 @@ Os zeros não acrescentam som nenhum, então não têm como mudar a curva. Eles 
 
 ## Conserte o seu detector
 
-Chegou a hora de ajustar o detector por conta própria. Uma central de atendimento entrou na linha, com fones tão fortes que as teclas dela chegam com o dobro da força das do cliente forte. A central e o cliente rural apertam, cada um, as 16 teclas. Você escolhe a janela, o comprimento do bloco e a nota de corte.
+Chegou a hora de ajustar o detector por conta própria. Uma central de atendimento entrou na linha, com fones tão fortes que as teclas dela chegam com o dobro da força das do cliente de volume alto. A central e o cliente rural apertam, cada um, as 16 teclas. Você escolhe a janela, o comprimento do bloco e a nota de corte.
 
 1. Faça os 32 toques serem reconhecidos.
 2. Mantenha o bloco dentro de um toque de 40 ms.

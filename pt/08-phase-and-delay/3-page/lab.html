@@ -1,0 +1,31 @@
+<div class="lab" id="lab">
+  <h3>Experimente: uma rajada pelo notch</h3>
+  <p class="note">Uma rajada de teste comprida, de 240 amostras (30 ms), para os tons dela ficarem bem juntos em volta de um só. O gráfico de cima mostra a rajada inteira, e o de baixo aproxima o meio dela.</p>
+  <div id="a1-ask"></div>
+  <div id="a1-ask2"></div>
+  <canvas id="a1-stage" class="stage" role="img" aria-label="Uma rajada antes e depois do notch."></canvas>
+  <div class="key">
+    <span><svg class="mk" viewBox="0 0 30 12" aria-hidden="true"><line x1="0" y1="6" x2="30" y2="6" class="mk-ref"/><circle cx="15" cy="6" r="3.5" class="mk-soft"/></svg>rajada enviada</span>
+    <span><svg class="mk" viewBox="0 0 30 12" aria-hidden="true"><line x1="0" y1="6" x2="30" y2="6" class="mk-ink"/><circle cx="15" cy="6" r="3.5" class="mk-inkdot"/></svg>rajada recebida</span>
+    <span><svg class="mk" viewBox="0 0 30 12" aria-hidden="true"><line x1="15" y1="0" x2="15" y2="12" class="mk-total"/></svg>onde chegou o formato da rajada</span>
+    <span><svg class="mk" viewBox="0 0 30 12" aria-hidden="true"><line x1="15" y1="0" x2="15" y2="12" class="mk-soft-line"/></svg>onde chegou uma crista das ondinhas</span>
+    <span id="a1-key-pin" hidden><svg class="mk" viewBox="0 0 30 12" aria-hidden="true"><line x1="0" y1="6" x2="30" y2="6" class="mk-pin"/></svg>rajada marcada, recebida</span>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" id="a1-result"></div>
+    <p id="a1-why"></p>
+    <p class="compare" id="a1-compare" hidden></p>
+  </div>
+  <div class="control">
+    <label for="a1-tone">Tom: <output id="a1-tone-out">1.650 Hz</output></label>
+    <input id="a1-tone" type="range" min="1000" max="1900" step="10" value="1650" disabled>
+  </div>
+  <div class="row">
+    <button type="button" id="a1-send" disabled>Mandar rajada</button>
+    <button type="button" id="a1-play">Tocar</button>
+    <button type="button" id="a1-notch" class="k-toggle" aria-pressed="true">Notch ligado</button>
+    <button type="button" id="a1-pin" disabled>Marcar este</button>
+    <button type="button" id="a1-reset" class="quiet">Recomeçar</button>
+  </div>
+  <p class="k-now" id="a1-now" aria-live="polite">Sem tocar.</p>
+</div>

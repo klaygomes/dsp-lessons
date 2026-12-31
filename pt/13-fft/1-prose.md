@@ -2,7 +2,7 @@
 
 ## Os dígitos chegam atrasados
 
-O seu detector de teclas não cai mais na conversa das vozes, porque agora ele olha todos os bins antes de acreditar numa tecla. Aí você coloca o detector no chip barato da linha, e aparece um problema novo. Quem liga digita um código, os dígitos certos aparecem, mas aparecem atrasados, e quanto mais comprida a ligação, maior o atraso.
+O seu detector de teclas não cai mais na conversa das vozes, porque agora ele olha todos os bins antes de acreditar numa tecla. Só que você pôs o detector no chip barato da linha, e ele não dá conta. Quem liga digita um código, os dígitos certos aparecem, mas aparecem atrasados, e quanto mais comprida a ligação, maior o atraso.
 
 O motivo é pura aritmética. Para olhar todos os bins, o detector precisa de cerca de 1,65 milhão de multiplicações por segundo, e o chip faz mais ou menos um milhão. Nada está quebrado. Só existe mais trabalho do que tempo, e por isso cada segundo de som tem que esperar na fila atrás do segundo anterior.
 
@@ -478,7 +478,7 @@ print(round(X[5].real, 2))
 
 ## Na próxima ligação
 
-Agora o detector dá conta, ao vivo, no chip barato. Antes de ele ir para todas as centrais, a equipe de operações pede uma pequena mudança: como alguns clientes falam muito fraco, será que a nota de corte podia descer de 25% para 12%? Parece inofensivo, e você concorda.
+Agora o detector dá conta, ao vivo, no chip barato. Antes de ele ir para todas as centrais, a equipe de operações pede uma pequena mudança: como algumas ligações chegam muito fracas, será que a nota de corte podia descer de 25% para 12%? Parece inofensivo, e você concorda.
 
 Por uma semana, tudo vai bem. Aí um 4 digitado com volume alto começa a ser jogado fora, porque o bin de outra fileira do teclado passa da nova nota de corte junto com o bin do próprio 4, e para o seu detector isso são duas teclas ao mesmo tempo. Enquanto isso, numa linha rural comprida, as teclas fracas não entram de jeito nenhum, embora você consiga ver todas com clareza numa tela que desenha todos os bins.
 

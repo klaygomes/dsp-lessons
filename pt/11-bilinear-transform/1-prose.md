@@ -1,10 +1,10 @@
-# A central que saiu do lugar
+# A frequência que saiu do lugar
 
-## A frequência de corte que mudou de lugar
+## Mil hertz a menos
 
 A velha central analógica do porão vai ser desligada, e o seu chefe quer uma coisa antes disso: que a nova linha digital soe exatamente como ela, porque é com esse som que os clientes estão acostumados. Parece serviço para uma tarde só. O filtro que a central aplica em cada linha telefônica é um passa-baixas, o manual continua numa gaveta, com a frequência de corte anotada (3.400 Hz), e existe uma receita de livro que transforma um filtro desses num filtro digital.
 
-Um colega tem um script que segue a receita. Então você passa ao script a frequência de corte do manual, instala o que o script devolve e pede à pessoa que faz as medições na central para conferir o seu trabalho. A central vai continuar ligada por mais alguns dias, por isso essa pessoa consegue tocar os mesmos tons no filtro antigo e no seu. Os tons graves saem quase iguais nos dois. Só que, quanto mais agudo o tom, mais a sua cópia fica para trás, e, quando essa pessoa procura a frequência de corte da cópia, o que aparece não é 3.400 Hz. São 2.363.
+Um colega tem um script que segue a receita. Então você passa ao script a frequência de corte do manual, instala o que o script devolve e pede ao técnico que faz as medições na central para conferir o seu trabalho. A central vai continuar ligada por mais alguns dias, por isso ele consegue tocar os mesmos tons no filtro antigo e no seu. Os tons graves saem quase iguais nos dois. Só que, quanto mais agudo o tom, mais a sua cópia fica para trás, e, quando o técnico procura a frequência de corte da cópia, o que aparece não é 3.400 Hz. São 2.363.
 
 Você digitou os números do manual, e o script fez exatamente o que a receita manda. Mesmo assim, as vozes na linha nova soam abafadas, como se alguém tivesse raspado a parte de cima de cada uma. Onde foram parar mil hertz? As medidas tiradas na central, desenhadas como duas curvas, dão a primeira pista: a sua cópia não é a curva da central empurrada para o lado, porque as duas andam juntas lá embaixo e se separam mais para cima.
 
@@ -46,9 +46,9 @@ O manual chama esse filtro de *[Butterworth](https://en.wikipedia.org/wiki/Butte
 
 ## Uma régua sem fim e meio círculo com fim
 
-Agora dá para ver por que copiar é complicado. As frequências analógicas são como uma régua que começa em 0 e não acaba nunca. Já os seus tons digitais moram na metade de cima do círculo unitário da lição 6, com 0 Hz à direita, 2.000 Hz bem no alto e 4.000 Hz na ponta esquerda, e depois disso não há mais nada. Para copiar a central, alguém precisa decidir onde cada marca da régua vai parar nesse meio círculo.
+Agora dá para ver por que copiar é complicado. As frequências analógicas são como uma régua que começa em 0 e não acaba nunca. Já os seus tons digitais ficam na metade de cima do círculo unitário da lição 6, com 0 Hz à direita, 2.000 Hz bem no alto e 4.000 Hz na ponta esquerda, e depois disso não há mais nada. Para copiar a central, alguém precisa decidir onde cada marca da régua vai parar nesse meio círculo.
 
-Você já conhece um jeito que dá errado aqui. Daria para gravar o eco que a central devolve a um estalo, tirar amostras desse eco no ritmo da sua linha e usar essas amostras como filtro. O problema é que tirar amostras é justamente o que dobra as frequências. A régua se enrola no meio círculo, volta após volta, e aquilo que a central faz em 5.000 Hz cai em cima do que ela faz em 3.000 Hz. É o aliasing da lição 4, e como a central ainda deixa passar 42% em 5.000 Hz, sobra bastante coisa para se misturar.
+Você já conhece um jeito que dá errado aqui. Daria para mandar um estalo para a central, gravar o som que fica, tirar amostras dele no ritmo da sua linha e usar essas amostras como filtro. O problema é que tirar amostras é justamente o que dobra as frequências. A régua se enrola no meio círculo, volta após volta, e aquilo que a central faz em 5.000 Hz cai em cima do que ela faz em 3.000 Hz. É o aliasing da lição 4, e como a central ainda deixa passar 42% em 5.000 Hz, sobra bastante coisa para se misturar.
 
 O outro jeito é curvar a régua sobre o meio círculo uma vez só. Perto de 0 Hz você encosta a régua quase sem apertar, de modo que os 500 Hz da régua caem muito perto dos 500 Hz do círculo. Mais adiante você vai apertando cada vez mais, até que todo o resto sem fim tenha se encaixado antes da ponta esquerda. Como nada dá a volta, nada pode virar alias.
 
@@ -288,7 +288,7 @@ O programa mostra:
 
 Os números da primeira linha multiplicam as três entradas mais recentes, e os da segunda, as duas últimas saídas, que são subtraídas. Confira 0 Hz à mão: entre com um 1 constante. Os três números da entrada somam 2,8629, e os dois da realimentação somam 1,8630, então, depois do comecinho, quando a saída estabiliza, ela para onde y = 2,8629 − 1,8630 y, ou seja, y = 1,000. O sinal passa inteiro.
 
-Este programa tem realimentação, então tem polos, e a lição 6 avisou o que um polo fora do círculo apronta. Os deste ficam num raio de 0,72, bem para dentro dele. (Na cópia do script, o par estava em 0,44.) O ângulo deles é o que um tom de 3.560 Hz teria, perto da ponta esquerda do círculo, então, quando você manda um estalo, recebe um eco que troca de sinal em quase toda amostra e vai sumindo.
+Este programa tem realimentação, então tem polos, e a lição 6 avisou o que um polo fora do círculo apronta. Os deste ficam num raio de 0,72, bem para dentro dele. (Na cópia do script, o par estava em 0,44.) O ângulo deles é o que um tom de 3.560 Hz teria, perto da ponta esquerda do círculo, então, quando você manda um estalo, o som que fica troca de sinal em quase toda amostra e vai sumindo.
 
 [[diagram:echo]]
 
@@ -361,7 +361,7 @@ No seu filtro com *prewarping*, os polos analógicos estão em −47.125 ± 47.1
 
 ## A central do outro lado da cidade
 
-A notícia correu. Tem outra central velha do outro lado da cidade que também vai ser desligada, e o pessoal de lá quer que a deles seja copiada. É da mesma marca que a sua, portanto o mesmo tipo de filtro, mas ninguém acha o manual. Você só tem uma medida: a pessoa que faz as medições na central passou lá hoje de manhã e descobriu onde ela deixa passar 71%. Essa é a frequência de corte daquela central, e é o som com que os clientes de lá estão acostumados.
+A notícia correu. Tem outra central velha do outro lado da cidade que também vai ser desligada, e o pessoal de lá quer que a deles seja copiada. É da mesma marca que a sua, portanto o mesmo tipo de filtro, mas ninguém acha o manual. Você só tem uma medida: o técnico passou lá hoje de manhã e descobriu onde ela deixa passar 71%. Essa é a frequência de corte daquela central, e é o som com que os clientes de lá estão acostumados.
 
 O laboratório dá a você a medida feita lá e um botão só, a frequência de corte do protótipo analógico:
 
@@ -484,6 +484,6 @@ A resposta: a frequência de corte do *prewarping* é 1.055 Hz, e o programa é 
 
 ## Na próxima ligação
 
-A sua linha soa como a velha central onde importa, e o porão finalmente pode ser esvaziado. Só que a central fazia mais um serviço que ninguém tinha anotado. Quando um cliente liga para o atendimento e ouve “para falar de cobrança, digite 1”, alguma coisa precisa descobrir que tecla ele apertou, e essa alguma coisa também ficava lá embaixo.
+A sua linha soa como a velha central onde importa, e o porão finalmente pode ser esvaziado. Só que a central fazia mais um serviço que ninguém tinha anotado. Quando um cliente liga para o suporte e ouve “para o financeiro, tecle 1”, alguma coisa precisa descobrir que tecla ele apertou, e essa alguma coisa também ficava lá embaixo.
 
 Agora é a sua linha que precisa fazer isso. Ela nunca vê a tecla, só as amostras de um bipe curto, que na verdade são dois tons ao mesmo tempo. Você poderia montar um filtrinho para cada tom que uma tecla pode fazer. Mas será que dá para pegar algumas centenas de amostras e simplesmente perguntar a elas que tons tem ali dentro?

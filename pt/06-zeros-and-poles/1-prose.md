@@ -4,7 +4,7 @@
 
 Tem um apito agudo e fininho na sua linha. Ele está lá enquanto as pessoas falam, e continua lá quando elas ficam quietas. Como um dos seus clientes é afinador de pianos, você descobre até que nota é essa: “Fica entre o si e o dó mais agudos.”
 
-O seu medidor concorda, porque marca 4.000 Hz, que de fato fica [entre essas duas teclas](https://en.wikipedia.org/wiki/Piano_key_frequencies). Lembra do chip defeituoso do fim da lição 5, que ficava fazendo tique-tique bem no limite? Olhe ele aí. Ele soma o próprio tique às amostras, em algum ponto dentro da linha. Esse som nunca passou por um microfone nem por um amostrador, e por isso o filtro que fica antes do amostrador não tem como pegá-lo.
+O seu medidor concorda, porque marca 4.000 Hz, que de fato fica [entre essas duas teclas](https://en.wikipedia.org/wiki/Piano_key_frequencies). Lembra do chip defeituoso do fim da lição 5, que ficava fazendo tique-tique bem no limite? É ele. Ele soma o próprio tique às amostras, em algum ponto dentro da linha. Esse som nunca passou por um microfone nem por um amostrador, e por isso o filtro que fica antes do amostrador não tem como pegá-lo.
 
 Além disso, a linha dois tem um apito só dela, exatamente uma oitava abaixo. São 2.000 Hz, bem no meio da voz.
 
@@ -14,7 +14,7 @@ Os dois apitos já estão misturados aos seus números, junto com tudo o que as 
 
 Comece pelo fácil, o de 4.000 Hz. Que cara ele tem na lista? Você viu na lição 4 que o ponto de um tom de 4.000 Hz dá meia volta por amostra, então as amostras dele só sabem alternar: para cima, para baixo, para cima, para baixo, todas do mesmo tamanho. A voz vem somada por cima, e um filtro que cumpre as duas promessas da lição 1 trata cada tom como se ele estivesse sozinho. Por isso dá para olhar só o apito, com tamanho 1.
 
-A coisa mais preguiçosa que você pode tentar é entregar a média de cada amostra com a anterior.
+A coisa mais preguiçosa que você pode tentar é entregar a média de cada amostra com a anterior. É o suavizador da lição 1 de volta, então você já deve desconfiar do que vem por aí.
 
 ```
 out[n] = (x[n] + x[n - 1]) / 2
@@ -42,7 +42,7 @@ E aquela casa vazia em n = 0? Ali o programa pede uma amostra de antes da ligaç
 
 ::: /guess
 
-Antes de continuar, vale criar um hábito. Bem no começo de uma ligação, um filtro que olha para trás não encontra nada de verdade para olhar, então a primeira ou as duas primeiras saídas podem ser esquisitas. Por isso, julgue um filtro só depois do comecinho, quando a saída **estabiliza**.
+Antes de continuar, vale criar um hábito. Bem no começo de uma ligação, um filtro que olha para trás não encontra nada de verdade para olhar, então a primeira ou as duas primeiras saídas podem ser esquisitas. Por isso, vale aqui o mesmo cuidado das lições anteriores: julgue um filtro só quando a saída **estabiliza**.
 
 Agora vem a outra metade do serviço, que é a voz. Qualquer pessoa acaba com um apito tirando o cabo da tomada, então veja o que essa regra faz com todo o resto. O som mais sem graça que existe, um 1, 1, 1 constante, sai como 1, 1, 1, sem perder nada. Já um tom de voz de 500 Hz muda devagar, então as amostras vizinhas são quase iguais:
 
@@ -55,7 +55,7 @@ Agora vem a outra metade do serviço, que é a voz. Qualquer pessoa acaba com um
 
 Você fala em “filtro” desde a lição 4 e agora já está escrevendo os seus, então vamos deixar a palavra bem explicada. Um **filtro** é uma regra que monta cada amostra de saída com amostras da entrada e, quando há realimentação, também com saídas anteriores dele mesmo. (A realimentação aparece mais para a frente, ainda hoje.) As somas com pesos da lição 5 eram filtros, e essa média também é: uma convolução com a resposta ao impulso ½, ½.
 
-O quanto de um tom um filtro **deixa passar** é o ganho dele, em porcentagem. Quando um tom sai com 0%, a gente diz que o filtro **remove** esse tom.
+O quanto de um tom um filtro **deixa passar** é o ganho dele, o mesmo da lição 3, escrito em porcentagem. Quando um tom sai com 0%, a gente diz que o filtro **remove** esse tom.
 
 ## Por que funciona: um ponto no meio do caminho
 
@@ -69,7 +69,7 @@ No caso do apito, os dois pontos ficam em lados opostos da roda, e no meio do ca
 
 [[diagram:midpoint]]
 
-Ou seja, a média devolve a mesma roda, um pouco menor (0,98 do raio) e girada meio passo para trás (11,25°). Aí estão o ganho e a fase, lidos direto de um desenho: 98% passa, com meia amostra de atraso. O pico de verdade da onda que sai, em 500 Hz, cai entre duas amostras, como o do suavizador da lição 1. No fim das contas, essa média *é* o suavizador da lição 1, com um emprego novo.
+Ou seja, a média devolve a mesma roda, um pouco menor (0,98 do raio) e girada meio passo para trás (11,25°). Isso é o ganho e a fase, lidos direto de um desenho: 98% passa, com meia amostra de atraso. O pico de verdade da onda que sai, em 500 Hz, cai entre duas amostras, como o do suavizador da lição 1. É assim que o suavizador da lição 1 ganha um emprego novo.
 
 Agora experimente com todas as outras alturas. O laboratório desenha os dois pontos de cada tom, o ponto do meio e uma curva de quanto passa, mas antes ele quer o seu palpite.
 
@@ -120,7 +120,7 @@ Se a história da distância for verdade, esse filtro tem um zero no topo do cí
 
 Pense no número 1 como uma seta que vai do centro da roda até a borda da direita. Agora invente um número chamado **j** que quer dizer “um quarto de volta no sentido anti-horário”. Então 1 vezes j é a seta apontando direto para cima, e por isso o topo do círculo se chama j. Multiplique por j de novo: é mais um quarto de volta, e a seta aponta para a esquerda, ou seja, para o −1.
 
-Portanto, j × j = −1. Nenhum número comum faz isso, e é por isso que os matemáticos o chamam de “unidade imaginária”, um nome que assusta muito mais do que a coisa merece. Aqui ele é um quarto de volta, e dois quartos de volta viram a seta para o outro lado.
+Portanto, j × j = −1. Nenhum número comum faz isso, e é por isso que os matemáticos o chamam de “unidade imaginária”, um nome que assusta muito mais do que a coisa merece. Aqui ele é um quarto de volta, e dois quartos de volta viram a seta para o outro lado. Se você abriu aquela parte da lição 3 sobre o que os livros escrevem, este é o j que ficou prometido lá.
 
 [[diagram:j-turn]]
 
@@ -204,9 +204,9 @@ Um tom é removido quando H(z) = 0. Na média, \(1 + z^{-1} = 0\) quer dizer \(z
 
 \[ H(z) = \tfrac{1}{2}\big(1 + z^{-2}\big) = 0 \quad\text{quando}\quad z^2 = -1 \]
 
-Quem resolve é z = j, como você acabou de descobrir, e aí está o seu zero no topo. Só que um quarto de volta para o *outro* lado também resolve: z = −j, no fundo do círculo. Esse veio sem você pedir.
+Quem resolve é z = j, como você acabou de descobrir, e esse é o seu zero no topo. Só que um quarto de volta para o *outro* lado também resolve: z = −j, no fundo do círculo. Esse veio sem você pedir.
 
-Deixe o computador conferir os seus 500 Hz. Tem um porém: o Python não aceita ângulos em graus, e a maioria das pessoas que escrevem filtros também não. Elas usam **radianos**, como o `math.radians` do programa da lição 3. O radiano mede um giro pela distância que você anda na borda de uma roda de raio 1. A volta completa é uma caminhada de 2π, mais ou menos 6,28. Então a volta inteira é 2π, meia volta é π e um quarto de volta é π/2. (Tem mais sobre [radianos](https://en.wikipedia.org/wiki/Radian) aqui.)
+Deixe o computador conferir os seus 500 Hz. Tem um porém: o Python não aceita ângulos em graus, e quem escreve filtro quase sempre também não usa. O costume são os **radianos**, como o `math.radians` do programa da lição 3. O radiano mede um giro pela distância que você anda na borda de uma roda de raio 1. A volta completa é uma caminhada de 2π, mais ou menos 6,28. Então a volta inteira é 2π, meia volta é π e um quarto de volta é π/2. (Tem mais sobre [radianos](https://en.wikipedia.org/wiki/Radian) aqui.)
 
 [[diagram:radians]]
 
@@ -327,7 +327,7 @@ Why: é o mesmo cancelamento das partes verticais que você viu antes.
 Então o ganho é o tamanho de H, e a fase é o ângulo dele, contado no sentido horário. É a receita das setas da lição 3 numa fórmula só. \(\blacksquare\)
 :::
 
-## Como falar com uma meia na boca
+## Falando com uma meia na boca
 
 Você põe o filtro de duas amostras atrás na linha dois. Quando a saída estabiliza, o apito some, e por cerca de uma hora você se acha um gênio. Aí chega o chamado: “Todo mundo parece que está falando com uma meia na boca.”
 
@@ -501,18 +501,18 @@ Para ver o que um polo faz ao longo do tempo, basta fazer contas com ele. Pegue 
 
 [[spiral-lab]]
 
-Você desenhou uma espiral, e ela não é um enfeite. É o que o lado da realimentação do seu filtro faz sozinho. Pegue só o loop, \(y[n] = x[n] - 0{,}81\,y[n-2]\), mande um estalo, e ele responde 1; 0; −0,81; 0; 0,66; 0; −0,53: a sombra horizontal da espiral, ou seja, um tom de 2.000 Hz sumindo aos poucos. O ângulo dos polos decidiu a altura do tom. O raio deles, 0,9, é **o quanto de um eco sobrevive a cada amostra**. Depois de 50 amostras, cerca de 6 milissegundos, o eco caiu para meio por cento.
+Você desenhou uma espiral, e ela não é um enfeite. É o que o lado da realimentação do seu filtro faz sozinho. Pegue só o loop, \(y[n] = x[n] - 0{,}81\,y[n-2]\), mande um estalo, e ele responde 1; 0; −0,81; 0; 0,66; 0; −0,53: a sombra horizontal da espiral, ou seja, um tom de 2.000 Hz sumindo aos poucos. O ângulo dos polos decidiu a altura do tom. O raio deles, 0,9, é **quanto do som sobrevive a cada amostra**. Depois de 50 amostras, cerca de 6 milissegundos, esse resto de som caiu para meio por cento.
 
 [[diagram:echo]]
 
-Com raio 1,1, todo eco cresce. Depois de 50 amostras, ele está 117 vezes maior que o estalo, e ainda não acabou. Esse é um filtro com um polo fora do círculo, tão útil quanto um microfone encostado no próprio alto-falante.
+Com raio 1,1, o resto de som cresce em vez de sumir. Depois de 50 amostras, ele está 117 vezes maior que o estalo, e ainda não acabou. Esse é um filtro com um polo fora do círculo, tão útil quanto um microfone encostado no próprio alto-falante.
 
 O caso interessante é o que fica bem na fronteira.
 
 ::: guess
 Ponha os polos exatamente em cima do círculo: \(y[n] = x[n] - y[n-2]\). Com um estalo, ele fica soando com tamanho 1 para sempre, sem crescer. Agora mande um tom constante de 2.000 Hz, de tamanho 1. Depois de 100 amostras, qual é o tamanho da saída?
 - Mais ou menos 1: O estalo ficou com tamanho 1, então é um palpite razoável. Só que aqui chega um empurrão novo a cada duas amostras.
-- Mais ou menos 2: O primeiro eco e o tom somam mesmo 2. Siga por mais uma rodada.
+- Mais ou menos 2: A primeira sobra e o tom novo somam mesmo 2. Siga por mais uma rodada.
 + Mais ou menos 50, e subindo: Isso. Cada empurrão chega no ritmo do som que ficou, como quando você empurra uma criança no balanço.
 ---
 As saídas, de duas em duas amostras, são 1, −2, 3, −4, 5, e em n = 100 você chegou a 51. Entra um tom de tamanho 1, e a saída cresce sem parar. Não crescer com um estalo não garante nada.
@@ -583,7 +583,7 @@ Quando a saída estabiliza, o apito continua removido, e agora passa 99% do tom 
 - Todo tom tem um ponto no **círculo unitário**, no ângulo ω = 2π × tom ÷ 8.000. Um tom real também tem uma **seta espelhada** na metade de baixo.
 - O **j** é um quarto de volta. Multiplicar pontos multiplica os tamanhos e soma os ângulos, e “uma amostra atrás” vira \(z^{-1}\).
 - Quanto passa: as distâncias até os **zeros** multiplicadas, divididas pelas distâncias até os **polos**, comparadas com 0 Hz. Um par de zeros num apito, mais um par de polos logo por dentro, formam um **filtro notch**.
-- O raio de um polo é o quanto um eco conserva a cada amostra. **Estável** quer dizer todos os polos estritamente dentro do círculo.
+- O raio de um polo é quanto do som sobrevive a cada amostra. **Estável** quer dizer todos os polos estritamente dentro do círculo.
 :::
 
 ## Antes de seguir, dê um palpite
@@ -602,7 +602,7 @@ Sobram só os zeros, com toda a voz abafada que eles trazem. Como o centro está
 
 ## Achou o bug?
 
-Alguém que você conhece digita o seu filtro notch e testa com uma constante, que deveria sair sem mudança. O que essa pessoa fez de errado?
+Um colega digita o seu filtro notch e testa com uma constante, que deveria sair sem mudança. O que essa pessoa fez de errado?
 
 ```python
 x = [1.0] * 200

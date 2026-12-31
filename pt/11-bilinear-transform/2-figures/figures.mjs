@@ -212,7 +212,7 @@ export default k => {
       text(c[0] + R, c[1] + 18, '0 Hz', { cls: 'k-tick' }), text(c[0] - R, c[1] + 18, '4.000 Hz', { cls: 'k-tick' }));
     const [aliasX, aliasY] = at(cl, R, 135);
     return [
-      text(cl[0], cl[1] - R - 48, ph ? 'enrolar: amostrar o eco' : 'enrolar: amostrar o eco da central a um estalo', { cls: 'k-name' }),
+      text(cl[0], cl[1] - R - 48, ph ? 'enrolar: amostrar o som' : 'enrolar: amostrar o som que fica na central', { cls: 'k-name' }),
       text(cr[0], cr[1] - R - 48, 'espremer: curvar a régua uma vez', { cls: 'k-name' }),
       base(cl, gap * 2), base(cr),
       step(1, 'a régua se enrola no meio círculo, volta após volta, e 5.000 Hz caem em 3.000 Hz', laps, wrapTicks, five),
@@ -485,7 +485,7 @@ export default k => {
       return [1, -1].map(s => { const x = cx + rp * R * cosd(s * ap), yy = cy - rp * R * sind(s * ap); return g({}, line(cx, cy, x, yy, { cls: spoke }), poleX(x, yy, 6, cls)); });
     };
     return [
-      text(P.x0, P.y0 - 30, ph ? 'o eco com prewarping' : 'entra um estalo: o eco da cópia com prewarping', { anchor: 'start', cls: 'k-name' }),
+      text(P.x0, P.y0 - 30, ph ? 'o som que fica' : 'um estalo: o som que fica na cópia', { anchor: 'start', cls: 'k-name' }),
       axes(P, { yTicks: [[0.5, '0,5'], [0, '0'], [-0.25, `${M}0,25`]], xTicks: [[0, 'n = 0'], [3, '3'], [6, '6'], [9, '9']] }),
       stems(P, y.map((v, n) => [n, v]), { dot: 4.5, labels: (v, n) => (n <= 3 ? fmt(v, 4) : ''), labelCls: ph ? 'k-tick' : 'k-num' }),
       text(cx, cy - R - 26, ph ? 'os polos' : 'os polos no círculo unitário', { cls: 'k-name' }),
@@ -567,7 +567,7 @@ export default k => {
       'O ganho da central de 0 a 10.000 Hz: 70,7% em 3.400 Hz, 42,0% em 5.000 Hz e 11,5% em 10.000 Hz; uma parede em 4.000 Hz marca onde a sua linha para, e a curva passa direto por ela.',
       'O protótipo analógico: o filtro da central. Ele tem resposta muito além de 4.000 Hz, aonde a sua linha não consegue ir.', prototype),
     fig('wrap-vs-squeeze', [400, 674], 'Enrolar ou espremer',
-      'À esquerda, o eco da central a um estalo, amostrado: a régua analógica se enrola no meio círculo em voltas de 4.000 Hz, o anel de dentro de 0 a 4.000 Hz, o do meio de 4.000 a 8.000, o de fora de 8.000 a 12.000, e por isso 5.000 Hz caem em 3.000 Hz. À direita, a mesma régua curvada uma vez sobre o meio círculo, com os riscos de 0, 1.000, 2.000, 3.400, 5.000, 10.000 e 100.000 espaçados por igual perto de 0 Hz e amontoados perto de 4.000 Hz.',
+      'À esquerda, o som que fica na central depois de um estalo, amostrado: a régua analógica se enrola no meio círculo em voltas de 4.000 Hz, o anel de dentro de 0 a 4.000 Hz, o do meio de 4.000 a 8.000, o de fora de 8.000 a 12.000, e por isso 5.000 Hz caem em 3.000 Hz. À direita, a mesma régua curvada uma vez sobre o meio círculo, com os riscos de 0, 1.000, 2.000, 3.400, 5.000, 10.000 e 100.000 espaçados por igual perto de 0 Hz e amontoados perto de 4.000 Hz.',
       'Quando a régua se enrola, frequências diferentes dividem o mesmo lugar. Quando ela é curvada uma vez só, cada frequência ganha o seu.', frozen(wrapSqueeze)),
     fig('arctan', [340, 380], 'O formato da arctan',
       'y = arctan x para x de 0 a 20: a curva começa junto da diagonal y = x, faz a volta e se achata debaixo de um teto em π/2, que são 90 graus.',
@@ -593,9 +593,9 @@ export default k => {
     fig('prewarp', [380, 420], 'Prewarping: a curva lida ao contrário',
       'A curva da distorção lida ao contrário: de 3.400 Hz no eixo digital para o lado até a curva, depois para baixo até 10.607 Hz no eixo analógico.',
       'Comece onde você quer que a frequência de corte caia e volte até a frequência analógica que cai ali.', prewarp, ['Comece no tom que você quer, 3.400 Hz, e vá para o lado até a curva.', 'Desça até o eixo analógico e leia 10.607 Hz.']),
-    fig('echo', [360, 640], 'O eco da cópia com prewarping',
+    fig('echo', [360, 640], 'O som que fica na cópia com prewarping',
       'Um estalo entra na cópia com prewarping: a saída é 0,7157; 0,4660; −0,2807; 0,1392 e assim por diante, trocando de sinal em quase toda amostra a partir de n = 1, até morrer. Os polos ficam no raio 0,72, perto de 3.560 Hz, ao lado dos polos da cópia do script, no raio 0,44.',
-      'De n = 1 em diante, o eco troca mais por menos em quase toda amostra, porque os novos polos ficam perto da ponta esquerda do círculo, onde um tom gira quase meia volta por amostra. Os dois pares estão dentro dele: estável.', echo),
+      'De n = 1 em diante, o som troca de sinal em quase toda amostra, porque os novos polos ficam perto da ponta esquerda do círculo, onde um tom gira quase meia volta por amostra. Os dois pares estão dentro dele: estável.', echo),
     fig('squeezed-prototype', [480, 520], 'O protótipo espremido na linha',
       'O protótipo de 10.607 Hz na régua analógica de 0 a 20.000 Hz, com o trecho de 0 a 10.607 Hz destacado; espremido na linha, esse trecho ocupa de 0 a 3.400 Hz, onde a cópia com prewarping fica quase plana.',
       'O trecho até a frequência de corte do protótipo cai abaixo de 3.400 Hz, espremido de um jeito desigual: os tons graves consultam só o comecinho dele, que é a parte mais plana.', frozen(squeezed)),

@@ -814,7 +814,7 @@ export default k => {
       'Em volta de 697 Hz com 128 amostras, o lóbulo principal de Hann alcança 125 Hz e o bin de 750 Hz marca 61%; com 256 amostras ele alcança 62,5 Hz, e 770 Hz fica de fora.',
       'Com 128 amostras, o lóbulo principal de Hann engole o tom da fileira vizinha. Com 256, ele para antes de chegar lá.', windowTrade),
     fig('lobe-vs-length', [380, 420], 'Onde os bins caem',
-      'Para cada comprimento de bloco de Hann de 176 a 336 amostras, em passos de 8, a menor distância entre um tom do teclado e o bin lido para a fileira ou coluna vizinha, em bins, marcada conforme os 32 toques dos clientes forte e rural sejam reconhecidos ou não.',
+      'Para cada comprimento de bloco de Hann de 176 a 336 amostras, em passos de 8, a menor distância entre um tom do teclado e o bin lido para a fileira ou coluna vizinha, em bins, marcada conforme os 32 toques dos clientes de volume alto e rural sejam reconhecidos ou não.',
       'Cada marca é um comprimento de bloco. A posição vertical dela mostra a distância entre um tom vizinho e o bin que você lê. Com teclas fortes dez vezes maiores que as fracas, menos de cerca de 1,75 bin é perto demais. Uma linha com volume mais alto faz vazamentos maiores e precisa de mais espaço. Todo bloco com menos de 176 também falha.', lobeLength),
     fig('zero-padding', [380, 400], 'Completar com zeros',
       'A curva do bloco de 256 amostras sem janela em 770 Hz, com os bins a 31,25 Hz um do outro e, depois de completar até 2.048 amostras, bins a 3,9 Hz na mesma curva: 769,5 Hz marca 100%, e 843,75 Hz continua em 11,6% a 12,8%, conforme a partida.',

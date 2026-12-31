@@ -54,7 +54,7 @@ Quantos graus um tom de 500 Hz avança por amostra? E depois de quantas amostras
 Porque uma voz, no fim das contas, é um monte de tons de alturas diferentes, todos somados. É uma afirmação e tanto, e você vai ver com os próprios olhos mais para a frente. Por hoje, confie em mim. (Se não der para esperar, a palavra mágica é [série de Fourier](https://en.wikipedia.org/wiki/Fourier_series).)
 
 **A linha carrega qualquer tom que eu quiser?**
-Não, só até 4.000 Hz, que é a metade das 8.000 amostras por segundo, e bem no limite a coisa já fica meio bamba. Esse limite se chama [frequência de Nyquist](https://en.wikipedia.org/wiki/Nyquist_frequency), e mais para a frente ele ainda vai dar trabalho.
+Não, só até 4.000 Hz, que é a metade das 8.000 amostras por segundo, e bem no limite a coisa já fica meio bamba. Esse é o [limite de Nyquist](https://en.wikipedia.org/wiki/Nyquist_frequency), e mais para a frente ele ainda vai dar trabalho.
 :::
 
 ## Uma caixa com uma tarefa só
@@ -504,7 +504,7 @@ Nenhuma lista de exemplos consegue provar que um sistema é linear, porque a pro
 
 **Na segunda**, compare o seu programa com o arquivo final. A maior entrada é 0,50, então o amplificador fica com ×1,6.
 
-**A terceira** é LTI, pelos mesmos motivos do suavizador. Uma constante menos ela mesma dá 0, então a caixa engole a constante inteirinha. O tom de 1.000 Hz continua sendo um tom de 1.000 Hz, é claro, com cerca de 0,77 do tamanho. Ou seja, essa linhazinha de código tira por completo o tom de 0 Hz de uma ligação. Lembra da caixa que somava 0,1? Pois está aí um remédio. Mas é um remédio bruto: um tom de 200 Hz sai com só 0,16 do tamanho, então a voz fica fina. Mais para a frente você vai fazer melhor.
+**A terceira** é LTI, pelos mesmos motivos do suavizador. Uma constante menos ela mesma dá 0, então a caixa engole a constante inteirinha. O tom de 1.000 Hz continua sendo um tom de 1.000 Hz, é claro, com cerca de 0,77 do tamanho. Ou seja, essa linhazinha de código tira por completo o tom de 0 Hz de uma ligação. Lembra da caixa que somava 0,1? Pois essa linha é um remédio. Mas é um remédio bruto: um tom de 200 Hz sai com só 0,16 do tamanho, então a voz fica fina. Mais para a frente você vai fazer melhor.
 :::
 
 ## Na próxima ligação

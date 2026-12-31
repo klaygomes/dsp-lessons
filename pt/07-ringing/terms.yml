@@ -1,0 +1,106 @@
+# Formato: ../../docs/terms.instructions.md. Símbolos e fórmulas têm o mesmo nome e o mesmo tex de ../../terms.yml.
+sombra:
+  also: [sombras]
+  kind: idea
+  lesson: 7
+  tip: "Onde cai, no eixo horizontal, uma reta traçada do ponto: a posição horizontal dele, R cos θ."
+tempo de decaimento:
+  also: [tempos de decaimento]
+  kind: idea
+  lesson: 7
+  tip: "Quanto tempo o som que fica leva para encolher até 1% do tamanho que tinha no começo."
+largura de banda:
+  also: [larguras de banda]
+  kind: idea
+  lesson: 7
+  tip: "A largura do notch em Hz, entre os dois tons, um de cada lado, que passam com 71%."
+"formula 140":
+  tex: y[n] = 2r\cos\theta\; y[n-1] - r^2\, y[n-2].
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "O loop sem nada entrando: cada amostra é feita das duas anteriores."
+"formula 141":
+  tex: y[n] = A\, r^n \cos(\theta n + \varphi)
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "A sombra de uma espiral: tamanho A, encolhe para r a cada amostra, gira θ por amostra e começa no ângulo φ."
+"formula 142":
+  tex: y[n] = -r^2 y[n-2]
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Meia volta põe um sinal de menos, e encolher duas vezes dá r vezes r."
+"formula 143":
+  tex: \frac{0{,}905\,(1 + z^{-2})}{1 + 0{,}81\,z^{-2}} = 1{,}1173 - \frac{0{,}2123}{1 + 0{,}81\,z^{-2}}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "O notch é um número comum (o estalo atravessando) menos um loop (o som que fica)."
+"formula 144":
+  tex: h[n] = 1{,}1173\,\delta[n] - 0{,}2123\,s[n]
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "A resposta ao impulso: um estalo de 1,1173 menos 0,2123 vezes a sombra s[n] da espiral."
+"formula 145":
+  tex: \frac{c\,(1 + z^{-2})}{1 + r^2 z^{-2}} = A - \frac{B}{1 + r^2 z^{-2}}.
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "A mesma separação com letras: ache o número A e o tamanho B do loop."
+"formula 146":
+  tex: 0{,}2123 \div (1 + 0{,}81 z^{-2})
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "A seta do som que fica para o tom z. Ela só é grande perto de 2.000 Hz."
+"formula 147":
+  tex: n = \ln 100 \div (-\ln r)
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Quantas amostras até r elevado a n cair a um centésimo."
+"formula 148":
+  tex: n \approx \frac{4{,}6}{1 - r} \text{ amostras.}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Perto do círculo, o tempo de decaimento é mais ou menos 4,6 dividido pela distância até o círculo."
+"formula 149":
+  tex: \frac{a}{\sqrt{a^2 + (1-r)^2}}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Distância até o zero dividida pela distância até o polo, para um tom a um arquinho a do apito."
+"formula 150":
+  tex: \text{largura de banda} \approx (1 - r) \times \frac{8{.}000}{\pi} \text{ Hz.}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Perto do círculo, a largura do notch é mais ou menos a distância até o círculo vezes 8.000 sobre π."
+"formula 151":
+  tex: \frac{4{,}6}{(1-r) \times 8{.}000} \times \frac{(1-r) \times 8{.}000}{\pi} = \frac{4{,}6}{\pi}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Decaimento em segundos vezes largura em Hz: a distância e o 8.000 se cancelam, e sobra cerca de 1,46."
+"formula 152":
+  tex: (1 + r^2) \div (1 + r)
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "O fator pelo qual o zero e o polo distantes, junto com a comparação com 0 Hz, multiplicam o ganho."
+"formula 153":
+  tex: \frac{8{.}000}{\pi}\arctan\frac{1 - r^2}{1 + r^2}
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "A largura de banda exata deste notch, em Hz."
+"formula 154":
+  tex: a \div \sqrt{a^2 + (1-r)^2} = 0{,}9
+  kind: symbol
+  lesson: 7
+  only: ["7"]
+  tip: "Serve para achar a que distância do apito um tom volta a subir até 90%."

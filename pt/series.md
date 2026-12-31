@@ -12,8 +12,8 @@ Mesma ordem e mesma história de `../series.md`. O texto de cada linha é o que 
 | 4 | Amostragem e aliasing (ch. 3) | um assobio de 5.000 Hz sai em 3.000 Hz | pronta |
 | 5 | Mudança da taxa de amostragem (ch. 3) | ao receber uma linha de banda larga, de 16.000 amostras por segundo, aparece uma cópia fantasma de cada voz acima de 4.000 Hz | rascunho |
 | 6 | Zeros e polos (ch. 4) | dois apitos acompanham toda ligação, um em 4.000 Hz e outro em 2.000 Hz | pronta |
-| 7 | Por quanto tempo um filtro fica soando (ch. 5) | no começo de cada ligação sobra um som fraquinho em 2.000 Hz, como o de um sininho | rascunho |
-| 8 | Fase e atraso (ch. 5) | os tons do fax chegam borrados, mesmo com volume de sobra | rascunho |
+| 7 | Por quanto tempo um filtro fica soando (ch. 5) | no começo de cada ligação sobra um som fraquinho em 2.000 Hz, como o de um sininho | pronta |
+| 8 | Fase e atraso (ch. 5) | os tons do fax chegam borrados, mesmo com volume de sobra | pronta |
 | 9 | Precisão finita (ch. 6) | o filtro que funciona no computador zumbe e estoura no chip barato de 8 bits | pronta |
 | 10 | Projeto de filtros FIR com janelas (ch. 7) | uma varredura de tons agudos volta como um fantasma que desce pela faixa da voz | pronta |
 | 11 | Copiar um filtro analógico: a transformação bilinear (ch. 7) | a cópia do filtro da central antiga corta na frequência errada | pronta |

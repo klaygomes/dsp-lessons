@@ -149,7 +149,7 @@ print(round(gain, 3))
 
 É por isso que a voz saía alta demais: em 3.500 Hz o ganho é 1,09.
 
-Cada um desses cossenos, acompanhado por todos os tons, é uma curva que sobe e desce. Vamos chamar cada uma de **ondinha**, ou seja, um cosseno sozinho.
+Cada um desses cossenos, acompanhado por todos os tons, é uma curva que sobe e desce. Vamos chamar cada uma de **ondinha**, ou seja, um cosseno sozinho. (Não são as ondinhas da lição 8, que eram as oscilações do som dentro de uma rajada. Estas são curvas do ganho ao longo dos tons.)
 
 Tem um tom especial. Na frequência de corte, 4.000 Hz, o passo é 90°, e cos(m × 90°) é zero para todo m ímpar. Os coeficientes pares já eram zero, então só o do meio sobrevive, e o ganho é exatamente 0,5 com qualquer comprimento. Todo filtro truncado desse jeito deixa passar metade do tom da frequência de corte, e daí vem o pio bem no começo da varredura.
 
@@ -159,7 +159,7 @@ Agora experimente outros comprimentos. O laboratório pede primeiro um palpite, 
 
 ## Acima de um e abaixo de zero
 
-Você viu a curva passar de 1 pouco antes do degrau e mergulhar abaixo de 0 logo depois dele. Esse sobe e desce em volta do degrau, que aparece quando você soma só parte das ondinhas, se chama **ondulação** (*ripple*), e cada lombada ou mergulho dele também é uma ondulação. Um ganho abaixo de zero parece bobagem, até você lembrar que o ganho é uma soma de cossenos, e cosseno pode ser negativo. Um ganho de −0,09 quer dizer que 9% do tom atravessa o filtro de cabeça para baixo.
+Você viu a curva passar de 1 pouco antes do degrau e mergulhar abaixo de 0 logo depois dele. Esse sobe e desce em volta do degrau, que aparece quando você soma só parte das ondinhas, é aquela **ondulação** (*ripple*) da lição 5, e cada lombada ou mergulho dele também é uma ondulação. Um ganho abaixo de zero parece bobagem, até você lembrar que o ganho é uma soma de cossenos, e cosseno pode ser negativo. Um ganho de −0,09 quer dizer que 9% do tom atravessa o filtro de cabeça para baixo.
 
 Agora dá para conferir as anotações da engenheira com o seu filtro. Ela anotou onde ouviu cada coisa e com que volume, e a lição 5 diz qual tom de entrada vai parar ali:
 
@@ -356,7 +356,7 @@ Portanto, o ganho é o degrau vezes a resposta da janela, deslizada até \(\thet
 
 O remédio, então, não é uma janela mais comprida, e sim uma janela sem pontas afiadas.
 
-## Onde a rampa pode morar
+## Onde a rampa pode ficar
 
 A janela suave não sai de graça. O morro dela é mais largo, então o degrau vira uma rampa, e alguns tons um pouco acima de 4.000 Hz vão conseguir passar. Se dá para conviver com eles depende de quem vai ouvir. Uma linha telefônica promete carregar vozes até 3.400 Hz, e a lição 4 chamou tudo até ali de faixa da voz. (Uma voz de verdade na linha começa em torno de 300 Hz. Aqui a gente vai cobrar o mesmo padrão de tudo o que está abaixo de 3.400, até o 0.)
 
@@ -364,7 +364,7 @@ A janela suave não sai de graça. O morro dela é mais largo, então o degrau v
 Digamos que um restinho de um tom de 4.300 Hz consiga passar e, depois de você ficar com uma amostra sim, outra não, ele vá parar em 3.700 Hz. Isso é problema para as vozes?
 - Sim, é um fantasma: Passar ele passou. Mas olhe onde as vozes terminam.
 + Não, está acima delas: Isso. Lá em cima não tem voz nenhuma para atrapalhar.
-- Só se for alto: Alto ou fraco, ele vai parar em 3.700 Hz, então pergunte o que mais mora ali.
+- Só se for alto: Alto ou fraco, ele vai parar em 3.700 Hz, então pergunte o que mais existe ali.
 ---
 Os sistemas telefônicos deixam vazio de propósito o trecho de 3.400 a 4.000 Hz. É uma margem, pensada justamente para uma rampa dessas.
 :::
@@ -377,7 +377,7 @@ O serviço, então, é este:
 
 1. Deixar passar todo tom de 0 a 3.400 Hz com erro de no máximo 1%.
 2. Remover todo tom acima de 4.600 Hz até sobrar menos de 1%, que são −40 dB.
-3. Deixar a rampa morar entre 3.400 e 4.600 Hz, centrada na frequência de corte.
+3. Deixar a rampa ficar entre 3.400 e 4.600 Hz, centrada na frequência de corte.
 
 [[diagram:spec]]
 

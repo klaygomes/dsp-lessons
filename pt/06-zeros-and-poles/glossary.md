@@ -7,6 +7,6 @@
 - função do sistema H(z): o número pelo qual um tom z^n é multiplicado quando passa pelo filtro (lição 6)
 - seta espelhada: um tom real são duas setas de meio tamanho girando em sentidos opostos, e a segunda, que gira no sentido horário na metade de baixo do círculo, é a seta espelhada dele (lição 6)
 - realimentação: o filtro olhando também para as próprias saídas passadas (lição 6)
-- polo: um ponto onde a parte de baixo de H(z) é zero, e por isso a resposta dispara ali perto; vem da realimentação, e o raio dele é o quanto um eco conserva a cada amostra (lição 6)
+- polo: um ponto onde a parte de baixo de H(z) é zero, e por isso a resposta dispara ali perto; vem da realimentação, e o raio dele é quanto do som sobrevive a cada amostra (lição 6)
 - filtro notch: um filtro com uma única fenda estreita numa resposta que no resto é plana (lição 6)
-- estável: um filtro com todos os polos estritamente dentro do círculo unitário: os ecos sempre vão sumindo (lição 6)
+- estável: um filtro com todos os polos estritamente dentro do círculo unitário: o que sobra de cada som sempre vai sumindo (lição 6)

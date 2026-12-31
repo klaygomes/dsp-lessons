@@ -198,6 +198,8 @@ One thing looks wrong. There are eight bins for N = 8, but bin 6 would sit at 6,
 
 [[diagram:dft-bars]]
 
+Lesson 1 asked you to believe that a voice is lots of tones added together, and promised that you’d see it. This is how you look: give the DFT a block of anybody’s voice, and it lists how much of each tone is in there.
+
 ::: fold How the book writes it
 The book this course follows, Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), writes the same walk in one line, in chapter 8. Each sample gets the arrow \(e^{-j 2\pi k n / N}\), and X[k] is where the walk ends. That’s the arrow of the DFT, and the match is its length.
 

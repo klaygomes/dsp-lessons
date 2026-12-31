@@ -160,7 +160,7 @@ The computer finds the points where the bottom of the chip’s H(z), with its ro
 
 [[diagram:pole-drift]]
 
-The outer two pairs have left the circle. From lesson 6 you know what that means: a pole’s radius is how much of an echo survives each sample, and at 1.0567, *more than all of it* survives. The echo of one click grows by 5.7% every sample. After 50 samples, about 6 ms, it’s 15.8 times bigger. After 50 ms, nearly four billion times.
+The outer two pairs have left the circle. From lesson 6 you know what that means: a pole’s radius is how much of a sound survives each sample, and at 1.0567, *more than all of it* survives. What’s left of one click grows by 5.7% every sample. After 50 samples, about 6 ms, it’s 15.8 times bigger. After 50 ms, nearly four billion times.
 
 That’s what “blows up” means for a filter that starts at rest: with no ceiling, the output grows past any number you name. Silence in still gives silence out. But one click, one breath, one syllable is enough to start it.
 

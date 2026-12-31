@@ -117,11 +117,11 @@
   }
 
   const CASES = [
-    { loud: 2, faint: 0.1, off: 0.31, names: ['Central de atendimento', 'Cliente rural'], text: 'Os fones da central de atendimento são muito fortes: as teclas dela chegam com o dobro da força das do cliente forte, então os bins próprios marcam bem mais de 100%. O cliente rural também está na linha, e cada um aperta as 16 teclas. Ache uma janela, um comprimento de bloco e uma nota de corte que reconheçam as 32, com o bloco dentro de um toque de 40 ms. Aqui todo bloco começa junto com o toque.',
+    { loud: 2, faint: 0.1, off: 0.31, names: ['Central de atendimento', 'Cliente rural'], text: 'Os fones da central de atendimento são muito fortes: as teclas dela chegam com o dobro da força das do cliente de volume alto, então os bins próprios marcam bem mais de 100%. O cliente rural também está na linha, e cada um aperta as 16 teclas. Ache uma janela, um comprimento de bloco e uma nota de corte que reconheçam as 32, com o bloco dentro de um toque de 40 ms. Aqui todo bloco começa junto com o toque.',
       end: 'A central para de perder teclas, e o cliente rural passa a ser ouvido.' },
-    { loud: 1, faint: 0.04, off: 0.6, names: ['Cliente forte', 'Central rural distante'], text: 'Notícia boa corre, e uma segunda central rural quer entrar. Ela chega mais fraca ainda, e o cliente forte voltou à força de sempre. Ajuste o detector de novo.',
+    { loud: 1, faint: 0.04, off: 0.6, names: ['Cliente de volume alto', 'Central rural distante'], text: 'Notícia boa corre, e uma segunda central rural quer entrar. Ela chega mais fraca ainda, e o cliente de volume alto voltou à força de sempre. Ajuste o detector de novo.',
       end: 'As teclas da central distante agora são reconhecidas também.' },
-    { loud: 1.6, faint: 0.05, off: 0.13, names: ['Fone forte', 'Linha muito fraca'], text: 'Os dois problemas de uma vez: um fone 1,6 vez mais forte que o do cliente forte e uma linha com metade da força da rural. Ainda dá para encaixar uma nota de corte?',
+    { loud: 1.6, faint: 0.05, off: 0.13, names: ['Fone forte', 'Linha muito fraca'], text: 'Os dois problemas de uma vez: um fone 1,6 vez mais forte que o do cliente de volume alto e uma linha com metade da força da rural. Ainda dá para encaixar uma nota de corte?',
       end: 'As teclas dos dois clientes são reconhecidas, por um vão que quase não existia.' },
   ];
   const keyName = (r, c) => LABELS[r][c];
@@ -295,7 +295,7 @@
       pads.replaceChildren();
       ['loud', 'faint'].forEach(who => {
         const box = document.createElement('div'); box.className = 'pad';
-        const h = document.createElement('p'); h.className = 'pad-title'; h.textContent = who === 'loud' ? 'Cliente forte' : 'Cliente rural';
+        const h = document.createElement('p'); h.className = 'pad-title'; h.textContent = who === 'loud' ? 'Cliente de volume alto' : 'Cliente rural';
         const grid = document.createElement('div'); grid.className = 'pad-grid'; grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', `Os 16 toques: ${h.textContent}`);
         LABELS.forEach((row, r) => row.forEach((lab, c) => {
           const b = document.createElement('button'); b.type = 'button'; b.className = 'pad-key'; b.dataset.who = who; b.dataset.r = r; b.dataset.c = c;
@@ -438,7 +438,7 @@
       const q = document.createElement('div');
       $('ask2').append(q);
       K.ask(q, {
-        question: 'Antes, um palpite. Com Hann, blocos de 208, 216 e 232 amostras reconhecem todas as teclas dos clientes forte e rural. Neles, o tom vizinho mais próximo cai a 1,85, 1,79 e 1,79 bin do bin que você lê. As teclas da central de atendimento têm o dobro da força das do cliente forte. Quais dos três blocos continuam funcionando?',
+        question: 'Antes, um palpite. Com Hann, blocos de 208, 216 e 232 amostras reconhecem todas as teclas dos clientes de volume alto e rural. Neles, o tom vizinho mais próximo cai a 1,85, 1,79 e 1,79 bin do bin que você lê. As teclas da central de atendimento têm o dobro da força das do cliente de volume alto. Quais dos três blocos continuam funcionando?',
         options: [['all', 'Os três'], ['one', 'Só o de 208'], ['none', 'Nenhum']], right: 'one',
         hints: { all: 'Uma coisa mudou na linha. O que ela faz com cada vazamento?',
           none: 'A curva cai depressa nesse trecho: compare o espaço que cada comprimento deixa.' },

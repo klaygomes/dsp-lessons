@@ -149,7 +149,7 @@ print(round(gain, 3))
 
 So there’s your voice that came out too loud: at 3,500 Hz the gain is 1.09.
 
-Each of those cosines, followed across all the tones, is a curve that goes up and down. We’ll call each one a **wiggle**.
+Each of those cosines, followed across all the tones, is a curve that goes up and down. We’ll call each one a **wiggle**. (These have nothing to do with the wiggles inside lesson 8’s bursts, which were sound.)
 
 One tone is special. At the cutoff, 4,000 Hz, the turn is 90°, and cos(m × 90°) is zero for every odd m. The even coefficients were zero anyway, so only the middle one survives, and the gain is exactly 0.5 at any length. Every filter cut this way lets half of the cutoff tone through, and that’s the chirp at the very start of the sweep.
 
@@ -159,7 +159,7 @@ Now try lengths for yourself. The lab wants a guess from you first, and then its
 
 ## Above one and below zero
 
-You saw the curve rise above 1 just before the cliff, and dip below 0 just after it. This wobbling around the step is called **ripple**, and each bump or dip of it is one ripple. A gain below zero sounds like nonsense until you remember that it’s a sum of cosines, and cosines can be negative. A gain of −0.09 means that 9% of the tone gets out, flipped upside down.
+You saw the curve rise above 1 just before the cliff, and dip below 0 just after it. This wobbling around the step is called **ripple** (lesson 5’s filters had it too), and each bump or dip of it is one ripple. A gain below zero sounds like nonsense until you remember that it’s a sum of cosines, and cosines can be negative. A gain of −0.09 means that 9% of the tone gets out, flipped upside down.
 
 Now you can check the engineer’s notes against your filter. She wrote down where each thing was heard and how loud it was, and lesson 5 tells you which input tone lands there:
 

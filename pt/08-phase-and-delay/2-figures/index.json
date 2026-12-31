@@ -1,0 +1,117 @@
+{
+  "smear": {
+    "title": "As rajadas chegam fora do horário",
+    "caption": "Um esboço com rajadas bem curtas, para os atrasos aparecerem.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Estas são as rajadas saindo do fax do cartório.",
+      "As rajadas de 1.000 Hz chegam quase na hora.",
+      "As de 1.800 Hz chegam atrasadas. O tracejado mostra onde elas estariam se chegassem na hora.",
+      "Agora o rabo atrasado fica em cima da rajada seguinte. Essa sobreposição é o borrão."
+    ]
+  },
+  "wheel-phase": {
+    "title": "Fase: o ponto da saída fica atrás do da entrada",
+    "caption": "Em 1.800 Hz, o notch encolhe a roda para 70,1% (o ganho) e puxa o ponto 45,5° para trás (a fase): 45,5° ÷ 81° = 0,56 amostra de atraso.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Os dois pontos giram 81° por amostra. A roda da saída é menor, e o ponto dela vem atrás.",
+      "A distância é de 45,5°, então as ondinhas atrasam 45,5 ÷ 81 = 0,56 amostra."
+    ]
+  },
+  "phase-lines": {
+    "title": "A fase tirada dos segmentos",
+    "caption": "Fase = soma das direções dos segmentos dos polos, menos a soma das direções dos segmentos dos zeros: 54,2° − 45,0° = 9,2° em 1.000 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "linear-phase": {
+    "title": "Fase reta é atraso igual",
+    "caption": "Uma fase que é uma reta passando pelo zero é fase linear: todos os tons com o mesmo atraso. A do notch não é reta.",
+    "animated": false,
+    "phone": true
+  },
+  "burst-tones": {
+    "title": "Uma rajada é feita de muitos tons vizinhos",
+    "caption": "Ligar e desligar um tom traz os vizinhos dele junto. Quanto mais curta a rajada, mais larga a turma de tons.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Uma rajada de 60 amostras é uma turma estreita de tons em volta de 1.800 Hz.",
+      "Corte a rajada pela metade, e a turma de tons dela fica mais ou menos duas vezes mais larga."
+    ]
+  },
+  "catch-up": {
+    "title": "Dois tons, uma onda de volume e o notch",
+    "caption": "Antes e depois do notch. Avance passo a passo e compare quanto as ondinhas andam com quanto anda o pico da onda de volume.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Na amostra 1.600, os pontos de 1.700 e 1.800 Hz apontam para o mesmo lado.",
+      "Por isso é ali que a soma chega ao pico.",
+      "O notch puxa o ponto de 1.800 Hz 11,6° mais para trás que o outro.",
+      "O ponto mais rápido precisa recuperar primeiro: o pico da onda de volume chega 2,58 amostras atrasado."
+    ]
+  },
+  "group-delay": {
+    "title": "O atraso de grupo é a inclinação da fase",
+    "caption": "Quanto mais íngreme a subida da fase, mais atrasada chega uma rajada ali. Essa inclinação é o atraso de grupo.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Esta é a fase do notch de 1.000 a 1.900 Hz.",
+      "A reta por 1.700 e 1.800 Hz sobe 11,6° em 4,5° de giro: 2,58 amostras.",
+      "Aproxime os dois tons, e a reta se inclina um pouco.",
+      "Em um tom só, ela apenas encosta na curva: 2,56 amostras em 1.750 Hz.",
+      "Perto de 1.000 Hz, a reta é quase deitada: 0,34 amostra."
+    ]
+  },
+  "symmetry": {
+    "title": "Pesos simétricos se equilibram no meio",
+    "caption": "Os pares se equilibram na amostra do meio: uma amostra de atraso em todo tom.",
+    "animated": false,
+    "phone": true
+  },
+  "all-pass": {
+    "title": "Um passa-tudo mantém a mesma proporção em todo lugar",
+    "caption": "Onde quer que o tom esteja, a distância até o zero é 1,54 vez a distância até o polo, então o passa-tudo deixa passar todos os tons com 100%.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Em 1.000 Hz, a distância ao zero dividida pela distância ao polo é 1,54.",
+      "Em 2.000 Hz, as duas distâncias mudam, mas a proporção continua 1,54.",
+      "Em 3.000 Hz, 1,54 outra vez.",
+      "O motivo é que os dois triângulos têm o mesmo formato."
+    ]
+  },
+  "swing": {
+    "title": "Os segmentos viram mais depressa perto do polo",
+    "caption": "É como a sua cabeça quando um carro passa: os segmentos viram muito quando o tom passa perto do polo, e quase nada quando ele está longe.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Perto do polo, 100 Hz de tom viram o segmento dele 12,8°, e o do zero 8,3° ao contrário.",
+      "Longe do polo, os mesmos 100 Hz viram os segmentos só 7,2° e 2,7°."
+    ]
+  },
+  "delay-fix": {
+    "title": "O passa-tudo completa onde o notch está adiantado",
+    "caption": "O passa-tudo segura os tons de baixo da faixa, e assim a linha inteira cabe na tolerância de 1,5 amostra do fax: de 4,72 a 5,67 amostras.",
+    "animated": false,
+    "phone": true
+  },
+  "minimum-phase": {
+    "title": "Mesmos ganhos, horários diferentes",
+    "caption": "Os ganhos são iguais, mas o som de A vem antes. A, com o zero dentro, é de fase mínima.",
+    "animated": false,
+    "phone": true
+  },
+  "inverse": {
+    "title": "Rodar o passa-tudo ao contrário é instável",
+    "caption": "Troque os polos do passa-tudo pelos zeros, e o zero em 1,54 vira um polo fora do círculo: o resto de som cresce em vez de sumir.",
+    "animated": false,
+    "phone": true
+  }
+}

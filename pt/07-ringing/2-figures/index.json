@@ -1,0 +1,131 @@
+{
+  "meter": {
+    "title": "O medidor depois do estalo",
+    "caption": "O estalo tem todos os tons em quantidades iguais. O que fica soando depois dele é quase um tom só, justamente o que o notch remove.",
+    "animated": false,
+    "phone": true
+  },
+  "split-zero": {
+    "title": "A amostra 0 é o estalo mais o som que fica",
+    "caption": "A primeira amostra da saída é a soma de duas coisas: o estalo atravessando o filtro e o comecinho do som que fica. Depois dela, só resta esse som.",
+    "animated": false,
+    "phone": true
+  },
+  "click-ring": {
+    "title": "Um estalo, e o notch fica soando",
+    "caption": "Depois do estalo a saída não para de vez: sobe, nada, desce, nada, em 2.000 Hz, e a cada amostra o tamanho fica 0,9 do que era.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "A amostra 0 vale 0,905 e passa do alto da escala.",
+      "Depois sobe, nada, desce, nada: são 2.000 Hz.",
+      "Ele continua, um pouco menor a cada oscilação.",
+      "Tracejado: o tamanho conserva 0,9 por amostra."
+    ]
+  },
+  "spiral": {
+    "title": "No tempo, um par de polos é uma espiral",
+    "caption": "O giro por amostra é a altura do som que fica, e o quanto ele encolhe por amostra é o decaimento. Depois de uma amostra, o ponto está exatamente em cima do polo.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O ponto começa na borda. A sombra dele é 1.",
+      "A cada amostra, um quarto de volta e encolhe para 0,9. Sombras: 0, −0,81, 0, 0,656.",
+      "E assim por diante, oscilando cada vez menos.",
+      "Ligue os pontos, e aparece a espiral.",
+      "Um polo em 0,98 (pontilhado) se fecharia muito mais devagar."
+    ]
+  },
+  "decay-time": {
+    "title": "Tempo de decaimento: até chegar a 1%",
+    "caption": "O tempo de decaimento é o tempo que o som leva para cair a 1% do tamanho que tinha no começo. Com raio 0,9 são 43,7 amostras, ou 5,5 ms.",
+    "animated": false,
+    "phone": true
+  },
+  "pole-gaps": {
+    "title": "Metade da distância, o dobro do tempo",
+    "caption": "Cada vez que o polo corta pela metade a distância até o círculo, o som dele dura mais ou menos o dobro.",
+    "animated": false,
+    "phone": true
+  },
+  "whine-on": {
+    "title": "O apito ligando também deixa um som",
+    "caption": "De n = 2 em diante o par de zeros anula o apito exatamente. A primeira amostra não tinha com quem se anular, e a realimentação leva essa amostra adiante como um som que vai sumindo.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O apito liga em n = 0.",
+      "Faça uma cópia duas amostras atrasada. Embaixo de n = 0 não tem nada.",
+      "De n = 2 em diante, as duas fileiras se anulam exatamente.",
+      "Mesmo assim saem 0,905, −0,733, 0,594, e assim por diante.",
+      "Tracejado: o mesmo enfraquecimento do som do estalo."
+    ]
+  },
+  "bandwidth": {
+    "title": "Largura de banda: a largura do notch em 71%",
+    "caption": "A largura de banda é a distância entre os dois tons que o notch deixa passar com 71%. Com os polos mais perto do círculo, o notch fica mais estreito.",
+    "animated": false,
+    "phone": true
+  },
+  "trade-off": {
+    "title": "Todo notch está na mesma curva",
+    "caption": "Escolha um raio de polo, e você escolhe um ponto desta curva. Um som curto pede um notch largo, e um notch estreito traz um som comprido.",
+    "animated": false,
+    "phone": true
+  },
+  "half-turn": {
+    "title": "Duas amostras atrás: meia volta antes, um pouco mais longe",
+    "caption": "Duas amostras são meia volta, o que põe um sinal de menos na sombra, e encolher duas vezes por 0,9 dá 0,81. Juntando, × −0,81, exatamente a regra da realimentação.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Duas amostras atrás, o ponto estava à esquerda: sombra −0,81.",
+      "Agora ele está meia volta adiante, e duas encolhidas mais perto do centro.",
+      "Então a sombra nova é a antiga × −0,81."
+    ]
+  },
+  "click-minus-ring": {
+    "title": "O notch é um estalo menos um som que fica",
+    "caption": "No tempo, o estalo menos o som que fica, amostra por amostra. Nos tons, esse som só é grande perto de 2.000 Hz; ali ele tira tudo, seta menos seta.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O estalo: uma amostra no tempo, o mesmo tamanho em todos os tons.",
+      "O som que fica: uma sombra no tempo, um pico estreito nos tons.",
+      "O estalo menos o som que fica é o notch.",
+      "Em 2.000 Hz as duas setas são idênticas, então não sobra nada."
+    ]
+  },
+  "triangle": {
+    "title": "Perto do topo, um triângulo retângulo",
+    "caption": "Perto do apito só duas distâncias importam: até o zero de cima, que é mais ou menos a, e até o polo de cima, o lado comprido do triângulo.",
+    "animated": false,
+    "phone": true
+  },
+  "drift": {
+    "title": "Separar tons vizinhos leva tempo",
+    "caption": "Dois tons separados por 50 Hz parecem iguais no começo. Só depois de 10 ms eles estão meia volta um do outro.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Os dois pontos começam à direita.",
+      "Na amostra 20, o ponto de 2.050 Hz está 45° na frente.",
+      "Na 40, um quarto de volta na frente.",
+      "Na 60, 135° na frente.",
+      "Na amostra 80, depois de 10 ms, eles estão opostos.",
+      "As sombras: juntas no começo, opostas em 10 ms."
+    ]
+  },
+  "ninety": {
+    "title": "Onde o notch volta a 90%",
+    "caption": "Neste notch, um tom volta a 90% a mais ou menos uma largura de banda de distância do apito.",
+    "animated": false,
+    "phone": true
+  },
+  "radius-strip": {
+    "title": "A janela de raios",
+    "caption": "O primeiro pedido e o segundo nunca se encontram. O primeiro e o terceiro se sobrepõem numa janela curta.",
+    "animated": false,
+    "phone": true
+  }
+}

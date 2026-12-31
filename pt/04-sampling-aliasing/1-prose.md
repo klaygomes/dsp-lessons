@@ -10,7 +10,7 @@ O som que passa pela rota leste voltou a ficar nítido, e por umas duas semanas 
 
 O que eles ouvem não é um 5.000 meio embaçado, nem um 5.000 fraquinho com um chiado por cima. É um 3.000 claro e firme. Ou seja, o seu Duarte, que talvez nem consiga ouvir 5.000 Hz, acabou de passar num teste com esse tom. Uma linha que some com um tom já é ruim, mas a sua troca um tom por outro, e ninguém percebe.
 
-Quem foi? O assobio da clínica é mesmo de 5.000 Hz, e um medidor ligado direto no aparelho da clínica confirma. A sua caixa de reforço da lição 3 é linear e invariante no tempo, então, depois do comecinho, quando a saída estabiliza, ela não consegue transformar uma altura em outra. Nenhuma outra caixa da linha que cumpra essas duas promessas consegue fazer isso.
+Quem foi? O assobio da clínica é mesmo de 5.000 Hz, e um medidor ligado direto no aparelho da clínica confirma. A sua caixa de reforço da lição 3 é linear e invariante no tempo, então, quando a saída estabiliza, ela não consegue transformar uma altura em outra. Nenhuma outra caixa da linha que cumpra essas duas promessas consegue fazer isso.
 
 Só que repare onde as promessas começam. Elas falam de sistemas que recebem uma lista de números e devolvem outra. Antes de qualquer um deles entrar em ação, alguma coisa pega um *som* e monta a lista, e ninguém olhou para esse passo até agora.
 
@@ -18,7 +18,7 @@ Só que repare onde as promessas começam. Elas falam de sistemas que recebem um
 
 O som no ar é uma ondulação suave de pressão. O alto-falante da clínica produz uma, e o microfone do telefone capta. Esse som, o que entrou no telefone antes da amostragem, a gente vai chamar de **tom verdadeiro**. É ele que o paciente devia receber.
 
-O telefone não fica com a ondulação. Você sabe desde a lição 1 o que ele guarda: cada amostra é uma medida do som num instante. O número de amostras em um segundo é a **taxa de amostragem**, e na sua linha ela é de 8.000. Então, de uma olhada até a próxima, passa 1 ÷ 8.000 de segundo, que são 125 microssegundos. O que o som faz nesse meio-tempo? O telefone não faz a menor ideia, porque não está olhando. (A peça que faz as olhadas se chama amostrador.)
+O telefone não fica com a ondulação. Você sabe desde a lição 1 o que ele guarda: cada amostra é uma medida do som num instante. O número de amostras em um segundo é a **taxa de amostragem**, e na sua linha ela é de 8.000. Então, de uma olhada até a próxima, passa 1 ÷ 8.000 de segundo, que são 125 microssegundos. O que o som faz nesse meio-tempo? O telefone não faz a menor ideia, porque não está olhando. (Quem faz essa medição é o amostrador.)
 
 [[diagram:sampler]]
 
@@ -37,7 +37,7 @@ Duas ondas que concordam em todas as amostras e só discordam nos intervalos dã
 
 Você já tem tudo o que precisa desde a lição 3. Um tom é um ponto girando no sentido anti-horário numa roda, 360° × tom ÷ 8.000 por amostra, e a amostra é a posição do ponto da esquerda para a direita: na extrema direita vale +1, e na extrema esquerda, −1. (Nas palavras da lição 1, é o cosseno do ângulo do ponto.) Isso dá 45° para cada 1.000 Hz.
 
-Então vamos pegar o suspeito, o assobio de 5.000 Hz, e colocar do lado dele um tom de 3.000 Hz como o que os pacientes encontraram. Os dois pontos começam na direita.
+Esse par você já viu na lição 1, quando o tom de 5.000 Hz do amplificador se escondeu em 3.000, mas a explicação passou correndo. Para ver com calma, vamos pegar o suspeito, o assobio de 5.000 Hz, e colocar do lado dele um tom de 3.000 Hz como o que os pacientes encontraram. Os dois pontos começam na direita.
 
 ::: pencil
 Anote as amostras de 0 a 4 de cada tom. O assobio avança 225° por amostra, o tom de 3.000 Hz avança 135°, e o único número chato de que você precisa é cos 45° = 0,71.
@@ -56,7 +56,7 @@ São dois tons com 2.000 Hz de distância, e o telefone não tem como saber qual
 
 [[diagram:same-dots]]
 
-Aí está o defeito. Um tom como esse de 3.000 Hz se chama **alias**: um tom falso, mais grave, que dá as mesmas amostras que um verdadeiro, mais agudo.
+Esse é o defeito. Um tom como esse de 3.000 Hz se chama **alias**: um tom falso, mais grave, que dá as mesmas amostras que um verdadeiro, mais agudo.
 
 Mas por que os pacientes recebem o falso, e não o verdadeiro? Na outra ponta, a linha transforma a lista em som outra vez. Ela só recebe a lista, então precisa de uma regra para escolher, e a regra é esta: de todos os tons que poderiam ter feito essas amostras, toque o grave, o que não passa de 4.000 Hz. Para qualquer tom que estava mesmo abaixo de 4.000 Hz, a escolha é certa, mas para o assobio ela é errada.
 
@@ -85,7 +85,7 @@ Isso não é coincidência, porque 360° − 225° = 135°. O ponto do assobio p
 
 Agora olhe para o ponto do assobio com os olhos do telefone. Ele aparece 135° no sentido horário a partir do começo, depois mais 135° no sentido horário, e assim por diante. **Um ponto que gira mais de meia volta por amostra, mas menos de uma volta inteira, parece um ponto mais lento girando para trás.** Girar para trás dá as mesmas amostras que girar para a frente, porque os lugares espelhados têm a mesma leitura. Na lição 3, a gente escolheu o sentido anti-horário mesmo sabendo que as amostras não distinguem os dois sentidos, e é aqui que isso pesa.
 
-Então o problema começa onde o ponto gira mais de meia volta. **O limite de Nyquist** (a lição 1 chamou de frequência de Nyquist) é a metade da taxa de amostragem, aqui 4.000 Hz, e os tons abaixo dele são guardados como são. Bem em cima dele é o fio da navalha, e mais adiante a gente vai olhar esse caso de perto.
+Então o problema começa onde o ponto gira mais de meia volta. **O limite de Nyquist**, que apareceu na lição 1, é a metade da taxa de amostragem, aqui 4.000 Hz, e os tons abaixo dele são guardados como são. Bem em cima dele é o fio da navalha, e mais adiante a gente vai olhar esse caso de perto.
 
 Você provavelmente já viu tudo isso no cinema. O filme tira [24 fotos por segundo](https://en.wikipedia.org/wiki/Frame_rate). Digamos que a roda de um carro dê 23 voltas por segundo. Entre uma foto e a outra, ela completa 23 ÷ 24 de volta, ou 345°, que são 15° a menos que o círculo inteiro. Na tela, ela [se arrasta para trás](https://en.wikipedia.org/wiki/Wagon-wheel_effect), 15° por foto, uma volta preguiçosa por segundo, enquanto o carro dispara para a frente.
 

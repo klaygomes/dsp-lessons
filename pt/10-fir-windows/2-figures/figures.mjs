@@ -649,7 +649,7 @@ export default k => {
       'O ganho do filtro truncado em cada tom é a fração da área da resposta da janela que ainda está do lado que passa. Os lóbulos do retângulo que ficam de fora valem −9%, então sobram 109%.', smear, ["A resposta do retângulo desenha uma curva com uma lombada de 9%.", "A resposta do Hamming desenha uma rampa suave, sem lombada visível."]),
     fig('spec', [340, 400], 'O serviço de verdade, e onde cada faixa vai parar',
       'Tons de entrada de 0 a 8.000 Hz: passam de 0 a 3.400 Hz, rampa de 3.400 a 4.600 Hz e remoção de 4.600 a 8.000 Hz. Depois de reduzir a taxa, a faixa removida se dobra sobre a faixa da voz, de 0 a 3.400 Hz, e a rampa cai na margem, de 3.400 a 4.000 Hz.',
-      'Tudo o que está acima de 4.600 Hz vai parar na faixa da voz e precisa sair. A rampa pode morar entre 3.400 e 4.600 Hz, porque ela cai na margem vazia.', spec, ["Na entrada: passar, rampa, remover.", "Depois de reduzir a taxa, a faixa removida cai em cima das vozes, e a rampa cai na margem."]),
+      'Tudo o que está acima de 4.600 Hz vai parar na faixa da voz e precisa sair. A rampa pode ficar entre 3.400 e 4.600 Hz, porque ela cai na margem vazia.', spec, ["Na entrada: passar, rampa, remover.", "Depois de reduzir a taxa, a faixa removida cai em cima das vozes, e a rampa cai na margem."]),
     fig('taper', [300, 420], 'A janela suave de Hamming sobre a lista ideal',
       'Os pesos de Hamming, 1 no meio e 0,08 nas pontas, desenhados como um sino sobre os 31 coeficientes ideais de −15 a 15; os novos coeficientes, ideal vezes peso, formam um segundo conjunto que quase não muda no meio e encolhe nas pontas.',
       'O Hamming quase não mexe nos coeficientes grandes do meio e achata os pequenos de fora.', taper),

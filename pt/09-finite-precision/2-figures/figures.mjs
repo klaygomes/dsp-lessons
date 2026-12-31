@@ -184,7 +184,7 @@ export default k => {
     const IP = plot({ x: insetX + iw / 2 - 0.05 * (P.w / 0.54), y: insetY + 14, w: 0.1 * (P.w / 0.54), h: 0.13 * (P.w / 0.54), xs: [-0.05, 0.05], ys: [0.875, 1.005] });
     const labs = ph ? [[chip[0], ['1,0567', '1.817 Hz'], 'start'], [chip[2], ['1,0567', '2.183 Hz'], 'end']] : [[chip[0], ['1,0567 em 1.817 Hz'], 'start'], [chip[2], ['1,0567 em 2.183 Hz'], 'end']];
     return [
-      text(P.X(0), P.Y(1.075), 'fora do círculo: o eco cresce', { cls: 'k-note' }),
+      text(P.X(0), P.Y(1.075), 'fora do círculo: o som cresce', { cls: 'k-note' }),
       text(ph ? P.X(-0.25) : P.x0 - 10, ph ? P.Y(0.83) : P.Y(0.93), ph ? '' : 'dentro: morre', { anchor: 'end', cls: 'k-note' }),
       path(arcPath(P, 1, 1680, 2320), { cls: 'k-wheel' }),
       text(P.X(0.255), P.Y(0.955), 'círculo unitário', { anchor: 'end', cls: 'k-tick' }),
@@ -460,7 +460,7 @@ export default k => {
       'Cada coeficiente é guardado como o número inteiro de passos mais próximo. Um passo só serve a regra inteira, então o maior coeficiente decide o quanto todos os risquinhos são grossos.', chipSteps, ['O 0,81 da lição 6 cai entre dois risquinhos da régua de 1/128.', 'Ele pula para o risquinho 104, que é 0,8125.', 'O 2,8576 da regra cai entre dois risquinhos da régua mais grossa, a de 1/32.', 'Ele pula para o risquinho 91, que é 2,84375.']),
     fig('pole-drift', [450, 500], 'O arredondamento desloca os polos amontoados',
       'O alto do círculo unitário, de 1.700 a 2.300 Hz. Os polos do notebook, no raio 0,98 em 1.900, 2.000 e 2.100 Hz, vão no chip para 1,0567 em 1.817 e 2.183 Hz, fora do círculo, e para 0,8378 em 2.000 Hz, dentro. O notch da lição 6, no mesmo zoom, vai de 0,9 para 0,9014.',
-      'Zoom no alto do círculo unitário. Os pares de polos de fora atravessam o círculo; o notch da lição 6, no mesmo zoom, quase não se mexe.', poleDrift, ['No notebook, os três polos ficam no raio 0,98.', 'No chip, o polo do meio vai para dentro e os dois de fora atravessam o círculo.', 'Os de fora vão parar em 1,0567, onde os ecos crescem.', 'O notch solitário da lição 6 também andou, mas não dá para ver.']),
+      'Zoom no alto do círculo unitário. Os pares de polos de fora atravessam o círculo; o notch da lição 6, no mesmo zoom, quase não se mexe.', poleDrift, ['No notebook, os três polos ficam no raio 0,98.', 'No chip, o polo do meio vai para dentro e os dois de fora atravessam o círculo.', 'Os de fora vão parar em 1,0567, onde o som que fica cresce.', 'O notch solitário da lição 6 também andou, mas não dá para ver.']),
     fig('pile-up', [580, 680], 'Multiplicar empilha os números',
       'Três lados de realimentação arrumadinhos, cada um ligado ao seu par de polos, viram uma regra só: o número do z elevado a menos 2 cresce de 0,9604 para 1,8972 e depois 2,8576, além do 1,98 que o passo 1/64 alcança, e nenhum número pertence mais a um polo só.',
       'Multiplique os notches um de cada vez: os números crescem como o 1, 3, 3, 1 de (1 + x)³, e nenhum deles fica mais ligado a um polo só.', pileUp, ['Três lados de realimentação, cada um ligado ao seu par de polos.', 'Multiplique o primeiro pelo último: o número do z⁻² agora é 1,8972.', 'Multiplique pelo do meio: 2,8576, grande demais para um passo de 1/64.', 'Agora nenhum número pertence a um polo só.']),

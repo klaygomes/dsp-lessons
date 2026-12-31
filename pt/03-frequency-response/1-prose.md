@@ -4,11 +4,11 @@
 
 Uma padeira, cliente da sua linha, anota uma encomenda pelo telefone. “Sessenta pãezinhos para sábado”, diz a voz do outro lado, mas ela escreve cinquenta. No sábado, dez pessoas ficam sem pão.
 
-Essa reclamação não é a única. O eco já foi embora, mas a sua empresa acabou de abrir uma rota nova para o leste. Ela passa por um cabo velho e por um circuitinho suavizador que alguém instalou anos atrás para esconder uma crepitação. As ligações pela rota leste completam, sem zumbido e sem eco, mas mesmo assim as pessoas reclamam: “Parece que a minha mãe está ligando de dentro do armário”, ou então “É como conversar através de uma parede”.
+Essa reclamação não é a única. O eco já foi embora, mas a sua empresa acabou de abrir uma rota nova para o leste. Ela passa por um cabo velho e por um circuitinho suavizador que alguém instalou anos atrás para esconder uma crepitação. As ligações pela rota leste se completam, sem zumbido e sem eco, mas mesmo assim as pessoas reclamam: “Parece que a minha mãe está ligando de dentro do armário”, ou então “É como conversar através de uma parede”.
 
 Você põe uma gravação para tocar, e todas as palavras estão lá. Só que os contornos sumiram, como se alguém tivesse enrolado cada voz num cobertor. (O telefone [já é ruim em separar um S de um F](https://en.wikipedia.org/wiki/Spelling_alphabet), porque joga fora os sons mais agudos. Essa rota está jogando fora ainda mais.)
 
-Por onde começar? Não dá para desenterrar o cabo, mas você sabe mais sobre essa rota do que imagina. Vamos considerar que ela é **linear** e **invariante no tempo** (LTI, de *linear time-invariant*), como você fez com a caixa do eco. É uma suposição razoável para um cabo velho e meia dúzia de componentes passivos, mas nenhuma lista de testes conseguiria provar que ela vale. A lição 1 tirou dessa suposição uma garantia: passado o comecinho, quando a saída de um sistema desses estabiliza, um tom que entra nunca vem acompanhado de um tom de outra altura. Já a lição 2 ensinou a interrogar o sistema, e o jeito é mandar um estalo.
+Por onde começar? Não dá para desenterrar o cabo, mas você sabe mais sobre essa rota do que imagina. Vamos considerar que ela é **linear** e **invariante no tempo** (LTI, de *linear time-invariant*), como você fez com a caixa do eco. É uma suposição razoável para um cabo velho e meia dúzia de componentes passivos, mas nenhuma lista de testes conseguiria provar que ela vale. A lição 1 tirou dessa suposição uma garantia: quando a saída de um sistema desses estabiliza, um tom que entra nunca vem acompanhado de um tom de outra altura. Já a lição 2 ensinou a interrogar o sistema, e o jeito é mandar um estalo.
 
 ## Um estalo pela rota leste
 
@@ -16,7 +16,7 @@ Você manda uma única amostra de tamanho 1, depois só silêncio, e grava o que
 
 [[diagram:click]]
 
-Então a resposta da rota ao estalo, que os livros chamam de *resposta ao impulso* e escrevem h, é 0,15; 0,70; 0,15. Um pouquinho do estalo atravessa na hora, a maior parte chega uma amostra depois, e mais um pouquinho chega com duas amostras de atraso. O circuito espalha cada amostra pelas vizinhas.
+Então a resposta ao impulso da rota, o h da lição 2, é 0,15; 0,70; 0,15. Um pouquinho do estalo atravessa na hora, a maior parte chega uma amostra depois, e mais um pouquinho chega com duas amostras de atraso. O circuito espalha cada amostra pelas vizinhas.
 
 Como a rota é LTI, a rota inteira é só isso. Toda saída é uma convolução, com três parcelas:
 
@@ -117,9 +117,9 @@ A gente já tem o ganho e a fase para 2.000 Hz e para 0 Hz. Só que uma voz tem 
 
 [[lab]]
 
-Um ganho e uma fase para cada tom que você quiser mandar: esse par é o que há de mais útil para saber sobre um sistema LTI. Os livros dão a ele um nome que vem de *frequência*, a altura de um tom contada em Hz.
+Um ganho e uma fase para cada tom que você quiser mandar: esse par é o que há de mais útil para saber sobre um sistema LTI.
 
-Junte esse par para todos os tons, e você tem a **resposta em frequência** de um sistema linear e invariante no tempo que estabiliza: quanto ele aumenta ou diminui cada tom (o ganho) e quanto ele atrasa cada um (a fase).
+Junte esse par para todos os tons, e você tem a **resposta em frequência** de um sistema linear e invariante no tempo que estabiliza: quanto ele aumenta ou diminui cada tom (o ganho) e quanto ele atrasa cada um (a fase). O nome vem de *frequência*, que é como os livros chamam a altura de um tom contada em Hz.
 
 Esta é a resposta em frequência da rota leste, em alguns tons:
 

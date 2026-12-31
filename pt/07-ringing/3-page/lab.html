@@ -1,0 +1,39 @@
+<template id="ring-lab">
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <div data-k="ask2"></div>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="key" data-k="key-explore">
+    <span><i class="r7-k-ring"></i>o som que fica, comparado com o começo</span>
+    <span><i class="r7-k-env"></i>o tamanho: raio elevado a n</span>
+    <span><i class="r7-k-mark"></i>onde chega a 1%</span>
+    <span data-k="key-pin" hidden><i class="r7-k-pin"></i>fixado</span>
+  </div>
+  <div class="key" data-k="key-fix" hidden>
+    <span><i class="r7-k-dot"></i>o seu notch</span>
+    <span><i class="r7-k-limit"></i>os limites do pedido</span>
+  </div>
+  <div class="r7-meters" data-k="meters"></div>
+  <pre data-k="code"></pre>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div class="control">
+    <label data-for="radius">Raio do polo: <output data-k="radius-out">0,90</output></label>
+    <input data-k="radius" type="range" min="0.7" max="0.995" step="0.005" value="0.9" disabled>
+    <div class="row" data-k="fine" hidden><span class="note">Ajuste fino:</span><button type="button" data-nudge="-0.001" aria-label="Diminuir o raio do polo em 0,001">−0,001</button><button type="button" data-nudge="0.001" aria-label="Aumentar o raio do polo em 0,001">+0,001</button></div>
+  </div>
+  <div class="row">
+    <button type="button" data-k="click">Estalo</button>
+    <button type="button" data-k="play">Tocar o começo de uma ligação</button>
+    <button type="button" data-k="filter" class="k-toggle" aria-pressed="true">Notch ligado</button>
+    <button type="button" data-k="pin" disabled>Fixar este</button>
+    <button type="button" data-k="another" hidden>Tentar outra central</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite">Nada tocando.</p>
+  <p class="jump" data-k="jump"><a href="#two-requests-from-the-support-lead">Já quer cuidar da sua linha? Pule para a chefe do suporte.</a></p>
+</template>
+<div class="lab" id="lab"></div>

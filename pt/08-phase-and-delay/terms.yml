@@ -1,0 +1,128 @@
+# Formato: ../../../docs/terms.instructions.md. Símbolos e fórmulas têm o mesmo nome e o mesmo tex de ../../../terms.yml.
+fase linear:
+  kind: idea
+  lesson: 8
+  tip: "Uma fase que cresce na proporção do tom, o que é o mesmo que atrasar todos os tons pelo mesmo número de amostras."
+atraso de grupo:
+  also: [atrasos de grupo]
+  kind: idea
+  lesson: 8
+  tip: "Quantas amostras atrasada chega uma rajada feita de tons próximos de um tom: a inclinação da fase ali. Exato para rajadas compridas e suaves."
+passa-tudo:
+  also: [passa-tudos]
+  kind: idea
+  lesson: 8
+  tip: "Um filtro que deixa passar todos os tons com 100% e muda só a fase: cada polo dentro do círculo tem um zero na mesma reta, a um dividido pelo raio do polo."
+fase mínima:
+  also: [de fase mínima]
+  kind: idea
+  lesson: 8
+  tip: "Polos e zeros todos dentro do círculo unitário. Entre os filtros com os mesmos ganhos, é o que menos atrasa."
+rajada:
+  also: [rajadas]
+  kind: line
+  lesson: 8
+  only: ["8"]
+  tip: "Um tom ligado e desligado em seguida: a unidade de som do fax."
+onda de volume:
+  also: [ondas de volume]
+  kind: idea
+  lesson: 8
+  only: ["8"]
+  tip: "O sobe e desce lento que aparece quando se somam dois tons de alturas próximas."
+"formula 170":
+  tex: H(z) = 0{,}861 \cdot \frac{(z - j)(z + j)}{(z - 0{,}85j)(z + 0{,}85j)}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "O seu notch: zeros no alto e embaixo do círculo, e polos ao lado deles, com raio 0,85."
+"formula 171":
+  tex: 11{,}6° \div 4{,}5° \text{ por amostra} = 2{,}58 \text{ amostras}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "A diferença a recuperar, dividida pelo que o ponto mais rápido ganha a cada amostra."
+"formula 172":
+  tex: \omega_2 n - \varphi_2 = \omega_1 n - \varphi_1
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Pergunta quando os dois pontos da saída apontam para o mesmo lado."
+"formula 173":
+  tex: \tau = \frac{\varphi_2 - \varphi_1}{\omega_2 - \omega_1}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "O atraso da onda de volume: a diferença de fase dividida pela diferença de giro."
+"formula 174":
+  tex: \tau_g(\omega) = \frac{d\varphi}{d\omega}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Atraso de grupo: a inclinação com que a fase sobe no tom ω."
+"formula 175":
+  tex: \varphi = D\omega
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "A fase de uma espera pura de D amostras: D vezes o giro."
+"formula 176":
+  tex: \tau_g = D
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Numa espera pura, o atraso de grupo de todo tom é a própria espera."
+"formula 177":
+  tex: y[n] = \sum_k h[k]\,x[n-k]
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Cada saída é a soma, com pesos, da entrada mais nova e das M anteriores."
+"formula 178":
+  tex: h[k] = h[M-k]
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Pesos simétricos: a mesma lista lida de frente para trás e de trás para a frente."
+"formula 179":
+  tex: 1 - 2r\cos\theta\, z^{-1} + r^2 z^{-2}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Um par de pontos com raio r e ângulos θ e −θ."
+"formula 180":
+  tex: d^2 = 1 - 2r\cos\delta + r^2
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "O quadrado da distância do polo ao ponto do tom."
+"formula 181":
+  tex: 1 - q z^{-1}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "O fator que põe um zero em q."
+"formula 182":
+  tex: (1 - q z^{-1}) = (z^{-1} - \bar q) \cdot \frac{1 - q z^{-1}}{z^{-1} - \bar q}
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "Multiplique e divida pela mesma coisa: uma parte fica com um zero dentro, e a outra só gira."
+"formula 183":
+  tex: (1 - r^2) / (1 - 2r\cos\delta + r^2)
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "O atraso que um polo de passa-tudo soma a um tom cujo giro difere do ângulo do polo em δ."
+"formula 184":
+  tex: \varphi(\omega)
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "A fase do tom que gira ω por amostra."
+"formula 185":
+  tex: A(\omega)
+  kind: symbol
+  lesson: 8
+  only: ["8"]
+  tip: "O número comum que multiplica a amostra do meio, para o tom ω."

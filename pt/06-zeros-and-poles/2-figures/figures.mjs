@@ -641,9 +641,9 @@ export default k => {
       'Ganho de 0 a 4.000 Hz: a média cai de 100% até 0 em 4.000 Hz (38% em 3.000 Hz), o filtro de duas atrás vai a 0 em 2.000 Hz, e o notch fica perto de 100%, menos numa queda estreita até 0 em 2.000 Hz (60% em 1.900 Hz).',
       'O notch remove 2.000 Hz e deixa passar quase todo o resto. O filtro de duas atrás leva junto o meio da voz.',
       gainCurves),
-    fig('echo', 450, 590, 'O raio do polo: quanto o eco conserva',
-      'Um estalo passando só pelo loop: com polos de raio 0,9, o eco cai a 0,5% na amostra 50; com raio 1, fica soando em ±1 para sempre; com raio 1,1, cresce até 117 na amostra 50, desenhado em outra escala.',
-      'Só o loop da realimentação, com um estalo na entrada. Cada eco é o anterior vezes −r².',
-      echo, ['Polos dentro do círculo: o eco vai sumindo.', 'Polos em cima do círculo: ele não some nunca.', 'Polos do lado de fora: ele cresce. Essa fileira precisa de outra escala, 117 vezes mais alta.']),
+    fig('echo', 450, 590, 'O raio do polo: quanto do som sobrevive',
+      'Um estalo passando só pelo loop: com polos de raio 0,9, o som cai a 0,5% na amostra 50; com raio 1, fica soando em ±1 para sempre; com raio 1,1, cresce até 117 na amostra 50, desenhado em outra escala.',
+      'Só o loop da realimentação, com um estalo na entrada. Cada sobra é a anterior vezes −r².',
+      echo, ['Polos dentro do círculo: o som vai sumindo.', 'Polos em cima do círculo: ele não some nunca.', 'Polos do lado de fora: ele cresce. Essa fileira precisa de outra escala, 117 vezes mais alta.']),
   ];
 };

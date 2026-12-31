@@ -65,7 +65,7 @@ Então é preciso barrar o fantasma antes que ele apareça, e para isso a gente 
 
 ## Todo tom é feito de duas setas
 
-Para ver de onde vem o fantasma, a gente precisa de duas imagens de lições anteriores. Um tom é um ponto que gira no sentido anti-horário, e a linha telefônica leva só a posição horizontal dele, que é a **sombra**. Além disso, na lição 6 ficou claro que um tom real são duas setas pela metade do tamanho, girando em sentidos opostos. A que gira no sentido anti-horário, como o ponto, a gente vai chamar de **seta direta**. A outra gira no sentido horário e é a **seta espelhada**: as duas começam apontando para a direita, e daí em diante uma é sempre o reflexo da outra no eixo horizontal. As partes verticais das duas se cancelam, e as sombras somadas dão a amostra que você ouve.
+Para ver de onde vem o fantasma, a gente precisa de duas imagens de lições anteriores. Um tom é um ponto que gira no sentido anti-horário, e a linha telefônica leva só a posição horizontal dele, que é a **sombra**. A outra imagem é a da lição 6: o mesmo tom é a soma da **seta direta** e da **seta espelhada**, cada uma com metade do tamanho, que começam apontando para a direita e giram em sentidos opostos. As sombras das duas, somadas, dão a amostra que você ouve.
 
 Um ponto que gira no sentido horário se chama **tom negativo**: −1.000 Hz gira −45° por amostra. No telefone ele soa igual a +1.000 Hz e, se os dois pontos partirem de posições espelhadas, as sombras deles são iguais amostra por amostra. Uma seta espelhada, então, é um tom negativo com metade do tamanho.
 
