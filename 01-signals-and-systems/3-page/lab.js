@@ -100,6 +100,10 @@
       return { x, ideal, y, peak: Math.max(...ideal), ...buzzOf(y, i === 2 ? [500, 1000] : [1000]) };
     });
 
+    const showCode = K.code($('code'), explore
+      ? ['input[n] = {size} * caller[n]', 'output[n] = max(-1.0, min(1.0, 4 * input[n]))']
+      : ['output[n] = max(-1.0, min(1.0, {gain} * input[n]))']);
+
     const stage = K.stage($('stage'), s => {
       const { w, h } = s;
       if (explore) {
@@ -216,6 +220,7 @@
         $('another').textContent = state.caseIx === 0 ? 'Next: back to your own line' : 'Try another line';
         $('stage').setAttribute('aria-label', `Booster at times ${state.gain.toFixed(1)}: the loud caller, the quiet caller and the speakerphone pair, with the range and the 0.8 target line.`);
       }
+      showCode({ size: fmt(state.size), gain: state.gain.toFixed(1) });
       $('ideal').setAttribute('aria-pressed', String(state.ideal));
       stage.resize();
       if (audio.playing) audio.refresh();
@@ -264,7 +269,7 @@
     }
 
     if (!explore) {
-      ['size-control', 'tone-choice', 'pin', 'jump', 'key-marks'].forEach(k => { $(k).hidden = true; });
+      ['size-control', 'tone-choice', 'pin', 'key-marks'].forEach(k => { $(k).hidden = true; });
       ['task', 'gain-control', 'callers', 'key-mark'].forEach(k => { $(k).hidden = false; });
       $('callers').setAttribute('aria-label', 'Which caller to play and meter');
       $('ideal').textContent = 'Ideal, no clipping';
@@ -357,4 +362,36 @@
   }
   document.querySelectorAll('[data-system]').forEach(b => b.addEventListener('click', () => { sys.name = b.dataset.system; renderSystems(); }));
   renderSystems();
+
+  const WANTED = [[1, (1 + cosd(45)) / 2], [2, cosd(45) / 2]];
+  const smoothed = n => (cosd(45 * n) + cosd(45 * (n - 1))) / 2;
+  const knob = { size: document.getElementById('knob-size'), start: document.getElementById('knob-start') };
+  const showRest = K.hold(document.getElementById('knobs-lab'));
+  const showWave = K.code(document.getElementById('knobs-code'), 'output[n] = {size} * cos(45 * n {start})');
+  const mine = t => Number(knob.size.value) * cosd(45 * t + Number(knob.start.value));
+  const onTarget = ([n, v]) => Math.abs(mine(n) - v) < 0.02;
+  const stage3 = K.stage(document.getElementById('knobs-stage'), s => {
+    const { pen, c, w, h } = s, A = { x: 30, y: 12, w: w - 44, h: h - 40 }, last = 8, top = 1.5;
+    const X = t => A.x + (t + 0.4) * A.w / (last + 0.8), Y = v => A.y + A.h / 2 - v / top * A.h / 2, hit = WANTED.every(onTarget);
+    pen.line([[A.x, Y(0)], [A.x + A.w, Y(0)]], c.soft, 1);
+    [1, -1].forEach(v => pen.text(v > 0 ? '1' : `${MINUS}1`, A.x - 6, Y(v) + 4, { align: 'right', color: c.soft }));
+    pen.line(Array.from({ length: 177 }, (_, i) => [X(i / 20 - 0.4), Y(mine(i / 20 - 0.4))]), c.input, 2);
+    WANTED.forEach(([n, v]) => { pen.ring(X(n), Y(v), 8, c.ink, 2); if (onTarget([n, v])) pen.dot(X(n), Y(v), 4, c.ink); });
+    if (hit) for (let n = 3; n <= last; n++) pen.dot(X(n), Y(smoothed(n)), 4, c.ink);
+    for (let n = 0; n <= last; n++) pen.text(n ? String(n) : 'n = 0', X(n), A.y + A.h + 20, { color: c.soft });
+  }, { height: w => (w < 560 ? 230 : 260) });
+  function renderKnobs() {
+    const size = Number(knob.size.value), start = Number(knob.start.value), hit = WANTED.every(onTarget);
+    document.getElementById('knob-size-out').textContent = size.toFixed(2);
+    document.getElementById('knob-start-out').textContent = `${fmt(start, 1)}°`;
+    showWave({ size: size.toFixed(2), start: `${start < 0 ? '-' : '+'} ${Math.abs(start)}` });
+    if (hit) showRest('hit');
+    document.getElementById('knobs-say').textContent = hit
+      ? 'Got both! And look at the other dots, the ones you never aimed at. Your wave goes through every single one of them.'
+      : WANTED.map(([n, v]) => `At n = ${n} you need ${f2(v)}, and you have ${f2(mine(n))}.`).join(' ');
+    document.getElementById('knobs-stage').setAttribute('aria-label', `A 1,000 Hz wave of size ${size.toFixed(2)}, starting at ${start} degrees. ${hit ? 'It goes through both rings and all the other dots.' : 'It misses at least one of the two rings.'}`);
+    stage3.redraw();
+  }
+  Object.values(knob).forEach(input => input.addEventListener('input', renderKnobs));
+  renderKnobs();
 })();

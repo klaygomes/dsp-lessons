@@ -2,7 +2,7 @@
 
 A series of story-driven lessons on Oppenheim and Schafer's *Discrete-Time Signal Processing* (Prentice Hall, 1989). You are building a digital phone line. Every lesson opens on a bug your customers can hear, and ends when you fix it yourself in an interactive lab.
 
-Open [index.html](index.html) in a browser for the course: sixteen lessons in the book's order, each linked once its page is ready. The pages are plain HTML files with `lesson.css` beside them; they need no server.
+Open [index.html](index.html) in a browser for the course: sixteen lessons in the book's order, each linked once its page is ready. The pages are plain HTML files with `tokens.css` and `lesson.css` beside them; they need no server.
 
 Each lesson folder holds four representations of the same idea:
 
@@ -13,7 +13,9 @@ Each lesson folder holds four representations of the same idea:
 
 `series.md` holds the story world, the glossary every lesson shares, and the next bug.
 
-`_kit/` holds the shared figure, page and lab code. `python3 _kit/index.py` rebuilds `index.html` from `series.md`.
+`_kit/` holds the shared figure, page and lab code. `python3 _kit/index.py` rebuilds the course home, the glossary and the search index from `series.md` and the lessons.
+
+`docs/style.md` says how a lesson sounds and looks. A lesson in the new style also has `1-coverage.md` (what became of every point of its first version) and `5-files/` (the program you start with, and the finished one).
 
 ## How they are made
 

@@ -1,0 +1,81 @@
+# Format: docs/terms.instructions.md
+sample:
+  kind: idea
+  lesson: 1
+  tip: "One measurement of the sound at one moment. Your line takes 8,000 of them per second."
+signal:
+  kind: idea
+  lesson: 1
+  tip: "A list of numbers, one per moment. A whole phone call is one long signal."
+tone:
+  kind: idea
+  lesson: 1
+  tip: "A steady wave that repeats at a fixed rate, like a tuning fork. The simplest sound there is."
+pitch:
+  also: [pitches]
+  kind: idea
+  lesson: 1
+  tip: "How high a tone sounds. Counted in hertz (Hz), the number of repeats per second."
+system:
+  kind: idea
+  lesson: 1
+  not: ["phone system"]
+  tip: "Any rule that takes in one signal and gives back another."
+booster:
+  kind: line
+  lesson: 1
+  tip: "Early in the chain, it makes quiet voices bigger. It multiplies by 4, and then the chip has the last word."
+smoother:
+  kind: line
+  lesson: 1
+  tip: "Gives back the average of each sample and the one before it."
+fader:
+  kind: line
+  lesson: 1
+  tip: "Turns the volume up slowly over the first 8 samples of a call."
+speakerphone:
+  kind: line
+  lesson: 1
+  tip: "One microphone, several people. Their voices arrive already added together."
+clipping:
+  also: [clips, clipped, clip]
+  kind: line
+  lesson: 1
+  tip: "The chip can’t store anything outside −1 to +1, so it writes down the edge instead. It never tells anybody."
+headroom:
+  kind: line
+  lesson: 1
+  tip: "Range you leave empty on purpose, for somebody louder than anyone you’ve measured."
+neighbor rule:
+  kind: idea
+  lesson: 1
+  tip: "Add a tone’s sample before and sample after, and you get the middle one times a fixed number. For 1,000 Hz that’s 1.414."
+linear:
+  also: [linearity]
+  kind: idea
+  lesson: 1
+  tip: "Double the input and the output doubles. Add two inputs and their outputs add. For every input, sums included."
+time-invariant:
+  also: [time-invariance]
+  kind: idea
+  lesson: 1
+  tip: "Come later, leave later, and nothing else changes. The rule is the same at every moment."
+LTI:
+  kind: idea
+  lesson: 1
+  tip: "Linear and time-invariant, both at once."
+"symbol omega0":
+  symbol: "ω_0"
+  kind: symbol
+  lesson: 1
+  tip: "“Omega zero”: how far the tone’s angle steps from one sample to the next. 45° for 1,000 Hz."
+"symbol phi":
+  symbol: "φ"
+  kind: symbol
+  lesson: 1
+  tip: "“Phi”: the angle where the tone starts."
+"symbol n0":
+  symbol: "n_0"
+  kind: symbol
+  lesson: 1
+  tip: "“n zero”: how many samples later something happens. Negative means earlier."

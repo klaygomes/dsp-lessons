@@ -3,63 +3,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Phone Line</title>
-<meta name="description" content="Story-driven lessons in discrete-time signal processing. Build a digital phone line and fix the bugs your callers can hear, one lab at a time.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<meta name="description" content="Build a digital phone line, and fix every bug your callers can hear.">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="lesson.css">
-<link rel="stylesheet" href="_kit/theme.css">
+<link rel="stylesheet" href="./site/site.css">
 <style>
-:root { scrollbar-color: var(--rule) var(--paper); }
-.wrap { max-width: var(--page-width); }
-header { padding-top: calc(var(--space-section) * 1.2); gap: var(--space-element); justify-items: center; text-align: center; }
-h1 { font-size: var(--size-display); }
-.deck { font-size: var(--size-lead); font-weight: 500; color: var(--eyebrow-color); }
-.question { max-width: 34em; margin-inline: auto; text-wrap: pretty; }
-.course { list-style: none; margin: var(--space-section) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--space-element); }
-.course li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: var(--space-card); border-radius: var(--radius-card); box-shadow: var(--ring); background: var(--surface-page); transition: box-shadow 160ms var(--ease), background-color 160ms var(--ease); }
-.course li:hover { box-shadow: var(--ring-strong); background: var(--surface-panel); }
-.eyebrow { font-size: var(--size-eyebrow); font-weight: 600; color: var(--eyebrow-color); font-variant-numeric: tabular-nums; }
-.course h2 { font-size: var(--size-card-title); line-height: var(--leading-heading); }
-.course h2 a { color: var(--text-strong); text-decoration: none; }
-.course h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-.course .bug { color: var(--text-quiet); max-width: none; text-wrap: pretty; }
-header .actions { display: flex; justify-content: center; }
-.course .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.pill { display: inline-flex; align-items: center; min-height: var(--pill-height-small); padding: 0 16px; border-radius: var(--radius-pill); background: var(--surface-pill); color: var(--text-strong); font-size: var(--size-label); font-weight: 500; text-decoration: none; }
-.pill:hover { background: color-mix(in srgb, var(--surface-pill) 70%, var(--rule)); }
-.pill.primary { background: var(--fill-primary); color: var(--label-primary); }
-.pill.primary:hover { background: color-mix(in srgb, var(--fill-primary) 85%, var(--paper)); }
-.soon { color: var(--text-quiet); font-size: var(--size-label); }
-footer { border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.mascot { font-family: var(--font-ui); }
 </style>
-<div class="wrap">
-<header>
-<h1>The Phone Line</h1>
-<p class="deck">A course in discrete-time signal processing</p>
-<p class="question">You are building a digital phone line. Every lesson opens on a bug your customers can hear, and ends when you fix it yourself in a lab. Sixteen lessons, in the order of Oppenheim and Schafer's book (1989).</p>
-<p class="actions"><a class="pill" href="glossary.html">Glossary of every term</a></p>
-</header>
+<a class="skip" href="#story">Skip to the lesson</a>
+<nav class="site-bar" aria-label="Site">
+<button type="button" class="bar-button menu-button" aria-controls="site-side" aria-expanded="false" aria-label="All lessons"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a class="brand" href="./index.html"><img src="./site/art/romanesco.webp" alt="" width="40" height="40"><span>The Phone Line</span></a>
+<div class="bar-links"><a href="./glossary.html">Glossary</a><a href="https://www.estacouveflor.com/stm32-lessons/">STM32, step by step</a><a href="https://www.estacouveflor.com/">Esta couve flor</a></div>
+<button type="button" class="bar-button search-button" data-root="." aria-label="Search the course"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+</nav>
+<div class="banner"><div class="banner-text"><nav class="crumbs" aria-label="Where you are"><span>The Phone Line</span></nav><header><h1>The Phone Line</h1><p class="question">Build a digital phone line, and fix every bug your callers can hear.</p></header>
+</div></div>
+<div class="site">
+<nav class="site-side" id="site-side" aria-label="Lessons"><a class="side-home current" href="./index.html">Start here</a><details><summary>What a line does to a voice</summary><ol><li><a href="./01-signals-and-systems/3-page/3-page.html"><span class="n">1</span><span>Signals and systems</span></a></li><li><a href="./02-impulse-response/3-page/3-page.html"><span class="n">2</span><span>Impulse response and convolution</span></a></li><li><a href="./03-frequency-response/3-page/3-page.html"><span class="n">3</span><span>Frequency response</span></a></li></ol></details><details><summary>Eight thousand times a second</summary><ol><li><a href="./04-sampling-aliasing/3-page/3-page.html"><span class="n">4</span><span>Sampling and aliasing</span></a></li><li><a href="./05-changing-the-rate/3-page/3-page.html"><span class="n">5</span><span>Changing the sampling rate</span></a></li></ol></details><details><summary>Filters, and what they cost you</summary><ol><li><a href="./06-zeros-and-poles/3-page/3-page.html"><span class="n">6</span><span>Zeros and poles</span></a></li><li><a href="./07-ringing/3-page/3-page.html"><span class="n">7</span><span>How long a filter rings</span></a></li><li><a href="./08-phase-and-delay/3-page/3-page.html"><span class="n">8</span><span>Phase and delay</span></a></li><li><a href="./09-finite-precision/3-page/3-page.html"><span class="n">9</span><span>Finite precision</span></a></li></ol></details><details><summary>Designing one yourself</summary><ol><li><a href="./10-fir-windows/3-page/3-page.html"><span class="n">10</span><span>FIR design by windows</span></a></li><li><a href="./11-bilinear-transform/3-page/3-page.html"><span class="n">11</span><span>IIR design by the bilinear transform</span></a></li></ol></details><details><summary>Which tones are in there?</summary><ol><li><a href="./12-dft/3-page/3-page.html"><span class="n">12</span><span>The DFT</span></a></li><li><a href="./13-fft/3-page/3-page.html"><span class="n">13</span><span>The FFT</span></a></li><li><a href="./14-spectrum-windows/3-page/3-page.html"><span class="n">14</span><span>Spectrum analysis with windows</span></a></li></ol></details><details><summary>Ghosts and echoes</summary><ol><li><a href="./15-hilbert/3-page/3-page.html"><span class="n">15</span><span>The Hilbert transform</span></a></li><li><a href="./16-cepstrum/3-page/3-page.html"><span class="n">16</span><span>The cepstrum</span></a></li></ol></details></nav>
+<main class="wrap" id="story">
+<section id="start-here">
+<h2>Start here</h2>
+<p>You’ve just been handed a phone line. It’s digital, it’s brand new, and your customers hate it. Loud callers buzz. People hear their own voice come back. Somebody whistles, and a different note comes out at the other end.</p>
+<p>You can program, and that’s all you need. You don’t have to know what a filter is, and if the word “convolution” makes you want to close this tab, stay a little. You’ll have built one before anybody says the word.</p>
+<p>Every lesson opens on a bug that you can hear. You poke at it, find out what’s really going on, prove it, and then fix it yourself in a lab, right here in the page. So have your headphones ready.</p>
+<div class="mascot romanesco" role="note"><p class="mascot-label">Keep in mind</p><p>The lessons build on one another, so take them in order. A word with a dotted line under it has a tip: point at it, or tap it.</p></div>
+<p>Ready? <a href="./01-signals-and-systems/3-page/3-page.html">Go and listen to your first angry customer.</a></p>
+</section>
+<section id="part-1">
+<h2>What a line does to a voice</h2>
 <ol class="course">
-<li><p class="eyebrow">Lesson 1 · Chapter&nbsp;2</p><h2><a href="01-signals-and-systems/3-page/3-page.html">Signals and systems</a></h2><p class="bug">Loud callers come out with a harsh buzz, quiet callers are fine.</p><p class="actions"><a class="pill primary" href="01-signals-and-systems/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="01-signals-and-systems/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 2 · Chapter&nbsp;2</p><h2><a href="02-impulse-response/3-page/3-page.html">Impulse response and convolution</a></h2><p class="bug">Callers hear their own voice come back 0.25&nbsp;s later.</p><p class="actions"><a class="pill primary" href="02-impulse-response/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="02-impulse-response/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 3 · Chapter&nbsp;2</p><h2><a href="03-frequency-response/3-page/3-page.html">Frequency response</a></h2><p class="bug">Calls sound muffled, as if through a wall.</p><p class="actions"><a class="pill primary" href="03-frequency-response/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="03-frequency-response/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 4 · Chapter&nbsp;3</p><h2><a href="04-sampling-aliasing/3-page/3-page.html">Sampling and aliasing</a></h2><p class="bug">A 5,000&nbsp;Hz whistle comes out at 3,000&nbsp;Hz.</p><p class="actions"><a class="pill primary" href="04-sampling-aliasing/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="04-sampling-aliasing/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 5 · Chapter&nbsp;3</p><h2><a href="05-changing-the-rate/3-page/3-page.html">Changing the sampling rate</a></h2><p class="bug">Joining a 16,000 samples/s wideband line puts ghost copies of every voice above 4,000&nbsp;Hz.</p><p class="actions"><a class="pill primary" href="05-changing-the-rate/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="05-changing-the-rate/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 6 · Chapter&nbsp;4</p><h2><a href="06-zeros-and-poles/3-page/3-page.html">Zeros and poles</a></h2><p class="bug">Calls carry a whine, first at 4,000&nbsp;Hz, then at 2,000&nbsp;Hz.</p><p class="actions"><a class="pill primary" href="06-zeros-and-poles/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="06-zeros-and-poles/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 7 · Chapter&nbsp;5</p><h2><a href="07-ringing/3-page/3-page.html">How long a filter rings</a></h2><p class="bug">Every time a call starts, a faint ring at 2,000&nbsp;Hz is left behind like a bell.</p><p class="actions"><a class="pill primary" href="07-ringing/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="07-ringing/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 8 · Chapter&nbsp;5</p><h2><a href="08-phase-and-delay/3-page/3-page.html">Phase and delay</a></h2><p class="bug">A fax modem&#x27;s tones arrive smeared (delays spread 2.9 samples across its band) though every tone is loud enough.</p><p class="actions"><a class="pill primary" href="08-phase-and-delay/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="08-phase-and-delay/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 9 · Chapter&nbsp;6</p><h2><a href="09-finite-precision/3-page/3-page.html">Finite precision</a></h2><p class="bug">The whine hops between 1,900, 2,000 and 2,100&nbsp;Hz; three notches multiplied into one rule work on the laptop but hum and blow up on the cheap 8-bit chip.</p><p class="actions"><a class="pill primary" href="09-finite-precision/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="09-finite-precision/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 10 · Chapter&nbsp;7</p><h2><a href="10-fir-windows/3-page/3-page.html">FIR design by windows</a></h2><p class="bug">The anti-aliasing filter from lesson 5 lets a ripple of high tones through: a 4,000 to 8,000&nbsp;Hz sweep comes out as a ghost gliding down the voice band.</p><p class="actions"><a class="pill primary" href="10-fir-windows/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="10-fir-windows/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 11 · Chapter&nbsp;7</p><h2><a href="11-bilinear-transform/3-page/3-page.html">IIR design by the bilinear transform</a></h2><p class="bug">Copying the old analog exchange filter puts its cutoff at the wrong frequency.</p><p class="actions"><a class="pill primary" href="11-bilinear-transform/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="11-bilinear-transform/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 12 · Chapter&nbsp;8</p><h2><a href="12-dft/3-page/3-page.html">The DFT</a></h2><p class="bug">The line must tell which keypad key was pressed from its two tones.</p><p class="actions"><a class="pill primary" href="12-dft/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="12-dft/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 13 · Chapter&nbsp;9</p><h2><a href="13-fft/3-page/3-page.html">The FFT</a></h2><p class="bug">The key detector is too slow to run live on the chip.</p><p class="actions"><a class="pill primary" href="13-fft/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="13-fft/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 14 · Chapter&nbsp;10</p><h2><a href="14-spectrum-windows/3-page/3-page.html">Spectrum analysis with windows</a></h2><p class="bug">The detector sometimes rejects a 4 as two keys at once and misses faint keys.</p><p class="actions"><a class="pill primary" href="14-spectrum-windows/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="14-spectrum-windows/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 15 · Chapter&nbsp;11</p><h2><a href="15-hilbert/3-page/3-page.html">The Hilbert transform</a></h2><p class="bug">Shifting every call up 300&nbsp;Hz to disguise tip-line callers also creates a ghost voice 300&nbsp;Hz below the original.</p><p class="actions"><a class="pill primary" href="15-hilbert/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="15-hilbert/4-video/final.mp4">Watch the video</a></p></li>
-<li><p class="eyebrow">Lesson 16 · Chapter&nbsp;12</p><h2><a href="16-cepstrum/3-page/3-page.html">The cepstrum</a></h2><p class="bug">An echo of unknown delay; lesson 2&#x27;s fix needs the delay.</p><p class="actions"><a class="pill primary" href="16-cepstrum/3-page/3-page.html" tabindex="-1" aria-hidden="true">Read the lesson</a><a class="pill" href="16-cepstrum/4-video/final.mp4">Watch the video</a></p></li>
+<li><span class="n">1</span><div><h3><a href="./01-signals-and-systems/3-page/3-page.html">Signals and systems</a></h3><p>Loud callers come out with a harsh buzz, quiet callers are fine.</p><p class="extras"><a href="01-signals-and-systems/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">2</span><div><h3><a href="./02-impulse-response/3-page/3-page.html">Impulse response and convolution</a></h3><p>Callers hear their own voice come back 0.25 s later.</p><p class="extras"><a href="02-impulse-response/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">3</span><div><h3><a href="./03-frequency-response/3-page/3-page.html">Frequency response</a></h3><p>Calls sound muffled, as if through a wall.</p><p class="extras"><a href="03-frequency-response/4-video/final.mp4">the film</a></p></div></li>
 </ol>
-<footer>
-<span>More writing on the blog, <a href="https://www.estacouveflor.com/">Esta couve flor</a>.</span>
-<span>Based on Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989.</span>
-<span>Lesson text, figures, pages and videos: CC BY-NC 4.0. Code: MIT. See <a href="NOTICE">NOTICE</a>. Source on <a href="https://github.com/klaygomes/dsp-lessons">GitHub</a>.</span>
-</footer>
+</section>
+<section id="part-2">
+<h2>Eight thousand times a second</h2>
+<ol class="course">
+<li><span class="n">4</span><div><h3><a href="./04-sampling-aliasing/3-page/3-page.html">Sampling and aliasing</a></h3><p>A 5,000 Hz whistle comes out at 3,000 Hz.</p><p class="extras"><a href="04-sampling-aliasing/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">5</span><div><h3><a href="./05-changing-the-rate/3-page/3-page.html">Changing the sampling rate</a></h3><p>Joining a 16,000 samples/s wideband line puts ghost copies of every voice above 4,000 Hz.</p><p class="extras"><a href="05-changing-the-rate/4-video/final.mp4">the film</a></p></div></li>
+</ol>
+</section>
+<section id="part-3">
+<h2>Filters, and what they cost you</h2>
+<ol class="course">
+<li><span class="n">6</span><div><h3><a href="./06-zeros-and-poles/3-page/3-page.html">Zeros and poles</a></h3><p>Calls carry a whine, first at 4,000 Hz, then at 2,000 Hz.</p><p class="extras"><a href="06-zeros-and-poles/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">7</span><div><h3><a href="./07-ringing/3-page/3-page.html">How long a filter rings</a></h3><p>Every time a call starts, a faint ring at 2,000 Hz is left behind like a bell.</p><p class="extras"><a href="07-ringing/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">8</span><div><h3><a href="./08-phase-and-delay/3-page/3-page.html">Phase and delay</a></h3><p>A fax modem&#x27;s tones arrive smeared (delays spread 2.9 samples across its band) though every tone is loud enough.</p><p class="extras"><a href="08-phase-and-delay/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">9</span><div><h3><a href="./09-finite-precision/3-page/3-page.html">Finite precision</a></h3><p>The whine hops between 1,900, 2,000 and 2,100 Hz; three notches multiplied into one rule work on the laptop but hum and blow up on the cheap 8-bit chip.</p><p class="extras"><a href="09-finite-precision/4-video/final.mp4">the film</a></p></div></li>
+</ol>
+</section>
+<section id="part-4">
+<h2>Designing one yourself</h2>
+<ol class="course">
+<li><span class="n">10</span><div><h3><a href="./10-fir-windows/3-page/3-page.html">FIR design by windows</a></h3><p>The anti-aliasing filter from lesson 5 lets a ripple of high tones through: a 4,000 to 8,000 Hz sweep comes out as a ghost gliding down the voice band.</p><p class="extras"><a href="10-fir-windows/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">11</span><div><h3><a href="./11-bilinear-transform/3-page/3-page.html">IIR design by the bilinear transform</a></h3><p>Copying the old analog exchange filter puts its cutoff at the wrong frequency.</p><p class="extras"><a href="11-bilinear-transform/4-video/final.mp4">the film</a></p></div></li>
+</ol>
+</section>
+<section id="part-5">
+<h2>Which tones are in there?</h2>
+<ol class="course">
+<li><span class="n">12</span><div><h3><a href="./12-dft/3-page/3-page.html">The DFT</a></h3><p>The line must tell which keypad key was pressed from its two tones.</p><p class="extras"><a href="12-dft/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">13</span><div><h3><a href="./13-fft/3-page/3-page.html">The FFT</a></h3><p>The key detector is too slow to run live on the chip.</p><p class="extras"><a href="13-fft/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">14</span><div><h3><a href="./14-spectrum-windows/3-page/3-page.html">Spectrum analysis with windows</a></h3><p>The detector sometimes rejects a 4 as two keys at once and misses faint keys.</p><p class="extras"><a href="14-spectrum-windows/4-video/final.mp4">the film</a></p></div></li>
+</ol>
+</section>
+<section id="part-6">
+<h2>Ghosts and echoes</h2>
+<ol class="course">
+<li><span class="n">15</span><div><h3><a href="./15-hilbert/3-page/3-page.html">The Hilbert transform</a></h3><p>Shifting every call up 300 Hz to disguise tip-line callers also creates a ghost voice 300 Hz below the original.</p><p class="extras"><a href="15-hilbert/4-video/final.mp4">the film</a></p></div></li>
+<li><span class="n">16</span><div><h3><a href="./16-cepstrum/3-page/3-page.html">The cepstrum</a></h3><p>An echo of unknown delay; lesson 2&#x27;s fix needs the delay.</p><p class="extras"><a href="16-cepstrum/4-video/final.mp4">the film</a></p></div></li>
+</ol>
+</section>
+<footer><span>Follows Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989, in our own words.</span><span>Text, figures, pages, and films: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Code: MIT. See <a href="https://github.com/klaygomes/dsp-lessons/blob/main/NOTICE">NOTICE</a>, or the <a href="https://github.com/klaygomes/dsp-lessons">source on GitHub</a>.</span></footer>
+</main>
+<aside class="site-onpage"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#start-here">Start here</a></li><li><a href="#part-1">What a line does to a voice</a></li><li><a href="#part-2">Eight thousand times a second</a></li><li><a href="#part-3">Filters, and what they cost you</a></li><li><a href="#part-4">Designing one yourself</a></li><li><a href="#part-5">Which tones are in there?</a></li><li><a href="#part-6">Ghosts and echoes</a></li></ul></nav></aside>
 </div>
+<script src="./site/site.js" defer></script>
+
 </html>

@@ -1,28 +1,36 @@
 # The Buzz on Loud Calls
 
-## Opening day
+## The boss who sounds like a kazoo
 
-Welcome to the phone company. Your company is building a digital phone line. Your part turns a voice into numbers, moves the numbers across the country, and turns them back into a voice at the other end. By the end of this course you'll have fixed sixteen real bugs on this line, and each one will teach you a piece of signal processing.
+Congratulations, you run a phone line now! It turns a voice into numbers, sends the numbers across the country, and turns them back into a voice at the other end. It went live last week. And the complaints are already here.
 
-Here's the first bug. The line went live last week, and the support tickets split neatly into two piles. Quiet callers are fine: "Clear as a bell." Loud callers are not: "There's a harsh, raspy buzz on top of my voice." "My boss sounds like he's yelling through a kazoo." You play a recording of a loud caller and wince. Under the voice there's a gritty edge, like a cheap speaker turned up too far.
+They come in two piles. The quiet callers are happy: “Clear as a bell.” The loud ones aren’t: “There’s a harsh, raspy buzz on top of my voice.” And then there’s this one: “My boss sounds like he’s yelling through a kazoo.”
 
-Strange, isn't it? The line runs exactly the same code for everybody. Why would loudness, of all things, change what a voice sounds like? Louder should just be louder.
+So you play a recording of a loud caller, and you wince. It’s true. Under the voice there’s something gritty, like a cheap speaker that somebody turned up too far.
 
-To find out, we need to look at what the line carries, and then at what it does to it.
+Now that’s strange, isn’t it? Your line runs exactly the same code for everybody. It doesn’t know who’s shouting. Louder should just be louder! Why would it turn a person into a kazoo?
 
-## A call is a list of numbers
+There are sixteen bugs like this waiting for you in this course, and this is the first one. Let’s go and look at what’s really in that wire.
 
-A microphone turns your voice into a voltage that wobbles up and down as the air pressure does. The line measures that voltage 8,000 times every second and writes each measurement down as a number. Each of those numbers is called a **sample**: one measurement of the sound at one moment. How the measuring works, and what it can and can't capture, is a whole lesson of its own (lesson 4). For today, all you need is the result: a call is a list of numbers, 8,000 of them per second.
+## What’s in the wire?
 
-In the next figure, watch the smooth voltage get measured at evenly spaced moments. When the curve fades, only the dots are left. Keep that picture: the samples are dots on a smooth wave, and the wave carries on between them.
+When you speak, you push air around. A microphone feels that, and turns it into a voltage that wobbles up and down in the same way. Your line measures this voltage 8,000 times per second, and writes down a number each time. One such number is called a **sample**: one measurement of the sound at one moment.
+
+And that’s all there is in the wire. No voice, no boss, only a very long list of numbers.
 
 [[diagram:samples]]
 
-A list of numbers like that, one per moment, is called a **signal**. We'll name the number at position n as x[n], so x[0] is the first sample, x[1] the next, and so on. One second of call is x[0] up to x[7999].
+Step through the figure, and keep the last picture in your head: the samples are dots on a smooth wave, and the wave carries on between them. It’ll save you later today.
 
-The simplest sound there is, the one a tuning fork makes, is a **tone**: a steady wave that repeats at a fixed rate. The rate is counted in hertz (Hz), repeats per second, and it's what your ear hears as **pitch**: the faster the repeat, the higher the sound. A 1,000 Hz tone repeats 1,000 times a second. The line takes 8,000 samples a second, so the pattern comes round every 8 samples. (At this rate the line can carry tones up to 4,000 Hz. Lesson 4 explains why.)
+A list of numbers like this, one per moment, is called a **signal**. We write x[n] for the number at position n. So x[0] is the first sample, x[1] is the next one, and one second of a call goes from x[0] to x[7999]. (Programmers feel at home here. It’s an array, and it even starts at zero.)
 
-Where do a tone's numbers come from? From the cosine function. Start at an angle of 0° and step the angle forward by 360° × the tone's pitch in Hz ÷ 8,000 every sample. For 1,000 Hz that's 45° per sample, so the samples are cos 0°, cos 45°, cos 90°, and onward. The figure below drops each one from the cosine curve onto its own stem as the angle steps.
+A voice is a complicated thing, though. We’d like something simpler to experiment with, and the simplest sound there is comes from a tuning fork. It’s called a **tone**: a steady wave that repeats at a fixed rate. We count the repeats per second in hertz (Hz), and your ear hears that number as **pitch**. More repeats, higher sound.
+
+So where do we get the numbers for a tone? From the cosine, that wave from your math class. Start at an angle of 0°, and with every sample, step forward by
+
+\[ 360° \times \text{the tone in Hz} \div 8{,}000. \]
+
+For 1,000 Hz, that’s 45° per sample. After eight steps you’ve been all the way round, and the pattern starts again.
 
 [[diagram:tone-steps]]
 
@@ -31,57 +39,93 @@ Where do a tone's numbers come from? From the cosine function. Start at an angle
 | angle | 0° | 45° | 90° | 135° | 180° | 225° | 270° | 315° | 360° |
 | 1,000 Hz tone | 1.00 | 0.71 | 0.00 | −0.71 | −1.00 | −0.71 | 0.00 | 0.71 | 1.00 |
 
-At n = 8 the angle has gone all the way round to 360° and the pattern starts over. A quiet tone is the same list multiplied by a small number, its size. A tone of size 0.2 is 0.20, 0.14, 0.00, −0.14, and so on.
+You’ll see this row of numbers a lot today. A quieter tone is the same list, multiplied by a small number that we call its size. At size 0.2 it goes 0.20, 0.14, 0.00, −0.14, and so on.
 
-A real voice is far messier than this. But a voice turns out to be many tones of different pitches added together, so tones are the right thing to test with. (Lesson 3 builds on this and lesson 12 shows it. Take it on trust for now.)
+::: pencil
+How many degrees does a 500 Hz tone step per sample? And after how many samples does it start over?
 
-## What happens to the numbers
+:::: answer Check your answer
+360° × 500 ÷ 8,000 is 22.5° per sample, so it takes 16 samples to get all the way round. Half the pitch, twice the wait.
+::::
+:::
 
-Between the microphone and the far earpiece, a chain of programs works on these numbers. Each program takes in one signal and gives back another. Any rule like that, a signal in and a signal out, is called a **system**.
+::: questions
+**But my customers don’t whistle tuning forks at each other. Why test with tones?**
+Because a voice turns out to be many tones of different pitches, all added together. That’s a big claim, and you’ll see it with your own eyes later on. For today, please take it on trust. (If you can’t wait, the magic word is [Fourier series](https://en.wikipedia.org/wiki/Fourier_series).)
+
+**Can the line carry any tone I like?**
+No, only the ones below 4,000 Hz, half of the 8,000 samples per second. That limit is called the [Nyquist frequency](https://en.wikipedia.org/wiki/Nyquist_frequency), and it’ll cause you some trouble of its own later on.
+:::
+
+## A box with one job
+
+Between the microphone and the ear at the far end, your numbers pass through a chain of small programs. Each one takes a signal, does something to it, and hands on another signal. Any rule like that is called a **system**: a signal goes in, and a signal comes out.
 
 [[diagram:system]]
 
-"Multiply every sample by 4" is a system. "Average each sample with the one before" is a system. "Wait 2,000 samples, then send" is a system. The whole phone line, end to end, is a system too, built out of smaller ones.
+“Multiply every sample by 4” is a system. “Average each sample with the one before” is one, and so is “wait 2,000 samples, then send”. Your whole phone line is a system, too, made of smaller ones.
 
-The textbook behind this course, Oppenheim and Schafer's *Discrete-Time Signal Processing* (1989), covers all this in its chapter 2. It writes a system as T and its output as y[n] = T{x[n]}. T is the rule, x is what goes in, and y is what comes out.
+In formulas, the system is called T, and its output is y[n] = T{x[n]}. That looks more important than it is. T is the rule, x goes in, and y comes out.
 
-## The booster
+One of these boxes makes the kazoo. Which one would you suspect first?
 
-The microphone in a cheap handset delivers small numbers. Most callers are quiet. The loudest your test calls ever recorded is 0.5, and that includes speakerphones, where two people talk into one microphone at once. So early in the chain sits a system we'll call the booster. Its rule is one line of code:
+## Meet the booster
+
+The microphone in a cheap phone gives you tiny numbers. The loudest that your test calls ever recorded is 0.5, and that already includes speakerphones, where two people talk into one microphone at once. So early in the chain sits a box that we’ll call the booster. It has one line of code, and it’s very proud of it:
 
 ```
 output[n] = 4 * input[n]
 ```
 
-There's a catch, though, and it's not in that line. The chip that carries the numbers onward stores each sample as a 16-bit whole number. The biggest number it can hold stands for +1 and the smallest for −1, so there is simply no code for anything beyond them. Hand it a number past +1 and it writes down +1, the nearest value it has. Anything outside the range gets flattened to the edge. That flattening is called **clipping**, and the chip does it silently, on every sample, for every caller. So the booster's real rule is "multiply by 4, then clip to the range."
+It isn’t the last one to touch the number, though. Right behind it waits the chip that has to store the result, as a 16-bit whole number. And whole numbers with 16 bits end somewhere. The biggest one stands for +1, the smallest one for −1. (To be fussy: the biggest one is a hair under +1. We’ll call it 1.)
 
-Before reading on, make a prediction. A quiet caller speaks a 1,000 Hz tone at size 0.2. A loud caller speaks the same tone at size 0.5. Which one comes out as a clean 1,000 Hz tone?
+::: talk
+**Booster:** Here, this one is 1.41.
+
+**Chip:** I don’t have a 1.41. I have 1.
+
+**Booster:** But I calculated it very carefully!
+
+**Chip:** I’m sure you did. My shelf ends at 1, so I wrote down 1. It’s the closest thing I have.
+
+**Booster:** And you didn’t think of telling anybody?
+
+**Chip:** Nobody asked. I do it all day long.
+:::
+
+Flattening everything outside the range to the edge is called **clipping**. It happens to every sample that’s too big, for every caller, without an error or a warning. So what the booster really does is “multiply by 4, then clip to the range from −1 to +1”.
+
+Before you read on, place your bet. A quiet caller and a loud one both send a 1,000 Hz tone, one at size 0.2, the other at 0.5.
 
 [[predict-clean]]
 
-Let's run both, sample by sample.
+Let’s send both of them through, sample by sample. First the quiet one:
 
 | n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
-| quiet caller in | 0.20 | 0.14 | 0.00 | −0.14 | −0.20 | −0.14 | 0.00 | 0.14 |
+| in | 0.20 | 0.14 | 0.00 | −0.14 | −0.20 | −0.14 | 0.00 | 0.14 |
 | × 4 | 0.80 | 0.57 | 0.00 | −0.57 | −0.80 | −0.57 | 0.00 | 0.57 |
-| after clipping | 0.80 | 0.57 | 0.00 | −0.57 | −0.80 | −0.57 | 0.00 | 0.57 |
+| stored | 0.80 | 0.57 | 0.00 | −0.57 | −0.80 | −0.57 | 0.00 | 0.57 |
 
-Nothing ever leaves the range, so clipping never acts. Out comes the same tone, four times bigger. Now the loud caller:
+Nothing leaves the range, so the chip has nothing to cut. It’s the same tone, four times bigger. Lovely. And now the boss:
 
 | n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
-| loud caller in | 0.50 | 0.35 | 0.00 | −0.35 | −0.50 | −0.35 | 0.00 | 0.35 |
+| in | 0.50 | 0.35 | 0.00 | −0.35 | −0.50 | −0.35 | 0.00 | 0.35 |
 | × 4 | 2.00 | 1.41 | 0.00 | −1.41 | −2.00 | −1.41 | 0.00 | 1.41 |
-| after clipping | 1.00 | 1.00 | 0.00 | −1.00 | −1.00 | −1.00 | 0.00 | 1.00 |
+| stored | 1.00 | 1.00 | 0.00 | −1.00 | −1.00 | −1.00 | 0.00 | 1.00 |
 
-The next figure plays both callers growing by 4 inside the shaded band from −1 to +1. Watch the loud one's stems cross the band's edge and get pushed back onto it.
+Ouch. Somebody took a round hill and sliced off the top.
 
 [[diagram:clip]]
 
-Look at the last row. It still repeats every 8 samples, so it still "feels" like 1,000 Hz. But its rounded top has been sliced off flat: 1, 1, 0, −1, −1, −1, 0, 1. It's flat on top and flat on the bottom, closer to what's called a square wave than to a tone.
+So loudness does matter, although the code is the same for everybody. The booster asks for numbers that the chip can’t write down, but only when somebody’s loud.
 
-Is a squared-off tone just a slightly uglier 1,000 Hz tone, or is it something else? Here's a test you can do with a pencil. Every tone links each sample to its two neighbors: add the sample before and the sample after, and you always get the middle sample times a fixed number. For a 1,000 Hz tone that number is 1.414, which is 2 × cos 45°. That's not a coincidence of this table. It holds for every tone, each with its own number, and we'll prove it later. Let's call it the **neighbor rule** of the tone. The figure stacks the two neighbors against the scaled middle, first on the clean tone, then on the clipped one.
+## Is that still the same tone?
+
+Look at the boss’s last row again: 1, 1, 0, −1, −1, −1, 0, 1. It still repeats every eight samples. So is it still a 1,000 Hz tone, only a bit uglier? Or is it something else?
+
+There’s a wonderful little test for that, and you only need a pencil. Take any tone, and pick any sample. Add the one before it and the one after it. You always get the sample in the middle, times a fixed number! For 1,000 Hz that number is 1.414, or 2 × cos 45°. Every pitch has its own number, and it’s always 2 × cos of its step. We’ll call this the **neighbor rule**. (Why it works comes a bit later today. For now, just enjoy that it does.)
 
 [[diagram:neighbor-rule]]
 
@@ -92,154 +136,212 @@ Is a squared-off tone just a slightly uglier 1,000 Hz tone, or is it something e
 | 1 | clipped | 1 and 0 | 1 | 1.414 × 1 = 1.414 | no |
 | 4 | clipped | −1 and −1 | −2 | 1.414 × −1 = −1.414 | no |
 
-The clean tone passes at every n. The clipped output fails. Whatever it is, it is not a pure 1,000 Hz tone.
+Busted. Whatever comes out of the booster, it isn’t a pure 1,000 Hz tone anymore.
 
-So what is it? Here's the surprise: it's two tones. The clipped list is exactly a 1,000 Hz tone of size 1.207 minus a 3,000 Hz tone of size 0.207. The 3,000 Hz tone steps 135° per sample. Check the first two samples:
+Then what is it? Here comes the surprise: it’s *two* tones. The flat list is exactly a 1,000 Hz tone of size 1.207, minus a 3,000 Hz tone of size 0.207. Don’t believe it? Check the first two samples (3,000 Hz steps 135° at a time):
 
-| n | 1,000 Hz part | 3,000 Hz part | 1,000 Hz part − 3,000 Hz part |
+| n | 1,000 Hz part | 3,000 Hz part | first minus second |
 |---|---|---|---|
 | 0 | 1.207 × cos 0° = 1.207 | 0.207 × cos 0° = 0.207 | 1.00 |
 | 1 | 1.207 × cos 45° = 0.854 | 0.207 × cos 135° = −0.146 | 1.00 |
 
-The figure does all eight samples at once. It draws the big 1,000 Hz wave and the small 3,000 Hz wave, subtracts one from the other, and the result lands exactly on the flat clipped stems.
+And here are all eight at once:
 
 [[diagram:two-tones]]
 
-That 3,000 Hz tone is the buzz. Nobody said it into the phone. The booster made it, out of nothing, at about a sixth of the voice's size. The quiet caller never triggers clipping, so they never get one.
+There’s your kazoo. Nobody said 3,000 Hz into that phone. The booster made it, out of thin air, about a sixth as big as the voice itself. And the quiet caller never touches the edge, so the quiet caller never gets one.
 
-In the lab you'll play both callers through the booster. The plot shows the loud one's samples flattening at the edge, and the speaker plays the voice with the buzz on top.
+Now go and listen to it. Make the caller louder, bit by bit, and find the spot where it starts.
 
 [[lab]]
 
-## What the booster breaks
+## Two promises
 
-What does the booster lose when it clips? Two properties, and it's worth naming both.
+So the booster invents tones. Do all systems do that? If we knew which ones *can’t*, we’d know what to build. It turns out that a system only has to keep two promises.
 
-The first: a system is **linear** when doubling the input doubles the output, and two inputs added give their outputs added. The book writes that as one line, the principle of superposition. Take any two signals, \(x_1\) and \(x_2\), and any two numbers, a and b:
+**The first promise is about adding.** Double the input, and the output doubles. Add two inputs, and you get their two outputs, added. A system that always does this is called **linear**. In one line, for any two signals \(x_1\) and \(x_2\) and any two numbers a and b:
 
 \[ T\{a\,x_1[n] + b\,x_2[n]\} = a\,T\{x_1[n]\} + b\,T\{x_2[n]\} \]
 
-The figure runs both sides of this equation as two paths: scale and add first, then the system, against the system first, then scale and add.
+Read it as two ways home. On the left, you scale and add first, and then go through the system. On the right, you go through the system first, and then scale and add. **A linear system doesn’t care which way you take.** (People call this line the principle of [superposition](https://en.wikipedia.org/wiki/Superposition_principle).)
 
 [[diagram:superposition]]
 
-So is the booster linear? No. Linearity has to hold for every input, and the booster breaks it as soon as an output would cross the edge. A sample of 0.2 becomes 0.8. Double it to 0.4 and linearity says it should become 1.6, but the chip writes 1.0. The real booster is not linear. It only behaves like the linear ×4 while its outputs stay inside the range.
+Does the booster keep this promise? Give it 0.2, and it writes 0.8. Double that to 0.4, and it should write 1.6. It writes 1. So no. The real booster is not linear. It only behaves like the linear ×4 while its outputs stay inside the range.
 
-The second: a system is **time-invariant** when delaying the input only delays the output: the rule works the same at every moment. If x[n] gives y[n], then x shifted by \(n_0\) samples gives y shifted by \(n_0\) samples:
+**The second promise is about waiting.** Send the same thing later, and the same thing comes out, just as much later. A system like that is called **time-invariant**: its rule works the same at every moment. If x[n] gives y[n], then for any whole number \(n_0\):
 
 \[ x[n - n_0] \;\to\; y[n - n_0] \]
 
-Here \(n_0\) can be any whole number. Positive means later, and negative means earlier. The booster does the same thing on sample 5 as on sample 5,000, so it is time-invariant. In the figure, a blip shifted three samples later comes out of the booster three samples later, and otherwise unchanged.
+Say \(n_0\) is 3. Then everything goes in three samples later, and comes out three samples later. (It may be negative, too. Then everything happens earlier.) The booster does this well. It treats sample 5 exactly like sample 5,000.
 
 [[diagram:time-invariance]]
 
-Systems with both properties get a short nickname, LTI, for linear time-invariant. You're about to see what makes them special.
+So the booster keeps one promise and breaks the other. A system that keeps both is linear and time-invariant, or **LTI** for short. You’ll meet those three letters everywhere from now on.
 
-## Testing systems by hand
+Here are three more boxes that you might find on a phone line. Do they invent tones? Take a guess for each before you look.
 
-Let's put four systems through the tests, with real numbers.
+[[systems]]
 
-**The booster, on a speakerphone.** Two quiet people share one speakerphone, each at size 0.2, one at 1,000 Hz and one at 500 Hz. Run each voice through the booster alone and nothing clips: at n = 0 each comes out as 0.8. Linearity predicts the booster on their sum should give 0.8 + 0.8 = 1.6 there. But the sum going in is 0.4, times 4 is 1.6, and the chip writes 1.0.
+## Four suspects, four alibis
+
+Let’s question them one at a time, with real numbers.
+
+### The booster and the speakerphone
+
+Two quiet people share a speakerphone, one with a tone of 1,000 Hz, the other with 500 Hz, both at size 0.2. Alone, each of them comes out of the booster at 0.8, clean as can be. So together they’re fine as well, aren’t they?
 
 | n | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
-| booster on each voice, then added | 1.60 | 1.31 | 0.57 | −0.26 |
-| booster on the two voices added | 1.00 | 1.00 | 0.57 | −0.26 |
-
-Watch the figure: each boosted voice sits safely inside the band, then the two slide together, and their sum pokes out and is cut flat.
+| boosted alone, then added | 1.60 | 1.31 | 0.57 | −0.26 |
+| added, then boosted | 1.00 | 1.00 | 0.57 | −0.26 |
 
 [[diagram:speakerphone]]
 
-Two voices, each fine on its own, buzz together. And here's the trap it sets. It's tempting to test a system one input at a time: one quiet caller, fine; another, fine; a hundred, fine every time. So it's linear, isn't it? No. Linearity is a promise about sums, and you never tested a sum. A system can pass every single input you try and still fail the first time two of them arrive together.
+They aren’t. Two voices, each fine on its own, buzz together. And there’s a nasty trap in this. You could test the booster with a hundred quiet callers, one after another, and it would pass a hundred times. “So it’s linear!” No. Linear is a promise about *sums*, for *every* input, and you never tried a sum.
 
-**The smoother.** Average each sample with the one before:
+### The smoother
+
+It gives back the average of each sample and the one before:
 
 ```
 output[n] = (input[n] + input[n - 1]) / 2
 ```
 
-Is it linear? Double every input and both terms in the average double, so the output doubles. Add two inputs and the average of the sums is the sum of the averages. Yes. Is it time-invariant? It uses the same recipe at every n. Yes again. So it's LTI. Here's what it does to our 1,000 Hz tone. The cell at n = 0 is blank, because that average would need input[−1], a sample from before the call started.
+Double everything, and the average doubles. Add two signals, and their averages add. So it’s linear. And it does the same at every n, so it’s time-invariant. Both promises kept! But look at what it does to our tone. (The first cell is empty, because there was no sample before the call.)
 
 | n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|
-| tone in | 1.00 | 0.71 | 0.00 | −0.71 | −1.00 | −0.71 | 0.00 | 0.71 | 1.00 |
-| average with the one before | | 0.85 | 0.35 | −0.35 | −0.85 | −0.85 | −0.35 | 0.35 | 0.85 |
+| in | 1.00 | 0.71 | 0.00 | −0.71 | −1.00 | −0.71 | 0.00 | 0.71 | 1.00 |
+| out | | 0.85 | 0.35 | −0.35 | −0.85 | −0.85 | −0.35 | 0.35 | 0.85 |
 
-That doesn't look like the tone that went in: the peak is 0.85 instead of 1.00, and the numbers have slid along. Did the smoother make a new tone? Use the neighbor rule. At n = 2 the neighbors 0.85 and −0.35 sum to 0.50, and 1.414 × 0.35 is 0.50. At n = 4 the neighbors −0.35 and −0.85 sum to −1.21, and 1.414 × −0.85 is −1.21. It holds at every n from 2 on. The output is a pure 1,000 Hz tone.
+That doesn’t look like the same tone at all. The biggest number is 0.85, and everything has slipped sideways. Did we catch another kazoo?
 
-How big, and where? Remember that samples are dots on a smooth wave. The next figure draws the smooth wave through the output's dots, next to the input's wave.
+::: pencil
+Ask the neighbor rule. Take the smoother’s output at n = 2, and then at n = 4. Does it pass?
+
+:::: answer Check your answer
+It does. At n = 2, the neighbors are 0.85 and −0.35, together 0.50, and 1.414 × 0.35 is 0.49. At n = 4, they’re −0.35 and −0.85, together −1.20, and 1.414 × −0.85 is −1.20. (The missing 0.01 is only our rounding.) It works at every n from 2 on. It’s still a pure 1,000 Hz tone!
+::::
+:::
+
+Remember the picture from the beginning, the dots on a smooth wave? Draw the wave through the smoother’s dots, and the mystery is gone:
 
 [[diagram:smoother]]
 
-The output wave has the same shape as the input wave, just smaller. Its top reaches 0.92, at a point halfway between two dots, which is why no single sample shows it. And each of its peaks comes half a sample after the input wave's peak. So the output is the same tone, a bit smaller and half a sample late.
+It’s the same wave, only a bit smaller, and half a sample late. Its top is at 0.92, but it sits right between two dots, so no sample ever shows it.
 
-**The fader.** This one turns the volume up over the first 8 samples of a call:
+### The fader
+
+This one is polite. It turns the volume up slowly over the first 8 samples of a call:
 
 ```
 output[n] = min(n / 8.0, 1.0) * input[n]
 ```
 
-It's linear: double the input and you double the output, at every n. But it isn't time-invariant: sample 1 is multiplied by 1/8 and sample 8 by 1. Feed it the 1,000 Hz tone and you get 0, 0.09, 0, −0.27, −0.50, −0.44, 0, 0.62, 1.00. At n = 1 the neighbors sum to 0, but 1.414 × 0.09 is 0.13. Not a pure tone. The figure shows the ramp multiplying the tone, and the same blip coming out bigger when it arrives later.
+Double the input, and the output doubles, so it’s linear. But sample 1 gets multiplied by 1/8, and sample 8 by 1. It matters *when* you speak, so it isn’t time-invariant. Our tone comes out as 0, 0.09, 0, −0.27, −0.50, −0.44, 0, 0.62, 1.00. At n = 1, the neighbors add up to 0, but 1.414 × 0.09 is 0.13. Not a pure tone.
 
 [[diagram:fader]]
 
-**Adding a constant.** "Add 0.1 to every sample" sounds harmless. A good first test for any system: does silence come out as silence? Scale any input by 0 and a linear system's output scales by 0 too. This one turns silence into 0.1, 0.1, 0.1, so it isn't linear. On the tone, it lifts the whole wave 0.1 off the zero line, as the figure shows. That lift is a constant, and a constant is a 0 Hz tone that nobody said.
+### Adding a constant
+
+“Add 0.1 to every sample.” That sounds harmless, and it even keeps its promise about waiting. But there’s a quick question that catches it: what comes out if you send in silence? Multiply any input by 0, and a linear system has to give you its output times 0. So for a linear system, **silence in means silence out**. This one turns silence into 0.1, 0.1, 0.1. Not linear.
 
 [[diagram:constant]]
 
-So the one system that was both linear and time-invariant left the tone a tone, and the other three broke it. Is that luck, or a law?
+It lifts the whole wave off the zero line. And a constant is a tone as well, if you think about it, a very lazy one: 0 Hz. Nobody said that into the phone, either.
 
-## Why an LTI system can't invent a tone
+So four boxes, and only the one that kept *both* promises left our tone alone. Is that luck? Or is it a law?
 
-It's a law, and you already hold every piece of the proof. For the proof, picture a tone that has been playing forever, so there's no first sample to worry about. (A real call starts somewhere, and the very first output samples can differ, like the smoother's blank at n = 0. After that, the result holds.) The figure below shows the whole chain; follow it as you read.
+## Can’t, not just doesn’t
+
+It’s a law! And that’s good news, because it means you don’t have to test a system with every tone in the world. **Send a tone into an LTI system, and the same pitch comes out. It may be bigger or smaller, and it may be shifted. But it’s never joined by a new one.**
+
+The proof is a small magic trick, and it goes like this. (Imagine a tone that has been playing forever, so there’s no beginning that could disturb us. In a real call, the first few samples can be different, like the smoother’s empty cell.)
+
+Take three copies of the tone: one a sample early, one a sample late, and one multiplied by minus its own number, −1.414 for 1,000 Hz. Add them up. The neighbor rule says that you get exactly nothing. You’ve built silence out of three tones.
+
+Now send that silence through the system. Silence in, silence out. But the system doesn’t know that it was a trick! It has to treat the three copies as it always does. It keeps its promise about waiting, so the shifted copies come out as shifted outputs. And it keeps its promise about adding, so the three outputs still add up to nothing.
 
 [[diagram:proof]]
 
-**Step one: a tone obeys its neighbor rule.** A tone is \(x[n] = \cos(\omega_0 n)\), where \(\omega_0\) is the angle step per sample. A standard trigonometry identity, \(\cos(A + B) + \cos(A - B) = 2\cos A \cos B\), gives
+But three copies of the *output* adding up to nothing, that’s the neighbor rule again, with the same 1.414. So the output passes the test for a 1,000 Hz tone.
 
-\[ x[n+1] + x[n-1] = c\,x[n], \qquad c = 2\cos\omega_0 \]
-
-For 1,000 Hz, \(\omega_0 = 45°\) and \(c = 1.414\). For 2,000 Hz, \(c = 0\). Each pitch has its own c.
-
-**Step two: make silence out of the tone.** Move everything to one side: \(w[n] = x[n+1] + x[n-1] - c\,x[n]\), which is 0 for every n. Three copies of the tone, two shifted and one scaled, add up to perfect silence.
-
-**Step three: time-invariance.** Call the output for the tone y[n]. With \(n_0 = -1\), the shift \(x[n - n_0]\) is \(x[n + 1]\), the tone one sample earlier. With \(n_0 = 1\) it's \(x[n - 1]\). Each comes out as y shifted the same way:
-
-\[ T\{x[n+1]\} = y[n+1], \qquad T\{x[n-1]\} = y[n-1] \]
-
-**Step four: linearity.** w is a sum of scaled signals, so its output is the same sum of their outputs: \(y[n+1] + y[n-1] - c\,y[n]\).
-
-**Step five: silence in, silence out.** w is all zeros, and a linear system turns all zeros into all zeros:
-
-\[ y[n+1] + y[n-1] = c\,y[n] \]
-
-The output obeys the tone's neighbor rule, with the same c.
-
-**Step six: only that pitch obeys that rule.** Rearranged, the rule says y[n+1] = c·y[n] − y[n−1]. Each sample is built from the two before it, so two starting numbers fix the whole list. Try it on the smoother's output, starting from 0.854 and 0.354, and watch the figure build the row like falling dominoes:
-
-| step | c × latest − one before | result | in the smoother's table |
-|---|---|---|---|
-| 1 | 1.414 × 0.354 − 0.854 | −0.354 | −0.35 |
-| 2 | 1.414 × −0.354 − 0.354 | −0.854 | −0.85 |
-| 3 | 1.414 × −0.854 − (−0.354) | −0.854 | −0.85 |
+Does everything that passes the test really have to be a tone? Yes, and that’s the second half of the trick. If you know two samples in a row, the rule gives you the next one, and then the next, like falling dominoes:
 
 [[diagram:chain]]
 
-Now, a tone of that pitch has two knobs: its size A, and where in its cycle it starts, an angle φ. Written out, it's \(A\cos(\omega_0 n + \varphi)\). Every setting of the two knobs obeys the same neighbor rule, because the identity in step one works for any starting angle. And two knobs can always be set to hit any two starting numbers. Why that's always possible is easiest to see with a picture lesson 3 builds, so take it on trust for now. Here's one case working. For the smoother, size 0.924 and start −22.5° give 0.854 at n = 1 and 0.354 at n = 2. The figure turns the two knobs until the wave passes through both dots.
+So two numbers decide the whole list. And a 1,000 Hz tone has exactly two knobs, its size and the angle where it starts. Two numbers to hit, two knobs to turn. Try it with the first two numbers of the smoother’s output:
 
-[[diagram:size-and-start]]
+[[knobs]]
 
-Put the two together. Some tone of the same pitch matches y's first two numbers, and the rule then builds every later number of both lists identically. So y is that tone, \(y[n] = A\cos(\omega_0 n + \varphi)\). A tone goes into an LTI system and the same pitch comes out, maybe bigger or smaller, maybe shifted in time. A voice is a sum of tones, and linearity runs each one through on its own. So an LTI system never adds a tone that wasn't in its input.
+Once your wave goes through both dots, the dominoes do the rest. Every other sample has to agree as well. So the output *is* that tone.
 
-(Two tones escape this argument: 0 Hz and 4,000 Hz. At those two, sliding the start doesn't give a new shape, it only changes the size, so the two knobs act like one. They need a separate argument, which we'll skip.)
+And a voice? A voice is a sum of tones, and a linear system treats each of them as if it were alone. So an LTI system can’t add a single tone to a voice that wasn’t in there before. It isn’t that it doesn’t. It *can’t*.
 
-The proof needs both properties, and each experiment showed one failing. The booster is time-invariant, so step three works, but it isn't linear, so step four fails. The fader is linear, so step four works, but step three fails. Drop either one and new tones get in.
+::: cauliflower
+The full proof is behind the next line, step by step. If you believe the magic trick, you can skip it today. Nothing later in this lesson needs it.
+:::
+
+::: fold The full proof, step by step
+**What we show.** If T is linear and time-invariant, and \(x[n] = \cos(\omega_0 n)\) goes in, then \(y[n] = A\cos(\omega_0 n + \varphi)\) comes out, for some size A and some starting angle \(\varphi\). Here \(\omega_0\) is the angle step per sample, 45° for our 1,000 Hz tone.
+
+::: steps
+The tone obeys its neighbor rule, with \(c = 2\cos\omega_0\):
+\[ x[n+1] + x[n-1] = c\,x[n]. \]
+Why: \(\cos(A + B) + \cos(A - B) = 2\cos A\cos B\), with \(A = \omega_0 n\) and \(B = \omega_0\). It’s one of the [product-to-sum identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities#Product-to-sum_identities). For 1,000 Hz, c is 1.414, and for 2,000 Hz it’s 0.
+
+Move everything to one side, and call it w. It’s 0 for every n:
+\[ w[n] = x[n+1] + x[n-1] - c\,x[n] = 0. \]
+Why: that’s the first step, rearranged. This is the silence made of three copies.
+
+The two shifted copies come out as shifted outputs:
+\[ T\{x[n+1]\} = y[n+1], \qquad T\{x[n-1]\} = y[n-1]. \]
+Why: T is time-invariant. Take \(n_0 = -1\) for the first one, because \(x[n - (-1)]\) is \(x[n+1]\), and \(n_0 = 1\) for the second.
+
+So w comes out as
+\[ T\{w[n]\} = y[n+1] + y[n-1] - c\,y[n]. \]
+Why: w is a sum of scaled signals and T is linear, so its output is the same sum of their outputs.
+
+But w is silence, so that output is 0 for every n, and
+\[ y[n+1] + y[n-1] = c\,y[n]. \]
+Why: a linear system turns silence into silence. Now y obeys the same neighbor rule, with the same c.
+
+Two samples in a row fix all the others.
+Why: written as \(y[n+1] = c\,y[n] - y[n-1]\), the rule builds each sample from the two before it. Turned around, it works backwards as well.
+
+Every wave \(A\cos(\omega_0 n + \varphi)\) obeys that same rule.
+Why: the identity in the first step works for any starting angle, and multiplying by A changes nothing.
+
+Some setting of A and \(\varphi\) hits \(y[0]\) and \(y[1]\).
+Why: put \(P = y[0]\) and \(Q = (y[1] - P\cos\omega_0) \div \sin\omega_0\). Then \(P\cos(\omega_0 n) + Q\sin(\omega_0 n)\) hits both. And it’s one single wave: let A be the distance of the point \((P, -Q)\) from the origin and \(\varphi\) its angle, so that \(A\cos\varphi = P\) and \(A\sin\varphi = -Q\).
+
+That wave and y have the same two samples and the same rule, so they’re the same everywhere: \(y[n] = A\cos(\omega_0 n + \varphi)\).
+Why: the dominoes. Two samples fix all the others. \(\blacksquare\)
+:::
+
+**Here are the dominoes with numbers**, starting from the smoother’s 0.854 and 0.354. (We round at every step, so the last digit may be off by one.)
+
+| step | 1.414 × latest − the one before | result | the smoother’s table says |
+|---|---|---|---|
+| 1 | 1.414 × 0.354 − 0.854 | −0.353 | −0.35 |
+| 2 | 1.414 × −0.353 − 0.354 | −0.853 | −0.85 |
+| 3 | 1.414 × −0.853 − (−0.353) | −0.853 | −0.85 |
+
+**Two pitches need a word of their own.** At 0 Hz and at 4,000 Hz, \(\sin\omega_0\) is 0, and we can’t divide by it. (Sliding the start only changes the size there, so the two knobs act like one.) But these two are even easier. A constant looks the same after a shift by one sample, so its output has to look the same as well, and that’s a constant. And 4,000 Hz is 1, −1, 1, −1, so a shift by one sample only turns the sign around. The output has to do the same, and that’s a 4,000 Hz tone again.
+
+**Where do our suspects drop out?** The booster keeps its promise about waiting, so the third step works. It isn’t linear, so the fourth one fails. With the fader it’s the other way round: it’s linear, but the third step already fails. You need both promises. Lose one, and new tones can get in.
+:::
 
 ## Where the buzz lives
 
-Now you can see the bug for what it is. The real booster is not linear. While its outputs stay inside the range it behaves like the linear ×4, and that can't invent tones. The moment an output would cross the edge, it stops behaving that way, and new tones get in.
+So now you know what went wrong. As long as its outputs stay inside the range, the booster behaves like the linear ×4, and that one can’t invent anything. When an output crosses the edge, that protection is gone.
 
-For a single tone, they land in a tidy place. A clipped 1,000 Hz tone still repeats exactly every 8 samples, just like the original. A tone can only fit a pattern that repeats every 8 samples if it makes a whole number of turns in those 8 samples. So the new tones sit at whole multiples of the pitch: three times, five times, and so on. (That every repeating list is built from such tones, take on trust for now; lesson 12 shows it.) (The even multiples come out at exactly zero. That's because the clipped wave's bottom half is an upside-down copy of its top half.) But the line can't store anything above 4,000 Hz. Multiples beyond that fold back below it, which is lesson 4's story. That's why the clipped 1,000 Hz tone showed only one new tone, at 3,000 Hz. A 500 Hz vowel at size 0.5, boosted by 4 and clipped, has room for more:
+And where do the new tones land? With a single tone, they’re surprisingly tidy. Our clipped list still repeats every 8 samples. A tone only fits into a pattern like that if it makes a whole number of turns in those 8 samples. So the new ones sit at whole multiples of the pitch: three times, five times, and so on. They have a name, [harmonics](https://en.wikipedia.org/wiki/Harmonic). (That every repeating list is made of such tones is the Fourier series again, so it’s on trust for today.)
+
+Why not two times and four times? Because the bottom half of our clipped wave is an upside-down copy of the top half, and the even multiples cancel out. And why did 1,000 Hz give us only one new tone? Because the line ends at 4,000 Hz. What’s above that doesn’t vanish. It gets folded back down, and that’s a story for later on.
+
+A vowel at 500 Hz has more room. Here it is at size 0.5, through the booster:
 
 | tone | size in the clipped output | compared with the voice |
 |---|---|---|
@@ -248,7 +350,7 @@ For a single tone, they land in a tidy place. A clipped 1,000 Hz tone still repe
 | 2,500 Hz | 0.059 | 5% |
 | 3,500 Hz | 0.005 | under 1% |
 
-A real voice is worse, because it's several tones at once. The speakerphone already showed that clipping a sum is not the sum of the clipped parts. Clip two tones together, 1,000 Hz and 1,500 Hz at size 0.25 each (a peak of 0.5), and new tones appear that belong to neither:
+But nobody talks in a single tone. Take two, 1,000 Hz and 1,500 Hz, at size 0.25 each. Together they peak at 0.5, and the booster clips them. These are the four biggest newcomers:
 
 | new tone | size | where it comes from |
 |---|---|---|
@@ -257,43 +359,111 @@ A real voice is worse, because it's several tones at once. The speakerphone alre
 | 3,500 Hz | 0.165 | 2 × 1,000 + 1,500 |
 | 4,000 Hz | 0.130 | 2 × 1,500 + 1,000 |
 
-In the figure, compare the clean voice's single bar with the clipped bars. Look at the two-tone chart: the hatched bars sit between and above the voice's own tones. That scatter is what your ear hears as rough.
+Not one of them is a multiple of both voices. They sit below them, between them, and above them, wherever they like. This mess is called [intermodulation](https://en.wikipedia.org/wiki/Intermodulation), and it’s what your ear hears as rough. That’s why a clipped voice sounds so much worse than a clipped tone.
 
 [[diagram:buzz-bars]]
 
-And once the buzz is in the samples, it's tangled in among the voice's own tones. A 1,500 Hz tone from clipping is exactly the same as a 1,500 Hz tone the caller really said. The figure draws the two side by side, and there's nothing to tell them apart. You can't reliably pull the buzz back out. You have to stop it from being made.
+::: think
+You’ve got a recording that’s already clipped, and there’s 1,500 Hz in it. Did the caller say that, or did the booster make it? What would you have to know to be sure?
+:::
 
 [[diagram:tangled]]
 
-## Your turn
+The samples won’t tell you. They only say how much 1,500 Hz there is, and not who brought it. So once the buzz is in there, you can’t reliably pull it out again. You have to stop it from being made.
 
-The fix follows from everything above: keep every output inside the range, so the booster always behaves like the linear ×4. The speakerphone told you what to measure: not the loudest single voice, but the loudest input the booster ever sees, sums included. On your line that's the 0.5 your test calls recorded.
+## Turn it down!
 
-Multiply 0.5 by 4 and you're at 2.0, past the edge. Multiply by 2 and you land exactly on 1.0. That's the very edge, with no margin at all: the first caller at 0.51 would clip again. Real lines leave headroom, room for someone louder than anyone you've measured. Keep the loudest peak at 0.8, a fifth below the edge: the booster multiplies by 0.8 ÷ 0.5 = 1.6. A caller can then reach 0.625 before anything clips, a quarter louder than the loudest you've seen.
+Then let’s stop it. Keep every output inside the range, and the booster always behaves like the linear ×4. Well, like a linear times something. Because 4 is obviously too much.
+
+So how much is right? The speakerphone told you what to look at. It isn’t the loudest *person*, it’s the loudest input that the booster ever sees, sums included. On your line that’s 0.5.
+
+You could take ×2, and 0.5 lands exactly on 1. Perfect? For about a day. Then somebody calls at 0.51, and there’s the kazoo again. So people leave some room at the top, for somebody louder than anyone they’ve met so far. That’s called [headroom](https://en.wikipedia.org/wiki/Headroom_%28audio_signal_processing%29). We’ll keep the loudest peak at 0.8, a fifth below the edge. So the booster gets 0.8 ÷ 0.5 = 1.6. And then a caller can go up to 0.625 before anything clips, a quarter louder than the loudest one you’ve ever measured.
 
 [[diagram:fix]]
 
-In the lab, a second exchange comes first. Then you're back on your own line, with the loud caller, the quiet caller and the speakerphone pair. Your job:
+Now it’s your hand on the knob. Another exchange has just joined your line, and it comes first. After that, you’re back with your own callers: the loud one, the quiet one, and the pair on the speakerphone.
 
-1. Play each one through the booster and listen for the buzz. Watch for samples flattening at the edge.
-2. Turn the booster down until the loudest input lands at 0.8. Watch the buzz meter, which shows the size of every tone in the output that wasn't in the input.
+1. Play each of them through the booster, and listen for the buzz.
+2. Turn the booster until the loudest input lands at 0.8. That leaves a little room below the edge. The buzz meter shows how much of the output nobody ever said.
 
-You're done when the buzz meter reads 0% for all three and the quiet caller is still clearly audible.
+You’re done when the meter says 0% for all three, and you can still hear the quiet caller well.
 
 [[lab-act2]]
 
-You'll notice the trade. At ×1.6 the quiet caller comes out at 0.32 instead of 0.8, and the speakerphone pair at 0.64. Quieter, but clean. A buzz, once made, can't be taken back out.
+You’ll notice that it isn’t free. At ×1.6, the quiet caller comes out at 0.32 instead of 0.80, and the speakerphone pair at 0.64. They’re quieter now, but they’re clean. And quiet can be turned up at the other end. A buzz can’t be taken out.
 
-## Recap
+::: broccoli
+Still buzzing? Then you’ve probably set the booster for the loudest *person*. Add up the two on the speakerphone, and compare that sum with the loud caller. The bigger one decides.
+:::
 
-- A **sample** is one measurement of the sound at one moment, 8,000 per second on this line.
-- A **signal** is a list of numbers, one per moment. A call is a signal.
-- A **system** is a rule that takes in one signal and gives back another.
-- **Linear**: doubling the input doubles the output, and two inputs added give their outputs added. It has to hold for every input, sums included.
-- **Time-invariant**: delaying the input only delays the output; the rule works the same at every moment.
-- A tone that goes into a linear, time-invariant system comes out as the same pitch, only bigger or smaller and shifted. No new tones, ever.
-- The real booster is not linear; it only behaves like the linear ×4 while its outputs stay inside the range. Size it for the loudest input, sums included, and leave headroom.
+::: questions
+**Couldn’t the booster turn itself down when somebody shouts?**
+It could, and many phones do that. It’s called [automatic gain control](https://en.wikipedia.org/wiki/Automatic_gain_control). But look at it with today’s eyes: how much it multiplies depends on how loud you are. So it isn’t linear, and it’s allowed to invent tones, too. People make it react slowly, and then you hardly hear them.
+
+**Why not store bigger numbers, and forget about the edge?**
+Inside the line, you can. Many audio programs calculate with floating-point numbers for exactly this reason. But at the end there’s always a chip or a loudspeaker that can’t go any further. You only move the edge, and somebody still has to look after it.
+:::
+
+::: recap
+- A **signal** is a list of numbers, one per moment. Each of them is a **sample**, and your line takes 8,000 per second.
+- A **system** is a rule: a signal goes in, and a signal comes out.
+- **Linear** is the promise about adding, for every input, sums included. **Time-invariant** is the promise about waiting.
+- A tone that goes into an LTI system comes out with the same pitch. It may change its size and its start, but it never brings a friend.
+- The real booster is not linear. Size it for the loudest input, sums included, and leave some headroom.
+:::
+
+## Before you go on, take a guess
+
+::: fold Two people on a speakerphone, both at size 0.12, and the booster still at ×4. Does it buzz?
+No. At worst, both peak at the same moment, and that’s 0.24. Four times that is 0.96, so it just fits. But don’t let a third person into the room!
+:::
+
+::: fold A box multiplies each sample by itself. You send in a 1,000 Hz tone. What do you hear?
+2,000 Hz! And not a trace of the 1,000. The square of a cosine is ½ plus half a cosine that’s turning twice as fast. So there’s a 2,000 Hz tone of size 0.5, and a constant 0.5, which is 0 Hz, and you can’t hear that one. Squaring isn’t linear, so all bets are off.
+:::
+
+## Can you spot the bug?
+
+A friend has written a test for linear systems. They double each call, and check that the output doubles. The booster passes, buzz and all. “See? Your booster is fine.” What did they miss?
+
+```python
+def booster(x):
+    return [max(-1.0, min(1.0, 4 * v)) for v in x]
+
+def is_linear(system, calls):
+    for call in calls:
+        once = system(call)
+        twice = system([2 * v for v in call])
+        if any(abs(b - 2 * a) > 1e-9
+               for a, b in zip(once, twice)):
+            return False
+    return True
+
+print(is_linear(booster, [[0.1, 0.05, -0.1], [0.12, 0.0, -0.08]]))
+```
+
+::: fold Show me
+It prints `True`, and it shouldn’t. Two things are missing.
+
+All the test calls are too quiet. The loudest one is 0.12. Doubled, that’s 0.24, and times 4 it’s 0.96, so nothing ever gets near the edge. Add a call with 0.2 in it, and the test says `False`.
+
+And it never adds two calls. Doubling is only half of the promise. A box that gives back the bigger one of each sample and the one before passes every doubling test you can think of, and it still isn’t linear.
+
+No list of examples can ever prove that a system is linear, because the promise is about *every* input. A test like this can only catch a liar.
+:::
+
+## Your turn
+
+1. Take “wait 2,000 samples, then send” from the beginning. Does it keep both promises? Say why, in one sentence each.
+2. Take the file you start with, from the top of this page, and run it. It builds the boss out of three tones and sends them through the booster at ×4, so you can hear the kazoo on your own computer. Then fix it. (Friendly tip: first let it print the loudest input.)
+3. Here’s a new box: `output[n] = input[n] - input[n - 1]`. Is it LTI? Then send it a constant, and send it our 1,000 Hz tone. It lets one of them through and swallows the other. Isn’t that interesting? You’ve just built something very useful, and it’ll get its proper name later on.
 
 ## Next on the line
 
-The buzz is gone. Loud callers sound like loud people again. A day later, a new ticket comes in, and it's eerie: "I can hear myself. Every word I say comes back to me, faint, about a quarter of a second later." You ring a test line, say "hello", and there it is: "...hello". Your own voice, returned to you like an echo off a canyon wall. Somewhere out on the line, part of your voice is bouncing back. You can't see where. But you now know the line is linear and time-invariant, and that turns out to be enough to catch the echo with a single click.
+The buzz is gone. The boss sounds like a person again, at least on the phone.
+
+It’s quiet for a day. Then there’s a new ticket, and this one’s a little spooky: “I can hear myself. Every word I say comes back to me, faint, about a quarter of a second later.”
+
+So you ring a test line and say “hello”. And there it is: “...hello”. It’s your own voice, as if somebody were standing in a canyon.
+
+Somewhere out there, a part of your voice turns around and comes back. You can’t see where. But now you know that the line is linear and time-invariant. And that’s all you need to catch an echo, with one single click.

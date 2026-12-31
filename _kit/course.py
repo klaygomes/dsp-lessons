@@ -1,25 +1,101 @@
+"""The course plan, its parts, and the terms, read from series.md and terms.yml."""
+import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+NAME = "The Phone Line"
+
+PARTS = [
+    ("What a line does to a voice", ["1", "2", "3"]),
+    ("Eight thousand times a second", ["4", "5"]),
+    ("Filters, and what they cost you", ["6", "7", "8", "9"]),
+    ("Designing one yourself", ["10", "11"]),
+    ("Which tones are in there?", ["12", "13", "14"]),
+    ("Ghosts and echoes", ["15", "16"]),
+]
 
 
-def lessons():
+def folder(number):
+    return next(iter(sorted(ROOT.glob(f"{int(number):02d}-*/"))), None)
+
+
+def plan():
     rows = []
     for line in (ROOT / "series.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"\| (\d+) \| ([^|]+) \| ([^|]+) \|", line)
         if not m:
             continue
-        n = int(m.group(1))
         title = m.group(2).strip()
-        ch = re.search(r"\s*\(ch\. (\d+)\)$", title)
-        folder = next(iter(sorted(ROOT.glob(f"{n:02d}-*/"))), None)
+        chapter = re.search(r"\s*\(ch\. (\d+)\)$", title)
+        lead = m.group(3).strip()
         rows.append({
-            "n": n,
-            "title": title[: ch.start()] if ch else title,
-            "chapter": ch.group(1) if ch else None,
-            "bug": m.group(3).strip(),
-            "folder": folder.name if folder else None,
+            "n": m.group(1),
+            "title": title[: chapter.start()] if chapter else title,
+            "chapter": chapter.group(1) if chapter else None,
+            "lead": sentence(lead),
+            "folder": folder(m.group(1)),
             "status": line.rstrip(" |").rsplit("|", 1)[-1],
         })
     return rows
+
+
+def sentence(text):
+    text = text[0].upper() + text[1:]
+    return text if text[-1] in ".?!" else text + "."
+
+
+def tracked():
+    out = subprocess.run(["git", "ls-files", "*/final.mp4"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return set(out.splitlines())
+
+
+def film(row):
+    path = f'{row["folder"].name}/4-video/final.mp4' if row["folder"] else None
+    return path if path and "video ready" in row["status"] and path in tracked() else None
+
+
+def parts():
+    rows = {row["n"]: row for row in plan()}
+    listed = {n for _, numbers in PARTS for n in numbers}
+    groups = [(name, [rows[n] for n in numbers if n in rows]) for name, numbers in PARTS]
+    rest = [row for n, row in rows.items() if n not in listed]
+    if rest:
+        groups.append(("More", rest))
+    return [(name, group) for name, group in groups if group]
+
+
+def number_of(lesson_folder):
+    m = re.match(r"(\d+)([ab]?)-", Path(lesson_folder).name)
+    return f"{int(m.group(1))}{m.group(2)}" if m else None
+
+
+def scalar(text):
+    text = text.strip()
+    if text.startswith("["):
+        return [scalar(item) for item in re.findall(r'"(?:[^"\\]|\\.)*"|[^,\[\]]+', text[1:-1]) if item.strip()]
+    if text.startswith('"'):
+        return json.loads(text)
+    return text
+
+
+def terms(path=ROOT / "terms.yml"):
+    found, name = {}, None
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line.startswith(" "):
+            name = scalar(line.rstrip().rstrip(":"))
+            if name in found:
+                raise SystemExit(f"{path.name}:{number}: {name} is there twice")
+            found[name] = {}
+        else:
+            key, sep, value = line.strip().partition(":")
+            if not sep or name is None:
+                raise SystemExit(f"{path.name}:{number}: expected 'key: value'")
+            found[name][key] = scalar(value)
+    for name, entry in found.items():
+        if not {"kind", "tip", "lesson"} <= set(entry):
+            raise SystemExit(f"{path.name}: {name} needs kind, lesson and tip")
+    return found

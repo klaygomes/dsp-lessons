@@ -12,7 +12,7 @@ window.Kit = (() => {
   function colors() {
     const s = getComputedStyle(document.documentElement), v = k => s.getPropertyValue(k).trim();
     return { ink: v('--ink'), soft: v('--ink-soft'), accent: v('--accent'), accentInk: v('--accent-ink'), accentSoft: v('--accent-soft'),
-      input: v('--input'), inputSoft: v('--input-soft'), rule: v('--rule'), paper: v('--paper'), paper2: v('--paper-2') };
+      input: v('--input'), inputSoft: v('--input-soft'), ok: v('--ok'), okSoft: v('--ok-soft'), rule: v('--rule'), paper: v('--panel'), paper2: v('--paper-2') };
   }
 
   function pen(ctx) {
@@ -28,7 +28,7 @@ window.Kit = (() => {
       dot(x, y, r, color, alpha = 1) { ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; },
       ring(x, y, r, color, width = 1.5) { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke(); },
       text(s, x, y, { align = 'center', color, size = 11, font = 'mono', weight = 400 } = {}) {
-        const family = font === 'mono' ? '"Geist Mono", ui-monospace, monospace' : '"Geist", system-ui, sans-serif';
+        const family = getComputedStyle(document.documentElement).getPropertyValue(font === 'mono' ? '--font-mono' : '--font-ui').trim();
         ctx.font = `${weight} ${size}px ${family}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(s, x, y);
       },
       tick(x, y, color) { this.line([[x - 5, y], [x - 1.5, y + 4], [x + 6, y - 5]], color, 2); },
@@ -147,6 +147,7 @@ window.Kit = (() => {
     function choose(value, b) {
       if (value === right) return finish(false);
       b.disabled = true; b.classList.add('k-wrong');
+      const not = document.createElement('span'); not.className = 'k-not'; not.textContent = ' · not this'; b.append(not);
       fb.classList.add('k-bad');
       fb.textContent = `Not quite. ${hints[value] || ''} Try again.`;
       (buttons.find(x => !x.disabled) || more).focus();
@@ -160,5 +161,21 @@ window.Kit = (() => {
     el.querySelector('output').textContent = !known ? '?' : text || `${value > 0 && value < 0.005 ? 'under 1%' : `${Math.round(value * 100)}%`}${value > max ? ', past the bar' : ''}`;
   }
 
-  return { fmt, hz, pct, MINUS, reduced, colors, pen, stage, loop, wav, player, tones, ask, meter };
+  function code(el, lines) {
+    el.classList.add('code', 'k-live');
+    return values => {
+      el.replaceChildren(...[].concat(lines).join('\n').split(/\{(\w+)\}/).map((part, i) => {
+        if (i % 2 === 0) return document.createTextNode(part);
+        const b = document.createElement('b'); b.textContent = String(values[part]); return b;
+      }));
+    };
+  }
+
+  function hold(root) {
+    const held = [...root.querySelectorAll('[data-after]')];
+    held.forEach(node => { node.hidden = true; });
+    return name => held.filter(node => node.dataset.after === name).forEach(node => { node.hidden = false; });
+  }
+
+  return { fmt, hz, pct, MINUS, reduced, colors, pen, stage, loop, wav, player, tones, ask, meter, code, hold };
 })();

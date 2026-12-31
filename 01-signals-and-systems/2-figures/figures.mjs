@@ -107,14 +107,14 @@ export default k => {
       step(3, 'the chip pushes every stem past the edge back onto it, to 1.00 or −1.00',
         g({ anim: { k: 'in', d: 3.2 } }, stems(B, loud.filter(([, v]) => Math.abs(v) < 1), { cls: 'k-stem' }),
           stems(B, loud.filter(([, v]) => Math.abs(v) > 1).map(([n, v]) => [n, clip(v)]), { cls: 'k-stem-accent' }),
-          text(B.x0, B.y1 + 36, 'every sample past the edge is cut to the edge', { anchor: 'start', cls: 'k-note-accent' }))),
+          text(B.x0, B.y1 + 36, 'cut back to the edge', { anchor: 'start', cls: 'k-note-accent' }))),
     ];
   };
 
   const neighbor = (L) => {
     const panel = (x0, y0, title, vals, ok) => {
       const P = plot({ x: x0 + 34, y: y0 + 40, w: 150, h: 150, xs: [-0.5, 2.5], ys: [0, 1.6] });
-      const Y = P.Y, bx = x0 + 216, sx = x0 + 308, bw = 22, sum = vals[0] + vals[2], scaled = 1.414 * vals[1];
+      const Y = P.Y, bx = x0 + 206, sx = x0 + 294, bw = 22, sum = vals[0] + vals[2], scaled = 1.414 * vals[1];
       return g({},
         text(x0 + 170, y0 + 10, title, { cls: 'k-name' }),
         rect(P.X(1) - 18, P.y0 - 4, 36, P.y1 - P.y0 + 4, { cls: 'k-band', rx: 3 }),
@@ -131,7 +131,7 @@ export default k => {
         ok ? check(x0 + 110, P.y1 + 66) : cross(x0 + 110, P.y1 + 66),
         text(x0 + 124, P.y1 + 70, ok ? '1.00 = 1.00: match' : '1.00 against 1.414: no match', { anchor: 'start', cls: 'k-label' }));
     };
-    const foot = text(L.W / 2, L.H - 10, '1.414 is 2 × cos 45°, the 1,000 Hz tone’s own number', { cls: 'k-tick' });
+    const foot = text(L.W / 2, L.H - 10, L.phone ? '1.414 = 2 × cos 45°' : '1.414 is 2 × cos 45°, the 1,000 Hz tone’s own number', { cls: 'k-tick' });
     if (L.phone) return [panel(4, 20, 'clean tone, at n = 1', [1, 0.7071, 0], true), line(20, 300, 340, 300, { cls: 'k-grid' }), panel(4, 316, 'clipped list, at n = 1', [1, 1, 0], false), foot];
     return [panel(10, 20, 'clean tone, at n = 1', [1, 0.7071, 0], true), line(360, 30, 360, 290, { cls: 'k-grid' }), panel(370, 20, 'clipped list, at n = 1', [1, 1, 0], false), foot];
   };
@@ -372,27 +372,6 @@ export default k => {
     ];
   };
 
-  const sizeStart = (L) => {
-    const P = plot({ x: L.phone ? 36 : 60, y: 50, w: L.phone ? 310 : 440, h: 210, xs: [-0.3, 8.3], ys: [-1.1, 1.1] });
-    const wave = (A, phi) => t => A * cosd(45 * t + phi);
-    const frames = [[0.4, 0], [0.6, -6], [0.75, -12], [0.86, -18]];
-    const rx = L.phone ? 40 : 560, ry = L.phone ? 320 : 100, gapY = L.phone ? 0 : 90, gapX = L.phone ? 160 : 0;
-    const readout = (A, phi) => g({},
-      text(rx, ry, 'size', { anchor: 'start', cls: 'k-label' }), text(rx, ry + 26, A.toFixed(3), { anchor: 'start', cls: 'k-name' }),
-      text(rx + gapX, ry + gapY, 'start angle', { anchor: 'start', cls: 'k-label' }), text(rx + gapX, ry + gapY + 26, `${fmt(phi, phi % 1 ? 1 : 0)}°`, { anchor: 'start', cls: 'k-name' }));
-    return [
-      axes(P, { yTicks: pm, xTicks: ns(0, 8).map(n => [n, n ? String(n) : 'n = 0']) }),
-      step(1, 'two given dots: 0.854 at n = 1 and 0.354 at n = 2',
-        circle(P.X(1), P.Y(0.854), 6, { cls: 'k-stem-dot' }), circle(P.X(2), P.Y(0.354), 6, { cls: 'k-stem-dot' }),
-        text(P.X(1) + 10, P.Y(0.854) - 12, '0.854 at n = 1', { anchor: 'start', cls: 'k-num' }),
-        text(P.X(2) + 10, P.Y(0.354) - 12, '0.354 at n = 2', { anchor: 'start', cls: 'k-num' })),
-      step(2, 'size and start change together until the wave passes through both dots: 0.924 and −22.5 degrees',
-        frames.map(([A, phi], i) => g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 0.6 + i * 0.8, len: 0.9 } }, curve(P, wave(A, phi), { cls: 'k-curve-input' }), readout(A, phi))),
-        g({ anim: { k: 'in', d: 3.8, len: 0.6 } }, curve(P, wave(0.924, -22.5), { cls: 'k-curve-input' }), readout(0.924, -22.5))),
-      text(L.phone ? L.W / 2 : P.X(4), L.phone ? 410 : 300, '0.924 × cos(45° × n − 22.5°)', { cls: 'k-num-input' }),
-    ];
-  };
-
   const buzzBars = (L) => {
     const chart = (y0, title, data) => {
       const P = plot({ x: L.phone ? 26 : 80, y: y0, w: L.phone ? 296 : 600, h: 90, xs: [0, 4000], ys: [0, 1.5] });
@@ -460,27 +439,46 @@ export default k => {
     return [cols.map(([name], c) => text(x0 + c * gx + cw / 2, 32, name, { cls: ph ? 'k-label' : 'k-name' })), out];
   };
 
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, eyebrow: 'Lesson 1 · signals and systems', body: (kk, L) => body(L) });
+  const fig = (name, size, title, desc, caption, body, notes = null) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, ...(notes && { steps: notes.length, notes }), eyebrow: 'Lesson 1 · signals and systems', body: (kk, L) => body(L) });
 
   return [
     fig('samples', [300, 300], 'A call is a list of samples',
       'A smooth voltage is measured every 1/8,000 of a second; the curve fades and only the dots remain, each a sample x[n] with its value, and the wave they came from is shown dashed between them.',
-      'The line measures the voltage 8,000 times a second and keeps only those dots. The dashed curve is the wave they came from, which carries on between them.', samples, 4),
+      'The line measures the voltage 8,000 times a second and keeps only those dots. The dashed curve is the wave they came from, which carries on between them.', samples, [
+      'The microphone gives you a smooth voltage.',
+      'Every 1/8,000 of a second, the line measures it.',
+      'It writes down the numbers. The curve is gone.',
+      'But the dots still sit on the wave they came from.',
+    ]),
     fig('tone-steps', [320, 520], 'A tone, one 45° step at a time',
       `The angle steps 45 degrees per sample, and the cosine at each angle drops onto a stem: 1.00, 0.71, 0.00, ${M}0.71, ${M}1.00, ${M}0.71, 0.00, 0.71, 1.00.`,
-      'A 1,000 Hz tone: the angle steps 360° × 1,000 ÷ 8,000 = 45° per sample, and the cosine of each angle is one sample.', toneSteps, 4),
+      'A 1,000 Hz tone: the angle steps 360° × 1,000 ÷ 8,000 = 45° per sample, and the cosine of each angle is one sample.', toneSteps, [
+      'This is the cosine, once around.',
+      'Step 45° forward for every sample.',
+      'The height of the curve at each stop is one sample.',
+      'After eight steps, you’re back where you started.',
+    ]),
     fig('system', [244, 460], 'A system: a signal in, a signal out',
       'A signal x[n] goes into a box T and a signal y[n] comes out, y[n] = T{x[n]}; T could be times 4, average with the one before, or wait 2,000 samples.',
       'A system is any rule that takes in one signal and gives back another.', system),
     fig('clip', [340, 560], 'The booster clips the loud caller',
       `Both 1,000 Hz callers grow by 4 inside the range from ${M}1 to +1; the quiet one stays inside at 0.80, the loud one reaches 2.00 and every sample past the edge is cut back to it.`,
-      'Both callers boosted by 4. The shaded band is all the chip can store; the loud caller’s stems cross its edge and are pushed back onto it.', clipFig, 3),
+      'Both callers boosted by 4. The shaded band is all the chip can store; the loud caller’s stems cross its edge and are pushed back onto it.', clipFig, [
+      'The quiet caller grows by 4, and still fits.',
+      'The loud one grows by 4, too, and pokes out at the top and the bottom.',
+      'The chip writes down the edge instead.',
+    ]),
     fig('neighbor-rule', [316, 610], 'The neighbor rule at n = 1',
       'For the clean tone the two neighbors add to 1.00, equal to 1.414 times the middle sample; for the clipped list they add to 1.00, against 1.414: no match.',
       'Add the two neighbors and compare with 1.414 times the middle. The clean tone matches; the clipped list does not.', neighbor),
     fig('two-tones', [330, 380], 'The clipped list is two tones',
       `A 1,000 Hz wave of size 1.207 minus a 3,000 Hz wave of size 0.207 lands exactly on the clipped samples 1, 1, 0, ${M}1, ${M}1, ${M}1, 0, 1; the 3,000 Hz wave is the buzz.`,
-      'Big 1,000 Hz wave minus small 3,000 Hz wave: the result passes through every flat clipped stem. The small wave is the buzz.', twoTones, 4),
+      'Big 1,000 Hz wave minus small 3,000 Hz wave: the result passes through every flat clipped stem. The small wave is the buzz.', twoTones, [
+      'The eight numbers that the chip wrote down.',
+      'A 1,000 Hz wave, a bit bigger than the flat top.',
+      'A small 3,000 Hz wave.',
+      'Take the small one away from the big one, and you hit every dot.',
+    ]),
     fig('superposition', [310, 590], 'Superposition, run as two paths',
       'With two samples of 0.1, adding then the booster and the booster then adding both give 0.80; with two samples of 0.2, adding first gives 1.00 while the booster first gives 1.60.',
       'Add first and then the system, against the system first and then add. A linear system gives the same answer both ways.', superposition),
@@ -489,7 +487,12 @@ export default k => {
       'The booster does the same thing at every moment: shift the blip three samples and its output shifts three samples, nothing else. The input (0.2 at its top) and the output (0.8) are drawn the same height, so their shapes can be compared.', timeInvariance),
     fig('speakerphone', [360, 540], 'Two clean voices, one clipped sum',
       'Two quiet voices of 0.2 at 1,000 Hz and 500 Hz each stay inside the range after the booster, but added together they reach 1.60 and are cut flat to 1.00 at n = 0 and 1.',
-      'Each boosted voice fits in the band on its own. Added together, they poke out and are cut flat. Testing one caller at a time never shows it.', speakerphone, 4),
+      'Each boosted voice fits in the band on its own. Added together, they poke out and are cut flat. Testing one caller at a time never shows it.', speakerphone, [
+      'Each voice alone fits.',
+      'Now both talk at once.',
+      'So at n = 0 and 1, the sum should be 1.60 and 1.31.',
+      'The chip cuts it off at 1.',
+    ]),
     fig('smoother', [330, 380], 'The smoother keeps the tone a tone',
       `The average of each sample with the one before is the same 1,000 Hz wave, smaller (0.92 against 1.00) and half a sample later; the n = 0 output needs input[${M}1].`,
       'Draw the smooth wave through the smoother’s dots: the same tone, a bit smaller and half a sample late.', smoother),
@@ -504,10 +507,12 @@ export default k => {
       'Read down each column: three copies that add to zero. Time-invariance carries each row through T, linearity carries the sum, so y obeys the same neighbor rule and is the same tone.', proof),
     fig('chain', [320, 320], 'Two numbers fix the whole list',
       `Starting from 0.854 and 0.354, each new dot is 1.414 times the latest minus the one before, giving ${M}0.354, ${M}0.854, ${M}0.854, ${M}0.354, 0.354, 0.854.`,
-      'Like falling dominoes: each new dot is built from the two before it, so the two seeds decide the rest. The arrows show the first one built.', chain, 4),
-    fig('size-and-start', [320, 430], 'Two knobs hit two dots',
-      'A 1,000 Hz wave passes through 0.854 at n = 1 and 0.354 at n = 2 when its size is 0.924 and its start angle is −22.5 degrees.',
-      'Change the size and the start until the wave passes through both dots: size 0.924, start −22.5°.', sizeStart, 2),
+      'Like falling dominoes: each new dot is built from the two before it, so the two seeds decide the rest. The arrows show the first one built.', chain, [
+      'Two dots to start with. Nothing else is given.',
+      'The rule builds the next ones from the two before.',
+      'And the next ones from those.',
+      'And so on, forever.',
+    ]),
     fig('buzz-bars', [540, 610], 'Clipping makes new tones',
       'The clean 500 Hz voice is one bar; clipped, it gains bars at 1,500, 2,500 and 3,500 Hz; two tones clipped together gain new bars between and above them, at 500, 2,000, 3,500 and 4,000 Hz.',
       'Tone sizes from 0 to 4,000 Hz. Solid bars were in the call; hatched bars were made by clipping.', buzzBars),
