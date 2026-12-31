@@ -115,26 +115,21 @@ export default k => {
 
   const meter = L => {
     const ph = L.phone;
-    const P = ph ? plot({ x: 44, y: 80, w: 296, h: 170, xs: [0, 8000], ys: [0, 1.2] }) : plot({ x: 80, y: 74, w: 600, h: 180, xs: [0, 8000], ys: [0, 1.2] });
+    const rows = [1000, 500].map((f, i) => (ph ? plot({ x: 44, y: 62 + i * 200, w: 296, h: 120, xs: [0, 8000], ys: [0, 1.2] }) : plot({ x: 80, y: 56 + i * 190, w: 600, h: 110, xs: [0, 8000], ys: [0, 1.2] })));
     const bw = ph ? 14 : 18;
-    const ticks = ph ? [[0, '0'], [1000, '1,000'], [4000, '4,000'], [7000, '7,000']] : range(0, 8000, 1000).map(f => [f, f ? k.hz(f) : '0']);
-    const bar = (f, hatch) => rect(P.X(f) - bw / 2, P.Y(0.5), bw, P.Y(0) - P.Y(0.5), hatch ? { cls: 'k-bar-hatch', fill: `url(#${L.slug}-hatch)` } : { cls: 'k-bar' });
-    const should = f => g({}, rect(P.X(f) - bw / 2 - 3, P.Y(1), bw + 6, P.Y(0) - P.Y(1), { cls: 'k-guide' }),
-      text(P.X(f) + bw / 2 + 8, P.Y(1) + 10, 'should be', { anchor: 'start', cls: 'k-tick' }));
-    const slide = P.X(1000) - P.X(500);
-    const ay = P.Y(0.5) - 14;
+    const ticks = ph ? [[0, '0'], [2000, '2,000'], [4000, '4,000'], [6000, '6,000'], [8000, '8,000']] : range(0, 8000, 1000).map(f => [f, f ? k.hz(f) : '0']);
+    const panel = (P, f) => g({},
+      text(P.x0, P.y0 - 32, `hum at ${k.hz(f)} Hz`, { anchor: 'start', cls: 'k-name' }),
+      axes(P, { xTicks: ticks, yTicks: [[0.5, 'half'], [1, 'full']], zero: false, grid: true }),
+      mirrorLine(P, '4,000 Hz', { over: 6 }),
+      rect(P.X(f) - bw / 2 - 3, P.Y(1), bw + 6, P.Y(0) - P.Y(1), { cls: 'k-guide' }),
+      text(P.X(f) + bw / 2 + 8, P.Y(1) + 10, 'sent', { anchor: 'start', cls: 'k-tick' }),
+      rect(P.X(f) - bw / 2, P.Y(0.5), bw, P.Y(0) - P.Y(0.5), { cls: 'k-bar' }),
+      rect(P.X(8000 - f) - bw / 2, P.Y(0.5), bw, P.Y(0) - P.Y(0.5), { cls: 'k-bar-hatch', fill: `url(#${L.slug}-hatch)` }),
+      text(P.X(8000 - f), P.Y(0.5) - 8, `${k.hz(8000 - f)} Hz`, { cls: 'k-name-accent' }));
     return [
-      axes(P, { xTicks: ticks, yTicks: [[0.5, 'half'], [1, 'full']], zero: false, grid: true, xTitle: ph ? undefined : 'tone, Hz' }),
-      mirrorLine(P, ph ? '4,000 Hz' : '4,000 Hz, your line’s limit', { over: 14 }),
-      g({ cls: 'l5-before' }, bar(1000, false), bar(7000, true)),
-      step(1, 'the hum at 1,000 Hz and a ghost at 7,000 Hz, both at half the height the hum should have; the hum slides down to 500 Hz',
-        g({ anim: { k: 'move', dx: slide, d: 1.4, len: 1.6 } }, should(500), bar(500, false), text(P.X(500), P.Y(1) - 10, 'hum', { cls: 'k-name' }))),
-      step(2, 'as the hum slides down, the ghost slides up to 7,500 Hz',
-        g({ anim: { k: 'move', dx: -slide, d: 1.4, len: 1.6 } }, bar(7500, true), text(P.X(7500), P.Y(0.5) - 30, 'ghost', { cls: 'k-name-accent' })),
-        g({ anim: { k: 'in', d: 3.2, len: 0.6 } },
-          arrow(L.slug, [[P.X(1000) + bw / 2, ay], [P.X(500) - bw / 2 - 2, ay]]),
-          arrow(L.slug, [[P.X(7000) - bw / 2, ay], [P.X(7500) + bw / 2 + 2, ay]], { tone: 'accent' }),
-          text(P.x0, P.y1 + (ph ? 40 : 56), ph ? 'faded bars: before, at 1,000 and 7,000 Hz' : 'faded bars: the hum at 1,000 Hz and its ghost at 7,000 Hz, before the slide', { anchor: 'start', cls: 'k-tick' }))),
+      step(1, 'the hum at 1,000 Hz arrives at half size, with a second tone just as big at 7,000 Hz', panel(rows[0], 1000)),
+      step(2, 'the hum slides down to 500 Hz and the second tone slides up to 7,500 Hz', panel(rows[1], 500)),
     ];
   };
 
@@ -145,18 +140,18 @@ export default k => {
     const hum = n => cosd(45 * n), ns = range(0, N - 1);
     return [
       text(x0 - 6, A.y0 - 24, ph ? 'your line: 8,000 samples/s, n' : 'your line: 8,000 samples/s, sample n', { anchor: 'start', cls: 'k-name' }),
-      text(x0 - 6, B.y0 - 24, ph ? 'zeros in: 16,000 samples/s, m' : 'zeros in: 16,000 samples/s, sample m', { anchor: 'start', cls: 'k-name' }),
-      step(1, `${N} samples of the 1,000 Hz hum on your line, each drawn above the moment it plays`,
+      step(1, `${N} samples of the 1,000 Hz hum on your line`,
         line(A.x0 - 8, A.Y(0), A.x1 + 8, A.Y(0), { cls: 'k-axis' }), stems(A, ns.map(n => [2 * n, hum(n)]), { dot: 4 }),
         ns.map(n => text(A.X(2 * n), A.y1 + 16, String(n), { cls: 'k-tick' }))),
-      step(2, 'each sample n is copied straight down to slot m = 2n',
+      step(2, 'each sample n is copied to slot m = 2n on the wideband line',
+        text(x0 - 6, B.y0 - 24, ph ? 'wideband: 16,000 samples/s, m' : 'wideband: 16,000 samples/s, sample m', { anchor: 'start', cls: 'k-name' }),
         line(B.x0 - 8, B.Y(0), B.x1 + 8, B.Y(0), { cls: 'k-axis' }),
-        ns.map(n => g({ anim: { k: 'in', d: 0.8 + n * 0.12, len: 0.5 } }, g({ anim: { k: 'move', dy: -24, d: 0.8 + n * 0.12, len: 1 } }, stems(B, [[2 * n, hum(n)]], { dot: 4 })))),
+        stems(B, ns.map(n => [2 * n, hum(n)]), { dot: 4 }),
         range(0, 2 * N - 1).map(m => text(B.X(m), B.y1 + 16, String(m), { cls: 'k-tick' })),
         ns.map(n => line(A.X(2 * n), A.y1 + 24, A.X(2 * n), B.y0 - 44, { cls: 'l5-conn' }))),
-      step(3, 'a zero goes into every gap between them',
-        ns.map((n, i) => g({ anim: { k: 'in', d: 2.6 + i * 0.1, len: 0.4 } }, circle(B.X(2 * n + 1), B.Y(0), 4, { cls: 'l5-zero' })))),
-      text(ph ? L.W / 2 : B.x0, L.H - 14, ph ? 'n lands at m = 2n; odd m get 0' : 'every sample n lands at m = 2n, and every odd m gets a 0 (hollow)', { anchor: ph ? 'middle' : 'start', cls: 'k-note' }),
+      step(3, 'a zero goes into every gap',
+        ns.map(n => circle(B.X(2 * n + 1), B.Y(0), 4, { cls: 'l5-zero' })),
+        text(ph ? L.W / 2 : B.x0, L.H - 14, ph ? 'hollow: a 0 put in' : 'hollow circles: the zeros put in', { anchor: ph ? 'middle' : 'start', cls: 'k-note' })),
     ];
   };
 
@@ -164,27 +159,23 @@ export default k => {
     const ph = L.phone, R = ph ? 96 : 104;
     const C = ph ? [[180, 190], [180, 530]] : [[190, 200], [530, 200]];
     const spec = [
-      { title: 'your line, 8,000 samples/s', sub: '1,000 Hz: 45° · 7,000 Hz: 315°', hum: 45, ghost: 315, flip: 'the flip, 180°, is 4,000 Hz', note: '315° lands where 45° backwards would' },
-      { title: 'wideband, 16,000 samples/s', sub: '1,000 Hz: 22.5° · 7,000 Hz: 157.5°', hum: 22.5, ghost: 157.5, flip: 'the flip, 180°, is 8,000 Hz', note: '157.5°: under half a turn, a real tone' },
+      { title: 'your line, 8,000 samples/s', sub: '1,000 Hz: 45° · 7,000 Hz: 315°', hum: 45, ghost: 315, flip: 'the flip, 180°, is 4,000 Hz' },
+      { title: 'wideband, 16,000 samples/s', sub: '1,000 Hz: 22.5° · 7,000 Hz: 157.5°', hum: 22.5, ghost: 157.5, flip: 'the flip, 180°, is 8,000 Hz' },
     ];
-    const K = 5, dt = 0.75;
+    const dots = (w, i, cls) => { const [cx, cy] = C[w], sp = spec[w]; return g({ cls }, ghostDot(cx, cy, R, sp.ghost * i), humDot(cx, cy, R, sp.hum * i)); };
+    const marks = (w, list) => { const [cx, cy] = C[w], sp = spec[w]; return list.map(i => g({}, trail(cx, cy, R, sp.hum * i, i, false), trail(cx, cy, R, sp.ghost * i, i, true, { inset: 22 }))); };
     return [
-      step(1, 'two wheels, one per sampling rate, each with its flip at 180 degrees',
-        spec.map((sp, w) => {
-          const [cx, cy] = C[w];
-          return g({}, rim(cx, cy, R),
-            text(cx, cy - R - (ph ? 58 : 64), sp.title, { cls: 'k-name' }),
-            text(cx, cy - R - (ph ? 40 : 44), sp.sub, { cls: 'k-tick' }),
-            text(cx, cy - R - (ph ? 24 : 28), sp.flip, { cls: 'k-tick' }),
-            text(cx, cy + R + (ph ? 34 : 36), sp.note, { cls: 'k-note' }));
-        })),
       spec.map((sp, w) => {
-        const [cx, cy] = C[w], d0 = 0.6 + w * ((K + 1) * dt + 0.6);
-        const frames = range(0, K - 1).map(i => [sp.hum * i, sp.ghost * i]);
-        return step(2 + w, `${sp.title}: the 1,000 Hz dot steps ${sp.hum} degrees and the 7,000 Hz dot ${sp.ghost} degrees per sample`,
-          frames.map(([h, gh], i) => g({ anim: { k: 'in', d: d0 + i * dt, len: 0.3 } }, trail(cx, cy, R, h, i, false), trail(cx, cy, R, gh, i, true, { inset: 22 }))),
-          stepping([...frames, frames[1]], d0, dt, ([h, gh]) => g({}, ghostDot(cx, cy, R, gh), humDot(cx, cy, R, h))));
+        const [cx, cy] = C[w];
+        return g({}, rim(cx, cy, R),
+          text(cx, cy - R - (ph ? 58 : 64), sp.title, { cls: 'k-name' }),
+          text(cx, cy - R - (ph ? 40 : 44), sp.sub, { cls: 'k-tick' }),
+          text(cx, cy - R - (ph ? 24 : 28), sp.flip, { cls: 'k-tick' }));
       }),
+      step(1, 'sample 0: every dot starts at the far right', [0, 1].map(w => g({}, marks(w, [0]), dots(w, 0, 'k-ghost k-hold')))),
+      step(2, 'sample 1 on both lines', marks(0, [1]), g({}, marks(1, [1]), g({ cls: 'k-ghost k-hold' }, dots(0, 1), dots(1, 1)))),
+      step(3, 'samples 2 to 4', marks(0, [2, 3, 4]), marks(1, [2, 3, 4])),
+      step(4, 'resting on sample 1: on your line the two dots read the same, on the wideband line they do not', dots(0, 1), dots(1, 1)),
       ph ? legendDots(40, L.H - 44, [['hum', '1,000 Hz, outside'], ['ghost', '7,000 Hz, inside'], ['drop', 'left-right position']], { cols: 2, dx: 160 })
         : legendDots(40, L.H - 18, [['hum', '1,000 Hz, numbered outside'], ['ghost', '7,000 Hz, numbered inside'], ['drop', 'left-right position']], { maxW: 680 }),
     ];
@@ -230,7 +221,7 @@ export default k => {
   const twoDots = L => {
     const ph = L.phone, R = ph ? 104 : 118;
     const [cx, cy] = ph ? [180, 180] : [180, 220];
-    const K = 5, dt = 0.9, d0 = 0.6;
+    const K = 5;
     const rows = range(0, K - 1).map(m => {
       const h = cosd(22.5 * m), gh = cosd(157.5 * m), same = m % 2 === 0;
       return { m, h, gh, same, sum: same ? fmt((h + gh) / 2) : '0' };
@@ -240,7 +231,7 @@ export default k => {
     const head = g({},
       text(tx[0], ty, 'm', { cls: 'k-tick' }),
       text(tx[1], ty, '1,000 Hz', { cls: 'k-tick' }), text(tx[2], ty, '7,000 Hz', { cls: 'k-tick', style: 'fill:var(--accent-ink)' }),
-      text(tx[3], ty, 'shadows', { cls: 'k-tick' }), text(tx[4], ty, ph ? '½ + ½' : 'half + half', { cls: 'k-tick' }),
+      text(tx[3], ty, 'shadows', { cls: 'k-tick' }), text(tx[4], ty, '½ + ½', { cls: 'k-tick' }),
       line(tx[0] - 16, ty + 10, ph ? 350 : 706, ty + 10, { cls: 'k-grid' }));
     const row = r => {
       const y = ty + 10 + rh * (r.m + 1) - 8;
@@ -252,17 +243,13 @@ export default k => {
     };
     const pair = m => g({}, ghostDot(cx, cy, R, 157.5 * m), humDot(cx, cy, R, 22.5 * m));
     return [
-      step(1, 'one wheel at 16,000 samples per second and a table of shadows',
-        rim(cx, cy, R), head,
-        text(cx, cy - R - 34, 'one wheel, 16,000 samples/s', { cls: 'k-name' }),
-        text(cx, cy + R + (ph ? 30 : 36), ph ? '7,000 Hz at m: m flips, then −22.5° × m' : '7,000 Hz dot at sample m: m flips plus −22.5° × m', { cls: 'k-note' })),
-      rows.slice(0, K - 1).map(r => step(2 + r.m, `sample ${r.m}: shadows ${fmt(r.h)} and ${fmt(r.gh)}, ${r.same ? 'the same' : 'opposite'}, half plus half is ${r.sum}`,
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: d0 + r.m * dt, len: dt } }, pair(r.m)),
-        g({ anim: { k: 'in', d: d0 + r.m * dt, len: 0.4 } }, row(r)))),
-      step(K + 1, 'sample 4 fills the table, and the wheel comes to rest on sample 1, where the shadows are 0.92 and −0.92: equal and opposite',
-        g({ anim: { k: 'in', d: d0 + (K - 1) * dt, len: 0.4 } }, row(rows[K - 1])),
-        g({ anim: { k: 'in', d: d0 + K * dt, len: 0.5 } }, pair(1),
-          rect(tx[0] - 16, ty + 10 + rh * 2 - 8 - 17, (ph ? 350 : 706) - tx[0] + 16, 24, { cls: 'l5-rowmark', rx: 4 }))),
+      rim(cx, cy, R), head,
+      text(cx, cy - R - 34, 'one wheel, 16,000 samples/s', { cls: 'k-name' }),
+      text(cx, cy + R + (ph ? 30 : 36), '7,000 Hz at m: m flips, then −22.5° × m', { cls: 'k-note' }),
+      rows.map(r => step(1 + r.m, `sample ${r.m}: shadows ${fmt(r.h)} and ${fmt(r.gh)}, ${r.same ? 'the same' : 'opposite'}`,
+        g({ cls: 'k-ghost k-hold' }, pair(r.m)), row(r))),
+      step(K + 1, 'resting on sample 1, where the shadows are equal and opposite',
+        pair(1), rect(tx[0] - 16, ty + 10 + rh * 2 - 8 - 17, (ph ? 350 : 706) - tx[0] + 16, 24, { cls: 'l5-rowmark', rx: 4 })),
       ph ? legendDots(30, L.H - 18, [['hum', '1,000 Hz'], ['ghost', '7,000 Hz'], ['drop', 'shadow']], { maxW: 320 })
         : legendDots(340, ty + 10 + rh * 6 + 4, [['hum', '1,000 Hz, numbered outside'], ['ghost', '7,000 Hz, numbered inside'], ['drop', 'shadow: the left-right position']], { cols: 1, dy: 22 }),
     ];
@@ -280,24 +267,20 @@ export default k => {
     return [
       axes(P, { xTicks: ticks, zero: false, xTitle: 'Hz' }),
       mirrorLine(P, ph ? 'mirror, 4,000 Hz' : 'the mirror line, 4,000 Hz', { over: 18 }),
-      step(1, 'a tone sweeping up from 300 Hz to 3,400 Hz while its image sweeps down from 7,700 Hz to 4,600 Hz',
-        g({ cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: 0.6, len: 3.4 } },
-          g({ anim: { k: 'move', dx: P.X(300) - P.X(3400), d: 0.6, len: 3.4 } }, circle(P.X(3400), P.Y(0), 7, { cls: 'l5-hum' })),
-          g({ anim: { k: 'move', dx: P.X(7700) - P.X(4600), d: 0.6, len: 3.4 } }, circle(P.X(4600), P.Y(0), 8, { cls: 'l5-ghost' })))),
-      step(2, 'the voice band from 300 to 3,400 Hz, taller at low tones, and its image from 4,600 to 7,700 Hz, the same shape flipped',
-        g({ anim: { k: 'in', d: 4.2, len: 0.8 } },
-          path(voice, { cls: 'k-line', style: 'fill:var(--paper-2)' }),
-          path(image, { cls: 'k-bar-hatch', fill: `url(#${L.slug}-hatch)`, style: 'stroke-dasharray:5 3' }),
-          text(P.X(1850), P.Y(0.56), ph ? 'voice' : 'the voice, 300 to 3,400 Hz', { cls: 'k-name' }),
-          ph ? text(P.X(1850), P.Y(0.56) + 16, '300 to 3,400', { cls: 'k-tick' }) : '', ph ? text(P.X(6150), P.Y(0.56) + 16, '4,600 to 7,700', { cls: 'k-tick' }) : '',
-          text(P.X(6150), P.Y(0.56), ph ? 'image' : 'its image, 4,600 to 7,700 Hz', { cls: 'k-name-accent' }))),
-      step(3, 'one pair: 1,000 Hz and its image at 7,000 Hz, each 3,000 Hz from the mirror',
-        g({ anim: { k: 'in', d: 5.4, len: 0.8 } },
-          pair(1000, ''),
-          line(P.X(1000), by, P.X(4000), by, { cls: 'k-axis' }), line(P.X(4000), by, P.X(7000), by, { cls: 'k-axis' }),
-          [1000, 4000, 7000].map(f => line(P.X(f), by - 5, P.X(f), by + 5, { cls: 'k-axis' })),
-          text(P.X(2500), by - 8, '3,000 Hz', { cls: 'k-tick' }), text(P.X(5500), by - 8, '3,000 Hz', { cls: 'k-tick' }),
-          text(L.W / 2, by + 28, 'image: 8,000 − tone', { cls: 'k-note-accent' }))),
+      step(1, 'the tone 1,000 Hz and its image at 7,000 Hz, each 3,000 Hz from the mirror',
+        pair(1000, ''),
+        line(P.X(1000), by, P.X(4000), by, { cls: 'k-axis' }), line(P.X(4000), by, P.X(7000), by, { cls: 'k-axis' }),
+        [1000, 4000, 7000].map(f => line(P.X(f), by - 5, P.X(f), by + 5, { cls: 'k-axis' })),
+        text(P.X(2500), by - 8, '3,000 Hz', { cls: 'k-tick' }), text(P.X(5500), by - 8, '3,000 Hz', { cls: 'k-tick' })),
+      step(2, 'a higher tone, 3,000 Hz, has a lower image, 5,000 Hz', pair(3000, '')),
+      step(3, 'the voice band from 300 to 3,400 Hz and its image from 4,600 to 7,700 Hz, the same shape flipped',
+        path(voice, { cls: 'k-line', style: 'fill:var(--paper-2)' }),
+        path(image, { cls: 'k-bar-hatch', fill: `url(#${L.slug}-hatch)`, style: 'stroke-dasharray:5 3' }),
+        text(P.X(1850), P.Y(0.56), ph ? 'voice' : 'the voice, 300 to 3,400 Hz', { cls: 'k-name' }),
+        ph ? text(P.X(1850), P.Y(0.56) + 16, '300 to 3,400', { cls: 'k-tick' }) : '', ph ? text(P.X(6150), P.Y(0.56) + 16, '4,600 to 7,700', { cls: 'k-tick' }) : '',
+        text(P.X(6150), P.Y(0.56), ph ? 'image' : 'its image, 4,600 to 7,700 Hz', { cls: 'k-name-accent' }),
+        pair(1000, ''), pair(3000, ''),
+        text(L.W / 2, by + 28, 'image: 8,000 − tone', { cls: 'k-note-accent' })),
     ];
   };
 
@@ -318,7 +301,7 @@ export default k => {
       text(P.X(1), P.Y(1.12), '0.92, the true value', { cls: 'k-num' }),
       
       text(P.X(2) - 10, P.Y(tr(2)) + 24, '0.71', { anchor: 'end', cls: 'k-num' }),
-      text(P.X(1) + 10, P.Y(0) - 8, ph ? 'the 0 it replaces' : 'the 0 it replaces', { anchor: 'start', cls: 'k-tick' }),
+      text(P.X(1) + 10, P.Y(0) - 8, 'the old 0', { anchor: 'start', cls: 'k-tick' }),
       text(P.X(1) - 10, P.Y(0.66), 'average', { anchor: 'end', cls: 'k-num-accent' }),
       text(P.X(1) - 10, P.Y(0.66) + 16, '0.85', { anchor: 'end', cls: 'k-num-accent' }),
       ph ? g({}, text(nx, 302, 'dashed: the true tone · dotted: straight line', { cls: 'k-tick' }), text(nx, 322, '(1.00 + 0.71) ÷ 2 = 0.85', { cls: 'k-num' }), text(nx, 344, 'the even samples keep their values:', { cls: 'k-tick' }), text(nx, 362, 'only the gaps get filled', { cls: 'k-tick' }))
@@ -327,7 +310,7 @@ export default k => {
           text(nx, 172, '(1.00 + 0.71) ÷ 2 = 0.85', { anchor: 'start', cls: 'k-num' }),
           text(nx, 196, 'dotted: the straight line', { anchor: 'start', cls: 'k-tick' }),
           text(nx, 196 + 18, 'dashed: the true tone', { anchor: 'start', cls: 'k-tick' }),
-          text(nx, 244, 'the even samples keep their values:', { anchor: 'start', cls: 'k-tick' }), text(nx, 262, 'only the gaps get filled', { anchor: 'start', cls: 'k-tick' })),
+          text(nx, 244, 'even samples keep their values:', { anchor: 'start', cls: 'k-tick' }), text(nx, 262, 'only the gaps get filled', { anchor: 'start', cls: 'k-tick' })),
     ];
   };
 
@@ -388,23 +371,23 @@ export default k => {
     const rf = R * 0.6, rb = R + 14;
     return [
       text(x0 - 6, A.y0 - 24, ph ? 'a 6,000 Hz “s”, 16,000 samples/s, m' : 'a 6,000 Hz “s” at 16,000 samples/s, sample m', { anchor: 'start', cls: 'k-name' }),
-      text(x0 - 6, B.y0 - 24, ph ? 'kept, your line: 8,000/s, n' : 'kept, on your line: 8,000 samples/s, sample n', { anchor: 'start', cls: 'k-name' }),
       line(A.x0 - 8, A.Y(0), A.x1 + 8, A.Y(0), { cls: 'k-axis' }),
       ms.map(m => text(A.X(m), A.y1 + 16, String(m), { cls: 'k-tick' })),
       text(A.x0 - 14, A.y1 + 16, 'm', { anchor: 'end', cls: 'k-tick' }),
-      step(1, 'eleven samples of the 6,000 Hz tone, 135 degrees per sample; the odd ones fade',
+      step(1, 'eleven samples of the 6,000 Hz tone, 135 degrees per sample',
         stems(A, pts(six, ms.filter(m => !(m % 2))), { dot: 4 }),
-        g({ cls: 'k-faint', anim: { k: 'fade', o0: 1, d: 1.2, len: 1 } }, stems(A, pts(six, ms.filter(m => m % 2)), { dot: 4 }), text(A.X(3) + 8, A.Y(0.71) - 6, 'gray: dropped', { anchor: 'start', cls: 'k-tick' }))),
+        g({ cls: 'k-faint' }, stems(A, pts(six, ms.filter(m => m % 2)), { dot: 4 }), text(A.X(3) + 8, A.Y(0.71) - 6, 'gray: odd m', { anchor: 'start', cls: 'k-tick' }))),
       step(2, 'every odd sample is dropped; each kept sample m = 2n becomes sample n on your line: 1, 0, −1, 0, 1, 0',
+        text(x0 - 6, B.y0 - 24, ph ? 'kept, your line: 8,000/s, n' : 'kept, on your line: 8,000 samples/s, sample n', { anchor: 'start', cls: 'k-name' }),
         line(B.x0 - 8, B.Y(0), B.x1 + 8, B.Y(0), { cls: 'k-axis' }),
         kept.map(n => line(A.X(2 * n), A.y1 + 24, A.X(2 * n), B.y0 - 44, { cls: 'l5-conn' })),
-        kept.map(n => g({ anim: { k: 'in', d: 2.4 + n * 0.12, len: 0.5 } }, g({ anim: { k: 'move', dy: -24, d: 2.4 + n * 0.12, len: 1 } }, stems(B, [[2 * n, six(2 * n)]], { dot: 4 })))),
+        stems(B, kept.map(n => [2 * n, six(2 * n)]), { dot: 4 }),
         kept.map(n => text(B.X(2 * n), B.y1 + 16, String(n), { cls: 'k-tick' })), text(B.x0 - 14, B.y1 + 16, 'n', { anchor: 'end', cls: 'k-tick' })),
       step(3, 'a 2,000 Hz tone, 90 degrees per sample on your line, passes through every kept sample',
-        g({ anim: { k: 'in', d: 4.4, len: 1 } }, curve(B, m => cosd(45 * m), { from: -0.3, to: 10.3, cls: 'k-curve-accent' }),
+        g({}, curve(B, m => cosd(45 * m), { from: -0.3, to: 10.3, cls: 'k-curve-accent' }),
           text(B.x0 + 2, B.y1 + 36, ph ? 'dotted: 2,000 Hz' : 'dotted: a 2,000 Hz tone on your line', { anchor: 'start', cls: 'k-num-accent' }))),
       step(4, 'on the wheel, 270 degrees forwards lands where 90 degrees backwards does',
-        g({ anim: { k: 'in', d: 5.8, len: 0.8 } },
+        g({},
           rim(cx, cy, R),
           text(cx, cy - R - (ph ? 26 : 30), ph ? 'one kept sample to the next' : 'from one kept sample to the next', { cls: 'k-name' }),
           path(`M${cx + rf} ${cy}A${rf} ${rf} 0 1 0 ${cx} ${cy + rf}`, { cls: 'k-arrow', 'marker-end': `url(#${L.slug}-arrow)` }),
@@ -418,35 +401,33 @@ export default k => {
   };
 
   const flip = L => {
-    const ph = L.phone, R = ph ? 50 : 62, K = 4, dt = 0.9, d0 = 0.6;
+    const ph = L.phone, R = ph ? 50 : 62, K = 4;
     const W = [
       { name: 'a flip every sample', sub: ['(−1)', ['m'], ': 1, −1, 1, −1'], stepDeg: 180, val: m => (m % 2 ? -1 : 1), f: v => (v > 0 ? '1' : `${M}1`), stack: true },
-      { name: 'the hum, 1,000 Hz', sub: ph ? '22.5° per sample, 16,000/s' : '22.5° per sample at 16,000/s', stepDeg: 22.5, val: m => cosd(22.5 * m), f: v => fmt(v) },
-      { name: 'the image, 7,000 Hz', sub: ph ? '157.5° = 180° − 22.5°' : '157.5° per sample = 180° − 22.5°', stepDeg: 157.5, val: m => cosd(157.5 * m), f: v => fmt(v), ghost: true },
+      { name: 'the hum, 1,000 Hz', sub: ph ? '22.5° at 16,000/s' : '22.5° per sample at 16,000/s', stepDeg: 22.5, val: m => cosd(22.5 * m), f: v => fmt(v) },
+      { name: 'the image, 7,000 Hz', sub: '157.5° = 180° − 22.5°', stepDeg: 157.5, val: m => cosd(157.5 * m), f: v => fmt(v), ghost: true },
     ];
     const C = ph ? W.map((_, i) => [80, 110 + i * 170]) : W.map((_, i) => [140 + i * 232, 140]);
     const col = (i, m) => (ph ? 196 + 40 * m : C[i][0] - 66 + 44 * m);
     const vy = i => (ph ? C[i][1] + 30 : 296);
     const ops = ph ? [['×', 80, 195], ['=', 80, 365]] : [['×', 256, 140], ['=', 488, 140]];
     return [
-      step(1, 'three wheels: a flip every sample, the hum at 22.5 degrees, and the image at 157.5 degrees',
-        W.map((w, i) => {
+      W.map((w, i) => {
           const [cx, cy] = C[i];
           return g({}, rim(cx, cy, R),
-            text(ph ? 162 : cx, ph ? cy - 26 : cy - R - 40, w.name, { anchor: ph ? 'start' : 'middle', cls: w.ghost ? 'k-name-accent' : 'k-name' }),
-            Array.isArray(w.sub) ? pow(ph ? 162 : cx, ph ? cy - 8 : cy - R - 22, w.sub, { anchor: ph ? 'start' : 'middle' }) : text(ph ? 162 : cx, ph ? cy - 8 : cy - R - 22, w.sub, { anchor: ph ? 'start' : 'middle', cls: 'k-tick' }),
+            text(ph ? 174 : cx, ph ? cy - 26 : cy - R - 40, w.name, { anchor: ph ? 'start' : 'middle', cls: w.ghost ? 'k-name-accent' : 'k-name' }),
+            Array.isArray(w.sub) ? pow(ph ? 174 : cx, ph ? cy - 8 : cy - R - 22, w.sub, { anchor: ph ? 'start' : 'middle' }) : text(ph ? 174 : cx, ph ? cy - 8 : cy - R - 22, w.sub, { anchor: ph ? 'start' : 'middle', cls: 'k-tick' }),
             range(0, K - 1).map(m => text(col(i, m), ph ? C[i][1] + 12 : 272, ph ? `m=${m}` : String(m), { cls: 'k-tick', style: ph ? 'font-size:10px' : undefined })));
-        }),
-        ops.map(([s, x, y]) => text(x, y + 8, s, { cls: 'k-name', style: 'font-size:24px' })),
+      }),
+      ops.map(([s, x, y]) => text(x, y + 8, s, { cls: 'k-name', style: 'font-size:24px' })),
         ph ? ''
-          : g({}, text(C[0][0] - 86, 272, 'm', { anchor: 'end', cls: 'k-tick' }), text(C[0][0] - 86, 296, 'shadow', { anchor: 'end', cls: 'k-tick' }))),
-      range(0, K - 1).map(m => step(2 + m, `sample ${m}: ${W[0].f(W[0].val(m))} times ${W[1].f(W[1].val(m))} equals ${W[2].f(W[2].val(m))}`,
-        g(m < K - 1 ? { cls: 'k-ghost', 'aria-hidden': 'true', anim: { k: 'flash', d: d0 + m * dt, len: dt } } : { anim: { k: 'in', d: d0 + m * dt, len: 0.3 } },
-          W.map((w, i) => (w.ghost ? ghostDot : humDot)(C[i][0], C[i][1], R, w.stepDeg * m, { r: w.ghost ? 7 : 5 }))),
-        g({ anim: { k: 'in', d: d0 + m * dt, len: 0.4 } }, W.map((w, i) => g({},
+          : g({}, text(C[0][0] - 86, 272, 'm', { anchor: 'end', cls: 'k-tick' }), text(C[0][0] - 86, 296, 'shadow', { anchor: 'end', cls: 'k-tick' })),
+      range(0, K - 1).map(m => step(1 + m, `sample ${m}: ${W[0].f(W[0].val(m))} times ${W[1].f(W[1].val(m))} equals ${W[2].f(W[2].val(m))}`,
+        g(m < K - 1 ? { cls: 'k-ghost k-hold' } : {}, W.map((w, i) => (w.ghost ? ghostDot : humDot)(C[i][0], C[i][1], R, w.stepDeg * m, { r: w.ghost ? 7 : 5 }))),
+        g({}, W.map((w, i) => g({},
           text(col(i, m), vy(i), w.f(w.val(m)), { cls: w.ghost ? 'k-num-accent' : 'k-num' }),
           trail(C[i][0], C[i][1], R, w.stepDeg * m, w.stack ? (m === 0 ? '0, 2' : m === 1 ? '1, 3' : '') : m, w.ghost, { inset: 16, outset: w.stack ? (ph ? 14 : 22) : 13 })))))),
-      ph ? text(L.W / 2, L.H - 34, 'shadow × shadow = shadow (shadow: left-right position)', { cls: 'k-tick' }) : pow(L.W / 2, L.H - 18, ['shadow times shadow equals shadow: (−1)', ['m'], ' cos(22.5° m) = cos(157.5° m)'], { cls: 'k-note' }),
+      ph ? text(L.W / 2, L.H - 34, 'shadow × shadow = shadow', { cls: 'k-tick' }) : pow(L.W / 2, L.H - 18, ['shadow times shadow equals shadow: (−1)', ['m'], ' cos(22.5° m) = cos(157.5° m)'], { cls: 'k-note' }),
       ph ? pow(L.W / 2, L.H - 12, ['(−1)', ['m'], ' cos(22.5° m) = cos(157.5° m)']) : text(L.W / 2, L.H - 50, 'shadow: the left-right position of a dot', { cls: 'k-tick' }),
     ];
   };
@@ -497,7 +478,7 @@ export default k => {
       dia(p202[0], p202[1]), circle(p157[0], p157[1], 7, { cls: 'l5-ghost' }),
       text(p157[0] - 14, p157[1] - 6, '7,000 Hz: 157.5°', { anchor: 'end', cls: 'k-num-accent' }),
       text(p202[0] - 14, p202[1] + 16, '9,000 Hz: 202.5°', { anchor: 'end', cls: 'k-num-accent' }),
-      text(cx + R * 0.5 + 6, cy - 22, '202.5° turn', { anchor: 'start', cls: 'k-tick' }),
+      text(cx + 6, cy - R * 0.5 - 8, '202.5° turn', { anchor: 'start', cls: 'k-tick' }),
       text(ph ? L.W / 2 : cx, cy + R + 32, ph ? 'same left-right position, same samples:' : 'the same left-right position, so the same samples:', { cls: 'k-note', style: 'font-size:15px' }),
       text(ph ? L.W / 2 : cx, cy + R + 54, 'one image, not two', { cls: 'k-note', style: 'font-size:15px' }),
     ];
@@ -510,19 +491,19 @@ export default k => {
       curvesAxes(P, ph, 3400, '; not counted'), specBoxes(P), ideal(P),
       curve(P, s31, { cls: 'l5-c31', n: 480 }),
       k.check(P.X(300) + 8, P.Y(1.1) - 14),
-      text(P.X(300) + 22, P.Y(1.1) - 8, 'voice measured 95% to 107%', { anchor: 'start', cls: 'k-num', style: ph ? 'font-size:11px' : undefined }),
+      text(P.X(300) + 22, P.Y(1.1) - 8, ph ? 'voice 95% to 107%' : 'voice measured 95% to 107%', { anchor: 'start', cls: 'k-num', style: ph ? 'font-size:11px' : undefined }),
       circle(P.X(4600), P.Y(s31(4600)), 4, { cls: 'k-stem-accent-dot' }),
       pointer(P, 4600, s31(4600), 0.3, ph ? 'images: 7.3%' : 'images measured: peak 7.3%', 'k-num-accent'),
       text(P.X(4600) + 8, P.Y(0.3) + 18, ph ? '4,600 Hz, under 8%' : 'at 4,600 Hz, just under the 8% ceiling', { anchor: 'start', cls: 'k-tick' }),
       k.check(P.X(7700) - 8, P.Y(0.08) - 14),
-      legendDots(ph ? 30 : 70, P.y1 + (ph ? 56 : 62), [['l5-c31', ph ? '31 samples' : 'the 31-sample rule'], ['l5-ideal-thin', 'the ideal step'], ['box', ph ? 'target' : 'target: 90% to 110%, under 8%'], ['gap', 'the gap']], ph ? { cols: 2, dx: 160 } : { maxW: 620 }),
+      legendDots(ph ? 30 : 70, P.y1 + (ph ? 56 : 62), [['l5-c31', ph ? '31 samples' : 'the 31-sample filter'], ['l5-ideal-thin', 'the ideal step'], ['box', ph ? 'target' : 'target: 90% to 110%, under 8%'], ['gap', 'the gap']], ph ? { cols: 2, dx: 160 } : { maxW: 620 }),
     ];
   };
 
   const bridge = L => {
     const ph = L.phone;
     if (ph) {
-      const bw = 150, bh = 52, gap = 30, cols = [[18, 'up', ['your line', '8,000/s'], ['zeros in', 'one 0 per gap'], ['low-pass', 'gain 2, cutoff 4,000 Hz'], ['wideband', '16,000/s']], [192, 'down', ['wideband', '16,000/s'], ['low-pass', 'gain 1, cutoff 4,000 Hz'], ['keep every other', 'drop the odd ones'], ['your line', '8,000/s']]];
+      const bw = 150, bh = 52, gap = 30, cols = [[18, 'up', ['your line', '8,000/s'], ['zeros in', 'one 0 per gap'], ['low-pass', 'gain 2, 4,000 Hz'], ['wideband', '16,000/s']], [192, 'down', ['wideband', '16,000/s'], ['low-pass', 'gain 1, 4,000 Hz'], ['keep every other', 'drop the odd ones'], ['your line', '8,000/s']]];
       return cols.map(([x, name, ...bs]) => g({},
         text(x + bw / 2, 30, name, { cls: 'k-name' }),
         bs.slice(0, -1).map((_, i) => arrow(L.slug, [[x + bw / 2, 48 + i * (bh + gap) + bh + 2], [x + bw / 2, 48 + (i + 1) * (bh + gap) - 4]])),
@@ -530,7 +511,7 @@ export default k => {
       )).concat([text(L.W / 2, L.H - 32, 'arrows: samples flow', { cls: 'k-tick' }), text(L.W / 2, L.H - 12, 'same cutoff; the place and gain change', { cls: 'k-tick' })]);
     }
     const bw = 144, bh = 56, gap = 26, x0 = 58;
-    const rows = [[44, 'up', ['your line', '8,000 samples/s'], ['zeros in', 'one 0 in each gap'], ['low-pass', 'gain 2, cutoff 4,000 Hz'], ['wideband', '16,000 samples/s']], [160, 'down', ['wideband', '16,000 samples/s'], ['low-pass', 'gain 1, cutoff 4,000 Hz'], ['keep every other', 'drop the odd ones'], ['your line', '8,000 samples/s']]];
+    const rows = [[44, 'up', ['your line', '8,000 samples/s'], ['zeros in', 'one 0 in each gap'], ['low-pass', 'gain 2, 4,000 Hz'], ['wideband', '16,000 samples/s']], [160, 'down', ['wideband', '16,000 samples/s'], ['low-pass', 'gain 1, 4,000 Hz'], ['keep every other', 'drop the odd ones'], ['your line', '8,000 samples/s']]];
     return rows.map(([y, name, ...bs]) => g({},
       text(x0 - 12, y + bh / 2 + 5, name, { anchor: 'end', cls: 'k-name' }),
       bs.slice(0, -1).map((_, i) => arrow(L.slug, [[x0 + i * (bw + gap) + bw + 2, y + bh / 2], [x0 + (i + 1) * (bw + gap) - 4, y + bh / 2]])),
@@ -538,45 +519,52 @@ export default k => {
     )).concat([text(L.W / 2, L.H - 14, 'arrows: samples flow. The cutoff is the same both ways; the place and the gain change.', { cls: 'k-tick' })]);
   };
 
-  const fig = (name, size, phoneH, title, desc, caption, body, steps = 0) => ({
-    name, w: 720, h: size, phone: { w: 360, h: phoneH }, title, desc, caption, steps, css: CSS,
+  const fig = (name, size, phoneH, title, desc, caption, body, notes = null) => ({
+    name, w: 720, h: size, phone: { w: 360, h: phoneH }, title, desc, caption, ...(notes && { steps: notes.length, notes }), css: CSS,
     eyebrow: 'Lesson 5 · changing the sampling rate', body: (kk, L) => body(L),
   });
 
   return [
-    fig('meter', 340, 340, 'The meter: a hum and a ghost',
-      'On a frequency meter from 0 to 8,000 Hz, a 1,000 Hz hum and a ghost at 7,000 Hz both stand at half the height the hum should have; as the hum slides down to 500 Hz, the ghost slides up to 7,500 Hz.',
-      'The wideband side on a frequency meter. The hum comes through at half height, with a ghost just as strong above 4,000 Hz, and when the hum slides down the ghost slides up.', meter, 2),
+    fig('meter', 400, 430, 'The meter: a hum and a ghost',
+      'On a frequency meter from 0 to 8,000 Hz, a 1,000 Hz hum comes out at half size with a second tone of the same size at 7,000 Hz; with the hum at 500 Hz the second tone is at 7,500 Hz.',
+      'The wideband side on a frequency meter, twice. A second tone, as big as what is left of the hum, sits above 4,000 Hz and moves the other way.', meter,
+      ['The hum is at 1,000 Hz. It arrives at half size, and there is a second tone, just as big, at 7,000 Hz.', 'The hum moves down to 500 Hz. The second tone moves up, to 7,500 Hz.']),
     fig('upsample', 412, 412, 'Upsampling: a zero in every gap',
       'Eight samples of the 1,000 Hz hum at 8,000 samples per second move apart to every other slot of a 16,000 samples per second line, and a zero drops into each gap.',
-      'The obvious bridge. Each sample n goes to slot m = 2n, and every odd slot gets a 0.', upsample, 3),
+      'The bare bridge. Sample n goes to slot m = 2n, and every odd slot gets a 0.', upsample,
+      ['Your samples of the hum, 8,000 a second.', 'On the wideband line each one gets the slot at the same moment, m = 2n.', 'Every other slot is empty, so it gets a 0.']),
     fig('wheel-two-speeds', 430, 800, 'One tone, two wheel speeds',
       'On a wheel at 8,000 samples per second, 1,000 Hz steps 45 degrees and 7,000 Hz steps 315 degrees, landing on the 1,000 Hz mirror spots; at 16,000 samples per second they step 22.5 and 157.5 degrees, and the flip moves from 4,000 Hz to 8,000 Hz.',
-      'The same two tones on both lines, coming to rest on sample 1. At 8,000 samples/s, 7,000 Hz lands on 1,000 Hz’s mirror spots, so the samples cannot tell them apart. At 16,000 samples/s it turns 157.5°, a real tone of its own.', wheelTwo, 3),
+      'The same two tones on both lines. At 8,000 samples/s, 7,000 Hz lands on 1,000 Hz’s mirror spots. At 16,000 samples/s it has spots of its own.', wheelTwo,
+      ['Sample 0: all dots at the far right.', 'Sample 1. On your line the two dots sit one above the other: same reading. On the wideband line they are on opposite sides.', 'Samples 2 to 4. Watch the left wheel keep pairing them up.', 'Sample 1 again: equal readings on your line, opposite ones on the wideband line.']),
     fig('stems', 590, 650, 'The zeros are two half tones',
       'The output with zeros in matches the true 1,000 Hz tone on even samples and is zero on odd ones; half of 1,000 Hz plus half of 7,000 Hz gives exactly that output, agreeing on even samples and cancelling on odd ones.',
-      'Top: the output with zeros in, against the true tone it should have been. Bottom: half of 1,000 Hz (triangles) and half of 7,000 Hz (rings) at each m; their sum, the solid stems and hollow zeros, is that output exactly.', stemsFig),
+      'Top: the bridge’s output, zeros in, against the true wideband tone. Bottom: half of 1,000 Hz (triangles) and half of 7,000 Hz (rings) at each m; their sum, the solid stems and hollow zeros, is that output exactly.', stemsFig),
     fig('two-dots', 400, 560, 'Same shadow, opposite shadow',
       'On one wheel at 16,000 samples per second, the 1,000 Hz dot steps 22.5 degrees and the 7,000 Hz dot 157.5 degrees; on even samples their left-right shadows are the same, on odd samples opposite, so half plus half gives 1.00, 0, 0.71, 0, 0.00.',
-      'Both dots on one wheel at 16,000 samples/s, sample by sample. Even samples: the 7,000 Hz dot sits at the 1,000 Hz dot’s mirror spot, the same shadow. Odd samples: one flip is left over, the opposite shadow. The wheel rests on sample 1, the outlined row: 0.92 and −0.92.', twoDots, 6),
+      'Both dots on one wheel at 16,000 samples/s. Even samples: mirror spots across the horizontal line, the same shadow. Odd samples: the opposite shadow.', twoDots,
+      ['m = 0: both at the far right. Same shadow.', 'm = 1: one flip, then 22.5° back. The shadows are opposite.', 'm = 2: the two flips make a whole turn. Mirror spots, same shadow.', 'm = 3: one flip is left over. Opposite.', 'm = 4: both shadows are 0.', 'Back to m = 1, the clearest case: 0.92 and −0.92.']),
     fig('mirror', 360, 380, 'Every tone has an image across 4,000 Hz',
-      'As a tone sweeps from 300 Hz to 3,400 Hz its image sweeps from 7,700 Hz down to 4,600 Hz; the voice band and its image are the same shape flipped across a mirror line at 4,000 Hz, and 1,000 Hz pairs with 7,000 Hz, each 3,000 Hz from the mirror.',
-      'The mirror rule. A tone and its image sit equally far either side of 4,000 Hz, so the whole voice comes back upside down from 4,600 Hz to 7,700 Hz.', mirror, 3),
+      'On a strip of tones from 0 to 8,000 Hz with a mirror at 4,000 Hz, 1,000 Hz pairs with 7,000 Hz and 3,000 Hz with 5,000 Hz, and the voice band has a flipped copy from 4,600 to 7,700 Hz.',
+      'A tone and its image sit equally far either side of 4,000 Hz, so the whole voice comes back upside down from 4,600 Hz to 7,700 Hz.', mirror,
+      ['1,000 Hz is 3,000 below the mirror. Its image is 3,000 above.', 'Raise the tone to 3,000 Hz and the image comes down to 5,000.', 'Do that for every tone in a voice.']),
     fig('fill', 320, 380, 'Fill the gap with the average',
       'Between the samples 1.00 and 0.71 the gap gets their average, 0.85, while the true 1,000 Hz tone is 0.92 there.',
       'The neighbor average fills the gap with 0.85. The true tone passes through 0.92: close, not right.', fill),
     fig('average-gain', 370, 370, 'The neighbor average is a gentle slope',
       'What the neighbor average leaves of each tone after the zeros, half of 1 + cos φ, falls smoothly from 100% at 0 Hz to 0% at 8,000 Hz, while the ideal holds 100% up to 4,000 Hz and 0% above; 1,000 Hz keeps 96% and its image 4%, 3,000 Hz keeps 69% and its image 31%.',
-      'What the neighbor average leaves of each tone, as a share of its height on your line, against the ideal. It slopes gently where the ideal steps, so 3,000 Hz and its image at 5,000 Hz come out almost alike.', avgGain),
-    fig('gain-curves', 430, 440, 'Longer rules step more steeply',
-      'Output share from 0 to 8,000 Hz for the neighbor average and rules of 7, 15 and 31 samples against the ideal step; longer rules step more steeply at 4,000 Hz, and the long ones overshoot just below the step and ripple just above it.',
-      'Each curve is one rule’s output height as a share of the tone’s height on your line. The two upright lines mark the gap between the top of the voice, 3,400 Hz, and its image, 4,600 Hz. Longer is steeper, but the ripple shrinks slowly.', gainCurves),
+      'What the neighbor average leaves of each tone, as a share of its size on your line, against the ideal. It slopes gently where the ideal steps, so 3,000 Hz and its image at 5,000 Hz come out almost alike.', avgGain),
+    fig('gain-curves', 430, 440, 'Longer filters step more steeply',
+      'Output share from 0 to 8,000 Hz for the neighbor average and filters of 7, 15 and 31 samples against the ideal step; longer filters step more steeply at 4,000 Hz, and the long ones overshoot just below the step and ripple just above it.',
+      'Each curve is one filter’s output size as a share of the tone’s size on your line. The two upright lines mark the gap between the top of the voice, 3,400 Hz, and its image, 4,600 Hz. Longer is steeper, but the ripple shrinks slowly.', gainCurves),
     fig('downsample', 380, 680, 'Downsampling folds 6,000 Hz onto 2,000 Hz',
       'Eleven samples of a 6,000 Hz tone at 16,000 samples per second lose every odd sample; the kept samples 1, 0, −1, 0, 1, 0 are a 2,000 Hz tone on your line, because 270 degrees forwards lands where 90 degrees backwards does.',
-      'Keep every other sample of the “s” and the dot turns 270° between two kept samples, the same spot as 90° backwards: a 2,000 Hz tone, at full height.', downsample, 4),
+      'Keep every other sample of the hiss and the dot turns 270° between two kept samples, the same spot as 90° backwards: a 2,000 Hz tone, at full size.', downsample,
+      ['A 6,000 Hz tone at 16,000 samples/s. The odd samples are about to go.', 'What is left, at 8,000 a second: 1, 0, −1, 0, 1, 0.', 'A 2,000 Hz tone runs through every kept sample.', 'On the wheel: 270° forwards is 90° backwards.']),
     fig('flip', 370, 600, 'A flip every sample makes the image',
       'Three wheels step together: a dot flipping 180 degrees every sample, the hum at 22.5 degrees, and the image at 157.5 degrees; at every sample the first two shadows multiply to the third: 1.00, −0.92, 0.71, −0.38.',
-      'Multiply the flip’s shadow by the hum’s shadow, sample by sample, and you get the shadow of a dot turning 180° − 22.5° = 157.5°: the image.', flip, 5),
+      'Multiply the flip’s shadow by the hum’s shadow, sample by sample, and you get the shadow of a dot turning 180° − 22.5° = 157.5°: the image.', flip,
+      ['m = 0: 1 times 1.', 'm = 1: the flip reads −1, so the result is the hum’s reading with its sign changed.', 'm = 2: the flip reads 1 again.', 'm = 3: −1 again. The third dot has been stepping 157.5° all along.']),
     fig('triple', 560, 570, 'Upsampling by 3 makes two images',
       'Upsampled by 3, the hum becomes 1, 0, 0, 0.71, 0, 0, 0.00, which is a third of 1,000 Hz plus a third of 7,000 Hz plus a third of 9,000 Hz: two images at 8,000 Hz minus and plus 1,000 Hz.',
       'Upsampling by 3: the hum keeps a third and two images take a third each, the hum’s distance either side of 8,000 Hz.', triple),
@@ -584,10 +572,10 @@ export default k => {
       'At 16,000 samples per second, 9,000 Hz turns 202.5 degrees per sample, the same spot as 157.5 degrees backwards, so its left-right position matches 7,000 Hz at every sample and it gives the same samples.',
       'Why upsampling by 2 has only one image: 9,000 Hz turns 202.5°, which is 157.5° backwards. Its left-right position matches 7,000 Hz, so its samples are the same.', byTwo),
     fig('target', 410, 400, 'The target for your bridge',
-      'The 31-sample rule passes the voice band between 95% and 107%, inside the 90% to 110% box, and its image ripple peaks at 7.3% at 4,600 Hz, just under the 8% ceiling.',
-      'The spec, and the rule that meets it. The 31-sample curve stays inside the voice box and under the ceiling, with only 0.7% to spare at 4,600 Hz.', target),
-    fig('bridge', 270, 410, 'Where the cutoff goes, each way',
+      'The 31-sample filter passes the voice band between 95% and 107%, inside the 90% to 110% box, and its image ripple peaks at 7.3% at 4,600 Hz, just under the 8% ceiling.',
+      'The spec, and the filter that meets it. The 31-sample curve stays inside the voice box and under the ceiling, with only 0.7% to spare at 4,600 Hz.', target),
+    fig('bridge', 270, 410, 'Where the filter goes, each way',
       'Going up: your line at 8,000 samples per second, zeros in, a low-pass with its cutoff at 4,000 Hz and gain 2, the wideband line. Going down: the wideband line, the same low-pass with gain 1, keep every other sample, your line.',
-      'Up: zeros first, then the step, because the images only exist once the zeros make them. Down: the step first, then the drop, because after the drop an alias and a true tone look the same.', bridge),
+      'Up: zeros first, then the filter, because the images only exist once the zeros make them. Down: the filter first, then the drop, because after the drop an alias and a true tone look the same.', bridge),
   ];
 };

@@ -2,11 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ghosts on the Wideband Line</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="lesson.css">
-<link rel="stylesheet" href="../../_kit/theme.css">
 <style>
 <!--KIT:fig.css-->
 <!--KIT:page.css-->
@@ -26,25 +23,22 @@
 .lab .control .label { font-weight: 600; }
 .lab input[type="range"] { width: 100%; accent-color: var(--input); }
 .act2 { display: grid; }
-p.rule-box { max-width: none; background: var(--paper-2); border-radius: var(--radius); padding: 14px 18px; font-size: 16px; }
-#what-people-get-wrong > p { border-left: 3px solid var(--accent); padding-left: 16px; }
-@media (max-width: 600px) { .table::after { content: "Scroll sideways for more columns →"; display: block; font-size: 13px; color: var(--ink-soft); padding-top: 4px; } }
+.act2 [data-k="task-text"] { scroll-margin-top: calc(var(--layout-bar) + var(--space-8)); }
 </style>
 
 <div class="wrap">
   <header>
-    <p class="topic">Discrete-Time Signal Processing · lesson 5 · chapter 3</p>
     <h1>Ghosts on the Wideband Line</h1>
-    <p class="question">Your line now bridges to a wideband line at 16,000 samples a second, and every voice arrives with a thin ghost above 4,000 Hz that goes down when the voice goes up. Your line can’t even store those tones. Where do they come from?</p>
+    <p class="question">A customer’s mother sings up a scale, and on the wideband line a second voice sings it downward. Your line can’t even store notes that high. So who’s the other singer?</p>
   </header>
 
 <!--BODY-->
 
   <footer>
-    <span>Source: Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989, chapter 3.</span>
-    <span>Next lesson: zeros and poles, where a whine sits exactly at 4,000 Hz.</span>
+    <span>Follows chapter 3 of Alan V. Oppenheim and Ronald W. Schafer, <cite>Discrete-Time Signal Processing</cite>, Prentice Hall, 1989, in our own words.</span>
+    <span>The recorded callers aren’t real people. The voice was generated with OmniVoice (k2-fsa), whose weights are CC-BY-NC: non-commercial use only. Built with Higgs Materials licensed from Boson AI USA, Inc., and Meta Llama 3, licensed under the Meta Llama 3 Community License. The wideband caller is the same recording resampled to 16,000 samples/s with its “s” band raised.</span>
     <span>Lab drawing adapted from the Sample Hold Ladder study in the <a href="https://github.com/kaganin/iwrzwr-visual-archive">iwrzwr visual archive</a> (MIT).</span>
-    <span>The recorded callers were generated with OmniVoice (k2-fsa), whose weights are CC-BY-NC: non-commercial use only. Built with Higgs Materials licensed from Boson AI USA, Inc., and Meta Llama 3, licensed under the Meta Llama 3 Community License. The wideband caller is the same recording resampled to 16,000 samples/s with its “s” band raised.</span>
+    <span>Text, figures, labs, films, and code: <a href="https://github.com/klaygomes/dsp-lessons/blob/main/LICENSE">MIT + No Capture License</a> (MITNC-1.1), except the generated voices and other people’s work, listed in <a href="https://github.com/klaygomes/dsp-lessons/blob/main/NOTICE">NOTICE</a>. <a href="https://github.com/klaygomes/dsp-lessons">Source on GitHub</a>.</span>
   </footer>
 </div>
 

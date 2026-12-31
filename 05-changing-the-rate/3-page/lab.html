@@ -8,8 +8,8 @@
   <p class="chain" data-k="chain" hidden></p>
   <canvas data-k="stage" class="stage" role="img"></canvas>
   <div class="control" data-k="len-control" hidden>
-    <span class="label" data-k="len-label">The rule after the zeros</span>
-    <div class="row" role="group" data-k="len-group" aria-label="Rule length">
+    <span class="label" data-k="len-label">The filter after the zeros</span>
+    <div class="row" role="group" data-k="len-group" aria-label="Filter length">
       <button type="button" data-len="0" aria-pressed="true">None</button>
       <button type="button" data-len="3" aria-pressed="false">Neighbor average (3)</button>
       <button type="button" data-len="7" aria-pressed="false">7 samples</button>
@@ -19,8 +19,8 @@
     </div>
   </div>
   <div class="control" data-k="place-control" hidden>
-    <span class="label">Where the rule sits</span>
-    <div class="row" role="group" aria-label="Where the rule sits">
+    <span class="label">Where the filter sits</span>
+    <div class="row" role="group" aria-label="Where the filter sits">
       <button type="button" data-place="before" aria-pressed="false">Before keep every other</button>
       <button type="button" data-place="after" aria-pressed="true">After keep every other</button>
     </div>
@@ -33,7 +33,7 @@
     <span data-k="key-pin" hidden><i class="k-pin"></i>pinned</span>
   </div>
   <div class="key" data-k="key-fix" hidden>
-    <span><i class="k-rule"></i>each tone’s height at the output, as a share of its height on the line it came from</span>
+    <span><i class="k-rule"></i>each tone’s size at the output, as a share of its size on the line it came from</span>
     <span><i class="k-range"></i>the target</span>
     <span><i class="k-zone"></i><span data-k="zone-key">the gap</span></span>
   </div>
@@ -42,6 +42,7 @@
     <p data-k="why"></p>
     <p class="compare" data-k="compare" hidden></p>
   </div>
+  <pre data-k="code"></pre>
   <div class="checks" data-k="checks" hidden>
     <p data-k="check-voice"></p>
     <p data-k="check-image"></p>

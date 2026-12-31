@@ -14,3 +14,6 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 4 | `4-video/vo.txt`, line 8 | no program can move it back | not from the samples alone |
 | 4 | `4-video/vo.txt`, line 8 | the wrong tone is a perfectly clean one | except at exactly 4,000 Hz and its repeats, where its size depends on the timing |
 | 4 | whole film | coral and teal marks | amber and blue |
+| 5 | `4-video/`, narration and screen | "a 31-sample rule", "a longer rule" | the page says filter |
+| 5 | `4-video/`, narration | every image under eight percent | only images of voice tones, 300 to 3,400 Hz; it also gives away the answer of the second lab |
+| 5 | `4-video/`, narration | the best bridge adds almost nothing above 4,000 | a perfect bridge puts nothing there |

@@ -81,3 +81,10 @@ Assumptions:
 - Phone voice band 300 to 3,400 Hz; "s" energy near 6,000 Hz on the wideband line.
 - The 31-weight budget of the bridge chip and the 8% image spec belong to the story.
 - Ideal low-pass and truncation are lesson 10's terms; the lesson says only "weights copied from the perfect step at 4,000 Hz and cut off after that many samples".
+
+Sources checked for the retelling (opened and read):
+- Wideband audio, 16 kHz sampling: https://en.wikipedia.org/wiki/Wideband_audio
+- Half-band filters, every other weight 0: https://en.wikipedia.org/wiki/Half-band_filter
+- Phone voice band 300 to 3,400 Hz: https://en.wikipedia.org/wiki/Voice_frequency
+
+The retold text differs from the plan above where 1-coverage.md says so: figures are stepped, “filter” replaces “rule”, and the gain of the neighbor average comes from lesson 3’s arrows.

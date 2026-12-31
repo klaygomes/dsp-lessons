@@ -322,3 +322,35 @@ cutoff:
   lesson: 4
   only: ["4"]
   tip: "What’s left of the pitch after taking off the nearest multiple of 8,000. It can be negative."
+upsample:
+  also: [upsamples, upsampled, upsampling]
+  kind: idea
+  lesson: 5
+  tip: "To upsample by 2 is to put one zero between every two samples, so 8,000 samples per second become 16,000."
+downsample:
+  also: [downsamples, downsampled, downsampling]
+  kind: idea
+  lesson: 5
+  tip: "To downsample by 2 is to keep every other sample and drop the rest, so 16,000 samples per second become 8,000."
+image:
+  kind: idea
+  lesson: 5
+  tip: "A copy of a tone that upsampling creates at the mirror pitch, 8,000 Hz minus the tone."
+"formula 80":
+  tex: A\cos(2\pi f t + \theta)
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "The true tone: size A, pitch f, start angle theta. A full turn is written 2π."
+"formula 81":
+  tex: 0 \le f \le 4000
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "Any tone your line can hold, from 0 Hz up to its limit."
+"formula 82":
+  tex: \begin{aligned} v[m] = {} & \tfrac{A}{2}\cos(\varphi m + \theta) \\ & + \tfrac{A}{2}\cos\big((\pi - \varphi) m - \theta\big), \end{aligned} \qquad \varphi = 2\pi \times \frac{f}{16000}.
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "The zero-filled list is your tone at half size plus its image at half size, with the start angle flipped."
