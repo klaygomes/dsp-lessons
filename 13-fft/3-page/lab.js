@@ -214,7 +214,7 @@
       if (st.pinned) {
         const pk = st.pinned;
         const both = pk.shown && shown, same2 = same(pk.Xk, p.Xk) && (!both || same(pk.Xk4, p.Xk4));
-        $('compare').textContent = `Pinned (the dashed teal rings in the bins panel): bin ${pk.k} = ${words(pk.Xk)}, bin ${pk.k + 4} = ${pk.shown ? words(pk.Xk4) : '?'}. Now: bin ${k} = ${words(p.Xk)}, bin ${k + 4} = ${shown ? words(p.Xk4) : '?'}. ${same2 ? (both ? 'The same two bins.' : `The same bin ${k}.`) : pk.k === k ? 'Same bins, a different recording: both parts changed, but the rule did not.' : 'A different pair of bins: different arrows, the same add-and-subtract.'}`;
+        $('compare').textContent = `Pinned (the dashed teal rings in the bins panel): bin ${pk.k} = ${words(pk.Xk)}, bin ${pk.k + 4} = ${pk.shown ? words(pk.Xk4) : '?'}. Now: bin ${k} = ${words(p.Xk)}, bin ${k + 4} = ${shown ? words(p.Xk4) : '?'}. ${same2 ? (both ? 'The same two bins.' : `The same bin ${k}.`) : pk.k === k ? 'Same bins, a different recording: the sums changed, and the rule didn’t.' : 'A different pair of bins: different arrows, the same add-and-subtract.'}`;
       }
       $('stage').setAttribute('aria-label', `Bin ${k} and bin ${k + 4}: test-wheel arrows for samples 0 to 7, the odd ones flipped for bin ${k + 4}; the even part ${words(p.E)}, the turned odd part ${words(p.WO)}, bin ${k} ${words(p.Xk)}${shown ? `, bin ${k + 4} ${words(p.Xk4)}` : ''}.`);
       stage.redraw();
@@ -373,7 +373,7 @@
       st.solved = false;
       if (st.method === 'goertzel') {
         if (!fits) return `${n0(m)} per block is over the budget of ${n0(budget)}.`;
-        return `${n0(m)} per block, well under ${n0(budget)}, and the digits come out live. But eight filters read only eight bins: they can’t see a voice’s energy everywhere else, so they can’t reject a voice that fakes a key. Your line keeps the FFT.`;
+        return `${n0(m)} per block, well under ${n0(budget)}, and the digits come out live. But eight filters read only eight bins: they can’t see a voice’s energy everywhere else, so they can’t reject a voice that fakes a key. Your line needs every bin for that check, so it keeps the FFT. (The lab only shows the key reading.)`;
       }
       if (st.N === 205) return `${n0(m)} per block against ${n0(budget)}: ${Math.round((m / budget - 1) * 100)}% over. Each second of sound takes ${fmt(m / budget, 2)} s to process, so the detector falls ${perMin} seconds further behind with every minute of call, and the digits come out late. And 205 = 5 × 41 can’t be halved even once.`;
       if (!fits) {
@@ -421,7 +421,7 @@
         question: `The block is 256 samples now and the budget is ${n0(b)} per block. Before you split: how many splits until the detector fits?`,
         options: [lo, lo + 1, lo + 2, lo + 3].map(v => [String(v), say(v)]), right: String(need),
         hints: Object.fromEntries([lo, lo + 1, lo + 2, lo + 3].filter(v => v !== need).map(v => [String(v), v < need
-          ? `Count it out: with ${say(v)} the small DFTs left are still big, and the total does not fit under ${n0(b)}.`
+          ? `Count it out: with ${say(v)} there’s still too much plain DFT left, and the total does not fit under ${n0(b)}.`
           : `${say(v)} would fit, but check whether fewer would as well.`])),
         explain: `${say(need)}: ${n0(cost(256, need, 'dft'))} per block, under ${n0(b)}, while ${say(need - 1)} still ${need === 2 ? 'costs' : 'cost'} ${n0(cost(256, need - 1, 'dft'))}. The split button is yours.`,
         onSolved: () => { st.guessed = true; render(); }, focusAfter: () => $('split'),

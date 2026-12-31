@@ -204,14 +204,14 @@ All that’s left is butterflies, in columns. A **layer** is all the butterflies
 [[diagram:butterfly-network]]
 
 ::: pencil
-Count in the network. How many layers do 8 samples take, how many butterflies are in each, and how many multiplications is that? Then do the same for 16 samples, without a picture, and compare with the plain DFT’s 2 × 16 × 16.
+Now go on without a picture. How many layers does a block of 16 samples take, how many butterflies are in each, and how many multiplications is that? And 32 samples? Compare with the plain DFT, 2 × 16 × 16 and 2 × 32 × 32.
 
 :::: answer Check your answer
-For 8: three layers of 4 butterflies, 12 in all, so 48 multiplications. For 16 you can halve once more, so four layers of 8 butterflies, 32 in all. That’s 128 multiplications, against 512.
+16 can be halved once more than 8, so four layers of 8 butterflies, 32 in all. That’s 128 multiplications, against 512. For 32 it’s five layers of 16, 80 butterflies, so 320 multiplications, against 2,048.
 ::::
 :::
 
-The pattern holds for any block you can halve all the way. Every layer puts out N numbers, and each butterfly puts out two of them, so a layer is N ÷ 2 butterflies. And there are as many layers as times you can halve N before you reach 1, which mathematicians write log₂ N. For your next block size, 256, that’s 8.
+The pattern holds for any block you can halve all the way. Every layer puts out N numbers, and each butterfly puts out two of them, so a layer is N ÷ 2 butterflies. And there are as many layers as times you can halve N before you reach 1, which mathematicians write log₂ N. For 256, say, that’s 8.
 
 This has a name you’ve surely heard. **When N is a power of two, split into even and odd samples again and again until only butterflies are left, and you have the FFT**, the fast Fourier transform. It takes (N ÷ 2) × log₂ N butterflies. We count four multiplications for every one, although real programs skip the turns by 0° and 90°, which are free.
 
@@ -272,7 +272,7 @@ A colleague has been watching. “Your first detector only ever looked at eight 
 
 They shouldn’t. On your old 205-sample blocks, walking just eight bins the plain way costs 3,280. And a single bin can be had for about half of that walk, with a filter you nearly know how to build.
 
-Remember lesson 6. A **pole** is a point where the bottom of a filter’s H(z) is zero, and a pole right on the unit circle makes the filter ring forever at that point’s tone. That’s why you kept your poles inside. Now break the rule on purpose: put a pole exactly on bin k’s point, plus its mirror, as a real filter must. A tone near bin k pushes this filter at the very speed it wants to ring, like pushing a swing at the right moment every time, and the ring grows. A tone at another speed pushes against the swing as often as with it.
+Remember lesson 6. A **pole** is a point where the bottom of a filter’s H(z) is zero, and a pole right on the unit circle makes the filter ring forever at that point’s tone. That’s why you kept your poles inside. Now break the rule on purpose: put a pole exactly on bin k’s point, plus its mirror, as a real filter must. A tone on bin k pushes this filter at the very speed it wants to ring, and one close by nearly so, like pushing a swing at the right moment every time, and the ring grows. A tone at another speed pushes against the swing as often as with it.
 
 The figure shows it for bin 20, the bin of 770 Hz, fed the key 5.
 
@@ -353,7 +353,7 @@ It doesn’t beat the FFT for everything, though. Goertzel pays for each bin, an
 
 [[diagram:crossover]]
 
-The lines cross at about 16 bins. Below that, use Goertzel, and many keypad detectors do. Your line wants every bin, to throw out voices, so it runs the FFT.
+The lines cross at about 16 bins. Below that, use Goertzel, and many keypad detectors do. (An FFT that uses the fact that samples are ordinary numbers does about half the work, so for that one the lines cross at fewer bins.) Your line wants every bin, to throw out voices, so it runs the FFT. The programs in this lesson leave that voice check out, to stay short, and only read the keys.
 
 ## Recap
 

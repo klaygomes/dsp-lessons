@@ -102,7 +102,12 @@ def report():
     print(f"multiplications per block: {cost}")
     print(f"the chip has time for:     {budget}")
     print(f"dialed {NUMBER}, heard {heard}")
-    print("done!" if heard == NUMBER and cost <= budget else "too slow")
+    if N > 320:
+        print("too long: a key press can be as short as 320 samples")
+    elif heard != NUMBER:
+        print("wrong number")
+    else:
+        print("done!" if cost <= budget else "too slow")
     sound = [0.3 * s for s in call]
     sound += [0.0] * (int(RATE * clicks[-1]) + 400 - len(sound))
     for at in clicks:

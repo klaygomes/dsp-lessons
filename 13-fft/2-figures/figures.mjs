@@ -351,8 +351,8 @@ export default k => {
         vec(lx + 10, y(s), rx - 12, y(p), { tone: hi ? 'accent' : 'soft-solid', s: 8 }));
     });
     if (ph) out.push(text(180, 400, 'place 1 is 001; backwards, 100 is 4', { cls: 'k-tick' }), text(180, 418, 'so sample 4 enters at place 1', { cls: 'k-tick' }));
-    else out.push(text(lx - 46, y(8) + 6, 'n', { anchor: 'end', cls: 'k-tick' }), text(lx, y(8) + 6, 'binary', { anchor: 'end', cls: 'k-tick' }),
-      text(rx, y(8) + 6, 'binary', { anchor: 'start', cls: 'k-tick' }), text(rx + 46, y(8) + 6, 'p', { anchor: 'start', cls: 'k-tick' }),
+    else out.push(text(lx - 46, y(8) + 6, 'n', { anchor: 'end', cls: 'k-tick' }), text(lx, y(8) + 6, 'bits', { anchor: 'end', cls: 'k-tick' }),
+      text(rx, y(8) + 6, 'bits', { anchor: 'start', cls: 'k-tick' }), text(rx + 46, y(8) + 6, 'p', { anchor: 'start', cls: 'k-tick' }),
       text(360, y(8) + 34, 'bits read backwards: sample 4 (100) goes to place 1 (001)', { cls: 'k-tick' }));
     return out;
   };
