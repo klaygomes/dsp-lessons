@@ -56,14 +56,14 @@
 
   const CASES = [
     { vlo: 300, vhi: 2800, shortest: true, name: 'the gateway', text: 'Warm-up job from the bridge team: a walkie-talkie gateway at 8,000 samples/s on one side and 16,000 on the other. It only promises voice from 300 to 2,800 Hz, so its images and aliases live from 5,200 to 7,700 Hz. Spec: voice 90% to 110%, everything from 5,200 to 7,700 Hz under 8%. Its chip is cheap, so the bridge team wants the shortest filter that passes, in both directions.' },
-    { vlo: 300, vhi: 3400, name: 'your bridge', text: 'Now your own bridge. Two calls wait on the bridge. Going up, your colleague’s recorded voice must reach the wideband line without its upside-down partner. Going down, a wideband caller full of “s” sounds must reach your line without squeals. Every voice tone from 300 to 3,400 Hz must come out between 90% and 110%, and every image or alias, from 4,600 to 7,700 Hz, under 8%. Fix both directions.' },
+    { vlo: 300, vhi: 3400, name: 'your bridge', text: 'Now your own bridge. Two calls wait on the bridge. Going up, your colleague’s recorded voice must reach the wideband line without its upside-down ghost. Going down, a wideband caller full of “s” sounds must reach your line without false tones. Every voice tone from 300 to 3,400 Hz must come out between 90% and 110%, and every image or alias, from 4,600 to 7,700 Hz, under 8%. Fix both directions.' },
   ];
   const shareAt = (dir, len, place, f) => {
     if (len === 0) return dir === 'up' ? 0.5 : 1;
     if (dir === 'down' && place === 'after') return share(len, 2 * (f > 4000 ? 8000 - f : f));
     return share(len, f);
   };
-  const lenName = n => (n === 0 ? 'no filter' : n === 3 ? 'the neighbor average' : `the ${n}-sample filter`);
+  const lenName = n => (n === 0 ? 'no filter' : n === 3 ? 'the neighbor average' : `the ${n}-weight filter`);
   const capital = s => `${s[0].toUpperCase()}${s.slice(1)}`;
 
   function metrics(c, dir, len, place) {
@@ -252,14 +252,14 @@
       let msg;
       if (cfg.len > 31) msg = m.voiceOK && m.imageOK ? `${capital(lenName(cfg.len))} would meet these numbers (voice ${pctV(m.vmin)} to ${pctV(m.vmax)}, worst ${pct1(m.imax)}), but the chip can only afford 31 weights per output sample. Find a filter within the budget.` : `${capital(lenName(cfg.len))} is over the chip’s budget of 31 weights, and where it sits it doesn’t even pass: voice ${pctV(m.vmin)} to ${pctV(m.vmax)}, worst ${pct1(m.imax)}. More weights can’t make up for the wrong place.`;
       else if (st.dir === 'up') {
-        if (cfg.len === 0) msg = 'No filter: the zeros alone leave every voice tone at 50% and every image at 50%. Your colleague arrives at half size, with an upside-down partner just as big above 4,000 Hz.';
+        if (cfg.len === 0) msg = 'No filter: the zeros alone leave every voice tone at 50% and every image at 50%. Your colleague arrives at half size, with an upside-down ghost just as big above 4,000 Hz.';
         else if (!m.voiceOK && m.vmin < 0.9) msg = `${capital(lenName(cfg.len))} slopes too gently: the top of the voice drops to ${pctV(m.vmin)} at ${hz(m.vminAt)} Hz, and the image at ${hz(m.iat)} Hz, the mirror of ${hz(8000 - m.iat)} Hz, keeps ${pct1(m.imax)}.`;
         else if (!m.voiceOK) msg = `The voice overshoots to ${pctV(m.vmax)} at ${hz(m.vmaxAt)} Hz, and the image at ${hz(m.iat)} Hz keeps ${pct1(m.imax)}. A longer filter steps more steeply.`;
         else if (!m.imageOK) msg = `Close. The voice stays between ${pctV(m.vmin)} and ${pctV(m.vmax)}, but the image at ${hz(m.iat)} Hz, the mirror of ${hz(8000 - m.iat)} Hz, keeps ${pct1(m.imax)}: over 8%. A longer filter steps more steeply.`;
         else msg = `Going up passes with ${lenName(cfg.len)}: voice ${pctV(m.vmin)} to ${pctV(m.vmax)}, worst image ${pct1(m.imax)} at ${hz(m.iat)} Hz.${cs.shortest && cfg.len > shortest ? ' It works, but the gateway wants the shortest filter that passes. Try a shorter one.' : ''}`;
       } else if (st.dir === 'down') {
-        if (cfg.len === 0) msg = `No filter: every wideband tone from ${hz(8000 - cs.vhi)} to ${hz(8000 - cs.vlo)} Hz folds into your voice band at full size. The 6,000 Hz “s” lands on 2,000 Hz at 100%: the squeal.`;
-        else if (cfg.place === 'after') msg = `Wrong place. Once every other sample is gone, the 6,000 Hz “s” is already a 2,000 Hz tone, inside the voice. And ${lenName(cfg.len)}, run at 8,000 samples/s, moves its cutoff down to 2,000 Hz. Three things follow: your voice is cut, down to ${pctV(m.vmin)} at ${hz(m.vminAt)} Hz; the squeal from the “s” still reaches your line at ${pct0(share(cfg.len, 4000))}; and the worst folded tone, ${hz(m.iat)} Hz, lands on ${hz(8000 - m.iat)} Hz at ${pct1(m.imax)}, the number in the readout. The filter has to meet the “s” while it is still 6,000 Hz.`;
+        if (cfg.len === 0) msg = `No filter: every wideband tone from ${hz(8000 - cs.vhi)} to ${hz(8000 - cs.vlo)} Hz folds into your voice band at full size. The 6,000 Hz “s” lands on 2,000 Hz at 100%, a tone nobody said.`;
+        else if (cfg.place === 'after') msg = `Wrong place. The drop has already turned the 6,000 Hz “s” into 2,000 Hz, inside the voice. And at 8,000 samples/s ${lenName(cfg.len)} has its cliff at 2,000 Hz, not 4,000: it cuts your voice and still passes half of that false tone.`;
         else if (!m.voiceOK) msg = `In the right place, but ${lenName(cfg.len)} ${m.vmin < 0.9 ? `drops the voice to ${pctV(m.vmin)} at ${hz(m.vminAt)} Hz` : `overshoots to ${pctV(m.vmax)}`}, and the wideband tone at ${hz(m.iat)} Hz still reaches your line at ${pct1(m.imax)}, as ${hz(8000 - m.iat)} Hz.`;
         else if (!m.imageOK) msg = `In the right place. The voice passes, but the wideband tone at ${hz(m.iat)} Hz still reaches your line at ${pct1(m.imax)}, folded onto ${hz(8000 - m.iat)} Hz: over 8%.`;
         else msg = `Going down passes: ${lenName(cfg.len)} before the drop, gain 1. Voice ${pctV(m.vmin)} to ${pctV(m.vmax)}, worst alias ${pct1(m.imax)}.${cs.shortest && cfg.len > shortest ? ' It works, but the gateway wants the shortest filter that passes. Try a shorter one.' : ''}`;
@@ -270,9 +270,9 @@
     }
     function successText() {
       const cs = CASES[st.caseIx];
-      if (st.caseIx === 1) return 'Fixed, both ways. Your colleague’s voice reaches the wideband line without its upside-down partner, and a wideband caller’s “s” no longer squeals on your line. One thing to remember: near 4,600 Hz the 31-sample filter still lets through up to 7.3% of an image. That ripple will be back.';
+      if (st.caseIx === 1) return 'Fixed, both ways. Your colleague’s voice reaches the wideband line without its ghost, and a wideband caller’s “s” no longer turns into a 2,000 Hz tone on your line. One thing to remember: near 4,600 Hz the 31-weight filter still lets through up to 7.3% of an image. That ripple will be back.';
       const s = passLens(cs, 'up')[0];
-      return `The gateway is done, with ${s} samples, the shortest filter that passes both ways. Its voice stops at 2,800 Hz, which leaves a wide gap around 4,000 Hz, so a short filter can step across it. Your own bridge keeps voice up to 3,400 Hz: press “Next: your own bridge”.`;
+      return `The gateway is done, with ${s} weights, the shortest filter that passes both ways. Its voice stops at 2,800 Hz, which leaves a wide gap around 4,000 Hz, so a short filter can step across it. Your own bridge keeps voice up to 3,400 Hz: press “Next: your own bridge”.`;
     }
 
     function chainText() {
@@ -310,9 +310,9 @@
     function codeText() {
       if (explore) return `hum = ${st.f}  # Hz\nwide = put_zeros(tone(hum))`;
       const { len, place } = st[st.dir];
-      if (st.dir === 'up') return len ? `wide = put_zeros(voice)\nout = low_pass(wide,\n               taps=${len}, gain=2)` : 'out = put_zeros(voice)';
+      if (st.dir === 'up') return len ? `wide = put_zeros(voice)\nout = low_pass(wide,\n               weights=${len}, gain=2)` : 'out = put_zeros(voice)';
       if (!len) return 'out = wide[::2]';
-      return place === 'before' ? `clean = low_pass(wide,\n                 taps=${len}, gain=1)\nout = clean[::2]` : `kept = wide[::2]\nout = low_pass(kept,\n               taps=${len}, gain=1)`;
+      return place === 'before' ? `clean = low_pass(wide,\n                 weights=${len}, gain=1)\nout = clean[::2]` : `kept = wide[::2]\nout = low_pass(kept,\n               weights=${len}, gain=1)`;
     }
     function render() {
       code({ lines: codeText() });
@@ -373,7 +373,7 @@
           onSolved: () => { st.phase = 'free'; st.f = 4000; render(); }, focusAfter: () => $('hum'),
         });
         K.ask(q1, {
-          question: 'Your colleague moves the hum from 1,000 Hz up to 1,500 Hz. Where will the second tone appear?',
+          question: 'Your colleague moves the hum from 1,000 Hz up to 1,500 Hz. Where will the ghost appear?',
           options: [['3000', '3,000 Hz'], ['5500', '5,500 Hz'], ['6500', '6,500 Hz'], ['7500', '7,500 Hz']], right: '6500',
           hints: {
             3000: 'That would be twice the hum, below 4,000 Hz. The ghost lives above 4,000 Hz, and the customer said it moves the other way.',

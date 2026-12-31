@@ -26,10 +26,12 @@ def size(x, hz, rate):
     return 2 * math.hypot(a, b) / len(x)
 
 
-def weights(taps):
+def recipe(weights):
     """Low-pass for 16,000 samples/s:
     cutoff 4,000 Hz, gain 1, odd length."""
-    half = taps // 2
+    if weights == 3:
+        return [0.25, 0.5, 0.25]
+    half = weights // 2
     w = []
     for k in range(-half, half + 1):
         if k == 0:
@@ -40,9 +42,10 @@ def weights(taps):
     return w
 
 
-def low_pass(x, taps, gain):
-    w = weights(taps)
-    half = taps // 2
+def low_pass(x, weights, gain):
+    """3 weights: the neighbor average."""
+    w = recipe(weights)
+    half = weights // 2
     out = []
     for n in range(len(x)):
         total = 0.0

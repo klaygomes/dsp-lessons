@@ -218,7 +218,7 @@ const voice = Kit.wav(window.LESSON_CALL);
 const sizes = Kit.tones(block, 8000);
 ```
 
-`stage` redraws on resize and theme change and reads colors from the tokens. `player` upsamples to 48,000 samples per second itself (`forSpeaker`: zeros, then a 64-weight windowed sinc per phase, which leaves the lesson's own samples exactly as they were), because browsers interpolate an 8,000 Hz buffer so coarsely that images above 4,000 Hz stay audible; it loops, and `refresh` restarts at the same offset. Starting any player stops every other player on the page. Start it only from a click. `Kit.loop(root, tick)` gives a 30 fps loop that stops off screen, when the tab is hidden and under reduced motion.
+`stage` redraws on resize and theme change and reads colors from the tokens. `player` upsamples to 48,000 samples per second itself (`forSpeaker`: zeros, then a windowed sinc with 320 weights per phase, or 64 for recordings over two seconds, which leaves the lesson's own samples exactly as they were), because browsers interpolate an 8,000 Hz buffer so coarsely that images above 4,000 Hz stay audible; it loops, and `refresh` restarts at the same offset. Starting any player stops every other player on the page. Start it only from a click. `Kit.loop(root, tick)` gives a 30 fps loop that stops off screen, when the tab is hidden and under reduced motion.
 
 ## Checks
 

@@ -87,4 +87,4 @@ Sources checked for the retelling (opened and read):
 - Half-band filters, every other weight 0: https://en.wikipedia.org/wiki/Half-band_filter
 - Phone voice band 300 to 3,400 Hz: https://en.wikipedia.org/wiki/Voice_frequency
 
-The retold text differs from the plan above where 1-coverage.md says so: figures are stepped, “filter” replaces “rule”, and the gain of the neighbor average comes from lesson 3’s arrows.
+The retold text differs from the plan above where 1-coverage.md says so: figures are stepped, “filter” replaces “rule”, a filter’s length is counted in weights, and the gain of the neighbor average comes from lesson 3’s arrows.

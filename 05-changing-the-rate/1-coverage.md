@@ -13,8 +13,11 @@ Every point of the first version, and where it went.
 | The wheel, at two speeds | Turn per sample at 8,000 and 16,000; flip and limit; 7,000 as alias vs real tone; figure; 22.5 + 157.5 = 180 | kept | Same tone, half the turn |
 | The wheel, at two speeds | cos and sin as the dot’s shadows | changed | Only cos is recalled; lesson 3 teaches both and sin isn’t used here |
 | The wheel, at two speeds | Table rows for 2,000 Hz | dropped | Not used by any argument; four rows read faster |
-| One tone through the bridge | 1.00, 0.71, 0, −0.71, −1; halves; sum equals output; even identical, odd cancel | changed | Add two tones, get a zero: a guess at m = 1, table for m = 0 to 4. Stems figure carries m = 0 to 8 and the true tone |
+| One tone through the bridge | 1.00, 0.71, 0, −0.71, −1; halves; sum equals output; even identical, odd cancel | changed | Check the meter by hand: a guess at m = 1, table for m = 0 to 4. Stems figure carries m = 0 to 8 and the true tone |
 | One tone through the bridge | Flip then 22.5° back; mirror spot on even, opposite on odd; two-dots figure | kept | Same section |
+| One tone through the bridge | From one even sample to the next, the 7,000 Hz dot moves 45° backwards while the 1,000 Hz dot moves 45° forwards | kept | Check the meter by hand |
+| Filling the gaps | Your own samples come through the average untouched, because their neighbors are zeros | kept | Give back one half, throw out the other |
+| Optional box | Downsampling in the book’s letters, x_d[n] = x[2n] | moved | Fold “Why every tone, from any start, gets exactly one image”, last paragraph |
 | One tone through the bridge | Lab, act 1, both predictions | kept | Move the hum, watch the ghost. Now with a line of code |
 | The mirror rule | 180° − φ, 8,000 minus tone, definition of image, figure, voice 4,600 to 7,700, linearity, half size | kept | The mirror at 4,000 Hz |
 | new | The image’s start angle is the tone’s, flipped | added | Same section, with a proof in a fold that includes f = 4,000 |
@@ -23,8 +26,8 @@ Every point of the first version, and where it went.
 | Filling the gaps | 96% and 4%, 69% and 31%, distances, 7/15/31, recipe, ripple 9% to 7%, odd lengths | kept | Same section; ripple paragraph still locked. “Odd lengths have a middle sample” dropped: the lab offers only odd ones |
 | The other direction | Downsample definition; 6,000 Hz “s”; kept samples; 2,000 Hz; figure | changed | Coming back down, as a guess with held figure |
 | new | Downsampling is linear and not time-invariant (a click that vanishes) | added | Coming back down |
-| The other direction | Fold onto 8,000 − tone; filter first; cutoff moves to 2,000 Hz; gain 1 | moved | Why the place matters, after the lab (locked), with the start flip and the 4,000 Hz exception in Coming back down |
-| Bigger steps | L = 3, table, images at a third, L − 1, gain L, triple figure | kept | Two zeros, two ghosts; table in a fold, now m = 0 to 6 with columns for the three thirds |
+| The other direction | Fold onto 8,000 − tone; filter first; cutoff moves to 2,000 Hz; gain 1 | moved | Why the place matters, after the lab (only the filter’s numbers are locked), with the start flip and the 4,000 Hz exception in Coming back down |
+| Bigger steps | L = 3, table, images at a third, L − 1, gain L, triple figure | moved | Fold “What if the bridge put in two zeros?” under “So it’s wideband now?”; table now m = 0 to 6 with columns for the three thirds |
 | Bigger steps | Why L = 2 has no 9,000 Hz image, figure | moved | Same fold |
 | Bigger steps | Bridge figure, where the filter goes | moved | Why the place matters |
 | Optional box | x_e[m], (−1)^m, flip figure, book and chapter | moved | Fold “Why every tone, from any start, gets exactly one image”, now a theorem |

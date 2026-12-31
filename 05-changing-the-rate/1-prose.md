@@ -2,13 +2,11 @@
 
 ## Sing something for them, Mum
 
-Monday, your bridge goes live. On one side is your line, 8,000 samples a second. On the other is a new [wideband](https://en.wikipedia.org/wiki/Wideband_audio) line, whose phones take 16,000 samples a second, so they have room for every tone below 8,000 Hz. Your box sits in the middle and passes calls across.
+“Don’t take my word for it,” says the voice on the phone. “Mum’s on your line. Mum, sing something for them.” Mum, delighted to be asked, sings a scale, low to high. And underneath her, thin and far off, a ghost sings it too, from high to *low*.
 
-Tuesday, a wideband customer rings you. “Don’t take my word for it,” she says. “Mum’s on your line. Mum, sing something for them.”
+The voice belongs to a customer, and the day is Tuesday. On Monday your new bridge went live. On one side of it is your line, 8,000 samples a second. On the other is a [wideband](https://en.wikipedia.org/wiki/Wideband_audio) line, whose phones take 16,000 samples a second, so they have room for every tone below 8,000 Hz. The customer is on that side, and your box sits in the middle, passing calls across.
 
-Mum, delighted to be asked, sings a scale, low to high. And underneath her, thin and far off, somebody else is singing it too. From high to *low*.
-
-You make her do it again. Mum goes up, the other one goes down. Mum holds a note, and it holds a note. She has one telephone and no backing singers.
+You make Mum do it again. Mum goes up, the ghost goes down. Mum holds a note, and it holds a note. She has one telephone and no backing singers.
 
 What does your bridge do to a voice on its way over? Very little, which is why nobody worried. The wideband side wants two numbers for every one you have, so the engineer before you passed each sample through and put a zero after it:
 
@@ -26,15 +24,15 @@ Your samples arrive untouched, each at the right moment. In between there’s no
 ::: guess
 A colleague hums a steady 1,000 Hz into your line. Which tones reach the wideband phone?
 - Only 1,000 Hz, a bit quieter: You’re half right about the quieter. But then Mum would be singing alone.
-- 1,000 Hz and 2,000 Hz: A second tone, yes. But this one would climb when the hum climbs, and Mum’s partner goes the other way.
-+ 1,000 Hz and 7,000 Hz: A bold pick, since your line can’t even store 7,000 Hz. Look.
+- 1,000 Hz and 2,000 Hz: A ghost, yes. But this one would climb when the hum climbs, and the ghost goes the other way.
++ 1,000 Hz and 7,000 Hz: Right, and that’s the strange part, because your line can’t even store 7,000 Hz.
 ---
-You put the wideband side on a frequency meter, which shows how big each tone is. There’s the hum, at only half its size. And there’s a second tone, exactly as big, at 7,000 Hz. You ask your colleague to slide down to 500 Hz. The second tone slides *up*, to 7,500.
+You put the wideband side on a frequency meter, which shows how big each tone is. There’s the hum, at only half its size. And there’s the ghost, exactly as big, at 7,000 Hz. You ask your colleague to slide down to 500 Hz. The ghost slides *up*, to 7,500.
 :::
 
 [[diagram:meter]]
 
-So Mum’s partner is real. It sounds thin and far off, yet the meter says it’s as big as what’s left of Mum. Every voice that crosses your bridge brings one.
+So the ghost is real. It sounds thin and far off, yet the meter says it’s as big as what’s left of Mum. Every voice that crosses your bridge brings one.
 
 ::: /guess
 
@@ -53,7 +51,7 @@ The zeros look like the innocent party, so let’s hear from one.
 
 **The zero:** And if the voice was really up at 0.9?
 
-**The wideband phone:** Then you told me it dived from 0.9 to the middle and back, thousands of times a second. I played that. It squeals.
+**The wideband phone:** Then you told me it dived from 0.9 to the middle and back, thousands of times a second. I played that. It’s haunting.
 :::
 
 The phone has a point. But hang on. Lesson 1 promised that a linear, time-invariant system, once it settles, never adds a tone. Here’s a box that added one. Which of the two promises did it break?
@@ -62,7 +60,7 @@ Think of the true wideband tone, the one a 16,000-a-second phone would have reco
 
 But delay the tone by one wideband sample, and the wiping doesn’t move with it. It now hits the samples it spared before. So what comes out isn’t the old output, one sample later. The box is **not time-invariant**, and the promise about new tones was never made for it.
 
-(Count the other way, from your samples to theirs, and it’s the same story: one sample late going in comes out *two* samples late. Lesson 1’s promise asks for one.)
+(And the bridge as a whole, your list going in and theirs coming out? Send your list one sample late, and theirs comes out *two* places late. It’s the same moment on the clock, but lesson 1’s promise counts places in a list, and it asks for exactly one.)
 
 That tells us a new tone is allowed. It doesn’t tell us which one. For that we need the wheel.
 
@@ -83,11 +81,11 @@ Read the 7,000 Hz row. On your line it goes most of the way round, lands where 4
 
 [[diagram:wheel-two-speeds]]
 
-One more thing, and keep it in your pocket. On the wideband line, the hum turns 22.5° and the ghost 157.5°. Add them.
+One more thing, and keep it in your pocket. On the wideband line, 1,000 Hz turns 22.5° and 7,000 Hz turns 157.5°. Add them.
 
-## Add two tones, get a zero
+## Check the meter by hand
 
-Put a meter on the bridge’s output while the hum goes through, and it reports half a 1,000 Hz tone plus half a 7,000 Hz tone. But you *built* what leaves your bridge: your samples, with zeros in between. Can both be true? There are only a few numbers involved, so let’s catch somebody lying.
+With the 1,000 Hz hum going through, the meter reports two tones: half a hum at 1,000 Hz, plus a ghost just as big at 7,000 Hz. But you *built* what leaves your bridge: your samples, with zeros in between. Can both be true? There are only a few numbers involved, so let’s check the meter’s sums ourselves.
 
 ::: guess
 Half of a 1,000 Hz tone plus half of a 7,000 Hz tone, both at 16,000 samples a second, both starting at the far right. What’s the sum at m = 1?
@@ -105,7 +103,7 @@ At m = 1 the halves are 0.5 × cos 22.5° = 0.46 and 0.5 × cos 157.5° = −0.4
 | 3 | 0.19 | −0.19 | 0 |
 | 4 | 0.00 | 0.00 | 0 |
 
-(Row 2 is 0.354 twice, which is 0.707 before rounding.) Now read the sum column: 1, 0, 0.71, 0, 0. That’s your colleague’s samples, 1, 0.71, 0, with a zero after each. Nobody’s lying.
+(Row 2 is 0.354 twice, which is 0.707 before rounding.) Now read the sum column: 1, 0, 0.71, 0, 0. That’s your colleague’s samples, 1, 0.71, 0, with a zero after each. The meter was right.
 :::
 
 Sit back for a second, because that’s the whole mystery solved by adding five pairs of numbers. **A tone below your limit, with a zero after every sample, *is* two tones, each at half size.** The zeros were never silence. They’re the places where the two halves wipe each other out.
@@ -116,7 +114,7 @@ It also explains why the hum looked small on the meter. Half of what you sent is
 
 But why do the halves agree on every even m and fight on every odd one? Each step of the 7,000 Hz dot is 157.5°, and that’s a flip (180°) followed by 22.5° *backwards*. After m steps it has made m flips, and turned 22.5° × m the wrong way.
 
-When m is even, the flips pair up into whole turns and vanish. The dot sits at −22.5° × m, on the hum dot’s mirror spot across the horizontal line, lesson 4’s mirror. Mirror spots read the same. When m is odd, one flip is left over and throws it straight to the opposite point of the wheel. Now it reads the exact opposite.
+When m is even, the flips pair up into whole turns and vanish. The dot sits at −22.5° × m, on the hum dot’s mirror spot across the horizontal line, lesson 4’s mirror. Mirror spots read the same. (From one even m to the next, it has moved 45° backwards while the hum dot moved 45° forwards.) When m is odd, one flip is left over and throws it straight to the opposite point of the wheel. Now it reads the exact opposite.
 
 [[diagram:two-dots]]
 
@@ -126,15 +124,17 @@ When m is even, the flips pair up into whole turns and vanish. The dot sits at �
 
 Your turn to drive. The hum is on a slider now, from 0 Hz to your line’s limit. You get both wheels, the samples with their zeros, and the wideband meter, and you can listen.
 
+The Play button has a funny problem of its own. Your browser plays sound far faster than 8,000 samples a second, and some browsers, left to stretch it themselves, leave images above 4,000 Hz. So before your speaker hears a thing, this page puts the zeros in and filters them itself. Yes: your browser needs this lesson’s fix.
+
 Two predictions stand between you and the slider. Everything you need is in the last three sections.
 
 [[lab]]
 
 ## The mirror at 4,000 Hz
 
-1,000 came with 7,000, and 500 with 7,500. The wheel argument never cared which tone you picked, anywhere from 0 to 4,000 Hz. If your tone turns φ degrees per sample on the wideband line, the second one turns 180° − φ, a flip minus your turn. On that line 180° means 8,000 Hz. So the second tone is always at **8,000 minus your tone**.
+So where will the ghost be, for any tone on your line? The wheel argument never cared which one you picked, anywhere from 0 to 4,000 Hz. If your tone turns φ degrees per sample on the wideband line, the ghost turns 180° − φ, a flip minus your turn. On that line 180° means 8,000 Hz. So the ghost is always at **8,000 minus your tone**.
 
-Now it gets its proper name. An **image** is a copy of a tone that upsampling creates at the mirror pitch, 8,000 Hz minus the tone.
+Now the ghost gets its proper name. An **image** is a copy of a tone that upsampling creates at the mirror pitch, 8,000 Hz minus the tone. The ghost is Mum’s image, and from here on we’ll use both words for it. Your tone and its image each come out at half your tone’s size.
 
 Which mirror? Picture all the tones laid out on a strip, 0 to 8,000 Hz, and stand a mirror upright at 4,000. A tone and its image are reflections: equally far from the glass, on opposite sides. Walk toward it and your reflection walks toward you. That’s Mum’s duet.
 
@@ -142,7 +142,7 @@ Which mirror? Picture all the tones laid out on a strip, 0 to 8,000 Hz, and stan
 
 Upsampling is linear, so a voice, which is a sum of tones, comes out as all those tones plus all their images. A phone voice runs from about [300 to 3,400 Hz](https://en.wikipedia.org/wiki/Voice_frequency). Its images therefore fill 4,600 to 7,700 Hz: the whole voice again, upside down.
 
-One detail matters as soon as a tone doesn’t start at the far right. **The image starts at the mirrored angle:** start your tone 60° counter-clockwise from the right, and its image starts 60° clockwise from it. Sizes are still half and half. You met the same top-to-bottom flip in lesson 4’s fold, and it’s no accident.
+One detail matters as soon as a tone doesn’t start at the far right. **The image starts at the mirrored angle:** start your tone 60° counter-clockwise from the right, and its image starts 60° clockwise from it. Sizes don’t change: half and half. You met the same top-to-bottom flip in lesson 4’s fold, and it’s no accident.
 
 ::: cauliflower
 The proof of that, for every tone and every start, is behind the next line. It’s three moves with cosines. The bridge can be fixed without it.
@@ -151,9 +151,9 @@ The proof of that, for every tone and every start, is behind the next line. It�
 ::: fold Why every tone, from any start, gets exactly one image
 **Theorem.** Sample the tone \(A\cos(2\pi f t + \theta)\), with \(0 \le f \le 4000\), 8,000 times a second, and upsample by 2. Call the result v. Then at every m,
 
-\[ \begin{aligned} v[m] = {} & \tfrac{A}{2}\cos(\varphi m + \theta) \\ & + \tfrac{A}{2}\cos\big((\pi - \varphi) m - \theta\big), \end{aligned} \qquad \varphi = 2\pi \times \frac{f}{16000}. \]
+\[ \begin{aligned} v[m] &= \tfrac{A}{2}\cos(\varphi m + \theta) \\ &\quad + \tfrac{A}{2}\cos\big((\pi - \varphi) m - \theta\big), \end{aligned} \]
 
-One full turn is \(2\pi\) here instead of 360°, so a flip is \(\pi\). The first term is your tone at f Hz. The second is a tone at 8,000 − f Hz, with start angle \(-\theta\).
+Here \(\varphi = 2\pi f / 16000\). One full turn is \(2\pi\) here instead of 360°, so a flip is \(\pi\). The first term is your tone at f Hz. The second is a tone at 8,000 − f Hz, with start angle \(-\theta\).
 
 *Proof.* The trick is to write “keep, wipe, keep, wipe” as a formula.
 
@@ -178,7 +178,7 @@ Here’s the third step on the wheel.
 
 [[diagram:flip]]
 
-Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), treat changing the sampling rate in chapter 3. In their letters, your samples are \(x[n]\), with the square brackets of lesson 1, and the stretched list is \(x_e[m]\), “e” for expanded: \(x[m/2]\) on even m and 0 on odd m.
+Alan V. Oppenheim and Ronald W. Schafer, *Discrete-Time Signal Processing* (1989), treat changing the sampling rate in chapter 3. In their letters, your samples are \(x[n]\), with the square brackets of lesson 1, and the stretched list is \(x_e[m]\), “e” for expanded: \(x[m/2]\) on even m and 0 on odd m. Going the other way, they write the thinned list as \(x_d[n] = x[2n]\), “d” for downsampled.
 :::
 
 ::: fold Why zeros? Couldn’t I send each sample twice?
@@ -189,37 +189,42 @@ So 1,000 Hz keeps 98%, and its image at 7,000 Hz still gets 20% through. At 3,00
 
 ## Give back one half, throw out the other
 
-Now you know what’s in the zero-filled signal, you can say what you’d like done to it. Every tone below 4,000 Hz lost half: give it a gain of 2. Everything above 4,000 Hz is image: gain 0.
+So what would you like done to the zero-filled list? Easy. Every tone below 4,000 Hz lost half: give it a gain of 2. Everything above 4,000 Hz is image: gain 0.
 
 Lesson 4 would call that a filter with its cutoff at 4,000 Hz. One that keeps the low tones and drops the high ones is a **low-pass** filter. This one runs after the zeros, on numbers at 16,000 a second, so it’s plain code.
 
-The simplest try: leave your samples alone, and fill each zero with the average of its two neighbors. Between 1.00 and 0.71 that gives 0.85. The true tone was at 0.92. Close!
+The simplest try: add to each sample half of the one before and half of the one after. Your own samples come through untouched, because their neighbors are zeros, and each zero turns into the average of its two neighbors. Between 1.00 and 0.71 that gives 0.85. The true tone was at 0.92. Close!
 
 [[diagram:fill]]
 
 How close, for any tone? Written as a convolution, that filter has the impulse response 0.5, 1, 0.5. (It needs the sample *after* the gap, so it answers one sample late.) And lesson 3 taught you to read a gain off a click like that, with three arrows.
 
-::: pencil
-The middle arrow is 1 long. The two arrows of 0.5 sit one turn φ ahead of it and behind it, so their sideways parts cancel. What’s the gain at 1,000 Hz and at its image, 7,000 Hz? Use the wideband turns, and cos 22.5° = 0.92.
-
-:::: answer Check your answer
-The gain is 1 + 0.5 cos φ + 0.5 cos φ = 1 + cos φ. At 1,000 Hz, φ = 22.5°, so it’s 1.92. At 7,000 Hz, cos 157.5° = −0.92, so it’s 0.08.
-::::
+::: guess
+The middle arrow is 1 long. The two arrows of 0.5 sit one turn φ ahead of it and behind it, so their sideways parts cancel. Using the wideband turns, what’s the gain at 1,000 Hz, and at its image, 7,000 Hz?
+- 2 and 0: That’s the wish list, and three weights can’t quite grant it. The side arrows only point straight along the middle one when φ is 0° or 180°.
+- 1.5 and 0.5: That counts one side arrow. There are two, and each leans by φ.
++ 1.92 and 0.08: Yes, with two short arrows and one cosine.
+---
+At 1,000 Hz, φ = 22.5° and cos φ = 0.92, so the arrows add up to 1 + 0.92 = 1.92. At 7,000 Hz, cos 157.5° = −0.92, so it’s 0.08.
 :::
 
-Remember that the zeros had already halved both. So the hum ends up at 0.96 of its size on your line, and the ghost at 0.04. From half and half to 96% and 4%, for one addition and a halving per gap. Not bad at all!
-
-Don’t ship it yet. Try 3,000 Hz, up where lesson 3’s consonants keep their crisp edges. It turns 67.5°: the voice keeps 69%, and its image at 5,000 Hz gets 31%, almost half as big as the tone itself.
+Remember that the zeros had already halved both. So the hum ends up at 0.96 of its size on your line, and the ghost at 0.04. All that for adding two neighbors and halving! Here’s what the same filter leaves of every other tone:
 
 [[diagram:average-gain]]
 
+::: /guess
+
+The same three arrows work for any tone: the average’s gain is **1 + cos φ**. It’s near 2 for low tones and near 0 close to 8,000 Hz, so it’s a low-pass filter all right. But don’t ship it yet. Try 3,000 Hz, up where lesson 3’s consonants keep their crisp edges. It turns 67.5°: the voice keeps 69%, and its image at 5,000 Hz gets 31%, almost half as big as the tone itself.
+
 The trouble is distance. 1,000 Hz and its image are 6,000 Hz apart, and a lazy slope can tell them apart. 3,000 and 5,000 are only 2,000 apart. The top of the voice, 3,400 Hz, is just 1,200 from its image at 4,600. To split those, the gain has to fall off a cliff at 4,000, and the average only strolls downhill.
 
-A steeper filter looks at more samples. The bridge team has three on the shelf, weighing 7, 15 and 31 samples where the average weighs 3. Their weights come from a recipe for the perfect cliff at 4,000 Hz, cut off after that many. (The recipe can wait until later on.) They have a neat property too: like the average, they leave your own samples exactly as they were and only fill the gaps. Filters like these are called [half-band filters](https://en.wikipedia.org/wiki/Half-band_filter).
+A steeper filter looks further to each side. The bridge team has three on the shelf, with 7, 15 and 31 weights, where the average has 3. Their weights come from a recipe for the perfect cliff at 4,000 Hz, cut off after that many. (The recipe can wait until later on.) They have a neat property too: like the average, they leave your own samples exactly as they were and only fill the gaps. Filters like these are called [half-band filters](https://en.wikipedia.org/wiki/Half-band_filter).
+
+And one thing to tuck away: a filter’s weights know nothing about hertz. Each of these has its cliff at a quarter turn per sample, whatever the samples are. Fed 16,000 a second, that’s 4,000 Hz. Fed 8,000 a second, the very same weights put it at 2,000 Hz.
 
 [[diagram:gain-curves]]
 
-Look closely at the long ones, though. Their curves overshoot just below 4,000 Hz and ripple just above it. The 15-sample filter lets up to 9.2% of an image through above 4,600 Hz. Doubling to 31 only brings that down to 7.3%. Keep an eye on that ripple.
+Look closely at the long ones, though. Their curves overshoot just below 4,000 Hz and ripple just above it. The 15-weight filter lets up to 9.2% of an image through above 4,600 Hz. Doubling to 31 only brings that down to 7.3%. Keep an eye on that ripple.
 
 ## Coming back down
 
@@ -237,18 +242,18 @@ On the wideband line, 6,000 Hz turns 135° per sample. From one kept sample to t
 |---|---|---|---|---|---|
 | kept | 1 | 0 | −1 | 0 | 1 |
 
-It’s lesson 4’s fold, on the same mirror at 4,000 Hz: 8,000 − 6,000 = 2,000. And nothing shrinks on the way. The hiss arrives at full size, right in the middle of the voice.
+It’s lesson 4’s fold. And nothing shrinks on the way: the hiss arrives at full size, right in the middle of the voice.
 :::
 
 [[diagram:downsample]]
 
-The rule is the fold you already own. Keeping every other sample doubles each tone’s turn and leaves its start where it was. So a tone below 4,000 Hz arrives as itself. A tone between 4,000 and 8,000 Hz is stored as 8,000 minus itself, at full size, with its start angle flipped. (At exactly 4,000 Hz you’re on lesson 4’s knife edge, where the size depends on the start.)
-
 ::: /guess
 
-And so there’s a new pitch again. Time to check the promises again, with the smallest signal there is. Feed “keep every other” a single click at m = 0: the click is kept, and out it comes. Now send the same click one sample later, at m = 1. It’s dropped. Out comes nothing at all.
+The rule is the fold you already own, on the same mirror at 4,000 Hz. Keeping every other sample doubles each tone’s turn and leaves its start where it was. So a tone below 4,000 Hz arrives as itself. A tone between 4,000 and 8,000 Hz is stored as 8,000 minus itself, at full size, with its start angle flipped. (At exactly 4,000 Hz you’re on lesson 4’s knife edge, where the size depends on the start.)
 
-A late input should give a late output, and this one gave none. So downsampling isn’t time-invariant either. (It is linear: double the input and what’s kept doubles, add two inputs and what’s kept adds.) A box that can swallow a whole click, depending on when it arrives, is under no obligation to keep your pitches.
+And what about lesson 1’s promises? Ask them with the smallest signal there is. Feed “keep every other” a single click at m = 0: the click is kept, and out it comes. Now send the same click one sample later, at m = 1. It’s dropped. Out comes nothing at all.
+
+A late input should give a late output, and this one gave none. So downsampling isn’t time-invariant either. (It is linear: double the input and what’s kept doubles, add two inputs and what’s kept adds.) A box that can swallow a whole click, just for arriving late, can’t be trusted with your pitches either.
 
 So the bridge needs a low-pass filter on the way down too. Should it sit before the drop, or after? Lesson 4 gives you a strong hint. Better still, try both.
 
@@ -256,7 +261,7 @@ So the bridge needs a low-pass filter on the way down too. Should it sit before 
 
 Two jobs wait in the lab. First a warm-up from the bridge team, a small gateway with its own spec. Then your own bridge, with a recorded call in each direction: your colleague going up, and a wideband caller with plenty of “s” coming down.
 
-In each direction you pick the filter: none, the neighbor average, or one from the shelf. There’s also a 47-sample one, which the bridge chip can’t afford. Its budget is 31 weights per output sample. Going down, you also choose where the filter sits.
+In each direction you pick the filter: none, the neighbor average, or one from the shelf. There’s also one with 47 weights, which the bridge chip can’t afford. Its budget is 31 weights per output sample. Going down, you also choose where the filter sits.
 
 The meter gives each tone’s size at the output as a share of its size on the line it came from. You’re done when both directions meet this:
 
@@ -272,7 +277,7 @@ Stuck going down? Check where the filter is before you touch its length. Stuck g
 
 ## Why the place matters
 
-Here’s your bridge as it should be: one low-pass filter each way, in two different places.
+Here’s the bridge as it should be: one low-pass filter each way, in two different places.
 
 [[diagram:bridge]]
 
@@ -280,31 +285,37 @@ Here’s your bridge as it should be: one low-pass filter each way, in two diffe
 
 **Going down, filter first, then drop.** While the numbers still come 16,000 a second, a 6,000 Hz hiss is still a 6,000 Hz hiss, and a program can remove it. (In lesson 4 this job needed a circuit, since there were no numbers yet.) The gain is 1: nothing was halved.
 
-Do it the other way round and two things go wrong at once. The hiss has already turned into 2,000 Hz, and nothing can tell it from a real 2,000 Hz tone. And the filter itself moves: its cliff sits at a quarter turn per sample, which at 8,000 a second is 2,000 Hz. It chops the top off your voice to chase a hiss it can’t catch.
+Do it the other way round and two things go wrong at once. The hiss has already turned into 2,000 Hz, and nothing can tell it from a real 2,000 Hz tone. And the filter’s cliff has moved with the sampling rate, down to 2,000 Hz. It chops the top off your voice to chase a hiss it can’t catch.
 
 ::: romanesco
-Whatever must not fold has to be gone before you drop samples. After the drop it’s going by somebody else’s name.
+Clean up before you throw anything away. The samples you drop are the only witnesses that the hiss was ever at 6,000 Hz.
 :::
 
-And here’s your 31-sample filter, laid over the spec.
+And here’s your 31-weight filter, laid over the spec.
 
 [[diagram:target]]
 
 ::: fold The overshoot and the ripple are the same number
-Did you notice 107.3% going one way and 7.3% going the other? For these half-band filters, with a gain of 2 after the zeros, what’s left of a tone and what’s left of its image always add up to exactly 100%. (Count a size as negative when the filter turns the tone upside down.) The average shows it: 96% and 4%, or 69% and 31%.
+Did you notice 107.3% for the voice and 7.3% for the image, going up, and the same pair again going down? For these half-band filters, with a gain of 2 after the zeros, what’s left of a tone and what’s left of its image always add up to exactly 100%. (Count a size as negative when the filter turns the tone upside down.) The average shows it: 96% and 4%, or 69% and 31%.
 
-So at 3,400 Hz the 31-sample filter gives 107.3%, and at its image, 4,600 Hz, it gives −7.3%. The meter drops the minus sign. Here’s why the sum is fixed: the filter leaves your samples exactly as they were. Your tone at half size plus its image at half size made those samples. So after filtering, the tone and the image must still add up to them.
+So at 3,400 Hz the 31-weight filter gives 107.3%, and at its image, 4,600 Hz, it gives −7.3%. The meter drops the minus sign. Here’s why the sum is fixed: the filter leaves your samples exactly as they were. Your tone at half size plus its image at half size made those samples. So after filtering, the tone and the image must still add up to them.
 :::
 
-## Two zeros, two ghosts
+## “So it’s wideband now?”
 
-Why stop at one zero? Put two after every sample and you have 24,000 a second, with a limit of 12,000 Hz. Your hum becomes 1, 0, 0, 0.71, 0, 0, and so on. There’s now more room up there, and it fills up: there are images at 7,000 *and* 9,000 Hz, 8,000 minus the hum and 8,000 plus it. Hum and images each get a third.
+The sales team has noticed that Mum’s voice now arrives as 16,000 samples a second. Twice the data! Tones up to 8,000 Hz! Surely the call sounds richer?
+
+It can’t. Nothing above 4,000 Hz was ever in your samples: lesson 4’s filter took it out before the first one was taken, on purpose. Zeros and filters can’t bring it back. All they can put up there is images, and a perfect bridge puts nothing at all. Mum sounds exactly as much like Mum as she did before.
+
+Sales, undeterred, has a follow-up: “And if we went to 24,000?” You can answer that one before they finish the sentence.
+
+::: fold What if the bridge put in two zeros?
+Put two zeros after every sample and you have 24,000 a second, with a limit of 12,000 Hz. Your hum becomes 1, 0, 0, 0.71, 0, 0, and so on. There’s more room up there, and it fills up: now there are two ghosts, at 7,000 *and* 9,000 Hz, 8,000 minus the hum and 8,000 plus it. Hum and images each get a third.
 
 [[diagram:triple]]
 
 In general, for a tone between 0 and 4,000 Hz, upsampling by L leaves your tone at 1/L of its size and adds L − 1 images, found at your tone’s distance either side of 8,000, 16,000 and so on, up to the new limit. The low-pass filter still has its cliff at 4,000 Hz, and now needs a gain of L.
 
-::: fold The three tones, added by hand, and why L = 2 had only one image
 At 24,000 samples a second, 1,000 Hz turns 15° per sample, 7,000 Hz turns 105° and 9,000 Hz turns 135°. Take a third of each:
 
 | m | 1,000 | 7,000 | 9,000 | sum |
@@ -323,12 +334,6 @@ With one zero, why no image at 9,000 Hz? At 16,000 a second, 9,000 is above the 
 
 [[diagram:by-two]]
 :::
-
-## “So it’s wideband now?”
-
-The sales team has noticed that Mum’s voice now arrives as 16,000 samples a second. Twice the data! Tones up to 8,000 Hz! Surely the call sounds richer?
-
-It can’t. Nothing above 4,000 Hz was ever in your samples: lesson 4’s filter took it out before the first one was taken, on purpose. Zeros and filters can’t bring it back. All they can put up there is images, and a perfect bridge puts nothing at all. Mum sounds exactly as much like Mum as she did before.
 
 ## Recap
 
@@ -385,13 +390,13 @@ It prints `0.5`. Those weights add up to 1, and the zeros had already halved the
 ::: fold Check your answers
 **The first one.** 2,500 Hz at half size, starting 30° counter-clockwise, and its image at 5,500 Hz, also half size, starting 30° *clockwise* from the right.
 
-**The file.** Compare yours with the finished one. It uses 31 weights: after the zeros with gain 2 going up, before the drop with gain 1 going down.
+**The file.** Compare yours with the finished one. It shows which length does it, and where: after the zeros with gain 2 going up, before the drop with gain 1 going down.
 
 **The last one.** 1,000 Hz at full size, started at the bottom.
 :::
 
 ::: fold Build it without multiplying by zero
-The lazy way runs all 31 weights on all 16,000 outputs a second. Most of that work is multiplying by 0. Going up, an even output is just your sample. An odd output needs only the 16 weights that reach a real sample:
+The lazy way runs all 31 weights on all 16,000 outputs a second. Most of that work is multiplying by 0. Going up, an even output is just your sample. An odd output needs only the 16 weights that reach a real sample. Below, `w[k]` is the gain-1 weight k places from the middle one (so `w[0]` is 0.5, and `w[-k]` equals `w[k]`), and `x` counts as 0 before the recording starts and after it ends:
 
 ```
 for each input sample n:
@@ -404,7 +409,7 @@ for each input sample n:
     out[2n+1] *= 2
 ```
 
-That’s 8 multiplications for each pair of outputs, plus one for the gain. (The weights come in equal pairs, so add first and multiply once.) It looks 8 input samples ahead, so it answers late, by just under a thousandth of a second.
+That’s 8 multiplications for each pair of outputs, plus one for the gain. (The weights come in equal pairs, so add first and multiply once. And check your indexes: in Python `x[-1]` doesn’t fail, it quietly hands you the last sample.) It looks 8 input samples ahead, so it answers late, by just under a thousandth of a second.
 
 Going down, only work out the outputs you keep: 8,000 a second, not 16,000. The weights an even distance from the middle are still 0, all but the middle one, so each output costs 9 multiplications.
 
@@ -413,7 +418,7 @@ The challenge: write both, and check that they match the lazy way sample for sam
 
 ## Next on the line
 
-The bridge goes quiet above the voice, or nearly: that little ripple is still there, and nobody has complained. Mum is back to being a soloist.
+The bridge goes quiet above the voice, or nearly: a little ripple is still there, and nobody has complained. The ghost has left, and Mum is back to being a soloist.
 
 Then your own customers start. “There’s a thin, high whine on every call.” You put a recording on the meter: a steady tone at exactly 4,000 Hz, right on the mirror. A cheap chip somewhere down the line is adding its own tick to the samples. It never went through a microphone or a sampler, so no filter in front of the sampler will ever see it. The whine is born inside your numbers.
 

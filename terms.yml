@@ -197,7 +197,7 @@ tone as a wheel:
   not: ["car wheel", "its wheel now"]
   kind: idea
   lesson: 3
-  tip: "A dot turning counter-clockwise, 360° × tone ÷ 8,000 per sample. Its left-right position is the sample."
+  tip: "A dot turning counter-clockwise, 360° × tone ÷ sampling rate per sample (÷ 8,000 on your line). Its left-right position is the sample."
 gain:
   also: [gains]
   kind: idea
@@ -349,8 +349,20 @@ image:
   only: ["5"]
   tip: "Any tone your line can hold, from 0 Hz up to its limit."
 "formula 82":
-  tex: \begin{aligned} v[m] = {} & \tfrac{A}{2}\cos(\varphi m + \theta) \\ & + \tfrac{A}{2}\cos\big((\pi - \varphi) m - \theta\big), \end{aligned} \qquad \varphi = 2\pi \times \frac{f}{16000}.
+  tex: \begin{aligned} v[m] &= \tfrac{A}{2}\cos(\varphi m + \theta) \\ &\quad + \tfrac{A}{2}\cos\big((\pi - \varphi) m - \theta\big), \end{aligned}
   kind: symbol
   lesson: 5
   only: ["5"]
   tip: "The zero-filled list is your tone at half size plus its image at half size, with the start angle flipped."
+"formula 96":
+  tex: \varphi = 2\pi f / 16000
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "Your tone’s turn per wideband sample, with a full turn written 2π."
+"formula 97":
+  tex: x_d[n] = x[2n]
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "Downsampling: output number n is input number 2n."

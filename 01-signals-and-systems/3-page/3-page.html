@@ -690,27 +690,29 @@ window.Kit = (() => {
   }
 
   const players = new Set();
-  const SPEAKER = 48000, REACH = 32;
+  const SPEAKER = 48000;
   const branches = new Map();
 
-  function branchesFor(up) {
-    if (!branches.has(up)) {
+  function branchesFor(up, reach) {
+    const key = `${up}/${reach}`;
+    if (!branches.has(key)) {
       const bessel = x => { let sum = 1, term = 1; for (let k = 1; k < 40; k++) { term *= (x / (2 * k)) ** 2; sum += term; } return sum; };
-      const weight = t => (Math.abs(t) >= REACH ? 0 : (t === 0 ? 1 : Math.sin(Math.PI * t) / (Math.PI * t)) * bessel(8 * Math.sqrt(1 - (t / REACH) ** 2)) / bessel(8));
-      branches.set(up, Array.from({ length: up }, (_, phase) => Float32Array.from({ length: 2 * REACH }, (_, i) => weight(phase / up + REACH - 1 - i))));
+      const weight = t => (Math.abs(t) >= reach ? 0 : (t === 0 ? 1 : Math.sin(Math.PI * t) / (Math.PI * t)) * bessel(8 * Math.sqrt(1 - (t / reach) ** 2)) / bessel(8));
+      branches.set(key, Array.from({ length: up }, (_, phase) => Float32Array.from({ length: 2 * reach }, (_, i) => weight(phase / up + reach - 1 - i))));
     }
-    return branches.get(up);
+    return branches.get(key);
   }
 
   function forSpeaker(data, rate) {
     const up = SPEAKER / rate, n = data.length;
     if (up === 1 || !Number.isInteger(up) || !n) return { samples: data, rate };
-    const looped = Float32Array.from({ length: n + 2 * REACH }, (_, i) => data[(((i - REACH + 1) % n) + n) % n]);
+    const reach = n > 2 * rate ? 32 : 160;
+    const looped = Float32Array.from({ length: n + 2 * reach }, (_, i) => data[(((i - reach + 1) % n) + n) % n]);
     const samples = new Float32Array(n * up);
-    branchesFor(up).forEach((weights, phase) => {
+    branchesFor(up, reach).forEach((weights, phase) => {
       for (let at = 0; at < n; at++) {
         let sum = 0;
-        for (let i = 0; i < 2 * REACH; i++) sum += weights[i] * looped[at + i];
+        for (let i = 0; i < 2 * reach; i++) sum += weights[i] * looped[at + i];
         samples[at * up + phase] = sum;
       }
     });
