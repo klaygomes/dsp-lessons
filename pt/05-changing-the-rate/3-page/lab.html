@@ -1,0 +1,64 @@
+<template id="bridge-lab">
+  <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
+  <div data-k="ask"></div>
+  <div class="row" data-k="dir" role="group" aria-label="Sentido da ligação" hidden>
+    <button type="button" data-dir="up" aria-pressed="true">Subida: do seu colega para a banda larga</button>
+    <button type="button" data-dir="down" aria-pressed="false">Descida: da banda larga para a sua linha</button>
+  </div>
+  <p class="chain" data-k="chain" hidden></p>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <div class="control" data-k="len-control" hidden>
+    <span class="label" data-k="len-label">O filtro depois dos zeros</span>
+    <div class="row" role="group" data-k="len-group" aria-label="Comprimento do filtro">
+      <button type="button" data-len="0" aria-pressed="true">Nenhum</button>
+      <button type="button" data-len="3" aria-pressed="false">Média dos vizinhos (3)</button>
+      <button type="button" data-len="7" aria-pressed="false">7 pesos</button>
+      <button type="button" data-len="15" aria-pressed="false">15 pesos</button>
+      <button type="button" data-len="31" aria-pressed="false">31 pesos</button>
+      <button type="button" data-len="47" aria-pressed="false">47 pesos, acima do orçamento</button>
+    </div>
+  </div>
+  <div class="control" data-k="place-control" hidden>
+    <span class="label">Onde o filtro fica</span>
+    <div class="row" role="group" aria-label="Onde o filtro fica">
+      <button type="button" data-place="before" aria-pressed="false">Antes do descarte</button>
+      <button type="button" data-place="after" aria-pressed="true">Depois do descarte</button>
+    </div>
+  </div>
+  <div class="key" data-k="key-explore">
+    <span><i class="k-hum"></i>o tom do seu colega</span>
+    <span><i class="k-ghost"></i>o fantasma</span>
+    <span><i class="k-zero"></i>um 0 colocado</span>
+    <span><i class="k-mirror"></i>4.000 Hz</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>fixado</span>
+  </div>
+  <div class="key" data-k="key-fix" hidden>
+    <span><i class="k-rule"></i>o tamanho de cada tom na saída, em porcentagem do tamanho na linha de onde veio</span>
+    <span><i class="k-range"></i>a meta</span>
+    <span><i class="k-zone"></i><span data-k="zone-key">o vão</span></span>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <pre data-k="code"></pre>
+  <div class="checks" data-k="checks" hidden>
+    <p data-k="check-voice"></p>
+    <p data-k="check-image"></p>
+  </div>
+  <div class="control" data-k="hum-control">
+    <label data-for="hum">O tom do seu colega: <output data-k="hum-out">1.000 Hz</output></label>
+    <input data-k="hum" type="range" min="0" max="4000" step="100" value="1000" disabled>
+  </div>
+  <div class="row">
+    <button type="button" data-k="play">Tocar</button>
+    <button type="button" data-k="source">Ouvir a sua linha</button>
+    <button type="button" data-k="pin" disabled>Fixar este</button>
+    <button type="button" data-k="another" hidden>Testar outra linha</button>
+    <button type="button" data-k="reset">Recomeçar</button>
+  </div>
+  <p class="k-now" data-k="now" aria-live="polite">Nada tocando.</p>
+  <p class="jump" data-k="jump"><a href="#your-turn">Quer encarar o defeito de verdade? Vá direto ao desafio.</a></p>
+</template>
+<div class="lab" id="lab"></div>

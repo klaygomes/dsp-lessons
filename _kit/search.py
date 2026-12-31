@@ -69,7 +69,10 @@ def lessons():
         prose = row["folder"] and row["folder"] / "1-prose.md"
         if not prose or not prose.exists():
             continue
-        yield [row["n"], row["title"], f'{row["folder"].name}/3-page/3-page.html', sections(prose.read_text(encoding="utf-8"), english(row["folder"]))]
+        found = sections(prose.read_text(encoding="utf-8"), english(row["folder"]))
+        if found:
+            found[0][2] = f'{words(row["topic"])} {found[0][2]}'
+        yield [row["n"], row["title"], f'{row["folder"].name}/3-page/3-page.html', found]
 
 
 def write():

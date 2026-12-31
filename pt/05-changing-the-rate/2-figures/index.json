@@ -1,0 +1,132 @@
+{
+  "meter": {
+    "title": "O medidor: um tom e um fantasma",
+    "caption": "O lado de banda larga no medidor de frequência, duas vezes. O fantasma, do tamanho do que sobrou do tom, fica acima de 4.000 Hz e anda para o outro lado.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "O tom está em 1.000 Hz. Ele chega com metade do tamanho, e há um fantasma do mesmo tamanho em 7.000 Hz.",
+      "O tom desce para 500 Hz, e o fantasma sobe para 7.500 Hz."
+    ]
+  },
+  "upsample": {
+    "title": "Aumentar a taxa: um zero em cada buraco",
+    "caption": "A ponte sem filtro. A amostra n vai para a posição m = 2n, e toda posição ímpar ganha um 0.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "As suas amostras do tom, 8.000 por segundo.",
+      "Na linha de banda larga, cada uma ocupa a posição do mesmo instante, m = 2n.",
+      "Uma posição sim, outra não, está vazia, então ganha um 0."
+    ]
+  },
+  "wheel-two-speeds": {
+    "title": "Os mesmos tons, dois ritmos de roda",
+    "caption": "Os mesmos dois tons nas duas linhas. A 8.000 amostras/s, 7.000 Hz cai nos pontos espelhados de 1.000 Hz. A 16.000 amostras/s, ele tem pontos só dele.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Amostra 0: todos os pontos bem à direita.",
+      "Amostra 1. Na sua linha, um ponto fica em cima do outro: mesma leitura. Na banda larga, eles ficam em lados opostos.",
+      "Amostras 2 a 4. Repare que a roda da sua linha continua formando pares.",
+      "Amostra 1 outra vez: leituras iguais na sua linha e opostas na banda larga."
+    ]
+  },
+  "stems": {
+    "title": "Os zeros são a soma de duas metades",
+    "caption": "Em cima: a saída da ponte, com os zeros, contra o tom real de banda larga. Embaixo: metade de 1.000 Hz (triângulos) e metade de 7.000 Hz (anéis) em cada m; a soma, nas hastes cheias e nos zeros vazados, é exatamente aquela saída.",
+    "animated": false,
+    "phone": true
+  },
+  "two-dots": {
+    "title": "Leituras iguais, leituras opostas",
+    "caption": "Os dois pontos numa roda só, a 16.000 amostras/s. Amostras pares: pontos espelhados em relação ao eixo horizontal, mesma leitura. Amostras ímpares: leitura oposta.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "m = 0: os dois bem à direita. Leituras iguais.",
+      "m = 1: meia volta e 22,5° para trás. As leituras são opostas.",
+      "m = 2: as duas meias voltas fazem uma volta inteira. Pontos espelhados, leituras iguais.",
+      "m = 3: sobra uma meia volta. Leituras opostas.",
+      "m = 4: as duas leituras valem 0.",
+      "De volta a m = 1, o caso mais claro: 0,92 e −0,92."
+    ]
+  },
+  "mirror": {
+    "title": "Todo tom tem uma imagem do outro lado de 4.000 Hz",
+    "caption": "Um tom e a imagem dele ficam à mesma distância de 4.000 Hz, um de cada lado, então a voz inteira reaparece de cabeça para baixo de 4.600 a 7.700 Hz.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "1.000 Hz está 3.000 abaixo do espelho. A imagem está 3.000 acima.",
+      "Suba o tom para 3.000 Hz, e a imagem desce para 5.000.",
+      "Agora faça isso com todos os tons de uma voz."
+    ]
+  },
+  "fill": {
+    "title": "Preencha o buraco com a média",
+    "caption": "A média dos vizinhos preenche o buraco com 0,85. O tom real passa por 0,92: chega perto, mas não acerta.",
+    "animated": false,
+    "phone": true
+  },
+  "average-gain": {
+    "title": "A média dos vizinhos faz um degrau suave demais",
+    "caption": "O que a média dos vizinhos deixa de cada tom, em porcentagem do tamanho na sua linha, comparado com o ideal. Ela desce devagar onde o ideal faz um degrau, por isso 3.000 Hz fica com 69% e a imagem em 5.000 Hz ainda leva 31%.",
+    "animated": false,
+    "phone": true
+  },
+  "gain-curves": {
+    "title": "Filtros mais longos fazem um degrau mais íngreme",
+    "caption": "Cada curva é o tamanho na saída de um filtro, em porcentagem do tamanho do tom na sua linha. Os dois traços em pé marcam o vão entre o topo da voz, 3.400 Hz, e a imagem dele, 4.600 Hz. Quanto mais longo o filtro, mais íngreme o degrau, mas a ondulação diminui devagar.",
+    "animated": false,
+    "phone": true
+  },
+  "downsample": {
+    "title": "Com a taxa reduzida, 6.000 Hz vira 2.000 Hz",
+    "caption": "Fique com uma amostra sim, outra não, do chiado, e o ponto gira 270° entre duas que ficam, o mesmo lugar de 90° para trás: um tom de 2.000 Hz, em tamanho inteiro.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "Um tom de 6.000 Hz a 16.000 amostras/s. As amostras ímpares vão ser jogadas fora.",
+      "O que sobra, a 8.000 por segundo: 1, 0, −1, 0, 1, 0.",
+      "Um tom de 2.000 Hz passa por todas as amostras que ficaram.",
+      "Na roda: 270° para a frente é o mesmo que 90° para trás."
+    ]
+  },
+  "flip": {
+    "title": "Uma meia volta por amostra cria a imagem",
+    "caption": "Multiplique a leitura da meia volta pela leitura do tom, amostra por amostra, e você tem a leitura de um ponto que gira 180° − 22,5° = 157,5°: a imagem.",
+    "animated": true,
+    "phone": true,
+    "notes": [
+      "m = 0: 1 vezes 1.",
+      "m = 1: a primeira roda marca −1, então o resultado é a leitura do tom com o sinal trocado.",
+      "m = 2: a primeira roda marca 1 outra vez.",
+      "m = 3: −1 de novo. O terceiro ponto veio dando passos de 157,5° o tempo todo."
+    ]
+  },
+  "triple": {
+    "title": "Aumentar a taxa por 3 cria duas imagens",
+    "caption": "Taxa aumentada por 3: o tom fica com um terço, e duas imagens levam um terço cada uma, à distância do tom para cada lado de 8.000 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "by-two": {
+    "title": "Aumentar a taxa por 2 cria uma imagem só",
+    "caption": "Por que aumentar a taxa por 2 cria uma imagem só: 9.000 Hz gira 202,5°, o que é 157,5° para trás. A leitura dele é a de 7.000 Hz, então as amostras são as mesmas.",
+    "animated": false,
+    "phone": true
+  },
+  "target": {
+    "title": "A meta da sua ponte",
+    "caption": "A especificação e o filtro que a atende. A curva de 31 pesos fica dentro do quadro da voz e abaixo do teto, com apenas 0,7% de margem em 4.600 Hz.",
+    "animated": false,
+    "phone": true
+  },
+  "bridge": {
+    "title": "Onde o filtro fica, em cada sentido",
+    "caption": "Subida: primeiro os zeros, depois o filtro, porque as imagens só existem depois que os zeros as criam. Descida: primeiro o filtro, depois o descarte, porque depois do descarte um alias e um tom de verdade ficam iguais.",
+    "animated": false,
+    "phone": true
+  }
+}

@@ -75,13 +75,14 @@
       document.head.append(el('script', { src: `${searchButton.dataset.index}${version}`, onload: done, onerror: fail }));
     });
     let active = 0;
+    const flat = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const show = () => {
-      const wanted = input.value.toLowerCase().match(/[^\s]+/g) || [];
+      const wanted = flat(input.value).match(/[^\s]+/g) || [];
       const hits = [];
       if (wanted.length) {
         for (const [n, title, href, sections] of window.SEARCH_INDEX || []) {
           for (const [slug, heading, words] of sections) {
-            const head = ` ${title} ${heading}`.toLowerCase(), all = `${head} ${words}`;
+            const head = flat(` ${title} ${heading}`), all = `${head} ${flat(words)}`;
             if (!wanted.every(w => all.includes(` ${w}`))) continue;
             hits.push({ score: wanted.filter(w => head.includes(` ${w}`)).length, n, title, heading, href: `${root}/${href}#${slug}` });
           }

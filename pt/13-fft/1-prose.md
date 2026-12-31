@@ -358,7 +358,7 @@ As duas curvas se cruzam em cerca de 16 bins. Abaixo disso, use Goertzel, e muit
 ## Resumindo
 
 ::: recap
-- Bins separados por meio bloco dividem o trabalho: a **parte par** é a mesma nos dois, e a **parte ímpar** só troca mais por menos.
+- Bins separados por meio bloco dividem o trabalho: a **parte par** é a mesma nos dois, e a **parte ímpar** só troca de sinal.
 - Uma **borboleta** gira a parte ímpar com uma seta da roda de teste, depois soma para dar o bin k e subtrai para dar o bin k + N ÷ 2.
 - A **FFT** divide até o fim: (N ÷ 2) × log₂ N borboletas. Essa versão precisa que N seja uma potência de dois, e dá exatamente a DFT.
 - O seu detector passou de 205 amostras para 256, e de 42.230 multiplicações por bloco para 4.096.

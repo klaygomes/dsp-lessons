@@ -1,0 +1,3 @@
+- aumentar a taxa (*upsampling*): aumentar a taxa por 2 é colocar um zero entre cada duas amostras, e assim 8.000 amostras por segundo viram 16.000 (lição 5)
+- reduzir a taxa (*downsampling*): reduzir a taxa por 2 é ficar com uma amostra sim, outra não, e assim 16.000 amostras por segundo viram 8.000 (lição 5)
+- imagem: uma cópia de um tom que o aumento da taxa cria na altura espelhada, 8.000 Hz menos o tom (lição 5)

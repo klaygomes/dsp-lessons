@@ -1,0 +1,49 @@
+aumentar a taxa:
+  also: [aumentar a taxa por 2, aumenta a taxa, aumento da taxa, taxa é aumentada]
+  kind: idea
+  lesson: 5
+  tip: "Aumentar a taxa por 2 é colocar um zero entre cada duas amostras, e assim 8.000 amostras por segundo viram 16.000."
+reduzir a taxa:
+  also: [reduzir a taxa por 2, reduz a taxa, taxa reduzida]
+  kind: idea
+  lesson: 5
+  tip: "Reduzir a taxa por 2 é ficar com uma amostra sim, outra não, e assim 16.000 amostras por segundo viram 8.000."
+imagem:
+  also: [imagens]
+  kind: idea
+  lesson: 5
+  tip: "Uma cópia de um tom que o aumento da taxa cria na altura espelhada, 8.000 Hz menos o tom."
+passa-baixas:
+  kind: idea
+  lesson: 5
+  tip: "Um filtro que deixa passar os tons graves e tira os agudos."
+"formula 80":
+  tex: A\cos(2\pi f t + \theta)
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "O tom verdadeiro: tamanho A, altura f, ângulo inicial theta. Uma volta inteira se escreve 2π."
+"formula 81":
+  tex: 0 \le f \le 4{.}000
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "Qualquer tom que a sua linha leva, de 0 Hz até o limite."
+"formula 82":
+  tex: \begin{aligned} v[m] &= \tfrac{A}{2}\cos(\varphi m + \theta) \\ &\quad + \tfrac{A}{2}\cos\big((\pi - \varphi) m - \theta\big), \end{aligned}
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "A lista cheia de zeros é o seu tom com metade do tamanho mais a imagem com metade do tamanho, com o ângulo inicial espelhado."
+"formula 96":
+  tex: \varphi = 2\pi f / 16{.}000
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "O giro do seu tom por amostra de banda larga, com a volta inteira escrita como 2π."
+"formula 97":
+  tex: x_d[n] = x[2n]
+  kind: symbol
+  lesson: 5
+  only: ["5"]
+  tip: "Redução da taxa: a saída número n é a entrada número 2n."
