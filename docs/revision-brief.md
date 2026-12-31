@@ -26,10 +26,17 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 - A reason that sounds right for a true number. Check the reason as well, not only the number.
 - "Ever", "any", "the more, the more": try a long input, a second step, the far end.
 - Text that leans on a table or figure that may still be locked.
+- A promise in the main path ("one click gives you every gain") whose *how* sits only in a fold. If an exercise needs it, the main path teaches it.
+- Too much locked. Lock only what gives an answer away, never the recap, and read the page once without answering anything: does every sentence still point at something visible?
+- The text right after an unanswered guess giving its answer. End the held part with `::: /guess` after the last sentence that does.
+- A wrong option whose label holds the reason, so that the reply starts in the middle of a thought. Short labels, whole sentences as replies.
+- A lab that says "right" after checking only a part of what makes it right.
 - Moving the focus in a lab so that its instructions scroll off the screen.
 
 ## Checks
 
 Set `LADDER_SKILL` and `LEARNING_LADDER_HOME` first (`_kit/README.md`, "Building"). Then: `python3 {FOLDER}/3-page/build.py`, `python3 _kit/check_terms.py`, and `node _kit/check_look.mjs {FOLDER}/3-page/3-page.html`. Step through every figure and play every lab to its end in a real browser, with wrong answers too. No em dashes.
+
+Write scratch files only to a folder you made with `mktemp -d`, by its full path, and stop when a `cd` fails.
 
 Don't commit, and don't edit `terms.yml`, `goals.yml`, `series.md`, `_kit/`, or another lesson: put what you need there in your report, ready to paste. Report also what you changed in the structure, every mistake you found in the old text, and what you're unsure about.
