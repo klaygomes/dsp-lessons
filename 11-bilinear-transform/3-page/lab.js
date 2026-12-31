@@ -116,6 +116,10 @@
     const xOnRuler = (G, F) => G.rx0 + posOfF(F) * (G.rx1 - G.rx0);
     const onCircle = (G, f, extra = 0) => { const t = Math.PI * f / 4000; return [G.cx + (G.R + extra) * Math.cos(t), G.cy - (G.R + extra) * Math.sin(t)]; };
 
+    const code = K.code($('code'), explore
+      ? 'F = {F}  # on the ruler, Hz\nf = 8000 / pi * atan(pi * F / 8000)'
+      : 'cutoff = {C}  # the prototype, Hz\nb, a = design(cutoff)');
+
     const stage = K.stage($('stage'), s => {
       const { pen, c, w } = s, G = geom(w), { P } = G;
       const F = markF(), f = warp(F), flt = copyFilter(), cut = exCut();
@@ -230,7 +234,8 @@
       if (F < 2600) return `The squeeze starts to show: ${hz(F)} Hz lands ${hz(-d)} Hz lower, at ${hz(f)} Hz.`;
       if (Math.abs(F - 3400) < 0.5) return `The exchange’s cutoff, 3,400 Hz, lands on 2,363 Hz. That’s the bug: your copy passes the exchange’s 70.7% at 2,363 Hz, where the exchange itself still passes ${pc(exg(f, 3400))}.`;
       if (F <= 4000) return `Deep in the squeeze: ${hz(F)} Hz lands ${hz(-d)} Hz lower. This is where the exchange’s cutoff lives, so this is where the copy goes wrong.`;
-      if (F < 20000) return `Beyond the wall: your line could never carry ${hz(F)} Hz, but the squeeze still finds it a spot, at ${hz(f)} Hz. Everything from here up crowds into the last few hundred hertz.`;
+      if (F < 10000) return `Beyond the wall: your line could never carry ${hz(F)} Hz, but the squeeze still finds it a spot, at ${hz(f)} Hz.`;
+      if (F < 20000) return `Far beyond your line, and it still gets a spot, at ${hz(f)} Hz. Everything from 10,000 Hz up shares the last 635 Hz.`;
       if (F >= RULER_MAX - 0.5) return 'The end of this ruler, 100,000 Hz, lands at 3,935 Hz. A million would land at 3,994 Hz, and infinity exactly on 4,000 Hz.';
       return `Far out: ${hz(F)} Hz lands at ${hz(f)} Hz, only ${hz(4000 - f)} Hz below 4,000 Hz. Infinity itself would land exactly on 4,000 Hz.`;
     };
@@ -247,7 +252,7 @@
       if (state.solved) return `Fixed. At ${hz(x)} Hz your copy passes ${pc(gx)}, and its 71% point sits on the exchange’s. The prototype’s cutoff is ${hz(C)} Hz, ${(C / x).toFixed(1)} times the exchange’s own. ${state.caseIx === 0 ? 'The technician plays her tones through both, and the line sounds bright again.' : 'Another exchange copied.'}`;
       if (Math.abs(C - x) / x < 0.005) return `That is the script’s setting: the prototype at the exchange’s own ${hz(x)} Hz. The squeeze drags that cutoff down to ${hz(fc)} Hz, and at ${hz(x)} Hz your copy passes only ${pc(gx)}.`;
       if (Math.abs(C - warp(x)) / warp(x) < 0.02) return `${hz(C)} Hz is where ${hz(x)} Hz lands: the squeeze run forward, with arctan. Prewarping runs it backward, with tan, from the tone you want.`;
-      if (Math.abs(C - PREWARPED) / PREWARPED < 0.01) return `${hz(C)} Hz is the lesson’s answer for the manual’s 3,400 Hz. This exchange’s 71% point sits at ${hz(x)} Hz, so it needs the same backward calculation, run from ${hz(x)} Hz. With ${hz(C)} Hz your copy’s 71% point lands at ${hz(fc)} Hz, and at ${hz(x)} Hz it passes ${pc(gx)}.`;
+      if (Math.abs(C - PREWARPED) / PREWARPED < 0.01) return `${hz(C)} Hz is the answer for the manual’s 3,400 Hz. This exchange’s 71% point sits at ${hz(x)} Hz, so it needs the same backward calculation, run from ${hz(x)} Hz. With ${hz(C)} Hz your copy’s 71% point lands at ${hz(fc)} Hz, and at ${hz(x)} Hz it passes ${pc(gx)}.`;
       if (C < x) return `Below the exchange’s own cutoff. The squeeze only ever moves frequencies down, so a lower prototype lands lower still, at ${hz(fc)} Hz. Go up, not down.`;
       if (Math.abs(C - (x + drop)) / (x + drop) < 0.03) return `You added back the drop: ${hz(x)} Hz landed ${hz(drop)} Hz low, so you asked for ${hz(C)} Hz. But up here the squeeze is stronger, so ${hz(C)} Hz itself lands at ${hz(fc)} Hz, still short. Keep going up.`;
       if (C < T) return `Up, but not enough: your copy’s 71% point lands at ${hz(fc)} Hz, ${hz(x - fc)} Hz below the exchange’s. At ${hz(x)} Hz it passes ${pc(gx)}. Near the top of the line the squeeze is strong, so the prototype has to go ${T / C > 1.25 ? 'much higher' : 'higher still'}.`;
@@ -283,6 +288,7 @@
 
     function render() {
       const F = markF(), f = warp(F);
+      code(explore ? { F: Math.round(F) } : { C: Math.round(state.C) });
       host.querySelectorAll('[data-source]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.source === state.source)));
       host.querySelectorAll('[data-through]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.through === state.through)));
       $('play').disabled = !markLive(); $('pin').disabled = !explore || !state.revealed;
@@ -299,14 +305,14 @@
           $('why').textContent = regions(F, f) + (F < 0.5 || Math.abs(F - 3400) < 0.5 ? '' : gainLine(F, f));
         } else {
           $('result').textContent = `F = ${hz(F)} Hz on the ruler → f = ${hz(f)} Hz`;
-          $('why').textContent = 'Answer the question above, then the mark is yours to drag.';
+          $('why').textContent = 'Answer the question above, and then the mark is yours to drag.';
         }
         $('compare').hidden = state.pinned === null;
         if (state.pinned === null) $('compare').textContent = '';
         if (state.pinned !== null) {
           const p = state.pinned, pf = warp(p);
           $('compare').textContent = Math.abs(p - F) < 0.5 ? `Pinned ${hz(p)} Hz → ${hz(pf)} Hz. Move the mark to compare.`
-            : `Pinned ${hz(p)} Hz → ${hz(pf)} Hz; now ${hz(F)} Hz → ${hz(f)} Hz. On the ruler they are ${hz(Math.abs(F - p))} Hz apart; on the half circle, only ${hz(Math.abs(f - pf))} Hz. ${Math.max(F, p) > 4000 ? 'The higher you go, the harder the squeeze.' : 'Even below 4,000 Hz the squeeze shrinks the gap.'}`;
+            : `Pinned ${hz(p)} Hz → ${hz(pf)} Hz; now ${hz(F)} Hz → ${hz(f)} Hz. On the ruler they are ${hz(Math.abs(F - p))} Hz apart; on the half circle, only ${hz(Math.abs(f - pf))} Hz. ${Math.round(Math.abs(F - p)) === Math.round(Math.abs(f - pf)) ? 'Down here the two gaps match to the nearest hertz.' : Math.max(F, p) > 4000 ? 'The higher you go, the harder the squeeze.' : 'Even below 4,000 Hz the squeeze shrinks the gap.'}`;
         }
         $('key-pin').hidden = state.pinned === null;
         $('stage').setAttribute('aria-label', `The analog ruler with a mark at ${hz(F)} Hz, landing on the half circle at ${hz(f)} Hz; below, the exchange's gain and your copy's gain from 0 to 4,000 Hz.`);
@@ -353,7 +359,7 @@
           question: 'Which analog frequency lands on the digital tone 3,800 Hz?',
           options: [['4300', 'About 4,300 Hz'], ['25000', 'About 25,000 Hz'], ['32000', 'About 32,000 Hz'], ['60000', 'About 60,000 Hz']], right: '32000',
           hints: { 4300: 'Down low the squeeze is gentle, but up here it is strong: 3,400 Hz already landed a thousand hertz low.', 25000: 'Check it forward: 25,000 Hz lands at about 3,742 Hz, not 3,800. Near the top a guess is hopeless; run the formula backward, with tan.', 60000: 'Check it forward: 60,000 Hz lands at about 3,892 Hz, not 3,800. Near the top a guess is hopeless; run the formula backward, with tan.' },
-          explain: 'Run it backward: 2546.5 × tan(π × 3,800 ÷ 8,000) = 2546.5 × 12.71 = 32,356 Hz, between the table’s 20,000 (3,678) and 100,000 (3,935).',
+          explain: 'Run it backward: 2,546.5 × tan(π × 3,800 ÷ 8,000) = 2,546.5 × 12.706 = 32,356 Hz, far past anything your line could carry.',
           reveal: 'Skip: show me', solved: state.revealed ? 'right' : null,
           onSolved: () => second(), focusAfter: () => $('ask2').querySelector('button'),
         });

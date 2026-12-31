@@ -1021,3 +1021,68 @@ voice band:
   lesson: 10
   only: ["10"]
   tip: "A gain in decibels: every factor of ten is 20 dB."
+analog filter:
+  also: [analog filters]
+  kind: idea
+  lesson: 11
+  tip: "A filter that works on the smooth voltage itself, with no samples. It has a response at every frequency from 0 to infinity."
+analog prototype:
+  also: [prototype, prototypes]
+  kind: idea
+  lesson: 11
+  tip: "The analog filter you start from, whose response you want to copy into a digital filter."
+bilinear transform:
+  kind: idea
+  lesson: 11
+  tip: "Replace s by 16,000 (1 − z⁻¹) / (1 + z⁻¹). It turns an analog filter into a digital one and squeezes all analog frequencies below 4,000 Hz."
+warping:
+  kind: idea
+  lesson: 11
+  tip: "The uneven squeeze of analog frequencies onto digital tones, gentle at the bottom and ever tighter toward 4,000 Hz."
+prewarping:
+  also: [prewarp, prewarps, prewarped]
+  kind: idea
+  lesson: 11
+  tip: "Choosing the prototype’s cutoff by running the warping formula backward from the digital tone you want."
+"formula 260":
+  tex: \text{gain}(F) = \frac{1}{\sqrt{1 + (F / 3400)^4}}
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "How much of an analog tone of F hertz the exchange lets through."
+"formula 261":
+  tex: F = \frac{8000}{\pi}\tan\!\left(\frac{\pi f}{8000}\right)
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "The analog frequency that the digital tone f copies."
+"formula 262":
+  tex: H(s) = \frac{\Omega_c^2}{s^2 + \sqrt{2}\,\Omega_c\, s + \Omega_c^2}
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "The exchange’s kind of filter, written with s. For a tone of F hertz, put s = j × 2πF."
+"formula 263":
+  tex: \Omega_c
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "“Omega c”: the analog cutoff in radians per second, 2π times the cutoff in hertz."
+"formula 264":
+  tex: e^{j\omega}
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "The point on the unit circle for the tone that turns ω radians per sample."
+"formula 265":
+  tex: \omega = 2\pi f / 8000
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "“Omega”: how many radians the tone f turns from one sample to the next."
+"formula 266":
+  tex: e^{st}
+  kind: symbol
+  lesson: 11
+  only: ["11"]
+  tip: "The shape of an analog filter’s ringing: a spinning arrow that shrinks or grows."

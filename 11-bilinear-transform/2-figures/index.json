@@ -9,7 +9,11 @@
     "title": "Analog and digital filters",
     "caption": "An analog filter works on the voltage itself, every instant, and has a response at every frequency. A digital filter works on samples and stops at 4,000 Hz.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The exchange gets a smooth voltage, and changes it at every instant.",
+      "Your line gets a list of samples, and changes them one at a time."
+    ]
   },
   "prototype": {
     "title": "The exchange’s gain, past the wall",
@@ -21,7 +25,11 @@
     "title": "Wrap it, or squeeze it",
     "caption": "Wrapping lays the ruler round and round, so different frequencies share a spot. Squeezing bends it on once, so every frequency gets its own spot.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Sampling the echo winds the ruler round and round, so 5,000 Hz lands on 3,000 Hz.",
+      "The recipe bends the same ruler on just once, pressing harder toward 4,000 Hz."
+    ]
   },
   "arctan": {
     "title": "The shape of arctan",
@@ -31,7 +39,7 @@
   },
   "warping": {
     "title": "The warping curve",
-    "caption": "Read up from the analog axis to find where a frequency lands; read across from the digital axis to find what lands there.",
+    "caption": "Read up from the analog axis, then across, to find where a frequency lands.",
     "animated": false,
     "phone": true
   },
@@ -39,7 +47,12 @@
     "title": "An arrow and its mirror",
     "caption": "Add an arrow and its mirror and the up-down parts cancel. Subtract them and the left-right parts cancel.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "An arrow and its mirror sit at the same angle above and below.",
+      "Add them and you get a flat arrow.",
+      "Subtract them and you get an upright one."
+    ]
   },
   "two-radians": {
     "title": "Two kinds of radian",
@@ -51,25 +64,43 @@
     "title": "Climbing the analog ruler",
     "caption": "Walk up the ruler and read the size of H: it is the manual’s gain formula. At 3,400 Hz the bottom of H points straight up.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Climb the ruler to 3,400 Hz and read the size of H as you go.",
+      "Keep climbing, and the curve keeps falling.",
+      "At 3,400 Hz the bottom of H points straight up, which gives 71%."
+    ]
   },
   "bilinear": {
     "title": "The bilinear transform as a machine",
     "caption": "One substitution turns a formula in s into five numbers you can run, sample by sample.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The formula written with s goes in.",
+      "Every s is replaced by the fraction in z.",
+      "Out comes a program with three inputs and two fed-back outputs."
+    ]
   },
   "zplane": {
     "title": "The script’s filter on the circle",
     "caption": "The double zero sits on 4,000 Hz, where infinity landed. The poles sit well inside the circle: the filter is stable.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "A tone walks round the top half of the circle while the gain is read off.",
+      "At 2,363 Hz the copy passes 71%."
+    ]
   },
   "prewarp": {
     "title": "Prewarping: read the curve backward",
     "caption": "Start where you want the cutoff to land, and read back to the analog frequency that lands there.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Start at the tone you want, 3,400 Hz, and go across to the curve.",
+      "Go down to the analog axis, and read 10,607 Hz."
+    ]
   },
   "echo": {
     "title": "The prewarped copy’s echo",
@@ -81,7 +112,12 @@
     "title": "The prototype, squeezed onto the line",
     "caption": "The whole nearly flat stretch of the prototype lands below 3,400 Hz. That is why the prewarped copy is flatter than the exchange.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Here is the 10,607 Hz prototype, with its stretch up to the cutoff shaded.",
+      "The recipe squeezes each analog frequency to its digital tone.",
+      "On your line that stretch fills 0 to 3,400 Hz, and it is nearly flat."
+    ]
   },
   "overlay": {
     "title": "Three curves, one pinned point",

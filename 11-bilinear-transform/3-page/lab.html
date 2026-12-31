@@ -2,18 +2,19 @@
   <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
   <div data-k="ask"></div>
   <div data-k="ask2"></div>
+  <pre data-k="code"></pre>
   <canvas data-k="stage" class="stage" role="img"></canvas>
   <div class="key">
     <span><i class="k-mark"></i><span data-k="key-mark">your mark on the analog ruler</span></span>
     <span><i class="k-land"></i>where it lands on the half circle</span>
-    <span data-k="key-target" hidden><i class="k-target"></i>the exchange's 71% point</span>
+    <span data-k="key-target" hidden><i class="k-target"></i>the exchange’s 71% point</span>
     <span data-k="key-pin" hidden><i class="k-pin"></i>pinned</span>
     <span><i class="k-beyond"></i>beyond 4,000 Hz: not on your line</span>
     <span><i class="k-ex"></i><span data-k="key-ex">the exchange</span></span>
     <span><i class="k-cp"></i><span data-k="key-cp">your copy, from the script</span></span>
   </div>
   <div class="k-meter" data-k="meter" hidden>
-    <span data-k="meter-label">The technician's meter: your copy at the exchange's cutoff</span>
+    <span data-k="meter-label">The technician’s meter: your copy at the exchange’s cutoff</span>
     <div class="bar" aria-hidden="true"><div class="fill"></div></div>
     <output aria-live="polite">?</output>
     <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
@@ -34,7 +35,7 @@
     <button type="button" data-hz="100000" disabled>100,000 Hz</button>
   </div>
   <div class="control" data-k="C-control" hidden>
-    <label data-for="C">The analog prototype's cutoff: <output data-k="C-out">3,400 Hz</output></label>
+    <label data-for="C">The analog prototype’s cutoff: <output data-k="C-out">3,400 Hz</output></label>
     <input data-k="C" type="range" min="0" max="1000" step="1" disabled>
     <div class="typed">
       <label data-for="C-typed">Or type it, in Hz</label>
@@ -60,6 +61,6 @@
   </div>
   <p class="k-now" data-k="now" aria-live="polite">Not playing.</p>
   <p class="myth-check" data-k="myth" hidden></p>
-  <p class="jump" data-k="jump"><a href="#your-turn">Ready for the real bug? Jump to the challenge.</a></p>
+  <p class="jump" data-k="jump"><a href="#fix-the-real-rack">Ready to fix the real one? Jump ahead.</a></p>
 </template>
 <div class="lab" id="lab"></div>

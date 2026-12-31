@@ -1,47 +1,39 @@
 # The Exchange That Moved
 
-## A copy that came out wrong
+## A cutoff that moved
 
-In the basement sits the old analog exchange, racks of relays, coils and capacitors, older than anyone who works there. This month it's being switched off. Before it goes, your boss has one request. Every customer is used to how calls through the exchange sound, and the new digital line should sound exactly the same.
+The old analog exchange in the basement is being switched off, and your boss wants one thing before it goes: the new digital line has to sound just like it did, because that’s the sound your customers are used to. It looks like an easy afternoon. The exchange’s line filter is a low-pass, its manual is still in a drawer with the cutoff written in it, 3,400 Hz, and there’s a textbook recipe that turns a filter like that into a digital one.
 
-The part that shapes the sound is the exchange's line filter, a low-pass. Its manual is still in a drawer, and it describes the filter in full: a "second-order Butterworth" with a cutoff of 3,400 Hz. A colleague has a script that turns an analog filter into a digital one, the textbook recipe. You give it the manual's numbers, it hands back five coefficients, and you install the result on your line.
+A colleague has a script that follows that recipe. So you feed it the manual’s cutoff, install what it hands back, and ask a technician to check your work. The exchange stays connected for a few more days, which means she can play the same tones through the old filter and through yours. The low ones come out almost the same. But the higher she goes, the further your copy falls behind, and when she looks for its cutoff, it isn’t at 3,400 Hz at all. It’s at 2,363.
 
-The next morning a technician runs the standard test. She plays pure tones through the old exchange, which is still connected for one more week, and through your new filter. Then she writes down how much of each gets out.
-
-| tone | old exchange | your copy |
-|---|---|---|
-| 1,000 Hz | 99.6% | 99.5% |
-| 2,000 Hz | 94.5% | 87.2% |
-| 3,000 Hz | 78.9% | 29.2% |
-| 3,400 Hz | 70.7% | 10.2% |
-
-At 1,000 Hz the copy is perfect. Higher up it falls apart: at 3,400 Hz, the exchange passes 71% and your copy passes 10%. Callers on the new line sound dull, as if the top of every voice had been shaved off.
-
-She sweeps a tone slowly upward to find where your copy passes 71%, the point the manual calls the cutoff. It's 2,363 Hz. Not 3,400. And the damage isn't even. The low tones are nearly right, the high tones are dragged down, and the higher a tone, the further it's dragged. The picture below draws her two columns as curves, with a line at 71% that the exchange crosses at 3,400 Hz and the copy at 2,363 Hz.
+You typed in the manual’s numbers, and the script did exactly what the recipe says. Still, callers on the new line sound dull, as if somebody had shaved the top off every voice. Where did a thousand hertz go? Her measurements, drawn as two curves, give the first clue: your copy isn’t the exchange’s curve slid sideways. The two sit on top of each other at the bottom and come apart higher up.
 
 [[diagram:overlay-bug]]
 
-The script did exactly what the recipe says. So what does the recipe do to frequencies?
+## A filter with no samples
 
-## A filter without samples
+Every filter you’ve built so far works on a list of samples. The exchange has never taken a single sample in its life. A call goes through it as a voltage in a wire, changing smoothly from one instant to the next, and its filter is a circuit of capacitors and coils that the voltage flows through. A filter like that, which works on the smooth voltage itself with no samples at all, is an **analog filter**.
 
-To answer that, we need a new kind of filter. Every filter so far has worked on samples: lists of numbers, 8,000 of them per second. The exchange never sampled anything. Its sound is a voltage in a wire, changing smoothly, every instant. Its filter is a circuit of capacitors and coils that this voltage flows through. A filter like that, which works on the smooth voltage itself with no samples at all, is an **analog filter**.
-
-From here on we'll write analog frequencies with a capital F, to keep them apart from the digital tones, which we'll keep writing as lowercase f. The next picture puts the two side by side: a smooth voltage through a box of capacitors and coils, and lesson 4's dots through a digital filter. The digital frequency axis stops at 4,000 Hz; the analog one runs off the page.
+We’ll write its frequencies with a capital F, and keep the small f for the digital tones on your line.
 
 [[diagram:analog]]
 
-Without samples, there's no wheel, because there is no "per sample". And so there's no limit either. An analog filter has a response to 1,000 Hz, to 4,000 Hz, to 10,000 Hz, to a million hertz: every frequency from 0 all the way up exists for it.
+Like your line in lesson 3, a filter that is linear and time-invariant is completely described by what it does to each frequency. The difference is that here nothing ever stops. Without samples there’s no wheel and no “per sample”, so there’s no 4,000 Hz limit either. The exchange’s filter has a gain at 10,000 Hz, and another one at a million.
 
-For this lesson you need only one fact about analog filters. It's the same fact lesson 3 taught you about our line: an analog filter is completely described by its response at each frequency in Hz.
-
-The exchange's manual gives the gain of its filter as a formula:
+The manual even gives that gain as a formula:
 
 \[ \text{gain}(F) = \frac{1}{\sqrt{1 + (F / 3400)^4}} \]
 
-Let's read it at a few frequencies. At F = 0 the fraction is 1: the filter passes 0 Hz whole. At F = 3,400 Hz the bottom is \(\sqrt{2}\), so it passes \(1/\sqrt{2}\) of the tone: 70.7%, or 71% rounded. That's where the manual puts the cutoff. Lesson 4 called the cutoff the tone where a filter switches from keeping to removing, and for the exchange's kind of filter, the cutoff is where it passes 71%. (In lesson 10's units, 71% is −3 dB.) Above the cutoff the fourth power takes over and the gain falls fast. That fourth power is what "second-order" buys. A filter's order counts the capacitors and coils that store energy in its circuit, here two, and a Butterworth's gain has the frequency raised to twice its order.
+In words: divide the frequency by 3,400, raise that to the fourth power, add 1, take the square root, and turn the result upside down. At 0 Hz you get 1, so everything passes. At 3,400 Hz the part under the root is 2, and 1 ÷ √2 lets 70.7% through. That’s what this manual means by the **cutoff**, and we’ll round it to 71%. (Lesson 10 measured its cutoffs where half gets through, which suited its filters. In its decibels, 71% is −3 dB.)
 
-| F (Hz) | exchange passes |
+The analog filter you start from, the one whose response you want to copy into a digital filter, is the **analog prototype**. Yours is the exchange’s.
+
+[[diagram:prototype]]
+
+The manual calls it a *second-order [Butterworth](https://en.wikipedia.org/wiki/Butterworth_filter)*. Engineers were designing analog filters long before anybody sampled a sound, and they left behind a catalog of good ones, which is why people copy them. Butterworth is the family that stays as flat as it can near 0 Hz. “Second-order” counts the parts in the circuit that store energy, here two, and the frequency in the formula is raised to twice the order.
+
+::: fold The exchange’s gain, frequency by frequency
+| F in Hz | gets through |
 |---|---|
 | 0 | 100.0% |
 | 1,000 | 99.6% |
@@ -50,213 +42,430 @@ Let's read it at a few frequencies. At F = 0 the fraction is 1: the filter passe
 | 3,400 | 70.7% |
 | 5,000 | 42.0% |
 | 10,000 | 11.5% |
+:::
 
-There's the old exchange's column of the technician's table. The analog filter you start from, the one whose response you want to copy into a digital filter, is the **analog prototype**. Here it's the exchange's filter. The next picture is its gain curve from 0 to 10,000 Hz, with a wall at 4,000 Hz where your line stops. The curve sails straight past the wall.
+## A ruler with no end, half a circle with one
 
-[[diagram:prototype]]
+Now you can see what makes copying awkward. The analog frequencies are like a ruler that starts at 0 and goes on forever. Your digital tones live on the top half of lesson 6’s unit circle, with 0 Hz at the right, 2,000 Hz straight up and 4,000 Hz at the far left, and there’s nothing beyond. To copy the exchange, somebody has to decide where on that half circle each mark of the ruler goes.
 
-Why copy an analog filter at all? Because a century of engineers left behind a catalog of them. Butterworth, the name in the manual, is one family: as flat as possible below the cutoff. Pick a proven design, then translate it.
+You already know one way that goes wrong here. You could record the exchange’s echo to a click, take samples of it at your line’s moments, and use those as your filter. But sampling is exactly what folds frequencies. The ruler gets wound round and round the half circle, so that what the exchange does at 5,000 Hz lands on top of what it does at 3,000 Hz. That’s lesson 4’s aliasing, and since the exchange still passes 42% at 5,000 Hz, there’s plenty to pile up.
 
-## A ruler and half a circle
-
-Now picture the mismatch. Analog frequencies live on a ruler: 0 at one end, and then on forever, 1,000, 10,000, a million.
-
-Digital tones live on half a circle. It's the wheel from lesson 3, where a tone is a dot turning 360° × tone ÷ 8,000 per sample. Lesson 6 marked every tone on that wheel at once and called it the unit circle, so it's one and the same picture. 0 Hz sits at the right, 2,000 Hz at the top, and 4,000 Hz, the limit, at the far left. Every digital filter you've built is a fraction in z, and its response at a tone is read off at that tone's point on the circle.
-
-So copying an analog filter means deciding where on the half circle each mark of the infinite ruler goes.
-
-One way fails, and you know it from lesson 4. If you take the exchange's echo to a click (its response over time) and simply sample it at the line's sample moments, the ruler gets wrapped around the circle again and again. 5,000 Hz lands where 3,000 Hz is. That's aliasing.
-
-The other way is to squeeze. Near 0 Hz, lay the ruler on the circle almost one for one: 500 Hz on the ruler lands very close to the circle's 500 Hz point. Further along, compress the ruler more and more. The whole infinite rest of it crowds into the last stretch before 4,000 Hz, and infinity itself lands exactly on 4,000 Hz. Nothing wraps, so nothing aliases. That's what the textbook recipe does.
-
-The picture below shows both ways at once. On the left, the ruler wrapped around and around the circle, with 5,000 Hz landing on top of 3,000 Hz. On the right, the same ruler bent onto the half circle once, its ticks evenly spaced near 0 Hz and bunching tighter and tighter toward 4,000 Hz.
+The other way is to bend the ruler onto the half circle just once. Near 0 Hz you lay it down almost one for one, so 500 Hz on the ruler lands very close to 500 Hz on the circle. Further out you press it tighter and tighter, until the whole endless rest of it has fitted in before the far left. Nothing wraps round, so nothing can alias.
 
 [[diagram:wrap-vs-squeeze]]
 
-## The squeeze, in numbers
+That second way is what your textbook recipe does. It’s called the **bilinear transform**: a substitution that turns an analog filter’s formula into a digital filter’s formula, and squeezes all analog frequencies, from 0 to infinity, onto the digital tones from 0 to 4,000 Hz.
 
-The textbook recipe is called the **bilinear transform**. It's a substitution that turns an analog filter's formula into a digital filter's. Along the way, it squeezes all analog frequencies, from 0 to infinity, onto the digital tones from 0 to 4,000 Hz. First, what it does to frequencies, because that's the bug.
+## What the recipe does to one tone
 
-An analog frequency F lands on the digital tone
+“Squeezes” is a big word to take on trust, so let’s catch the recipe doing it, at a single tone, with nothing but arithmetic. Take 2,000 Hz, where your technician measured 94.5% on the exchange and only 87.2% on your copy.
 
-\[ f = \frac{8000}{\pi}\arctan\!\left(\frac{\pi F}{8000}\right) \]
+You need to know two things. The recipe works on the exchange’s formula written the way circuit designers write it, with a letter s, and for an analog tone of F hertz, s stands for j × 2πF. Here j is lesson 6’s quarter turn, and 2πF is the number of radians the tone turns in a second. A digital filter is written with z instead, and to ask it about one tone you put z at that tone’s point on the circle. For 2,000 Hz that point is straight up, so z = j.
 
-It falls out of the derivation later. For now you need only the shape of arctan. Feed it a small number and you get almost the same number back. Feed it bigger and bigger numbers and the answer creeps toward a ceiling it never passes, \(\pi/2\), which is 90° in lesson 6's radians. Multiply that ceiling by 8,000 ÷ π and you get 4,000 Hz. The picture below is arctan's curve: a straight start along the diagonal, then a bend, then a flat approach to the ceiling.
+The recipe itself says: wherever the analog formula has an s, write this.
 
-[[diagram:arctan]]
+::: formula
+\[ s = \part{twice}{16{,}000} \times \frac{\part{top}{1 - z^{-1}}}{\part{bottom}{1 + z^{-1}}} \]
 
-So: a straight start, then a squeeze, then 4,000 Hz at infinity. Let's run it.
+```python
+import math
 
-| analog F (Hz) | lands on f (Hz) | moved by (Hz) |
-|---|---|---|
-| 0 | 0 | 0 |
-| 500 | 494 | −6 |
-| 1,000 | 953 | −47 |
-| 2,000 | 1,695 | −305 |
-| 3,000 | 2,208 | −792 |
-| 3,400 | 2,363 | −1,037 |
-| 5,000 | 2,800 | −2,200 |
-| 10,000 | 3,365 | −6,635 |
-| 20,000 | 3,678 | −16,322 |
-| 100,000 | 3,935 | −96,065 |
-| 1,000,000 | 3,994 | −996,006 |
+z = 1j  # 2,000 Hz, straight up
+top = <<top|1 - 1 / z>>
+bottom = <<bottom|1 + 1 / z>>
+s = <<twice|16000>> * top / bottom
+print(s, round(s.imag / (2 * math.pi)))
+```
 
-Read down the second column. Low frequencies barely move: 500 Hz lands at 494 Hz. By 2,000 Hz the squeeze is obvious, and the exchange's cutoff, 3,400 Hz, lands at 2,363 Hz. There's your bug, in one row. Then everything above crowds in: the whole stretch from 10,000 Hz to a million hertz is packed into the 629 Hz between 3,365 and 3,994.
+```text
+16000j 2546
+```
 
-That uneven squeeze of analog frequencies onto digital tones, gentle at the bottom and ever tighter toward 4,000 Hz, is **warping**.
+- top: Take z⁻¹, the point for one sample back, and subtract it from 1.
+  Here: z is j, so z⁻¹ is a quarter turn the other way, −j. And 1 − (−j) is 1 + j.
+- bottom: Now add it to 1 instead.
+  Here: 1 + (−j) is 1 − j.
+- twice: Divide the top by the bottom, and multiply by twice the sampling rate, 2 × 8,000.
+  Here: top ÷ bottom is exactly j, because j × (1 − j) gives back 1 + j. So s = 16,000j.
+- all: At this tone, the recipe hands the analog formula j times a plain number. That’s exactly what an analog tone looks like.
+:::
 
-The next picture is the warping curve itself: analog F along the bottom, from 0 to 20,000 Hz, and digital f up the side, from 0 to 4,000 Hz. A thin diagonal shows where "no squeeze" would be. The curve hugs the diagonal at first, then bends away and flattens under a ceiling at 4,000 Hz. Read it upward, from the analog axis to the curve and across, and you get where a frequency lands. 3,400 Hz goes up and across to 2,363 Hz.
+So which analog tone is it? We need j × 2πF to equal 16,000j, which makes F = 16,000 ÷ 2π, or 2,546 Hz. The digital filter, asked about 2,000 Hz, works out what the exchange does at *2,546 Hz* and answers with that. And if you put 2,546 into the manual’s formula, out comes 87.2%, your copy’s number. You’ve just explained one of the technician’s measurements with a pencil.
 
-[[diagram:warping]]
+::: pencil
+Do the same at the two ends of the half circle. 0 Hz is z = 1, and 4,000 Hz is z = −1. Which analog frequency does your copy look up for each of them?
 
-And here is the rule that makes the whole thing usable. The bilinear transform never changes a gain; it only moves gains to new tones. The digital filter's response at a tone f is exactly the analog prototype's response at the frequency F that lands on f. Not roughly. Exactly. So the copy passes 71% wherever 3,400 Hz landed, at 2,363 Hz.
+:::: answer Check your answer
+At z = 1 the top is 1 − 1 = 0, so s = 0: 0 Hz copies 0 Hz, and everything passes, as it should. At z = −1 the bottom is 0, and you can’t divide by that. As z creeps toward −1, though, s grows past any number you like. So 4,000 Hz copies the far, infinite end of the ruler, where the exchange’s gain has sunk to nothing. Your copy passes 0% at 4,000 Hz, while the exchange still passes 58.6% there.
+::::
+:::
 
-You can also read the curve the other way: start at a digital tone, go across to the curve and down, and you get the analog frequency that lands there. In numbers, that's the same formula run backward, with tan in place of arctan:
+## And to every other tone
+
+You have three points now, and the pattern is starting to show: each digital tone copies one analog frequency, and apart from 0 Hz, a higher one than itself. To find it for any tone f, put z at that tone’s point, \(e^{j\omega}\), where \(\omega = 2\pi f / 8000\) is the angle per sample from lesson 6. The fraction then comes out as j × tan(ω/2). (The tan of an angle is its sine divided by its cosine: the dot’s height over its left-right position.) The trick is to turn the top into an arrow minus its mirror, which stands upright, and the bottom into an arrow plus its mirror, which lies flat.
+
+::: fold The three moves behind the tan
+[[diagram:arrows]]
+
+*Proof.*
+
+::: steps
+Multiply the top and the bottom of the fraction by \(e^{j\omega/2}\).
+Why: the same factor above and below changes nothing, and it centers both on 0°.
+
+\[ \frac{1 - e^{-j\omega}}{1 + e^{-j\omega}} = \frac{e^{j\omega/2} - e^{-j\omega/2}}{e^{j\omega/2} + e^{-j\omega/2}} \]
+Why: multiplying arrows adds their angles, so ω/2 minus ω is minus ω/2.
+
+\[ = \frac{2j\sin(\omega/2)}{2\cos(\omega/2)} = j\tan(\omega/2) \]
+Why: an arrow minus its mirror points straight up, and an arrow plus its mirror lies flat (lesson 6).
+:::
+
+\(\blacksquare\)
+:::
+
+So the recipe says s = j × 16,000 tan(ω/2) at every tone on the circle. Set that equal to j × 2πF, write ω in hertz, and you get the analog frequency your copy looks up:
 
 \[ F = \frac{8000}{\pi}\tan\!\left(\frac{\pi f}{8000}\right) \]
 
-Let's use it to check one more of the technician's numbers. Her 3,000 Hz digital tone gives \(F = 2546.5 \times \tan(1.1781)\) \(= 2546.5 \times 2.4142 = 6{,}148\) Hz. The exchange's formula at 6,148 Hz gives 29.2%. That's your copy's number in her table.
+The number in front, 8,000 ÷ π, is 2,546.5. That was your answer at 2,000 Hz, because the tan there, at 45°, is 1. The formula also shows why the recipe uses twice the sampling rate. For a small angle in radians, tan x is almost x, so at low tones F is almost f. The constant was chosen so that the bottom of the ruler copies itself.
 
-Now drag a mark along the analog ruler yourself and watch where it lands on the circle. The lab draws the ruler on a log scale, so it can hold 10 Hz and 100,000 Hz on one line: each tick is ten times the one before, with 0 squeezed in at the far left.
+::: pencil
+The technician measured 29.2% on your copy at 3,000 Hz. Which analog frequency did the copy look up? Check your answer with the manual’s gain formula.
+
+:::: answer Check your answer
+π × 3,000 ÷ 8,000 is 1.1781, and its tan is 2.4142. Then 2,546.5 × 2.4142 is 6,148 Hz. The manual’s formula at 6,148 Hz gives 29.2%, which is exactly what she measured.
+::::
+:::
+
+Often you want to go the other way: here’s a frequency on the ruler, so where does it end up on the circle? Solve the same formula for f. You need arctan, which hands you the angle whose tan you give it.
+
+::: formula
+\[ f = \part{scale}{\frac{8000}{\pi}} \, \part{angle}{\arctan\!\big(\part{ratio}{\pi F / 8000}\big)} \]
+
+```python
+import math
+
+F = 3400
+ratio = <<ratio|math.pi * F / 8000>>
+angle = <<angle|math.atan(ratio)>>
+f = <<scale|8000 / math.pi>> * angle
+print(round(f))
+```
+
+```text
+2363
+```
+
+- ratio: Scale the analog frequency down to a small number.
+  Here: π × 3,400 ÷ 8,000 is 1.3352.
+- angle: Ask which angle, in radians, has that number as its tan.
+  Here: about 0.928.
+- scale: Turn the angle back into hertz.
+  Here: 2,546.5 × 0.928 is 2,363.
+- all: Where the analog frequency F lands among the digital tones. The exchange’s cutoff lands on 2,363 Hz.
+:::
+
+There’s your thousand hertz. Feed arctan a small number and you get nearly the same number back, but feed it bigger and bigger ones and the angle creeps toward a quarter turn without ever reaching it. So f creeps toward 4,000 Hz in the same way:
+
+| analog F, Hz | lands on f, Hz |
+|---|---|
+| 500 | 494 |
+| 1,000 | 953 |
+| 2,000 | 1,695 |
+| 3,400 | 2,363 |
+
+This uneven squeeze of analog frequencies onto digital tones, gentle at the bottom and ever tighter toward 4,000 Hz, is called **warping**.
+
+[[diagram:warping]]
+
+::: fold How far the ruler gets squeezed, all the way out
+[[diagram:arctan]]
+
+| analog F, Hz | lands on f, Hz |
+|---|---|
+| 0 | 0 |
+| 3,000 | 2,208 |
+| 5,000 | 2,800 |
+| 10,000 | 3,365 |
+| 20,000 | 3,678 |
+| 100,000 | 3,935 |
+| 1,000,000 | 3,994 |
+
+Everything from 10,000 Hz up to a million is packed into the 629 Hz between 3,365 and 3,994.
+:::
+
+Notice what the recipe never does. At any tone below 4,000 Hz, the digital filter works out the very same formula, with the very same s, as the prototype does at F. So **the bilinear transform never changes a gain, it only moves it to a new tone.** The delay part of the response, the phase, moves along with it. Every gain your copy has is one of the exchange’s gains. It’s just sitting in the wrong place.
+
+Now drag a mark along the analog ruler yourself and watch where it lands. The ruler in the lab is drawn on a log scale, so that 10 Hz and 100,000 Hz fit on one line: each tick is ten times the one before, with 0 squeezed in at the far left. Two questions come first, both about a tone we haven’t worked out.
 
 [[lab]]
 
-## Before the derivation: two kinds of radian
-
-Where does the arctan come from? The derivation is from chapter 7 of Oppenheim and Schafer, *Discrete-Time Signal Processing* (1989), the book this course follows. It uses three things from lesson 6, so here they are in one line each. A digital tone turns \(\omega = 2\pi f / 8000\) radians per sample, so \(\pi\) means 4,000 Hz. Multiplying by \(j\) turns a quarter turn counter-clockwise. And an arrow \(e^{j\theta}\) plus its mirror arrow \(e^{-j\theta}\) lies flat, \(2\cos\theta\), while the arrow minus its mirror points straight up: it's \(2j\sin\theta\), of length \(2\sin\theta\).
-
-[[diagram:arrows]]
-
-One thing is new. An analog tone has no samples to count turns by, so we count its turning per second instead. A tone of F hertz turns \(\Omega = 2\pi F\) radians per second, written with a capital omega. So there are two kinds of radian in this lesson: \(\omega\), radians per sample, for digital tones, and \(\Omega\), radians per second, for analog ones. The picture below sets the two axes side by side: \(\omega\) runs from 0 to \(\pi\) and stops, \(\Omega\) runs from 0 to infinity.
-
-[[diagram:two-radians]]
-
-## Why the squeeze has to look like this
-
-**Step one: an analog filter is a fraction too.** Here we take one fact from circuit theory on trust. For a tone of F hertz, the current through a capacitor is proportional to \(j \cdot 2\pi F\) times the voltage across it: bigger for higher tones, and turned a quarter turn. Solve any circuit of resistors, capacitors and coils with that rule and its response comes out as a fraction, with powers of \(j 2\pi F\) on top and bottom. The book gives that quantity its own letter, \(s = j 2\pi F\). The exchange's filter, written this way, is
-
-\[ H(s) = \frac{\Omega_c^2}{s^2 + \sqrt{2}\,\Omega_c\, s + \Omega_c^2}, \qquad \Omega_c = 2\pi \cdot 3400 \]
-
-Here \(\Omega_c\) is the cutoff in radians per second. The highest power of \(s\) is 2: that's the order. Is this the same filter as the manual's gain formula? Let's check. Write \(u = F/3400\), so a tone of F hertz is \(s = j\Omega_c u\). The bottom becomes
-
-\[ -\Omega_c^2 u^2 + j\sqrt{2}\,\Omega_c^2 u + \Omega_c^2 = \Omega_c^2\left[(1 - u^2) + j\sqrt{2}\,u\right] \]
-
-Its length squared is \((1 - u^2)^2 + 2u^2 = 1 + u^4\). The \(\sqrt{2}\) is exactly what makes the two \(u^2\) terms cancel. So the size of H is \(1/\sqrt{1 + (F/3400)^4}\): the manual's formula. The picture below draws the analog ruler as the line where \(s = j2\pi F\), and shows H's size along that line tracing out the gain curve.
-
-[[diagram:s-line]]
-
-**Step two: the substitution.** A digital filter is a fraction in z, from lesson 6, and on the unit circle \(z = e^{j\omega}\). The bilinear transform replaces every \(s\) in the analog formula by
-
-\[ s = 2 \cdot 8000 \cdot \frac{1 - z^{-1}}{1 + z^{-1}} \]
-
-It's "bilinear" because this is one straight-line expression in \(z^{-1}\) divided by another. A fraction in \(s\), with \(s\) replaced by a fraction in \(z^{-1}\), is still a fraction in \(z^{-1}\). That's why the recipe exists: it always produces a filter you can run. We'll count out the exchange's five coefficients in a moment. The picture below shows the machine. The manual's formula in \(s\) goes in, and the substitution is the box. Out comes a program with inputs on one side and feedback on the other.
-
-[[diagram:bilinear]]
-
-**Step three: what it does on the circle.** Put in a digital tone, \(z = e^{j\omega}\), and look at the fraction. Multiply its top and bottom by \(e^{j\omega/2}\):
-
-\[ \frac{1 - e^{-j\omega}}{1 + e^{-j\omega}} = \frac{e^{j\omega/2} - e^{-j\omega/2}}{e^{j\omega/2} + e^{-j\omega/2}} = \frac{2j\sin(\omega/2)}{2\cos(\omega/2)} = j\tan(\omega/2) \]
-
-The middle step is the arrow and its mirror, with \(\theta = \omega/2\). The top is an arrow minus its mirror, pointing straight up. The bottom is an arrow plus its mirror, lying flat.
-
-**Step four: a digital tone becomes an analog frequency.** So on the circle the substitution says \(s = j \cdot 16000 \tan(\omega/2)\). That's \(j\) times a real number, exactly the form \(s = j 2\pi F\) of an analog tone. Every digital tone is handed exactly one analog frequency:
-
-\[ 2\pi F = 16000 \tan(\omega/2) \]
-
-This is why the gains are copied exactly. The digital filter at tone f computes the analog formula at the frequency F, so it gets the analog answer at F.
-
-**Step five: in hertz.** Put \(\omega = 2\pi f/8000\) and solve, both ways:
-
-\[ F = \frac{8000}{\pi}\tan\!\left(\frac{\pi f}{8000}\right), \qquad f = \frac{8000}{\pi}\arctan\!\left(\frac{\pi F}{8000}\right) \]
-
-There are the two formulas we've been using, forward and backward. As f climbs to 4,000 Hz, \(\pi f / 8000\) climbs to \(\pi/2\), and the tangent shoots to infinity. The whole ruler fits.
-
-**Step six: why the 2 × 8,000.** For small angles, \(\tan x \approx x\), so for low tones \(F \approx f\). The constant in front of the substitution, twice the sampling rate, is chosen for exactly this. The bottom of the ruler lands on the circle one for one, and only the top gets squeezed.
-
-## What else the squeeze gives you
-
-First, the far end of the ruler. The analog filter's gain heads to 0 as F heads to infinity, and infinity lands on 4,000 Hz. So the digital copy passes exactly 0% at 4,000 Hz. You'll see why in the formula in a moment: after the substitution, the top of the fraction is \((1 + z^{-1})^2\), which is zero at \(z = -1\). That's a double zero: two zeros sitting on the same point, the far left of the circle, lesson 6 style.
-
-Second, the poles. The copy has feedback, so it has poles. For the filter your script built, they sit at a radius of 0.44 from the center, well inside the circle: stable. That isn't luck. An analog filter is stable in the same everyday sense as a digital one: tap the circuit and its ringing dies out. The book proves that the bilinear transform turns every stable analog filter into a stable digital one. We take that on trust and check the radius each time.
-
-The picture below is lesson 6's unit circle with the script's filter on it. The double zero sits at the far left, and its pair of poles at radius 0.44. A dot for the tone sweeps the top half from 0 Hz to 4,000 Hz.
-
-[[diagram:zplane]]
-
-So the recipe never aliases, copies every gain exactly and stays stable. Its one catch is that it puts each gain at the wrong tone, and once you know where each lands, you can aim.
-
 ## Aim before you squeeze
 
-You want the digital cutoff at 3,400 Hz, and the squeeze will move any analog cutoff down. So run the squeeze backward first. Ask which analog frequency lands on 3,400 Hz, and design the analog prototype with its cutoff there. That move is **prewarping**: choosing the prototype's cutoff by running the warping formula backward from the digital tone you want.
+Once you know where each frequency is going to land, you can stop being surprised by it. You want your copy’s cutoff at 3,400 Hz, and whatever cutoff you give the recipe gets moved down. So give it one that’s higher, by exactly the right amount. Choosing the prototype’s cutoff like that, by running the warping formula backward from the digital tone you want, is called **prewarping**.
 
-Before you compute it, guess. The exchange's cutoff was 3,400 Hz and it landed a thousand hertz low. Will the right prototype cutoff be 4,400 Hz? 5,000?
+::: guess
+The manual’s 3,400 Hz landed about a thousand hertz low. What cutoff should the prototype have, so that the copy’s cutoff lands on 3,400 Hz?
+- About 4,400 Hz: That adds the lost thousand back. But the squeeze gets stronger higher up, and 4,400 Hz lands at only about 2,660.
+- About 6,000 Hz: Closer, and still short. 6,000 Hz lands at about 2,980.
++ About 10,600 Hz: Yes, more than three times the cutoff you’re after.
+:::
 
-The picture for it is the warping curve again, read the other way. Start at 3,400 Hz on the digital axis, go across to the curve, then down to the analog axis, and read off the prototype's cutoff.
+It’s the backward formula with your target in it:
+
+::: formula
+\[ F = \part{scale}{\frac{8000}{\pi}} \, \part{tangent}{\tan\!\big(\part{angle}{\pi \cdot 3400 / 8000}\big)} \]
+
+```python
+import math
+
+target = 3400
+angle = <<angle|math.pi * target / 8000>>
+slope = <<tangent|math.tan(angle)>>
+F = <<scale|8000 / math.pi>> * slope
+print(round(F))
+```
+
+```text
+10607
+```
+
+- angle: Take half the angle per sample of the tone you want.
+  Here: π × 3,400 ÷ 8,000 is 1.3352.
+- tangent: Take its tan. This close to a quarter turn, tan is large.
+  Here: 4.1653.
+- scale: Turn it into hertz on the ruler.
+  Here: 2,546.5 × 4.1653 is 10,607.
+- all: The analog frequency that lands on your target.
+:::
 
 [[diagram:prewarp]]
 
-\[ \begin{aligned} F &= \frac{8000}{\pi}\tan\!\left(\frac{\pi \cdot 3400}{8000}\right) \\ &= 2546.5 \times \tan(1.3352) \\ &= 2546.5 \times 4.1653 \\ &= 10{,}607 \text{ Hz} \end{aligned} \]
+So you design an analog filter with its cutoff at 10,607 Hz, far above anything your line can carry, precisely so that it arrives at 3,400. It sounds absurd, and it’s only a number you feed to a formula. Nobody has to build that circuit.
 
-Over ten thousand. To land a digital cutoff at 3,400 Hz, you design an analog filter with its cutoff at 10,607 Hz. That's more than three times higher, far above anything the line can carry. It sounds absurd until you recall that 3,400 Hz sits deep in the squeezed part of the table.
+::: /guess
 
-Now build it. Put \(s = 16000\,(1 - z^{-1})/(1 + z^{-1})\) into the manual's formula, multiply top and bottom by \((1 + z^{-1})^2\), and collect the powers of \(z^{-1}\). With \(K = 16{,}000\), the top is
+## From one number to a program
 
-\[ \Omega_c^2\,(1 + 2z^{-1} + z^{-2}) \]
+A cutoff is still not something a chip can run, so let’s finish the job. Written with s, the exchange’s kind of filter looks like this, where \(\Omega_c\) is the cutoff counted in radians per second, 2π × the cutoff in hertz:
 
-and the bottom is
+\[ H(s) = \frac{\Omega_c^2}{s^2 + \sqrt{2}\,\Omega_c\, s + \Omega_c^2} \]
 
-\[ \begin{aligned} & (K^2 + \sqrt{2}\,\Omega_c K + \Omega_c^2) \\ & {} + (2\Omega_c^2 - 2K^2)\,z^{-1} \\ & {} + (K^2 - \sqrt{2}\,\Omega_c K + \Omega_c^2)\,z^{-2} \end{aligned} \]
+The highest power of s is 2, which is the second order again. Now put in the prewarped cutoff, replace every s with the recipe’s fraction, and tidy up. What comes out is a fraction in z⁻¹, and lesson 6 taught you to read one of those as a program.
 
-With the prewarped \(\Omega_c = 2\pi \cdot 10{,}607\), in units of a billion, the top is 4.4415 and the bottom terms are 6.2055, 8.3711 and 3.1895. Divide everything by 6.2055 and read it as a program:
+[[diagram:bilinear]]
 
-\[ \begin{aligned} y[n] = {} & 0.7157\,x[n] + 1.4315\,x[n-1] \\ & {} + 0.7157\,x[n-2] \\ & {} - 1.3490\,y[n-1] - 0.5140\,y[n-2] \end{aligned} \]
+The word *bilinear* is about that fraction you substituted: a straight-line expression in z⁻¹ divided by another one. Put a fraction like that into a fraction in s and you still get a fraction in z⁻¹, so the recipe always hands you something you can run. Here it is computing your five numbers:
 
-Check 0 Hz with a pencil. Feed in a constant 1 and the output settles where \(y = 0.7157 + 1.4315 + 0.7157 - 1.3490\,y - 0.5140\,y\), so \(y = 2.8629 / 2.8630 = 1.000\). It passes 0 Hz whole. Its poles sit at radius 0.72, near the 3,560 Hz point: stable. The next picture shows a click going in and the echo coming out as stems, flipping sign and dying, with the new poles on the circle beside the old ones.
+```python
+import math
+
+K = 16000
+W = K * math.tan(math.pi * 3400 / 8000)
+A = K*K + math.sqrt(2)*W*K + W*W
+b = W*W / A
+a1 = 2 * (W*W - K*K) / A
+a2 = (K*K - math.sqrt(2)*W*K + W*W) / A
+print(f"{b:.4f} {2*b:.4f} {b:.4f}")
+print(f"{a1:.4f} {a2:.4f}")
+```
+
+It prints:
+
+```text
+0.7157 1.4315 0.7157
+1.3490 0.5140
+```
+
+The first line goes with the three newest inputs, and the second with the last two outputs, which are subtracted. Check 0 Hz with a pencil: feed in a constant 1, and the output settles where y = 2.8629 − 1.8630 y, which is y = 1.000. It passes whole.
+
+This program has feedback, so it has poles, and lesson 6 warned you what a pole outside the circle does. These sit at a radius of 0.72, safely inside. (The script’s copy had its pair at 0.44.) Send in a click and you get an echo that flips about and dies.
 
 [[diagram:echo]]
 
-And the tones, on the manual's own 3,400 Hz exchange:
+That isn’t luck. **The bilinear transform turns every stable analog filter into a stable digital one.** A circuit is stable when its ringing dies out after you tap it, and the recipe keeps that promise.
 
-| tone | prewarped copy passes |
-|---|---|
-| 1,000 Hz | 100.0% |
-| 2,000 Hz | 99.8% |
-| 3,000 Hz | 94.8% |
-| 3,400 Hz | 70.7% |
-| 3,800 Hz | 10.7% |
-| 4,000 Hz | 0% |
+::: cauliflower
+The three folds below are for when you want to see the insides: why s is allowed at all, how the five numbers come out, and why stability survives. The lab needs none of them.
+:::
 
-70.7% at 3,400 Hz. The cutoff is back where the manual says. You changed one number: 10,607 instead of 3,400. That's the whole fix, and it works for any prototype and any tone. Compute where that tone must come from on the ruler, and put the prototype's cutoff there.
+::: fold Where s comes from, and why H(s) is the manual’s formula
+A capacitor passes a current proportional to how fast the voltage across it is changing. We take that from physics. Now let the voltage be a spinning arrow, turning F times a second. Its tip moves along a circle, so it moves a quarter turn ahead of where the arrow points, and its speed is 2πF times the arrow’s length. That is, its rate of change is j × 2πF times itself. So for one tone, “how fast it changes” is simply “multiply by s”, with s = j × 2πF. A coil does the same thing the other way round, with its voltage following how fast its current changes. A circuit of resistors, capacitors and coils then gives ordinary equations with s in them, and solving them gives a fraction in s.
 
-Why does the prewarped copy look the way it does? The picture below shows the 10,607 Hz prototype's own gain curve from 0 to 20,000 Hz being squeezed onto the line. Its whole stretch from 0 to 10,607 Hz lands in 0 to 3,400 Hz, and that stretch is nearly flat.
+[[diagram:two-radians]]
 
-[[diagram:squeezed-prototype]]
+The turning is counted per second here, so it gets a capital omega, Ω = 2πF, to keep it apart from ω, the radians per sample.
 
-## Your turn
+For the exchange, write u = F / 3400, so that \(s = j\Omega_c u\). The bottom of H(s) becomes
 
-The technician is waiting with her test tones. In the lab you have the exchange's filter formula, the bilinear transform, and one knob: the analog prototype's cutoff, from 1,000 Hz up to 20,000 Hz. One catch: the exchange is an aged rack whose old capacitors drift, so its real 71% point wanders off the manual's 3,400 Hz from day to day. The lab marks the exchange's 71% point, as she measured it on the real rack this morning. A second marker shows the copy's 71% point and moves with the knob. Your job:
+\[ \Omega_c^2\left[(1 - u^2) + j\sqrt{2}\,u\right] \]
 
-1. Predict what the fix will cost, then set the knob.
-2. Make the digital copy pass 71% at the exchange's cutoff, within one percentage point.
+Its length squared is (1 − u²)² + 2u², which is 1 + u⁴. The √2 is exactly what makes the u² terms cancel. So the size of H is 1 over the square root of 1 + u⁴, the manual’s formula.
 
-You're done when the technician's meter reads 71% at the exchange's cutoff and the copy's marker sits on the exchange's.
+[[diagram:s-line]]
+:::
+
+::: fold The five numbers, by hand
+Put s = K (1 − z⁻¹) / (1 + z⁻¹), with K = 16,000, into H(s), and multiply the top and bottom by (1 + z⁻¹)². The top becomes
+
+\[ \Omega_c^2\,(1 + 2z^{-1} + z^{-2}) \]
+
+and the bottom, collected by powers of z⁻¹, becomes
+
+\[ \begin{aligned} & (K^2 + \sqrt{2}\,\Omega_c K + \Omega_c^2) \\ & {} + (2\Omega_c^2 - 2K^2)\,z^{-1} \\ & {} + (K^2 - \sqrt{2}\,\Omega_c K + \Omega_c^2)\,z^{-2} \end{aligned} \]
+
+With \(\Omega_c = 2\pi \cdot 10{,}607\), and everything counted in billions, the top’s \(\Omega_c^2\) is 4.4415 and the three bottom numbers are 6.2055, 8.3711 and 3.1895. Divide everything by the first of them, and as a program it reads
+
+\[ \begin{aligned} y[n] = {} & 0.7157\,x[n] + 1.4315\,x[n-1] \\ & {} + 0.7157\,x[n-2] \\ & {} - 1.3490\,y[n-1] - 0.5140\,y[n-2] \end{aligned} \]
+
+The top, (1 + z⁻¹)², is zero at z = −1, and twice over. That’s a double zero on the far left of the circle, which is why any copy of this filter passes exactly 0% at 4,000 Hz.
+:::
+
+::: fold Why a stable circuit gives a stable program
+[[diagram:zplane]]
+
+**What we show.** An analog filter rings in shapes \(e^{st}\), one for each pole s, a value that makes the bottom of H(s) zero. With s = a + jb, that’s an arrow turning b radians a second whose length is \(e^{at}\). It dies out only if a is negative. Take a filter whose top has no higher power of s than its bottom, as here. If every analog pole has a negative a, then every digital pole has size below 1.
+
+*Proof.*
+
+::: steps
+The digital bottom is zero where the recipe’s s is an analog pole: s = K (z − 1) / (z + 1).
+Why: the digital formula is the analog one with that put in place of s.
+
+Solving for z gives z = (K + s) / (K − s).
+Why: multiply by z + 1 and collect z. And K − s isn’t 0, since a is negative.
+
+So the size of z is the distance from s to the point −K, divided by the distance from s to the point +K.
+Why: the size of K + s is how far s is from −K, and the size of K − s how far it is from K.
+
+With a negative, s is nearer to −K than to +K, so the size of z is below 1.
+Why: s is left of the line halfway between the two points.
+:::
+
+\(\blacksquare\)
+
+For your prewarped filter the analog poles are at −47,125 ± 47,125j. The two distances are 56,477 and 78,772, and their ratio is 0.717.
+:::
+
+## Fix the real rack
+
+So far you’ve copied the manual. But the technician went down to the basement again this morning and measured the exchange itself, and after all these years its capacitors have drifted. It’s the same kind of filter, with its 71% point moved a little, and that’s the filter your customers know.
+
+The lab gives you her measurement and one knob, the cutoff of the analog prototype:
+
+1. Say what you think the fix will cost.
+2. Turn the knob until your copy passes 71% where the real rack does, within one percentage point.
 
 [[lab-act2]]
 
-## What people get wrong
+::: broccoli
+Stuck short of the target? Check which way you ran the formula. arctan tells you where a frequency lands. You want to know what has to go in so that it lands *there*.
+:::
 
-It's tempting to believe a prewarped copy matches the exchange everywhere, and the lab's last check showed it doesn't: prewarping pins one tone and every other tone is still squeezed. So your boss's "exactly the same" was never on offer. Why is pinning the cutoff the right compromise? Because the cutoff is the one number that defines this filter. It's in the manual, it's what the technician measures, and it's where a voice stops sounding bright. On the manual's own 3,400 Hz exchange, prewarped to 10,607 Hz, the copy never differs from the exchange by more than 1.6 dB below the cutoff; the largest gap is near 3,030 Hz. Above the cutoff sit only the top 600 Hz of the line, where a voice has little left to say.
+## So does it sound the same now?
 
-Pin some other tone and you pay where it matters most. Pin 3,000 Hz instead, so the copy passes 78.9% there like the exchange. Digital 3,000 Hz comes from analog 6,148 Hz, and the exchange's gain depends only on F ÷ cutoff. So the prototype needs 6,148 ÷ cutoff = 3,000 ÷ 3,400, which gives a cutoff of 6,148 × 3,400 ÷ 3,000 = 6,967 Hz. That prototype's cutoff lands at 3,108 Hz, letting through only 40% at 3,400 Hz. One knob pins one point.
+That’s what your boss will ask, so let’s have the answer ready. Here are the exchange, the script’s copy and the prewarped copy on one set of axes, using the manual’s 3,400 Hz.
+
+[[diagram:overlay]]
+
+Not quite the same. Your new copy agrees with the exchange at 0 Hz and at the cutoff. In between it passes a little more, never by more than 1.6 dB, which is a factor of about 1.2 in gain, with the widest gap near 3,030 Hz. Above the cutoff it passes less, down to nothing at 4,000 Hz, and that stretch is the margin lesson 10 left empty. The reason it’s flatter is that the prototype’s whole nearly flat stretch, up to 10,607 Hz, has been squeezed in below 3,400.
+
+[[diagram:squeezed-prototype]]
+
+::: fold The prewarped copy, tone by tone
+| tone, Hz | exchange | copy |
+|---|---|---|
+| 1,000 | 99.6% | 100.0% |
+| 2,000 | 94.5% | 99.8% |
+| 3,000 | 78.9% | 94.8% |
+| 3,400 | 70.7% | 70.7% |
+| 3,800 | 62.5% | 10.7% |
+| 4,000 | 58.6% | 0% |
+:::
+
+You could pin a different tone. Say you wanted 3,000 Hz to be exact. That tone copies 6,148 Hz, and the exchange’s gain depends only on frequency ÷ cutoff, so the prototype’s cutoff has to satisfy 6,148 ÷ cutoff = 3,000 ÷ 3,400. That gives about 6,970 Hz. Now 3,000 Hz is perfect, but the copy’s own cutoff has slid to 3,108 Hz, and at 3,400 Hz only 40% gets through. The cutoff is the better tone to pin, because it’s what defines this filter, it’s what the manual promises and it’s what gets measured.
+
+::: questions
+**So is there no way to match the exchange everywhere?** Not by moving this one cutoff. It gives you one number to choose, so you can choose one tone to get exactly right. A digital filter designed with more numbers could follow the curve more closely, at the price of more work for every sample.
+:::
 
 ## Recap
 
-- An **analog filter** works on a smooth voltage with no samples; it has a response at every frequency in Hz, from 0 to infinity.
-- The **analog prototype** is the analog filter whose response you copy.
-- The **bilinear transform** swaps \(s\) for \(2 \cdot 8000\,(1 - z^{-1})/(1 + z^{-1})\). A stable analog filter always gives a buildable, stable digital one, and the digital gain at f is exactly the analog gain at \(F = (8000/\pi)\tan(\pi f/8000)\).
-- **Warping**: the analog ruler is squeezed onto the half circle, low frequencies barely moving, infinity landing on 4,000 Hz. The exchange's 3,400 Hz lands at 2,363 Hz.
-- **Prewarping**: run the formula backward from the tone you want. For 3,400 Hz, design the prototype at 10,607 Hz. It pins that one frequency, not the whole curve, and the cutoff is the frequency worth pinning.
+::: recap
+- An **analog filter** works on a smooth voltage with no samples, and has a response at every frequency from 0 to infinity. The one you copy is the **analog prototype**.
+- The **bilinear transform** replaces s with 16,000 (1 − z⁻¹) / (1 + z⁻¹). It never changes a gain, only moves it, and a stable filter stays stable.
+- **Warping:** the tone f copies the analog frequency F = (8,000/π) tan(πf/8,000). Low tones barely move, and infinity lands on 4,000 Hz.
+- **Prewarping:** run that formula from the tone you care about, and give the prototype its cutoff there. It pins that one tone, not the whole curve.
+:::
+
+## Before you go on, take a guess
+
+::: fold A prototype passes 29.2% at 6,148 Hz. At which tone does its digital copy pass 29.2%?
+At 3,000 Hz, the tone that 6,148 Hz lands on. That holds for any analog filter you put through the recipe.
+:::
+
+::: fold You copy an analog high-pass, which lets the very highest frequencies through whole. What does the copy do at 4,000 Hz?
+It passes 100%. 4,000 Hz copies the infinite end of the ruler, whatever the filter does there.
+:::
+
+::: fold Someone wraps the ruler instead of bending it. Where does 7,000 Hz end up?
+At 1,000 Hz, its alias: 8,000 − 7,000. Bent once by the recipe, it would get a spot of its own near 3,110 Hz.
+:::
+
+## Can you spot the bug?
+
+A colleague prewarps correctly, gets 10,607 Hz, and then writes the recipe with `K = 8000`, “the sampling rate”. This is where her cutoff ends up:
+
+```python
+import math
+
+def lands(F, K):
+    angle = math.atan(2 * math.pi * F / K)
+    return 8000 / math.pi * angle
+
+print(round(lands(10606.85, 8000)))
+```
+
+::: fold Show me
+It prints 3696 instead of 3400. The recipe’s constant is twice the sampling rate, 16,000, and the backward formula assumes it. Prewarping and substituting have to use the same constant, or you aim with one ruler and shoot with another. With `lands(10606.85, 16000)` you get 3400.
+:::
+
+## Your turn
+
+1. Which analog frequency does your copy look up at 1,000 Hz?
+2. Where does an analog 8,000 Hz land?
+3. Run the file you start with, from the top of this page. It’s the script’s copy, dull cutoff and all. Change one line until it says done.
+
+::: fold Check your answers
+**The first one.** 2,546.5 × tan(π ÷ 8) is 1,055 Hz, barely above 1,000.
+
+**The second one.** 2,546.5 × arctan(π) is 3,215 Hz. That analog tone is as high as the sampling rate itself, and it still lands well short of 4,000 Hz.
+
+**The file.** `cutoff` has to be the prewarped one. The finished file works it out from 3,400.
+:::
+
+::: fold Build it: a one-capacitor low-pass of your own
+The whole method, for the exchange’s kind of filter:
+
+```
+function copy(target):
+    K = 16000
+    F = 8000/pi * tan(pi * target/8000)
+    W = 2 * pi * F
+    put s = K(1 - 1/z)/(1 + 1/z) into H(s)
+    divide by the first bottom number
+    return 3 input and 2 feedback numbers
+```
+
+Running it costs five multiplications and four additions for each sample.
+
+Now try it on the simplest low-pass there is, one capacitor and one resistor, H(s) = W / (s + W). Put its cutoff on 1,000 Hz. What are your numbers?
+
+The answer: the prewarped cutoff is 1,055 Hz, and the program is y[n] = 0.2929 (x[n] + x[n−1]) + 0.4142 y[n−1]. At 1,000 Hz it passes 70.7%.
+:::
 
 ## Next on the line
 
-The line sounds like the old exchange again, at least where it counts. And now that the exchange is gone, an old feature has to move to the digital side too. When a customer presses a key on their phone, the keypad sends two tones at once: a low one for the key's row and a high one for its column. The exchange used to listen for them with a bank of little analog filters. Your line has to do it now, from the samples alone. A caller presses a key. You get a few hundred numbers. Which key was it? That's the next bug.
+Your line sounds like the old exchange where it counts, and the basement can finally be cleared out. It turns out the exchange was doing one more job that nobody wrote down. When a customer calls support and hears “press 1 for billing”, something has to work out which key they pressed, and that something was down there too.
+
+Now your line has to do it. It never sees a key, only the samples of a short beep, which is really two tones at once. You could build a little filter for every tone a key can make. But is there a way to take a few hundred samples and simply ask them which tones are inside?

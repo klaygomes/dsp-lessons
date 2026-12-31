@@ -30,3 +30,6 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 8 | whole film | coral and teal marks | amber and blue |
 | 10 | `4-video/storyboard.md`, “Departures” | quotes the old text and its line numbers | rewritten text, the “What people get wrong” heading is gone |
 | 10 | `4-video/vo.txt`, the longer rectangle | “the share stays” | very nearly stays |
+| 11 | `4-video/vo.txt`, line 2 | “At one thousand hertz the copy is perfect” | 99.5% against 99.6%: nearly |
+| 11 | `4-video/vo.txt`, line 7, and scene 7 | guesses 4,400 and 5,000 | the page offers 4,400, 6,000 and 10,600 |
+| 11 | `4-video/storyboard.md` | “left on the page” describes the old layout | rewritten |
