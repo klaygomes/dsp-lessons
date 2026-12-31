@@ -29,6 +29,12 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 - A promise in the main path ("one click gives you every gain") whose *how* sits only in a fold. If an exercise needs it, the main path teaches it.
 - Too much locked. Lock only what gives an answer away, never the recap, and read the page once without answering anything: does every sentence still point at something visible?
 - A rule that the rest of the lesson needs, held back by a guess. Hold back only the answer; state the rule after `::: /guess`, where everybody reads it.
+- Symbols first. Work one case out in numbers, three times if need be, and only then give the thing its letter.
+- More than two new things between two wins. After each new idea the reader does something with it.
+- A last big topic after the lab that feels like the finish. Say why it's there, start it with a question somebody in the story asks, and keep it small.
+- Headings, which also stand in the page's contents, that answer a guess or a lab question.
+- A lock whose note names the wrong question, and lab advice that blames the wrong control. Walk through the corners of both controls.
+- Arrows subtract, sizes don't. The same goes for every "add" and "take away" of gains.
 - One word for two things ("the top" of a swing and the top of the wheel).
 - The text right after an unanswered guess giving its answer. End the held part with `::: /guess` after the last sentence that does.
 - A wrong option whose label holds the reason, so that the reply starts in the middle of a thought. Short labels, whole sentences as replies.
