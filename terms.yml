@@ -1253,3 +1253,40 @@ zero padding:
   kind: idea
   lesson: 14
   tip: "Adding zeros to the end of a block before the DFT, which puts its bins closer together."
+negative tone:
+  also: [negative tones]
+  kind: idea
+  lesson: 15
+  tip: "A dot turning clockwise. −1,000 Hz turns −45° per sample, and its shadow sounds exactly like +1,000 Hz."
+analytic signal:
+  also: [analytic signals]
+  kind: idea
+  lesson: 15
+  tip: "A version of the signal made only of positive tones, with every mirror arrow removed."
+Hilbert transformer:
+  also: [Hilbert transformers]
+  kind: idea
+  lesson: 15
+  tip: "An all-pass filter that turns every positive tone back a quarter turn and every negative tone forward a quarter turn."
+single sideband:
+  kind: idea
+  lesson: 15
+  tip: "A shift that keeps only one of the two sidebands, the two copies a plain multiplication makes either side of each call tone."
+"formula 340":
+  tex: x_a[n] = x[n] + j\,\hat x[n]
+  kind: symbol
+  lesson: 15
+  only: ["15"]
+  tip: "The analytic signal: the call, plus j times what the Hilbert transformer gives for it."
+"formula 341":
+  tex: \hat x
+  kind: symbol
+  lesson: 15
+  only: ["15"]
+  tip: "“x hat”: what comes out of the Hilbert transformer when x goes in."
+"formula 342":
+  tex: \omega = 2\pi \times \text{tone} / 8000
+  kind: symbol
+  lesson: 15
+  only: ["15"]
+  tip: "The turn per sample in radians, so that π means 4,000 Hz."

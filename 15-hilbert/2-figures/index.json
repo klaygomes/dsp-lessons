@@ -3,17 +3,29 @@
     "title": "One tone in, two tones out",
     "caption": "Top: the 1,000 Hz tone splits into two half-size tones. Bottom: a whole voice splits into a wanted copy and a ghost that overlap almost everywhere, so no filter can pull them apart.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "One tone of size 1, before the multiplication.",
+      "It becomes two half-size tones: the wanted copy and the ghost.",
+      "A whole voice splits the same way.",
+      "The two bands overlap, so no filter can separate them."
+    ]
   },
   "negative-tone": {
     "title": "Two arrows, one shadow",
     "caption": "The top arrow is +1,000 Hz, the mirror arrow is the negative tone, −1,000 Hz. Sample by sample they cast the same shadow, so on the line they sound the same.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "Sample 0: both arrows point right.",
+      "Sample 1: one has turned up, one down, and the shadows agree.",
+      "Sample 2: the arrows are opposite, and the shadow is at the center.",
+      "Added up, the two shadows are the whole tone."
+    ]
   },
   "chip-boundary": {
     "title": "Arrows inside, shadows outside",
-    "caption": "Inside the chip a sample can be an arrow, two numbers. Only what goes out on the line has to be a shadow. How to make the arrow from one number is the next section.",
+    "caption": "Inside the chip a sample can be an arrow, two numbers. Only what goes out on the line has to be a shadow. How to make the arrow from one number comes after the lab.",
     "animated": false,
     "phone": true
   },
@@ -21,7 +33,12 @@
     "title": "The mirror arrow is the ghost",
     "caption": "One arrow turning +300 Hz adds 13.5° per sample to both arrows. The top arrow speeds up to 1,300 Hz; the mirror slows to −700 Hz, and its shadow is the 700 Hz ghost.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The multiplier: one arrow turning +13.5° per sample.",
+      "It turns both arrows further counter-clockwise.",
+      "The top arrow sped up, and the mirror slowed down: its shadow is the ghost."
+    ]
   },
   "analytic": {
     "title": "The analytic signal: the dot itself",
@@ -33,13 +50,22 @@
     "title": "Two quarter turns cancel the mirror",
     "caption": "Follow the mirror arrow: the filter turns it a quarter turn forward, j turns it another, and it ends exactly opposite where it started. Added to the original, it cancels; the top arrow doubles.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The filter turns the top arrow back and the mirror forward.",
+      "Times j turns both a quarter turn forward, next to the originals.",
+      "Added up, the top arrow doubles and the mirror is gone."
+    ]
   },
   "delay-vs-quarter-turn": {
     "title": "A delay is not a quarter turn",
     "caption": "Top row: a delay turns each tone in proportion to its pitch. Bottom row: the Hilbert transformer turns every tone by the same quarter turn.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The same 2 samples are a different angle for every tone.",
+      "The Hilbert transformer gives every tone the same angle."
+    ]
   },
   "shifter": {
     "title": "The single-sideband shifter",
@@ -75,7 +101,13 @@
     "title": "The missing delay box",
     "caption": "Without the delay box, the mirror arrow no longer cancels. The ghost depends on the tone, and it is never small for long.",
     "animated": true,
-    "phone": true
+    "phone": true,
+    "notes": [
+      "The top arrow is shorter than 2.",
+      "The mirror arrow no longer cancels.",
+      "The ghost changes with the tone.",
+      "At 2,000 Hz it matches the wanted copy, and at 3,000 Hz it beats it."
+    ]
   },
   "edges": {
     "title": "Where a short Hilbert transformer fails",

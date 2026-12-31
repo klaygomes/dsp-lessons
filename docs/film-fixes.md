@@ -44,3 +44,5 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 14 | `4-video/vo.txt`, line 3 | “Shrink it to a napkin: eight samples” | the page starts with four samples, no napkin |
 | 14 | on screen | “call centre” | “call center” |
 | 14 | `4-video/storyboard.md`, “Departures” | old section names and sentences | rewritten |
+| 15 | `4-video/vo.txt`, line 3 | multiplies 1,000 by 300 Hz over eight samples | the page does 2,000 by 1,000 Hz by hand |
+| 15 | `4-video/storyboard.md`, “Departures” | old section names and wording | rewritten |

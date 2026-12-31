@@ -1,5 +1,5 @@
 <div class="act2" id="act2-mount">
-  <button type="button" id="start-act2">Fix the bug</button>
+  <button type="button" id="start-act2">Open the shifter lab</button>
   <div class="lab" id="lab2" hidden>
     <h3>Lab: build the single-sideband shifter</h3>
     <div class="task"><p id="a2-task"></p></div>
@@ -43,6 +43,7 @@
       <div class="result" id="a2-result"></div>
       <p id="a2-why"></p>
     </div>
+    <div data-after="knobs">
     <div class="controls">
       <div class="control">
         <label for="a2-len">Hilbert transformer: <output id="a2-len-out">31 coefficients</output></label>
@@ -52,6 +53,9 @@
         <label for="a2-delay">Delay box: <output id="a2-delay-out">0 samples</output></label>
         <input id="a2-delay" type="range" min="0" max="31" step="1" value="0" disabled>
       </div>
+    </div>
+    <div data-after="more">
+    <div class="controls">
       <div class="control">
         <label for="a2-shift">Shift: <output id="a2-shift-out">+300 Hz</output></label>
         <input id="a2-shift" type="range" min="-600" max="600" step="50" value="300" disabled>
@@ -60,6 +64,7 @@
     <div class="row" role="group" aria-label="Window">
       <button type="button" data-win="hann" aria-pressed="true" disabled>Hann window</button>
       <button type="button" data-win="none" aria-pressed="false" disabled>No window (plain cut)</button>
+    </div>
     </div>
     <div class="row" role="group" aria-label="What to play">
       <button type="button" data-out="shifter" aria-pressed="true">Your shifter</button>
@@ -72,5 +77,6 @@
       <button type="button" id="a2-reset">Reset</button>
     </div>
     <p class="k-now" id="a2-now" aria-live="polite">Not playing.</p>
+    </div>
   </div>
 </div>

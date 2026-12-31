@@ -68,46 +68,6 @@
     ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.setLineDash(dash); ctx.strokeRect(x, y, w, h); ctx.restore();
   }
 
-  K.ask($('predict-split'), {
-    question: 'It isn’t a 1,300 Hz tone. So what is the product?',
-    options: [['small1300', 'One tone: 1,300 Hz'], ['small1000', 'One tone: 1,000 Hz'], ['1000and1300', 'Two tones: 1,000 and 1,300 Hz'], ['half', 'Two tones: 700 and 1,300 Hz']],
-    right: 'half',
-    hints: {
-      small1300: 'A 1,300 Hz tone turns 58.5° per sample. At sample 2 it sits at cos 117° = −0.454, not 0, but the product is 0.000 there.',
-      small1000: 'A 1,000 Hz tone of any size keeps its shape: its sample 4 would be minus its sample 0. The product has 1.000 at 0 and −0.588 at 4.',
-      '1000and1300': 'At sample 2, a 1,000 Hz tone sits at 0 and a 1,300 Hz tone at cos 117° = −0.454, so any mix of the two is not 0.000 there, where the product is.',
-    },
-    explain: 'Check it below, sample by sample.',
-    onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-split' })),
-  });
-
-  K.ask($('predict-one-arrow'), {
-    question: 'A perfect multiplier, one arrow turning +300 Hz with no mirror. Is the ghost gone?',
-    options: [['gone', 'Yes: no mirror in the multiplier, no ghost'], ['stays', 'No: the ghost is still there'], ['moves', 'It moves up, to 1,300 Hz']],
-    right: 'stays',
-    hints: {
-      gone: 'The multiplier has no mirror, but the call does. What does +13.5° per sample do to the call’s own mirror arrow, which turns −45° per sample?',
-      moves: 'Add +13.5° to the mirror arrow’s −45° per sample. Which way does it turn then, and how fast?',
-    },
-    explain: 'The next lines follow the mirror arrow to see why.',
-    onSolved: () => document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-one-arrow' })),
-  });
-
-  function tableCues() {
-    document.querySelectorAll('.table').forEach(t => {
-      let cue = t.nextElementSibling;
-      if (!cue || !cue.classList.contains('table-cue')) {
-        cue = document.createElement('p'); cue.className = 'table-cue'; cue.textContent = 'Swipe the table sideways to see the rest →';
-        t.after(cue);
-      }
-      cue.hidden = t.scrollWidth <= t.clientWidth + 1 || t.scrollLeft + t.clientWidth >= t.scrollWidth - 2;
-      if (!t.dataset.cue) { t.dataset.cue = '1'; t.addEventListener('scroll', tableCues, { passive: true }); }
-    });
-  }
-  tableCues();
-  addEventListener('resize', tableCues);
-  document.addEventListener('k:solved', () => requestAnimationFrame(tableCues));
-
   const a1 = { revealed: false, tone: 1000, shift: 300, mode: 'tone', src: 'tone', raw: false, paused: false, pinned: null, t: 1 };
   const multName = q => {
     if (q.shift === 0) return 'with no shift';
@@ -128,6 +88,7 @@
     return { arrows, bars: [{ f: Math.abs(f + s), size: 0.5, kind: 'wanted' }, { f: Math.abs(f - s), size: 0.5, kind: 'ghost' }] };
   }
 
+  const hold1 = K.hold($('lab')), hold2 = K.hold($('lab2'));
   const reducedNow = () => K.reduced.matches;
   const stage1 = K.stage($('a1-stage'), s => {
     const { ctx, c, w, h } = s, phone = w < 560, o = outputs();
@@ -236,9 +197,9 @@
       : f + s === 0 ? 'The top arrow stops dead: the wanted copy is a 0 Hz tone, a steady offset.' : '';
     if (a1.mode === 'analytic') {
       if (s === 0) return `No mirror arrows and no shift: only the call’s top arrow is left, at its own ${hz(f)} Hz. One copy, no ghost.${voice}`;
-      return `No mirror arrows: only the call’s top arrow is left. ${crossed || `It now turns ${degText(top)} per sample, ${sgnHz(f + s)}: one copy, ${hz(Math.abs(s))} Hz ${s > 0 ? 'up' : 'down'}.`} Nothing is left to make a ghost. The next section shows how to build this signal.${end}${voice}`;
+      return `No mirror arrows: only the call’s top arrow is left. ${crossed || `It now turns ${degText(top)} per sample, ${sgnHz(f + s)}: one copy, ${hz(Math.abs(s))} Hz ${s > 0 ? 'up' : 'down'}.`} Nothing is left to make a ghost. Further down you build this signal.${end}${voice}`;
     }
-    const inside = a1.mode === 'tone' ? 'The wheel shows four arrows, one for each row of the arrow table above; a one-arrow multiplier makes just two. The line hears the same shadows either way.' : 'One arrow makes just two arrows; a tone multiplier would make four, one per row of the arrow table. The line hears the same shadows either way.';
+    const inside = a1.mode === 'tone' ? 'The wheel shows four arrows: each of the call’s two, times each of the multiplier’s two. A one-arrow multiplier makes just two, and the line hears the same shadows either way.' : 'One arrow makes just two arrows; a tone multiplier would make four. The line hears the same shadows either way.';
     if (s === 0) return `No shift: multiplying by a 0 Hz tone, the number 1, changes nothing. Both copies land on the call tone and add back up.${voice}`;
     if (s > 0 && s < f) return `The top arrow speeds up to ${degText(top)} per sample, ${sgnHz(f + s)}: the wanted copy. The mirror arrow slows from ${degText(turnOf(-f))} to ${degText(mir)}, ${sgnHz(s - f)}, and its shadow, the ghost, sounds at ${hz(f - s)} Hz, ${hz(s)} Hz below the call. ${inside}${end}${voice}`;
     if (s === f) return `The mirror arrow stops dead: ${sgnHz(-f)} plus ${hz(s)} Hz is 0 Hz. Its shadow never moves, so the ghost is a 0 Hz tone, a steady offset. ${inside}${end}${voice}`;
@@ -273,7 +234,7 @@
     const res = $('a1-result');
     if (!a1.revealed) {
       res.textContent = `${hz(a1.tone)} Hz call tone · shift ${sgnHz(a1.shift)}`;
-      $('a1-why').textContent = 'Answer the question above to switch the multiplier on.';
+      $('a1-why').textContent = 'Answer the question above to switch the multiplier on and get the controls.';
     } else {
       const wanted = o.bars.find(b => b.kind !== 'ghost'), ghost = o.bars.find(b => b.kind === 'ghost');
       res.textContent = `${hz(a1.tone)} Hz ${multName(a1)} · ${a1.shift === 0 ? 'out' : 'wanted'} ${hz(wanted.f)} Hz · `;
@@ -322,7 +283,7 @@
       '400': 'Each copy moves by the shift once, not twice. Follow the mirror arrow: −45° per sample, then 13.5° more clockwise.',
     },
     explain: 'A shift of −300 Hz turns every arrow 13.5° per sample further clockwise. The top arrow slows to +31.5°, the wanted copy at 700 Hz. The mirror arrow speeds up to −58.5°, −1,300 Hz, and its shadow sounds at 1,300 Hz: the ghost is now above. The controls are yours.',
-    onSolved: () => { a1.revealed = true; a1.shift = -300; a1Render(); },
+    onSolved: () => { a1.revealed = true; a1.shift = -300; hold1('go'); a1Render(); stage1.resize(); },
     focusAfter: () => $('a1-shift'),
   });
 
@@ -350,7 +311,7 @@
     { text: 'A radio studio line that reaches down to 200 Hz: shift up 250 Hz, with the ghost under 5% from 200 to 3,400 Hz.', shift: 250, lo: 200, hi: 3400, target: 0.05, start: { N: 39, win: true, d: 12, s: 250 } },
   ];
   const shortestFor = c => { for (let N = 7; N <= 63; N += 4) if (worst(N, true, (N - 1) / 2, c.lo, c.hi).v < c.target) return N; return 63; };
-  const a2 = { caseIx: 0, N: 31, win: true, d: 0, s: 300, unlocked: false, solved: false, out: 'shifter' };
+  const a2 = { caseIx: 0, N: 31, win: true, d: 0, s: 300, unlocked: false, matched: false, solved: false, out: 'shifter' };
   const pctT = c => `${Math.round(c.target * 100)}%`;
 
   const stage2 = K.stage($('a2-stage'), s => {
@@ -401,14 +362,14 @@
     if (a2.s === 0) return `${shiftMsg(cs)} With no shift there is no wanted copy and no ghost to measure, so the meter waits for a shift.`;
     if (m !== 0) {
       const big = !isFinite(wv.v) || wv.v >= 10 ? ` The ghost runs off the scale near ${hz(wv.f)} Hz, where the wanted copy itself cancels.` : ` The ghost reaches ${where}.`;
-      if (a2.d === 0) parts.push(`No delay box: the plain path arrives before the Hilbert transformer’s output, the missing delay box from the lesson.${big}`);
-      else if (a2.d === a2.N - 1 || a2.d === a2.N) parts.push(`Wrong place: ${a2.d} samples is the Hilbert transformer’s whole length. Its output is late only by the distance to its middle coefficient, the one at n = 0.${big}`);
+      if (a2.d === 0) parts.push(`The delay box holds nothing, so the plain path arrives before the Hilbert transformer’s output.${big}`);
+      else if (a2.d === a2.N - 1 || a2.d === a2.N) parts.push(`Wrong place: ${a2.d} samples is about the Hilbert transformer’s whole length. Its output is late only by the distance to its middle coefficient, the one at n = 0.${big}`);
       else if (Math.abs(m) === 1) parts.push(`Off by one: the plain path is one sample too ${m < 0 ? 'early' : 'late'}. Even one sample turns the mirror arrows out of line.${big}`);
       else if (m < 0) parts.push(`The plain path is still early: the Hilbert transformer’s output arrives later than your delay box. ${a2.last === 'len' ? 'A longer Hilbert transformer is a later one. ' : ''}Make the delay longer.${big}`);
       else parts.push(`The plain path is now late: your delay box holds it back more than the Hilbert transformer delays its output. Make the delay shorter.${big}`);
     } else if (!a2.win) {
       parts.push(e.pass
-        ? `Paths in step, and under the target at ${where}, but with no window it takes ${a2.N} coefficients. The Hann window gets there with fewer: switch it on and find the shortest.`
+        ? `Paths in step, and under the target with ${where} at worst, but with no window it takes ${a2.N} coefficients. The Hann window gets there with fewer: switch it on and find the shortest.`
         : `Paths in step, but no window: the plain cut’s ripple, lesson 10’s Gibbs phenomenon, leaves a ghost of ${where}.`);
     } else if (!e.pass) {
       parts.push(`Paths in step. The ghost is ${where}${wv.f === cs.lo ? ', right at the bottom of the band' : ''}, over the ${pctT(cs)} target: this Hilbert transformer is too short, so its transition band still reaches into the voice. Make it longer, and keep the delay box in step.`);
@@ -443,8 +404,10 @@
     } else {
       K.meter($('a2-meter'), 0, { known: false });
       $('a2-result').textContent = `${a2.N} coefficients · delay box ${a2.d} · shift ${sgnHz(a2.s)}`;
-      $('a2-why').textContent = 'Answer the question above to unlock the knobs.';
+      $('a2-why').textContent = 'Answer the question above to get the controls.';
     }
+    if (a2.unlocked) { hold2('knobs'); if (e.m === 0 || a2.caseIx !== 0) a2.matched = true; }
+    if (a2.matched) hold2('more');
     a2.solved = a2.unlocked && e.solved;
     $('a2-another').hidden = !a2.solved;
     if (a2.solved && a2.caseIx === 0) document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }));
@@ -472,15 +435,16 @@
     const q = document.createElement('div');
     $('a2-ask').append(q);
     K.ask(q, {
-      question: 'Before you touch the knobs: say the delay box matches a Hilbert transformer, and you make the transformer 4 coefficients longer without touching the delay box. What happens to the ghost?',
-      options: [['less', 'It shrinks'], ['same', 'It stays the same'], ['worse', 'It grows']],
-      right: 'worse',
+      question: 'Say the delay box is set right for the 31 coefficients. Where in the voice, 300 to 3,400 Hz, will the ghost that’s left be loudest?',
+      options: [['middle', 'Around 1,000 Hz'], ['bottom', 'Down near 300 Hz'], ['top', 'Up near 3,400 Hz'], ['none', 'Nowhere, there’s none left']],
+      right: 'bottom',
       hints: {
-        less: 'A longer Hilbert transformer also reaches further back, so its output comes out later. What happened in the lesson when the plain path was not held back to match?',
-        same: 'The delay box was set for the shorter filter. Is the longer one’s output still in step with it?',
+        middle: 'The filter has its easiest time in the middle of the band. Think about where it was asked to do something sudden.',
+        top: 'The filter does struggle near 4,000 Hz, but the voice stops at 3,400 Hz. Look at the other end.',
+        none: '31 coefficients are a cut copy of an endless list. Will its gain be exactly 1 everywhere?',
       },
-      explain: 'A longer Hilbert transformer is a later one. Leave the delay box behind and the two paths fall out of step, the mirror arrows stop cancelling, and the ghost comes back as it did with no delay box. The knobs are yours: wire the shifter.',
-      onSolved: () => { a2.unlocked = true; a2Render(); },
+      explain: 'The controls are yours. Set the delay box and watch where the worst-tone dot lands on the curve. The reason comes right after this lab.',
+      onSolved: () => { a2.unlocked = true; a2Render(); stage2.resize(); },
       focusAfter: () => $('a2-delay'),
     });
   }

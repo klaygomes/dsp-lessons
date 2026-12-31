@@ -1,6 +1,7 @@
 export default k => {
-  const { g, line, path, rect, circle, text, plot, axes, curve, stems, step, fmt, hz, cosd, sind, range } = k;
+  const { line, path, rect, circle, text, plot, axes, curve, stems, step, fmt, hz, cosd, sind, range } = k;
   const M = '−';
+  const g = (o, ...children) => { const { anim, ...rest } = o ?? {}; return k.g(rest, ...children); };
   const r2 = v => Math.round(v * 100) / 100;
   const pt = (cx, cy, R, a) => [cx + R * cosd(a), cy - R * sind(a)];
 
@@ -172,7 +173,7 @@ export default k => {
           text(Q.x0 - 30, Q.y0 - 24, ph ? 'both shadows added: the 1,000 Hz tone' : 'both shadows added, n = 0 to 7', { anchor: 'start', cls: 'k-name' }),
           axes(Q, { xTicks: range(0, 7).map(n => [n, n ? String(n) : 'n = 0']), yTicks: [[1, '1'], [-1, `${M}1`]] }),
           stems(Q, cosPts, { dot: 4 }))),
-      text(ph ? 24 : 460, ph ? 612 : 382, '0, 1, 2 at the tips: sample numbers', { anchor: 'start', cls: 'k-tick' }),
+      text(ph ? 24 : 460, ph ? 612 : 382, '0, 1, 2: sample numbers', { anchor: 'start', cls: 'k-tick' }),
       ph ? g({}, keyLine(24, 356, 'top', 'top arrow, counter-clockwise', { w: 26 }), keyLine(24, 378, 'mirror', 'mirror arrow, clockwise', { w: 26 }), keyLine(24, 400, 'square', 'both shadows, one spot'))
         : g({}, keyLine(460, 306, 'top', 'top arrow: counter-clockwise', { w: 26 }), keyLine(460, 330, 'mirror', 'mirror arrow: clockwise', { w: 26 }), keyLine(460, 354, 'square', 'both shadows, one spot')),
     ];
@@ -187,7 +188,7 @@ export default k => {
         A(L.slug, [[180, 40], [180, 92]]),
         rect(24, 70, 312, 330, { cls: 'h-chip', rx: 8 }),
         text(40, 92, 'inside the chip', { anchor: 'start', cls: 'k-name' }),
-        k.box(bx, 108, bw, 60, { name: 'make an arrow', sub: 'how: the next section' }),
+        k.box(bx, 108, bw, 60, { name: 'make an arrow', sub: 'how: after the lab' }),
         A(L.slug, [[180, 168], [180, 202]]),
         text(196, 190, 'two numbers', { anchor: 'start', cls: 'k-tick' }),
         k.box(bx, 206, bw, 60, { name: '× one arrow', sub: '+300 Hz, no mirror' }),
@@ -210,7 +211,7 @@ export default k => {
       k.box(326, y - 30, 104, 60, { name: '× arrow', sub: '+300 Hz' }),
       A(L.slug, [[430, y], [458, y]]),
       k.box(462, y - 30, 100, 60, { name: 'shadow', sub: 'left-right', cls: 'k-box-accent' }),
-      text(174, y + 58, 'how to make the arrow: the next section', { anchor: 'start', cls: 'k-tick' }),
+      text(174, y + 58, 'how to make the arrow: after the lab', { anchor: 'start', cls: 'k-tick' }),
       A(L.slug, [[562, y], [612, y]], { tone: 'accent' }),
       text(620, y - 6, 'to the line', { anchor: 'start', cls: 'k-name' }), text(620, y + 14, 'one number', { anchor: 'start', cls: 'k-tick' }), text(620, y + 30, 'per sample', { anchor: 'start', cls: 'k-tick' }),
       text(360, 244, 'only what goes out on the line has to be a shadow', { cls: 'k-note' }),
@@ -333,6 +334,7 @@ export default k => {
   };
 
   const mul = (x, y, s = '×') => g({}, circle(x, y, 15, { cls: 'k-mask-box' }), circle(x, y, 15, { cls: 'k-box' }), text(x, y + 5, s, { cls: 'k-name' }));
+  const hat = (x, y) => path(`M${x - 4} ${y}L${x} ${y - 4}L${x + 4} ${y}`, { cls: 'h-arc', fill: 'none' });
   const shifter = (L) => {
     const ph = L.phone, A = (pts, o) => k.arrow(L.slug, pts, o);
     if (ph) {
@@ -344,10 +346,10 @@ export default k => {
         k.box(16, 86, 152, 56, { name: 'delay', sub: 'D = 15 samples' }),
         k.box(192, 86, 152, 56, { sub: '31 coefficients' }), text(rx, 110, 'Hilbert transformer', { cls: 'k-name', style: 'font-size:13px' }),
         A([[lx, 142], [lx, 181]]), A([[rx, 142], [rx, 181]]),
-        text(rx - 8, 166, 'x̂[n]', { anchor: 'end', cls: 'k-label' }),
+        text(rx - 8, 166, 'x[n]', { anchor: 'end', cls: 'k-label' }), hat(rx - 29, 154),
         mul(lx, 196), mul(rx, 196),
-        A([[20, 196], [73, 196]]), text(16, 178, 'cos 300 Hz', { anchor: 'start', cls: 'k-label' }),
-        A([[340, 196], [287, 196]]), text(344, 178, 'sin 300 Hz', { anchor: 'end', cls: 'k-label' }),
+        A([[20, 196], [73, 196]]), text(16, 220, 'cos 300 Hz', { anchor: 'start', cls: 'k-label' }),
+        A([[340, 196], [287, 196]]), text(354, 220, 'sin 300 Hz', { anchor: 'end', cls: 'k-label' }),
         path(`M${lx} 211L${lx} 270L159 270`, { cls: 'k-arrow', 'marker-end': `url(#${L.slug}-arrow)` }),
         path(`M${rx} 211L${rx} 270L201 270`, { cls: 'k-arrow', 'marker-end': `url(#${L.slug}-arrow)` }),
         mul(180, 270, '−'), text(140, 260, '+', { cls: 'k-name' }), text(220, 260, '−', { cls: 'k-name' }),
@@ -364,7 +366,7 @@ export default k => {
       k.box(140, yT - 28, 180, 56, { name: 'delay', sub: 'D = 15 samples' }),
       k.box(140, yB - 28, 180, 56, { name: 'Hilbert transformer', sub: '31 coefficients' }),
       A([[320, yT], [397, yT]]), A([[320, yB], [397, yB]]),
-      text(348, yB - 10, 'x̂[n]', { cls: 'k-label' }),
+      text(348, yB - 10, 'x[n]', { cls: 'k-label' }), hat(338, yB - 22),
       mul(412, yT), mul(412, yB),
       A([[412, 24], [412, yT - 19]]), text(424, 30, 'cos 300 Hz', { anchor: 'start', cls: 'k-label' }),
       A([[412, 246], [412, yB + 19]]), text(424, 250, 'sin 300 Hz', { anchor: 'start', cls: 'k-label' }),
@@ -414,7 +416,7 @@ export default k => {
       text(P.X(2000), P.Y(-1) + 22, ph ? '−j: back' : '−j: a quarter turn back', { cls: 'k-label' }),
       text(P.X(0) + 10, P.Y(0.62), 'the jump at 0 Hz', { anchor: 'start', cls: 'k-label' }),
       ph ? g({}, keyLine(20, 318, 'dashed', 'what the ideal asks for', { w: 26 }), keyLine(20, 340, 'curve', 'a real 31-coefficient filter', { w: 26 }))
-        : g({}, keyLine(110, 312, 'dashed', 'what the ideal Hilbert transformer asks for', { w: 26 }), keyLine(110, 336, 'curve', 'a real 31-coefficient filter, built below: the jump smoothed over 0 to 300 Hz', { w: 26 })),
+        : g({}, keyLine(110, 312, 'dashed', 'what the ideal Hilbert transformer asks for', { w: 26 }), keyLine(110, 336, 'curve', 'a real 31-coefficient filter: the jump smoothed over 0 to 300 Hz', { w: 26 })),
     ];
   };
 
@@ -537,30 +539,30 @@ export default k => {
     ];
   };
 
-  const fig = (name, size, title, desc, caption, body, steps = 0) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps, css: CSS, eyebrow: 'Lesson 15 · the Hilbert transform', body: (kk, L) => body(L) });
+  const fig = (name, size, title, desc, caption, body, notes) => ({ name, w: 720, h: size[0], phone: { w: 360, h: size[1] }, title, desc, caption, steps: notes?.length ?? 0, ...(notes && { notes }), css: CSS, eyebrow: 'Lesson 15 · the Hilbert transform', body: (kk, L) => body(L) });
 
   return [
     fig('split', [490, 530], 'One tone in, two tones out',
       'A 1,000 Hz tone times a 300 Hz tone splits into two half-size tones, 1,300 Hz, the wanted copy, and 700 Hz, the ghost. A whole voice from 300 to 3,400 Hz splits the same way into a wanted copy from 600 to 3,700 Hz and a ghost from 0 to 3,100 Hz; they overlap from 600 to 3,100 Hz, and at 1,700 Hz the wanted copy of 1,400 and the ghost of 2,000 land together.',
-      'Top: the 1,000 Hz tone splits into two half-size tones. Bottom: a whole voice splits into a wanted copy and a ghost that overlap almost everywhere, so no filter can pull them apart.', split, 4),
+      'Top: the 1,000 Hz tone splits into two half-size tones. Bottom: a whole voice splits into a wanted copy and a ghost that overlap almost everywhere, so no filter can pull them apart.', split, ['One tone of size 1, before the multiplication.', 'It becomes two half-size tones: the wanted copy and the ghost.', 'A whole voice splits the same way.', 'The two bands overlap, so no filter can separate them.']),
     fig('negative-tone', [400, 630], 'Two arrows, one shadow',
       'A 1,000 Hz tone drawn as two half-size arrows: the top arrow turns counter-clockwise 45 degrees per sample, the mirror arrow turns clockwise 45 degrees per sample. At samples 0, 1 and 2 they share the same shadow on the horizontal line, and their shadows added give the 1,000 Hz cosine.',
-      'The top arrow is +1,000 Hz, the mirror arrow is the negative tone, −1,000 Hz. Sample by sample they cast the same shadow, so on the line they sound the same.', negTone, 4),
+      'The top arrow is +1,000 Hz, the mirror arrow is the negative tone, −1,000 Hz. Sample by sample they cast the same shadow, so on the line they sound the same.', negTone, ['Sample 0: both arrows point right.', 'Sample 1: one has turned up, one down, and the shadows agree.', 'Sample 2: the arrows are opposite, and the shadow is at the center.', 'Added up, the two shadows are the whole tone.']),
     fig('chip-boundary', [270, 520], 'Arrows inside, shadows outside',
       'The chip takes one number per sample from the line, keeps each sample as an arrow of two numbers, left-right and up-down, multiplies arrows by one arrow turning +300 Hz, and sends only the shadow, one number per sample, back out to the line.',
-      'Inside the chip a sample can be an arrow, two numbers. Only what goes out on the line has to be a shadow. How to make the arrow from one number is the next section.', chipBoundary),
+      'Inside the chip a sample can be an arrow, two numbers. Only what goes out on the line has to be a shadow. How to make the arrow from one number comes after the lab.', chipBoundary),
     fig('ghost-arrows', [350, 660], 'The mirror arrow is the ghost',
       'Before: the top arrow turns +45 degrees per sample and the mirror −45 degrees. Times one arrow turning +13.5 degrees per sample, both turn 13.5 degrees further counter-clockwise: the top arrow speeds up to +58.5 degrees, +1,300 Hz, and the mirror slows to −31.5 degrees, −700 Hz, whose shadow sounds at 700 Hz, the ghost.',
-      'One arrow turning +300 Hz adds 13.5° per sample to both arrows. The top arrow speeds up to 1,300 Hz; the mirror slows to −700 Hz, and its shadow is the 700 Hz ghost.', ghostArrows, 3),
+      'One arrow turning +300 Hz adds 13.5° per sample to both arrows. The top arrow speeds up to 1,300 Hz; the mirror slows to −700 Hz, and its shadow is the 700 Hz ghost.', ghostArrows, ["The multiplier: one arrow turning +13.5° per sample.", "It turns both arrows further counter-clockwise.", "The top arrow sped up, and the mirror slowed down: its shadow is the ghost."]),
     fig('analytic', [380, 670], 'The analytic signal: the dot itself',
       'One full-size arrow at sample 1, 45 degrees: its left-right part is the cosine x, 0.707, and its up-down part is the sine, 0.707. The same dot a quarter turn behind, at −45 degrees, has a left-right part of 0.707 too. Beside it, the cosine x[n] and the sine for n = 0 to 7.',
       'The analytic signal of one tone is the dot: its left-right part is the cosine you store, its up-down part the sine you need. That sine is the left-right part of the dot a quarter turn behind.', analytic),
     fig('hilbert', [380, 930], 'Two quarter turns cancel the mirror',
       'Three steps for a cosine’s two half-size arrows: the Hilbert transformer turns the top arrow a quarter turn clockwise and the mirror a quarter turn counter-clockwise, keeping them mirror images; times j turns both a quarter turn counter-clockwise; placed tip to tail on the original arrows, the top arrow reaches twice as far, doubled, and the mirror arrow comes back to the centre, cancelled.',
-      'Follow the mirror arrow: the filter turns it a quarter turn forward, j turns it another, and it ends exactly opposite where it started. Added to the original, it cancels; the top arrow doubles.', hilbert, 3),
+      'Follow the mirror arrow: the filter turns it a quarter turn forward, j turns it another, and it ends exactly opposite where it started. Added to the original, it cancels; the top arrow doubles.', hilbert, ["The filter turns the top arrow back and the mirror forward.", "Times j turns both a quarter turn forward, next to the originals.", "Added up, the top arrow doubles and the mirror is gone."]),
     fig('delay-vs-quarter-turn', [450, 530], 'A delay is not a quarter turn',
       'A 2-sample delay puts 500 Hz 45 degrees behind, 1,000 Hz 90 degrees and 2,000 Hz 180 degrees; the Hilbert transformer puts all three 90 degrees behind.',
-      'Top row: a delay turns each tone in proportion to its pitch. Bottom row: the Hilbert transformer turns every tone by the same quarter turn.', delayVsQuarter, 2),
+      'Top row: a delay turns each tone in proportion to its pitch. Bottom row: the Hilbert transformer turns every tone by the same quarter turn.', delayVsQuarter, ["The same 2 samples are a different angle for every tone.", "The Hilbert transformer gives every tone the same angle."]),
     fig('shifter', [300, 400], 'The single-sideband shifter',
       'The call x[n] splits into two paths. The top path delays it D = 15 samples and multiplies by cos 300 Hz; the bottom path runs the 31-coefficient Hilbert transformer and multiplies x̂[n] by sin 300 Hz. The bottom is subtracted from the top to give y[n].',
       'Two multiplications and a subtraction per sample. The delay box keeps the plain path in step with the Hilbert transformer.', shifter),
@@ -568,7 +570,7 @@ export default k => {
       'Around the 1,000 Hz call tone, a plain multiplication by the 300 Hz shift makes two half-size sidebands: the upper at 1,300 Hz and the lower at 700 Hz. Single sideband keeps the upper one and removes the lower one.',
       'A plain multiplication makes both sidebands. Single sideband keeps the upper one, 1,300 Hz, and removes the lower one, the ghost.', sideband),
     fig('hilbert-response', [360, 360], 'The Hilbert transformer’s response',
-      'The ideal response is +j for every negative tone and −j for every positive tone, with a jump at 0 Hz. The real 31-coefficient filter built later in this section follows it across the middle and smooths the jump over about 0 to 300 Hz, and the same near 4,000 Hz.',
+      'The ideal response is +j for every negative tone and −j for every positive tone, with a jump at 0 Hz. The real 31-coefficient filter follows it across the middle and smooths the jump over about 0 to 300 Hz, and the same near 4,000 Hz.',
       'Every positive tone is turned back a quarter turn (−j, down), every negative tone forward (+j, up). The real 31-coefficient filter cannot jump at 0 Hz; it ramps.', hilbertResponse),
     fig('h-sketch', [340, 560], 'Where 2 ÷ (πn) comes from',
       'For n = 2, sin(2ω) over ω from 0 to π makes one half-wave up and one down; they cancel, so h[2] = 0. For n = 3 there are three half-waves; one up and one down cancel and one up is left over, area 2 ÷ 3, so h[3] = (2 ÷ 3) ÷ π = 0.212.',
@@ -578,7 +580,7 @@ export default k => {
       'The ideal coefficients shrink like 1 ÷ n and reach backwards. Keep n from −15 to 15, taper them with the Hann window, and delay the list 15 samples.', taps),
     fig('delay-catch', [380, 560], 'The missing delay box',
       'For 1,000 Hz with the Hilbert path 675 degrees late, the top arrow is 1 plus the late arrow, length 1.85, and the mirror is 1 minus it, length 0.77 instead of 0: a 41% ghost. Against tone, the ghost with no delay box is 20% at 500 Hz, 41% at 1,000 Hz, 100% at 2,000 Hz and 241% at 3,000 Hz, far above the 5% target.',
-      'Without the delay box, the mirror arrow no longer cancels. The ghost depends on the tone, and it is never small for long.', delayCatch, 4),
+      'Without the delay box, the mirror arrow no longer cancels. The ghost depends on the tone, and it is never small for long.', delayCatch, ["The top arrow is shorter than 2.", "The mirror arrow no longer cancels.", "The ghost changes with the tone.", "At 2,000 Hz it matches the wanted copy, and at 3,000 Hz it beats it."]),
     fig('edges', [540, 600], 'Where a short Hilbert transformer fails',
       'Gain of the 31-coefficient Hilbert transformer against tone: with the Hann window it is 0.3866 at 100 Hz, 0.9004 at 300 Hz and close to 1 across the middle; the plain cut ripples. Below, the ghost |1 − G| ÷ (1 + G): with Hann, 5.24% at 300 Hz, just over the 5% target; the plain cut, 6.79% there.',
       'Top: the gain of the 31-coefficient Hilbert transformer. Bottom: the ghost it leaves. Both fail near 0 Hz, and at 300 Hz both miss the 5% target.', edges),
