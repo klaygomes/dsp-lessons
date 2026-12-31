@@ -14,8 +14,8 @@ ok = page.build(
     working=[
         {"section": "up-then-down-again", "from": "Here’s what the lab shows", "through": "puts it down somewhere else",
          "note": "This part sums up what the lab shows. Call your three shots in the lab above first.", **ONE},
-        {"section": "why-you-can-t-fix-it-afterwards", "from": "Here’s what was in the list at the clinic", "through": "and now it says so",
-         "note": "This part works out what you’ll find in the lab. Fix the line there first.", **TWO},
+        {"section": "why-you-can-t-fix-it-afterwards", "from": 'id="figure-filter-first"', "through": "room the filter needs to fall",
+         "note": "The figure and the numbers for the cutoff are what you’ll find in the lab. Fix the line there first.", **TWO},
     ],
 )
 sys.exit(0 if ok else 1)

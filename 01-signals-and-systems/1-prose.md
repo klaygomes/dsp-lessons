@@ -326,11 +326,11 @@ Why: the dominoes. Two samples fix all the others. \(\blacksquare\)
 
 **Here are the dominoes with numbers**, starting from the smoother’s 0.854 and 0.354. (We round at every step, so the last digit may be off by one.)
 
-| step | 1.414 × latest − the one before | result | smoother |
-|---|---|---|---|
-| 1 | 1.414 × 0.354 − 0.854 | −0.353 | −0.35 |
-| 2 | 1.414 × −0.353 − 0.354 | −0.853 | −0.85 |
-| 3 | 1.414 × −0.853 − (−0.353) | −0.853 | −0.85 |
+| 1.414 × latest − the one before | result | smoother |
+|---|---|---|
+| 1.414 × 0.354 − 0.854 | −0.353 | −0.35 |
+| 1.414 × −0.353 − 0.354 | −0.853 | −0.85 |
+| 1.414 × −0.853 − (−0.353) | −0.853 | −0.85 |
 
 **Two pitches need a word of their own.** At 0 Hz and at 4,000 Hz, \(\sin\omega_0\) is 0, and we can’t divide by it. (Sliding the start only changes the size there, so the two knobs act like one.) But these two are even easier. A constant looks the same after a shift by one sample, so its output has to look the same as well, and that’s a constant. And 4,000 Hz is 1, −1, 1, −1, so a shift by one sample only turns the sign around. The output has to do the same, and that’s a 4,000 Hz tone again.
 

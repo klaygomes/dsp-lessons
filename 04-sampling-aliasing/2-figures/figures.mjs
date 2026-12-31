@@ -107,13 +107,13 @@ export default k => {
 
   const cinema = L => {
     const ph = L.phone, count = ph ? 3 : 5;
-    const fw = ph ? 100 : 116, fh = 124, r = ph ? 28 : 32;
+    const fw = ph ? 100 : 116, fh = 124, r = ph ? 25 : 28;
     const pos = i => (ph ? [18 + i * 112, 70] : [40 + i * 132, 62]);
     const strip = ph ? [10, 56, 340, 152] : [20, 48, 680, 152];
     const angle = i => 90 - 15 * i;
     const holes = ([x, y, w, h]) => range(0, Math.floor((w - 12) / 22)).flatMap(j => [rect(x + 8 + j * 22, y + 4, 10, 7, { cls: 'k-bg', rx: 1.5 }), rect(x + 8 + j * 22, y + h - 11, 10, 7, { cls: 'k-bg', rx: 1.5 })]);
     const frame = i => {
-      const [x, y] = pos(i), cx = x + fw / 2, cy = y + 54, [sx, sy] = at(cx, cy, r, angle(i));
+      const [x, y] = pos(i), cx = x + fw / 2, cy = y + 60, [sx, sy] = at(cx, cy, r, angle(i));
       return { cx, cy, x, y, el: g({},
         rect(x, y, fw, fh, { cls: 'k-bg', rx: 3 }), rect(x, y, fw, fh, { cls: 'k-frame', fill: 'none', rx: 3 }),
         circle(cx, cy, r, { cls: 'k-wheel', fill: 'none' }),
@@ -122,7 +122,7 @@ export default k => {
         line(cx, cy, sx, sy, { cls: 'k-line', style: 'stroke-width:2.5' }), circle(sx, sy, 4.5, { cls: 'k-stem-dot' }), circle(cx, cy, 3, { cls: 'k-stem-dot' }),
         text(cx, y + 14, `picture ${i + 1}`, { cls: 'k-tick' }),
         i ? text(cx, y + fh - 10, '15° clockwise', { cls: 'k-num-accent', style: 'font-size:10px' })
-          : g({}, text(cx, y + fh - 22, 'true turn: 345°', { cls: 'k-tick', style: 'font-size:10px' }), text(cx, y + fh - 9, 'counter-clockwise', { cls: 'k-tick', style: 'font-size:10px' }))) };
+          : g({}, text(cx, y + fh - 17, 'true turn: 345°', { cls: 'k-tick', style: `font-size:${ph ? 9 : 10}px` }), text(cx, y + fh - 5, 'counter-clockwise', { cls: 'k-tick', style: `font-size:${ph ? 9 : 10}px` }))) };
     };
     const frames = range(0, count - 1).map(frame);
     return [
@@ -321,7 +321,7 @@ export default k => {
       ['This is the true tone, a smooth 1,000 Hz wave.', 'The phone looks once every 125 µs. In the shaded gaps it sees nothing.', 'Each look gives one dot: a sample.', 'Only the numbers are kept. The wave itself is gone.']),
     fig('same-dots', [330, 330], 'Two waves, the same nine dots',
       `The 5,000 Hz whistle and a 3,000 Hz tone look nothing alike, yet both pass through the same nine samples: 1, ${M}0.71, 0, 0.71, ${M}1, 0.71, 0, ${M}0.71, 1.`,
-      'Two waves, both starting at the top of their swing. Press Next for the second one.', sameDots,
+      'Two waves, both starting at 1. Press Next for the second one.', sameDots,
       ['The whistle, and the nine samples the phone takes of it.', 'Now a 3,000 Hz wave. It threads every one of the same dots, so both store the same list.']),
     fig('mirror', [400, 520], 'Mirror spots, sample after sample',
       `On one wheel, the 5,000 Hz dot turns 225 degrees per sample and the 3,000 Hz dot 135 degrees; at every sample they sit on mirror spots across the horizontal line, so their left-right readings match: 1, ${M}0.71, 0, 0.71, ${M}1.`,
@@ -347,7 +347,7 @@ export default k => {
       ['Two dots, both at the right.', 'The 1,000 Hz dot turns 45° between two samples.', 'The 9,000 Hz dot turns 405°: a whole lap, and then 45° more.', 'Same spot. The samples can’t know about the lap.']),
     fig('voice-aliases', [310, 356], 'The aliases land inside the voice',
       'The voice fills 0 to 3,400 Hz; the whistle at 5,000 Hz is stored at 3,000 Hz and the squeal at 4,600 Hz at 3,400 Hz, both among the voice’s own tones.',
-      'What is in the list: the voice, and two aliases (hatched) sitting right in the middle of its tones.', voiceAliases),
+      'What is in the list: the voice, and two aliases (hatched) among its tones, one of them right at its upper edge.', voiceAliases),
     { ...fig('filter-first', [444, 510], 'Filter first',
       'A filter between the microphone and the sampler keeps the voice at 100% up to 3,400 Hz, falls in a straight line from 3,400 to 4,600 Hz with the cutoff at 4,000 Hz, and removes the squeal and the whistle; a filter after the sampler is too late.',
       'Top: the filter’s gain. The squeal and the whistle, crossed out, never reach the sampler. Bottom: the same filter in the wrong place.', filterFirst), css: '.k-fig .k-box-good { fill: var(--input-soft); stroke: var(--input); stroke-width: 2.5; }' },

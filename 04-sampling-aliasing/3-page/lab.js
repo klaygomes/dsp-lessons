@@ -162,19 +162,19 @@
       }
       if (label) pen.text(label, X(f) + (align === 'right' ? -4 : align === 'left' ? 4 : 0), S.Y(Math.max(v, 0.12)) - ly, { align, color: v > 0.005 ? (color === c.accent ? c.accentInk : c.ink) : c.soft, size: 10 });
     };
-    view.extra.forEach((e, i) => {
+    const gain = (S, cut) => { pen.line([[X(0), S.Y(1)], [X(cut - SLOPE), S.Y(1)], [X(cut + SLOPE), S.Y(0)], [X(FMAX), S.Y(0)]], c.input, 2); pen.dot(X(cut), S.Y(0.5), 4, c.input); };
+    if (st.place === 'before') gain(S1, st.cut);
+    if (st.place === 'after') gain(S2, st.cut);
+    view.extra.forEach(e => {
       const lowF = view.extra.every(o => o.f >= e.f), lowA = view.extra.every(o => o.alias >= e.alias), short = e.name.split(' ').pop();
-      spike(S1, e.f, e.reach * (0.75 - 0.2 * i), c.ink, narrow ? '' : `${e.name} ${hz(e.f)}`, 8, lowF ? 'right' : 'left');
-      spike(S2, e.alias, e.kept * (0.95 - 0.2 * i), c.accent, narrow ? '' : `${e.name}’s alias`, 8, lowA ? 'right' : 'left');
+      spike(S1, e.f, 0.8 * e.reach, c.ink, narrow ? '' : `${e.name} ${hz(e.f)}`, 8, lowF ? 'right' : 'left');
+      spike(S2, e.alias, 0.8 * e.kept, c.accent, narrow ? '' : `${e.name}’s alias`, 8, lowA ? 'right' : 'left');
     });
     if (narrow) {
       const by = arr => arr.slice().sort((a, b) => a[1] - b[1]).map(([n, f]) => `${n.split(' ').pop()} ${hz(f)}`).join(', ');
       pen.text(`true tones: ${by(view.extra.map(e => [e.name, e.f]))} Hz`, P.x, S1.y + hh + 30, { align: 'left', color: c.soft, size: 10 });
       pen.text(`stored as: ${by(view.extra.map(e => [e.name, e.alias]))} Hz`, P.x, S2.y + hh + 30, { align: 'left', color: c.soft, size: 10 });
     }
-    const gain = (S, cut) => { pen.line([[X(0), S.Y(1)], [X(cut - SLOPE), S.Y(1)], [X(cut + SLOPE), S.Y(0)], [X(FMAX), S.Y(0)]], c.input, 2); pen.dot(X(cut), S.Y(0.5), 4, c.input); };
-    if (st.place === 'before') gain(S1, st.cut);
-    if (st.place === 'after') gain(S2, st.cut);
   }
 
   function mount(host, mode) {
@@ -232,9 +232,9 @@
 
     function exploreWhy() {
       const f = st.tone, turn = turnOf(f), sf = stored(f);
-      if (f === 0) return '0 Hz: the dot never leaves the right, so every sample reads 1. The phone stores a constant, 0 Hz. Restful.';
+      if (f === 0) return '0 Hz: the dot never leaves the right, so every sample reads 1. The phone stores a constant, 0 Hz: nothing to hear.';
       if (f < LIMIT) return `${hz(f)} Hz turns ${degText(turn)} per sample, less than half a turn. The short way round is the real way round, so what’s stored is ${hz(f)} Hz, the true tone itself.`;
-      if (f === LIMIT) return `4,000 Hz turns exactly 180° per sample. Started at the right, it flips: 1, ${MINUS}1, 1, ${MINUS}1. This is the crease. Start it at another moment and you’d store a smaller flip, or nothing at all.`;
+      if (f === LIMIT) return `4,000 Hz turns exactly 180° per sample. Started at the right, it flips: 1, ${MINUS}1, 1, ${MINUS}1. This is as fast as a stored tone gets, and something odd lives here. You’ll go and stand on it.`;
       if (f < FS) return `${hz(f)} Hz turns ${degText(turn)} per sample, more than half a turn. Seen once per sample, that looks like ${degText(360 - turn)} backwards, which is just what ${hz(sf)} Hz turns. So the phone stores ${hz(sf)} Hz, a tone that never went in.`;
       return '8,000 Hz turns 360°, a full turn: the dot is back at the right every time anybody looks, so every sample reads 1. A piercing true tone, stored as a constant.';
     }
@@ -254,7 +254,7 @@
       if (st.place === 'none') return `No filter. The phone stores ${joinList(ex.map(e => `the ${e.name} at ${hz(e.alias)} Hz`))}, both at full strength, right among the voice’s own tones. Put a filter in the chain.`;
       if (st.place === 'after') {
         const keptTxt = joinList(keptOnes.map(e => `the ${e.name}’s alias at ${hz(e.alias)} Hz (${pctText(e.kept)})`));
-        if (v.voiceKept >= 0.9) return `The voice keeps ${voicePct} of its top tone, but ${keptTxt} ${keptOnes.length > 1 ? 'are' : 'is'} still stored. After the sampler the aliases sit at ${aliasList}, among the voice’s own tones, where your filter has promised to keep everything.`;
+        if (v.voiceKept >= 0.9) return `The voice keeps ${voicePct} of its highest tone, but ${keptTxt} ${keptOnes.length > 1 ? 'are' : 'is'} still stored. After the sampler the aliases sit at ${aliasList}, among the voice’s own tones, where your filter has promised to keep everything.`;
         if (!keptOnes.length) return `After the sampler, this cutoff removes both aliases, but the voice’s 3,400 Hz tone keeps only ${voicePct}. By now the aliases sit at ${aliasList}, inside the voice, so a cutoff low enough to reach them cuts the voice too.`;
         return `After the sampler, this cutoff still keeps ${keptTxt}, and the voice’s 3,400 Hz tone keeps only ${voicePct}. The aliases are living inside the voice. Wherever you cut, you lose voice, keep alias, or both.`;
       }
@@ -262,7 +262,7 @@
       if (keptOnes.length) return `${keptOnes.map(e => `The ${e.name} at ${hz(e.f)} Hz still gets through at ${pctText(e.kept)} and is stored at ${hz(e.alias)} Hz, inside the voice.`).join(' ')} Slide the cutoff down.`;
       if (v.leaksIntoVoice) return `Nothing in this call gets through, but the slope of your filter still lets true tones through up to ${hz(v.passesTo)} Hz, and anything between 4,600 and ${hz(v.passesTo)} Hz would fold into the voice band, below 3,400 Hz. Slide the cutoff down a little.`;
       st.solved = true;
-      const tail = `the voice keeps ${voicePct} of its top tone, and whatever the slope lets through above 4,000 Hz folds above 3,400 Hz, out of the voice band.`;
+      const tail = `the voice keeps ${voicePct} of its highest tone, and whatever the slope lets through above 4,000 Hz folds above 3,400 Hz, out of the voice band.`;
       if (st.caseIx === 0) return `Fixed. The whistle and the squeal are removed before the sampler, while they are still 5,000 and 4,600 Hz, so neither alias is stored; ${tail} The clinic hears nothing at 5,000 Hz, which is the truth.`;
       return `Fixed. ${names[0].toUpperCase()}${names.slice(1)} are removed before they can fold; ${tail}`;
     }
@@ -326,7 +326,7 @@
           options: [['7800', '7,800 Hz'], ['3800', '3,800 Hz'], ['200', '200 Hz, a low hum']], right: '200',
           hints: { 7800: '7,800 Hz turns 351° per sample, far more than half a turn. The phone cannot store it as itself. How far short of a full turn is 351°?', 3800: '3,800 Hz turns 171°. 7,800 Hz turns 351°, only 9° short of a full turn: which tone turns 9° per sample?' },
           explain: '7,800 Hz turns 351°, which is 9° short of a full turn, so it looks like 9° backwards: the turn of 200 Hz (9 ÷ 45 × 1,000), a slow, low hum. The slider is yours now. Drag it from 0 to 8,000 Hz; the meter shows the stored tone.',
-          onSolved: () => { st.unlocked = true; show(7800); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); }, focusAfter: () => $('tone'),
+          onSolved: () => { st.unlocked = true; show(7800); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); }, focusAfter: () => ({ focus: () => $('tone').focus({ preventScroll: true }) }),
         });
         const second = () => K.ask(qs[1], {
           question: 'Next: what does a 7,000 Hz true tone get stored as?',
@@ -351,13 +351,13 @@
         hints: { 4900: '4,900 Hz is above the limit, so the phone cannot store it as itself. How far above 4,000 Hz is it?', 900: '900 Hz is how far above the limit the squeal would sit. Fold: it lands that far below 4,000 Hz.' },
         explain: '4,900 Hz sits 900 above the limit, so it folds to 900 below: 3,100 Hz, inside the voice. Today’s squeal at 4,600 Hz folds the same way, to 3,400 Hz, and the whistle to 3,000 Hz. Now place the filter.',
         onSolved: () => { st.unlocked = true; render(); },
-        focusAfter: () => host.querySelector('[data-place="after"]'),
+        focusAfter: () => ({ focus: () => host.querySelector('[data-place="after"]').focus({ preventScroll: true }) }),
       });
     }
 
     if (!explore) {
       ['task', 'cut-control', 'place', 'meter2', 'key-fix'].forEach(k => { $(k).hidden = false; });
-      $('meter-name').textContent = 'Loudest alias stored'; $('meter-lo').textContent = '0%'; $('meter-hi').textContent = '100%';
+      $('meter-name').textContent = 'Most left of any alias'; $('meter-lo').textContent = '0%'; $('meter-hi').textContent = '100%';
     }
     if (K.reduced.matches) $('freeze').hidden = true;
     buildAsks();
@@ -371,7 +371,7 @@
     $('cut').addEventListener('input', () => { st.cut = Number($('cut').value); render(); });
     $('another').addEventListener('click', () => {
       storeAudio.stop(); st.caseIx = (st.caseIx % (CASES.length - 1)) + 1;
-      Object.assign(st, { place: 'none', cut: 4800, solved: false }); buildAsks(); render(); host.querySelector('[data-place="after"]').focus();
+      Object.assign(st, { place: 'none', cut: 4800, solved: false }); buildAsks(); render(); host.querySelector('[data-place="after"]').focus({ preventScroll: true }); $('task').scrollIntoView({ block: 'start' });
     });
     $('reset').addEventListener('click', () => {
       trueAudio.stop(); storeAudio.stop();
@@ -427,17 +427,18 @@
       }
     }, { height: w => (w < 560 ? 380 : 230) });
     function render() {
-      const size = Math.abs(cosd(st.deg)), list = [0, 1, 2, 3].map(n => num(value(n))).join(', ');
+      const size = Math.abs(cosd(st.deg)), near = v => (Math.abs(v) > 0.99 && Math.abs(v) < 0.99999 ? `${v < 0 ? MINUS : ''}${Math.abs(v).toFixed(3)}` : num(v));
+      const list = [0, 1, 2, 3].map(n => near(value(n))).join(', ');
       const off = st.deg === 90 || st.deg === 270;
       if (off) st.found.add(st.deg);
       $('start').value = st.deg; $('start-out').textContent = `${st.deg}°`;
       code({ deg: st.deg });
-      K.meter($('meter'), size, { max: 1, text: num(size) });
+      K.meter($('meter'), size, { max: 1, text: near(size) });
       const other = num(Math.max(...Array.from({ length: 8 }, (_, n) => Math.abs(cosd(135 * n + st.deg)))));
       let why;
       if (off) why = `Nothing. A 4,000 Hz tone as loud as ever, and the list is all zeros: every look caught the dot halfway across.${st.found.size === 2 ? ' That’s both of the blind spots.' : ' There’s one more start that does this.'}`;
-      else if (size > 0.995) why = 'A full-size flip. This time every look caught the dot at an end of its swing.';
-      else why = `A flip of size ${num(size)}. The tone hasn’t changed, only the moment the phone first looked. Can you get it down to nothing?`;
+      else if (st.deg % 180 === 0) why = 'A full-size flip. This time every look caught the dot at an end of its swing.';
+      else why = `A flip of size ${near(size)}. The tone hasn’t changed, only the moment the phone first looked. Can you get it down to nothing?`;
       $('result').textContent = `Stored: ${list}`;
       $('why').textContent = why;
       $('other').textContent = `For comparison, a 3,000 Hz tone started at the same angle still reaches ${other} within 8 samples.`;
