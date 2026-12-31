@@ -73,6 +73,7 @@ LTI:
   symbol: "φ"
   kind: symbol
   lesson: 1
+  only: ["1"]
   tip: "“Phi”: the angle where the tone starts."
 "symbol n0":
   symbol: "n_0"
@@ -190,3 +191,93 @@ convolution:
   lesson: 2
   only: ["2"]
   tip: "The output of the system is the convolution of the input with its impulse response."
+tone as a wheel:
+  also: [wheel, wheels]
+  kind: idea
+  lesson: 3
+  tip: "A dot turning counter-clockwise, 360° × tone ÷ 8,000 per sample. Its left-right position is the sample."
+gain:
+  also: [gains]
+  kind: idea
+  lesson: 3
+  not: ["automatic gain control"]
+  tip: "How much a system scales one tone: the output’s size divided by the input’s size."
+phase:
+  also: [phases]
+  kind: idea
+  lesson: 3
+  tip: "How many degrees the output’s dot trails the input’s."
+frequency response:
+  also: [frequency responses]
+  kind: idea
+  lesson: 3
+  tip: "For every tone, how much the system scales it and how far it delays it."
+band:
+  also: [bands]
+  kind: idea
+  lesson: 3
+  not: ["phone band", "voice band", "transition band"]
+  tip: "A stretch of neighboring tones that share one boost, named by the tone at its middle."
+boost:
+  also: [boosts, boosted, boosting]
+  kind: line
+  lesson: 3
+  only: ["3"]
+  tip: "What you multiply a band by, to give back what the route took."
+east route:
+  kind: line
+  lesson: 3
+  tip: "The new route with the old smoothing circuit: a click comes back as 0.15, 0.70, 0.15."
+west route:
+  kind: line
+  lesson: 3
+  only: ["3"]
+  tip: "Another muffled route, whose click is hidden from you. You measure it with test tones."
+"symbol phase phi":
+  symbol: "φ"
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "“Phi”: the phase, how far clockwise the output trails the input."
+"symbol turn omega":
+  symbol: "ω"
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "“Omega”: how far the tone’s dot turns from one sample to the next."
+"formula 30":
+  tex: \text{gain} = 0.70 + 0.30 \cos(\text{turn}), \qquad \text{phase} = \text{turn}.
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "For the east route: the big arrow, plus what the two small ones add along it. The delay is one sample’s turn."
+"formula 31":
+  tex: y[n] = \sum_k h[k]\,x[n-k]
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "The click rule: each output is the last few inputs, weighted by h and added."
+"formula 32":
+  tex: x[n] = \cos(\omega n)
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "A tone of size 1 whose dot turns ω with every sample."
+"formula 33":
+  tex: y[n] = G\cos(\omega n - \varphi),
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "The same tone, scaled by G and set back by φ."
+"formula 34":
+  tex: A = \sum_k h[k]\cos(\omega k), \quad B = \sum_k h[k]\sin(\omega k).
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "Add up the arrows’ left-right parts (A), and their up-down parts (B, counted downward)."
+"formula 35":
+  tex: H(e^{j\omega}) = \sum_k h[k]\,e^{-j\omega k} = A - jB.
+  kind: symbol
+  lesson: 3
+  only: ["3"]
+  tip: "The textbooks’ one-number way to write the gain and phase at ω."

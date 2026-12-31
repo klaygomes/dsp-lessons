@@ -5,3 +5,8 @@ The films are older than the retold lessons. Fix these together once all texts a
 | Lesson | Where | The film says | The text says |
 |---|---|---|---|
 | 2 | `4-video/vo.txt`, line 3; `final.vtt` | the box passes lesson one's two tests, so it's linear | tests can't prove a promise about every input, so it's an assumption |
+| 3 | `4-video/vo.txt` | the route is linear and time-invariant | an assumption, as in lesson 2 |
+| 3 | `4-video/vo.txt` | no new tone can appear | none once the system settles |
+| 3 | `4-video/vo.txt` | every tone gets out at full strength | the seven bands read 95% to 105% |
+| 3 | whole film | explains the arrows before the frequency response | the page explains them after the fix |
+| 3 | whole film | coral and teal marks | amber and blue, like every page now |

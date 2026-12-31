@@ -105,7 +105,7 @@
     host.querySelectorAll('[data-for]').forEach(el => { el.htmlFor = uid + el.dataset.for; });
     const explore = mode === 'explore';
     const fresh = () => ({ caseIx: 0, measured: BANDS.map(() => null), knobs: BANDS.map(() => 1), volume: 1, checked: null, solved: false, lastTone: null, boostOn: true });
-    const state = { revealed: !explore, unlocked: false, tone: 2000, source: 'tone', routeOn: true, pinned: null, n: 0, running: true, ...fresh() };
+    const state = { revealed: !explore, unlocked: false, tone: 2000, source: 'tone', routeOn: true, pinned: null, n: 3, ...fresh() };
     const routeH = () => (explore ? EAST : CASES[state.caseIx].h);
     const seenH = () => (state.routeOn ? EAST : [1]);
     const toneNow = () => (explore ? state.tone : state.lastTone);
@@ -128,7 +128,7 @@
           pen.line([[x + 3, mid], [x + 3, mid - amp * vo]], c.accent, 1.8); pen.dot(x + 3, mid - amp * vo, 3, c.accent);
         }
         pen.text(`n = ${state.n}`, w - 12, mid + amp + 18, { align: 'right', color: c.soft, size: 10 });
-        pen.text(state.routeOn ? (w < 560 ? 'last 16 samples: in (teal), out' : 'the last 16 samples: in (teal, dashed) and out') : 'route off: out is the input itself', x0, top - 4, { align: 'left', color: c.soft, size: 10 });
+        pen.text(state.routeOn ? (w < 560 ? 'last 16 samples: in (blue), out' : 'the last 16 samples: in (blue, dashed) and out') : 'route off: out is the input itself', x0, top - 4, { align: 'left', color: c.soft, size: 10 });
         return;
       }
       const narrow = w < 560, h2 = routeH();
@@ -155,20 +155,14 @@
       pen.text('Hz', A.x + A.w, Y(0) + 30, { align: 'right', color: c.soft, size: 11 });
     });
 
-    const loop = K.loop(host, dt => {
-      if (!state.running) return;
-      loop.acc = (loop.acc || 0) + dt;
-      if (loop.acc >= 0.6) { loop.acc = 0; state.n += 1; st.redraw(); }
-    });
-
     function exploreWhy(f) {
       const { G, phi } = response(EAST, f);
-      if (!state.routeOn) return 'Route off: the tone goes straight through, the same size and on time, so the out wheel matches the in wheel. Switch the route back on to see what it does to this tone.';
-      if (f === 0) return '0 Hz never turns, so all three copies point the same way and simply add: 0.15 + 0.70 + 0.15 = 1. Gain 100%, phase 0°. (A constant does not move a speaker, so there is nothing to hear.)';
-      if (f === 2000) return 'Worked example 1: one sample apart is a quarter turn, so the two 0.15 copies point opposite ways and cancel, leaving the 0.70 copy. Gain 70%, phase 90°: one sample behind.';
-      if (f === 4000) return 'The dot flips every sample. The fresh and two-old copies (0.15 + 0.15) point one way and the one-old copy (0.70) the other: 0.70 − 0.30 = 0.40. Gain 40%, phase 180°, still exactly one sample late.';
-      if (f < 2000) return `The two 0.15 copies sit ${degText(turnOf(f))} either side of the 0.70 copy. Below 2,000 Hz they lean with it, so they add part of their 0.30 to it: gain ${pct(G)}. The out dot trails by one sample’s turn, ${degText(phi)}.`;
-      return `The two 0.15 copies sit ${degText(turnOf(f))} either side of the 0.70 copy. Above 2,000 Hz they lean against it, so the sum shrinks: gain ${pct(G)}. The out dot trails by one sample’s turn, ${degText(phi)}.`;
+      if (!state.routeOn) return 'Route off: the tone goes straight through, same size, on time. Switch the route back on to see what it takes.';
+      if (f === 0) return 'A constant: every sample is 1, and 0.15 + 0.70 + 0.15 = 1 comes out. Gain 100%, phase 0°. (Don’t bother pressing Play: a constant doesn’t move a speaker.)';
+      if (f === 2000) return 'Your old friend 1, 0, −1, 0. It comes out at 0.70 of its size, one sample behind, which here is 90°.';
+      if (f === 4000) return 'The samples flip: 1, −1, 1, −1. Each neighbor has the opposite sign, so the click rule gives 0.70 − 0.15 − 0.15 = 0.40. Gain 40%, phase 180°.';
+      const mood = G > 0.9 ? 'This one hardly notices the route.' : G > 0.7 ? 'The route nibbles at it.' : 'The route takes a big bite out of it.';
+      return `${mood} It keeps ${pct(G)}, and the out dot trails by ${degText(phi)}, one sample’s turn.`;
     }
     function pinText() {
       const p = state.pinned, now = response(seenH(), state.tone);
@@ -226,7 +220,7 @@
       if (!audio.playing) return explore ? 'Not playing. Press Play to hear the tone or a caller, through the route or straight.' : 'Not playing. Press Play the caller to hear this route.';
       if (explore) {
         const what = state.source === 'tone' ? `the ${hz(state.tone)} Hz tone` : 'a caller’s voice';
-        const edge = state.source === 'tone' && state.tone === 4000 ? ' A tone right at 4,000 Hz may sound faint or vanish on your speaker: it sits on the line’s top edge, next lesson’s story.' : state.source === 'tone' && state.tone === 0 ? ' 0 Hz is a constant: silence.' : '';
+        const edge = state.source === 'tone' && state.tone === 4000 ? ' A tone right at 4,000 Hz may sound faint or vanish on your speaker: it sits on the line’s top edge, a story for later on.' : state.source === 'tone' && state.tone === 0 ? ' 0 Hz is a constant: silence.' : '';
         return `Playing ${what} ${state.routeOn ? (state.source === 'tone' ? `through the east route (it keeps ${pct(response(EAST, state.tone).G)} of this tone)` : 'through the east route') : 'straight, without the route'}.${state.source === 'voice' ? ` The wheels still show the ${hz(state.tone)} Hz tone; the slider does not change the voice.${state.routeOn ? ' Switch the route off to hear the difference.' : ''}` : ''}${edge}`;
       }
       const peak = fixPeak(), clip = peak > 1;
@@ -277,6 +271,7 @@
         const { G, phi } = response(seenH(), state.tone);
         $('tone').value = state.tone; $('tone-out').textContent = `${hz(state.tone)} Hz`;
         $('tone').disabled = !state.revealed; $('pin').disabled = !state.revealed;
+        exploreCode({ f: state.tone, t: degText(turnOf(state.tone)), g: fmt(G, 3), p: degText(phi), rule: state.routeOn ? 'out[n] = (0.15 * x[n]\n          + 0.70 * x[n - 1]\n          + 0.15 * x[n - 2])' : 'out[n] = x[n]' });
         $('result').textContent = `${hz(state.tone)} Hz · turns ${degText(turnOf(state.tone))} per sample · ${state.routeOn ? '' : 'route off · '}gain ${fmt(G, 3)} (${pct(G)}) · phase ${degText(phi)}`;
         $('tone').setAttribute('aria-valuetext', `${hz(state.tone)} Hz`);
         $('why').textContent = state.revealed ? exploreWhy(state.tone) : 'Answer the question above to unlock the tone slider.';
@@ -288,6 +283,8 @@
       } else {
         const c = CASES[state.caseIx];
         $('task-text').textContent = c.text;
+        const k = state.knobs.map(v => v.toFixed(2));
+        fixCode({ k0: k[0], k1: k[1], k2: k[2], k3: k[3], k4: k[4], k5: k[5], k6: k[6], v: state.volume.toFixed(1) });
         const rows = [...$('bands').querySelectorAll('.band-row')];
         rows.forEach((row, i) => {
           const u = row.ui, m = state.measured[i];
@@ -324,7 +321,7 @@
       render();
       const worst = state.checked.reduce((b, t, i) => (Math.abs(t - 1) > Math.abs(state.checked[b] - 1) ? i : b), 0);
       const wr = Math.round(state.checked[worst] * 100);
-      $('why').textContent = `Fixed. Every band comes out between 95% and 105% (${wr === 100 ? 'all at 100%' : `furthest off: ${hz(BANDS[worst])} Hz at ${wr}%`}). Press Play the caller: they sound like they have stepped out from behind the wall, one sample late and about as loud as they spoke.${state.caseIx === 0 ? '' : ' Same method, different route.'}`;
+      $('why').textContent = `Fixed. Every band comes out between 95% and 105% (${wr === 100 ? 'all at 100%' : `furthest off: ${hz(BANDS[worst])} Hz at ${wr}%`}). Press Play the caller: they sound like they have stepped out from behind the wall, about as loud as they spoke and only a few thousandths of a second late.${state.caseIx === 0 ? '' : ' Same method, different route.'}`;
       if (first) document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }));
       $('another').focus();
     }
@@ -334,8 +331,8 @@
         K.ask($('ask'), {
           question: 'At 4,000 Hz the dot flips every sample. Will the route keep more of it than of 2,000 Hz (70%), the same, or less?',
           options: [['more', 'More than 70%'], ['same', 'The same, 70%'], ['less', 'Less than 70%']], right: 'less',
-          hints: { more: 'At 4,000 Hz, copies one sample apart point opposite ways. Does the big 0.70 copy get help from the two 0.15 copies, or a fight?', same: 'At 0 Hz the route keeps 100%, at 2,000 Hz 70%. Does that look like a line that stays flat?' },
-          explain: '40%. The fresh and two-old copies (0.15 + 0.15) point one way and the one-old copy (0.70) the other: 0.70 − 0.30 = 0.40. The slider is yours now.',
+          hints: { more: 'At 4,000 Hz the samples go 1, −1, 1, −1. Do the two 0.15 neighbors help the 0.70 in the middle, or fight it?', same: 'At 0 Hz the route keeps 100%, at 2,000 Hz 70%. Does that look like something that stays flat?' },
+          explain: 'Only 40%. Each neighbor has the opposite sign, so they fight: 0.70 − 0.15 − 0.15 = 0.40. The slider is yours now.',
           solved: state.revealed ? 'right' : null, onSolved: () => { state.revealed = true; render(); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); }, focusAfter: () => $('tone'),
         });
         return;
@@ -350,18 +347,20 @@
     }
 
     if (!explore) {
-      ['tone-control', 'source', 'route', 'pause', 'next', 'pin', 'jump', 'key-explore'].forEach(k => { $(k).hidden = true; });
+      ['tone-control', 'source', 'route', 'next', 'prev', 'pin', 'key-explore'].forEach(k => { $(k).hidden = true; });
       ['task', 'bands', 'volume-control', 'check', 'boost', 'key-fix'].forEach(k => { $(k).hidden = false; });
       $('play').textContent = 'Play the caller';
       buildBands();
     }
     buildAsk();
+    const exploreCode = explore ? K.code($('code'), 'turn = 360 * {f} / 8000   # {t}\n{rule}\n# gain {g}, phase {p}') : null;
+    const fixCode = explore ? null : K.code($('code'), 'boost = [{k0},   #   500 Hz\n         {k1},   # 1,000 Hz\n         {k2},   # 1,500 Hz\n         {k3},   # 2,000 Hz\n         {k4},   # 2,500 Hz\n         {k5},   # 3,000 Hz\n         {k6}]   # 3,400 Hz\nvolume = {v}\ny = boost_box(route(x), boost)\nout = [volume * s for s in y]');
 
     $('tone').addEventListener('input', () => { state.tone = Number($('tone').value); render(); });
     host.querySelectorAll('[data-source]').forEach(b => b.addEventListener('click', () => { state.source = b.dataset.source; render(); }));
     $('route').addEventListener('click', () => { state.routeOn = !state.routeOn; render(); });
-    $('pause').addEventListener('click', () => { state.running = !state.running; $('pause').textContent = state.running ? 'Pause the wheels' : 'Run the wheels'; });
-    $('next').addEventListener('click', () => { state.n += 1; st.redraw(); });
+        $('next').addEventListener('click', () => { state.n += 1; st.redraw(); });
+    $('prev').addEventListener('click', () => { state.n -= 1; st.redraw(); });
     $('pin').addEventListener('click', () => { const r = response(seenH(), state.tone); state.pinned = { f: state.tone, routeOn: state.routeOn, ...r }; render(); });
     $('play').addEventListener('click', () => (audio.playing ? audio.stop() : audio.play(render8k)));
     $('boost').addEventListener('click', () => { state.boostOn = !state.boostOn; render(); });
@@ -374,55 +373,95 @@
     });
     $('reset').addEventListener('click', () => {
       audio.stop();
-      if (explore) { Object.assign(state, { tone: 2000, source: 'tone', routeOn: true, pinned: null, n: 0, running: !K.reduced.matches }); $('pause').textContent = 'Pause the wheels'; }
+      if (explore) Object.assign(state, { tone: 2000, source: 'tone', routeOn: true, pinned: null, n: 3 });
       else Object.assign(state, fresh(), { caseIx: state.caseIx });
       render(); $('reset').focus();
     });
-    if (K.reduced.matches) { state.running = false; $('pause').hidden = true; }
-    loop.start();
     render();
     return { stop: () => audio.stop() };
   }
 
-  function gate(anchor, hide, opts) {
-    if (!anchor) return;
-    const box = document.createElement('div'), note = document.createElement('p');
-    box.className = 'k-gate'; note.className = 'k-gate-note'; note.textContent = opts.note;
-    anchor.before(box, note);
-    hide.forEach(el => { el.hidden = true; });
-    K.ask(box, { ...opts, onSolved: () => { hide.forEach(el => { el.hidden = false; }); note.hidden = true; } });
-  }
-  const wheelFig = document.getElementById('figure-wheel');
-  if (wheelFig) gate(wheelFig, [wheelFig, wheelFig.nextElementSibling].filter(el => el && el.classList.contains('table') || el === wheelFig), {
-    note: 'The figure and the table open once you answer.',
-    question: 'Before the figure: 3,000 Hz sits between 2,000 Hz (90° per sample) and 4,000 Hz (180°). Its dot starts at the right. Where is it after two samples?',
-    options: [['top', 'At the top, reading 0'], ['bottom', 'Straight down, reading 0'], ['left', 'At the far left, reading −1'], ['right', 'Back at the right, reading +1']], right: 'bottom',
-    hints: { top: 'That is where 2,000 Hz sits after one sample. How far does 3,000 Hz turn each time, and what is twice that?', left: 'That is 2,000 Hz after two samples, 2 × 90°. 3,000 Hz turns further each time.', right: 'That is 4,000 Hz after two flips. 3,000 Hz turns less than half a turn per sample.' },
-    explain: '3,000 Hz turns 135° per sample, 45° for every 1,000 Hz, so two samples make 270°: straight down, where the left-right reading is 0. The figure shows all five wheels.',
-  });
-  const respFig = document.getElementById('figure-response');
-  if (respFig) {
-    const paren = respFig.previousElementSibling, table = paren && paren.previousElementSibling;
-    if (table && table.classList.contains('table')) gate(table, [table, paren, respFig], {
-      note: 'The table and the figure open once you answer.',
-      question: 'Before the table: an “s” lives around 3,000 Hz and a vowel’s swell around 500 Hz. After the route, how strong is the “s” compared with the vowel?',
-      options: [['same', 'About as strong'], ['half', 'About half as strong'], ['tenth', 'About a tenth as strong']], right: 'half',
-      hints: { same: 'The vowel keeps nearly all of itself. Does the 3,000 Hz tone keep nearly all too?', tenth: 'Even 4,000 Hz keeps 40% through this route. Could 3,000 Hz end up ten times weaker than the vowel?' },
-      explain: 'About half: 0.488 against 0.977, a ratio of 0.50. The vowel walks through; the “s” is cut in half. The table and the figure show the rest.',
+  (() => {
+    const root = document.getElementById('crank-lab');
+    if (!root) return;
+    const $ = k => root.querySelector(`[data-k="${k}"]`);
+    const code = K.code($('code'), 'turn = 360 * {f} / 8000   # {t}\nangle = turn * {n}          # {a}\nx[{n}] = cos(angle)         # {v}');
+    const state = { f: 1000, n: 0, crank: 0 };
+    let geo = null, drag = null;
+    const deg2 = d => `${Number(d.toFixed(2))}°`;
+    const st = stage($('stage'), s => {
+      const { pen, c, w, h } = s, phone = w < 560, t = turnOf(state.f);
+      const R = phone ? 74 : 86, cx = phone ? w / 2 : R + 34, cy = R + 24;
+      geo = { cx, cy, R };
+      pen.line([[cx - R - 12, cy], [cx + R + 12, cy]], c.soft, 1);
+      pen.ring(cx, cy, R, c.ink, 1.5);
+      for (let m = 0; m < state.n; m++) pen.dot(...P(cx, cy, R, t * m), 3, c.soft);
+      const [dx, dy] = P(cx, cy, R, t * state.n);
+      pen.line([[cx, cy], [dx, dy]], c.soft, 1, [3, 3]);
+      pen.line([[dx, dy], [dx, cy]], c.accent, 1.2, [2, 3]);
+      pen.line([[cx, cy], [dx, cy]], c.accent, 3);
+      pen.dot(dx, dy, 9, c.accent);
+      pen.dot(dx, cy, 3.5, c.accent);
+      pen.text('−1', cx - R - 14, cy - 5, { align: 'right', color: c.soft, size: 11 });
+      pen.text('+1', cx + R + 14, cy - 5, { align: 'left', color: c.soft, size: 11 });
+      const A = phone ? { x: 30, y: 2 * R + 92, w: w - 40 } : { x: 2 * R + 108, y: cy, w: w - 2 * R - 118 };
+      const amp = phone ? 46 : 70, X = m => A.x + (m + 0.5) * A.w / 33;
+      pen.line([[A.x, A.y], [A.x + A.w, A.y]], c.soft, 1);
+      pen.text('1', A.x - 6, A.y - amp + 4, { align: 'right', color: c.soft, size: 10 });
+      pen.text('−1', A.x - 6, A.y + amp + 4, { align: 'right', color: c.soft, size: 10 });
+      pen.text('the samples so far', A.x, A.y - amp - 12, { align: 'left', color: c.ink, size: 12, font: 'body', weight: 600 });
+      for (let m = 0; m <= state.n; m++) {
+        const y = A.y - amp * cosd(t * m), now = m === state.n;
+        pen.line([[X(m), A.y], [X(m), y]], now ? c.accent : c.ink, now ? 2 : 1.5);
+        pen.dot(X(m), y, now ? 4 : 2.6, now ? c.accent : c.ink);
+      }
+      [0, 8, 16, 24, 32].forEach(m => pen.text(String(m), X(m), A.y + amp + 18, { color: c.soft, size: 10 }));
     });
-  }
-
-  const hints = [...document.querySelectorAll('.table')].map(t => {
-    const p = document.createElement('p'); p.className = 'k-scroll-hint'; p.textContent = 'Scroll the table sideways for the rest.'; p.hidden = true;
-    t.after(p);
-    return [t, p];
-  });
-  const fitHints = () => hints.forEach(([t, p]) => { p.hidden = t.scrollWidth <= t.clientWidth + 2; });
-  let hintTimer = 0;
-  addEventListener('resize', () => { clearTimeout(hintTimer); hintTimer = setTimeout(fitHints, 150); });
-  document.addEventListener('k:solved', () => setTimeout(fitHints, 50));
-  document.addEventListener('click', e => { if (e.target.closest('.k-working-open, .k-ask')) setTimeout(fitHints, 50); });
-  fitHints();
+    function why() {
+      const { f, n } = state, t = turnOf(f), v = fmt(cosd(t * n));
+      if (f === 0) return n ? 'You’re cranking, and the dot isn’t going anywhere. 0 Hz turns 0° per sample, so every sample is 1.' : '0 Hz turns 0° per sample. Turn the crank and see what that gets you.';
+      if (n === 0) return 'The dot waits at the right, so x[0] = 1. Press Next sample, or drag the dot round the wheel with your finger.';
+      const turns = n * f / 8000;
+      if (f === 4000) return `Half a turn each time, straight across the wheel: x[${n}] = ${v}. The samples only flip.`;
+      if (Number.isInteger(turns)) return `Home again! ${n} samples, ${turns} full turn${turns === 1 ? '' : 's'}. From here the list repeats.${f === 1000 ? ' Now try 3,000 Hz: how many samples until it’s home, and how many turns?' : f === 3000 ? ' 1,000 Hz also needs 8 samples, but goes round only once.' : ''}`;
+      return `${n} × ${deg2(t)} = ${deg2(n * t)}, and the dot’s left-right position there is ${v}. That’s the sample.`;
+    }
+    function render() {
+      const { f, n } = state, t = turnOf(f);
+      $('tone').value = f; $('n').value = n;
+      $('tone-out').textContent = `${hz(f)} Hz`; $('n-out').textContent = String(n);
+      $('tone').setAttribute('aria-valuetext', `${hz(f)} Hz`);
+      $('next').disabled = n >= 32; $('back').disabled = n <= 0;
+      code({ f, t: deg2(t), n, a: deg2(n * t), v: fmt(cosd(n * t)) });
+      $('why').textContent = why();
+      $('stage').setAttribute('aria-label', `A wheel with the dot for ${hz(f)} Hz at sample ${n}, reading ${fmt(cosd(n * t))}, and the samples so far.`);
+      st.redraw();
+    }
+    const go = n => { state.n = Math.max(0, Math.min(32, n)); state.crank = state.n * turnOf(state.f); render(); };
+    $('tone').addEventListener('input', () => { state.f = Number($('tone').value); go(0); });
+    $('n').addEventListener('input', () => go(Number($('n').value)));
+    $('next').addEventListener('click', () => go(state.n + 1));
+    $('back').addEventListener('click', () => go(state.n - 1));
+    const canvas = $('stage');
+    const angle = e => { const r = canvas.getBoundingClientRect(); return Math.atan2(geo.cy - (e.clientY - r.top), e.clientX - r.left - geo.cx) * 180 / Math.PI; };
+    canvas.addEventListener('pointerdown', e => {
+      const r = canvas.getBoundingClientRect();
+      if (Math.hypot(e.clientX - r.left - geo.cx, e.clientY - r.top - geo.cy) > geo.R + 28) return;
+      drag = angle(e); canvas.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (drag === null) return;
+      const now = angle(e), turn = turnOf(state.f);
+      let d = now - drag; if (d > 180) d -= 360; if (d < -180) d += 360;
+      drag = now;
+      if (!turn) return;
+      state.crank = Math.max(0, Math.min(32 * turn, state.crank + d));
+      const n = Math.floor(state.crank / turn + 0.5);
+      if (n !== state.n) { state.n = n; render(); }
+    });
+    ['pointerup', 'pointercancel'].forEach(type => canvas.addEventListener(type, () => { drag = null; }));
+    render();
+  })();
 
   const act1 = mount(document.getElementById('lab'), 'explore');
   document.getElementById('start-act2').addEventListener('click', () => {
