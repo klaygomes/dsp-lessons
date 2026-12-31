@@ -117,7 +117,7 @@
   }
 
   const CASES = [
-    { loud: 2, faint: 0.1, off: 0.31, names: ['Call center', 'Rural customer'], text: 'The call center’s headsets run hot: its keys arrive twice as strong as your loud customer’s, so their own bins read near 200%. The rural customer is on the line too, and each presses all 16 keys. Find a window, a block length and a bar that decode all 32, with the block inside one 40 ms press.',
+    { loud: 2, faint: 0.1, off: 0.31, names: ['Call center', 'Rural customer'], text: 'The call center’s headsets run hot: its keys arrive twice as strong as your loud customer’s, so their own bins read near 200%. The rural customer is on the line too, and each presses all 16 keys. Find a window, a block length and a bar that decode all 32, with the block inside one 40 ms press. Here every block starts with its press.',
       end: 'The call center stops losing keys, and the rural customer gets through on the first try.' },
     { loud: 1, faint: 0.04, off: 0.6, names: ['Loud customer', 'Far rural exchange'], text: 'Good news travels, and a second rural exchange wants in. It’s fainter still, and your loud customer is back at the usual strength. Set the detector again.',
       end: 'The far exchange decodes too.' },
@@ -145,11 +145,11 @@
       const { pen, c, w, h, ctx } = s;
       if (patternKey !== c.accent + c.accentSoft) { pattern = hatchFor(ctx, c); patternKey = c.accent + c.accentSoft; }
       if (explore) drawExplore(s, pen, c, w, h, ctx); else drawFix(s, pen, c, w, h, ctx);
-    }, { height: w => (explore ? (w < 560 ? 500 : 300) : (w < 560 ? 470 : 300)) });
+    }, { height: w => (explore ? (w < 560 ? 420 : 300) : (w < 560 ? 470 : 300)) });
 
     function drawExplore(s, pen, c, w, h, ctx) {
       const stacked = w < 560, N = st.N, nb = N / 2;
-      const A = stacked ? { x: 44, y: 22, w: w - 60, h: 170 } : { x: 44, y: 24, w: Math.round(w * 0.58) - 60, h: h - 70 };
+      const A = stacked ? { x: 44, y: 22, w: w - 60, h: 140 } : { x: 44, y: 24, w: Math.round(w * 0.58) - 60, h: h - 70 };
       const pad = 14, X = k => A.x + pad + (k / nb) * (A.w - 2 * pad), Y = v => A.y + A.h - Math.min(v, 1.05) / 1.05 * A.h;
       pen.line([[A.x, A.y + A.h], [A.x + A.w, A.y + A.h]], c.soft, 1);
       [[0, '0%'], [0.5, '50%'], [1, '100%']].forEach(([v, t]) => { pen.text(t, A.x - 6, Y(v) + 4, { align: 'right', color: c.soft, size: 10 }); pen.line([[A.x, Y(v)], [A.x + A.w, Y(v)]], c.rule, 1); });
@@ -175,7 +175,7 @@
       pen.text(`tone ${hzx(st.f)}`, Math.min(Math.max(tx, A.x + 40), A.x + A.w - 40), A.y + A.h + 32, { color: c.input, size: 11, weight: 500 });
       const bx = X(st.bin);
       ctx.strokeStyle = c.ink; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.strokeRect(bx - bw / 2 - 3, A.y, bw + 6, A.h + 4); ctx.setLineDash([]);
-      const B = stacked ? { x: 20, y: 270, w: w - 40, h: h - 290 } : { x: Math.round(w * 0.58) + 10, y: 24, w: w - Math.round(w * 0.58) - 30, h: h - 50 };
+      const B = stacked ? { x: 20, y: 225, w: w - 40, h: h - 240 } : { x: Math.round(w * 0.58) + 10, y: 24, w: w - Math.round(w * 0.58) - 30, h: h - 50 };
       const ch = chains(st.f, st.phi, N, st.bin);
       const pts = [...ch.a, ...ch.b];
       const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
@@ -190,7 +190,7 @@
       pen.dot(...P([0, 0]), 3, c.ink); pen.dot(...P(ch.b[ch.b.length - 1]), 3.5, c.accent);
       const barPx = Math.min(B.w * 0.4, 0.1 * sc) > 8 ? 0.1 * sc : 0.01 * sc;
       const barVal = Math.min(B.w * 0.4, 0.1 * sc) > 8 ? '10%' : '1%';
-      if (barPx < B.w * 0.6) { pen.line([[B.x + B.w - barPx, B.y + B.h - 4], [B.x + B.w, B.y + B.h - 4]], c.soft, 2); pen.text(`${barVal} of a full pile`, B.x + B.w, B.y + B.h - 10, { align: 'right', color: c.soft, size: 10 }); }
+      if (barPx < B.w * 0.6) { pen.line([[B.x + B.w - barPx, B.y + B.h - 4], [B.x + B.w, B.y + B.h - 4]], c.soft, 2); pen.text(`${barVal} of a full match`, B.x + B.w, B.y + B.h - 10, { align: 'right', color: c.soft, size: 10 }); }
     }
 
     function drawFix(s, pen, c, w, h, ctx) {
@@ -250,15 +250,18 @@
       }
       const lo = Math.floor(fb), hi = lo + 1, far = m.map((v, k) => (k === lo || k === hi ? 1 : v)).reduce((a, b) => Math.min(a, b), 1);
       const half = near(Math.abs(fb - lo), 0.5, 1e-6);
-      const edge = fb < 1 || fb > N / 2 - 1 ? ` The tone is within one bin of ${fb < 1 ? '0 Hz' : '4,000 Hz'}, where its mirror arrow sits close by, so the mirror chain is long too. It adds on top of the long chain, which can push a match past 100% in a short block, and the start moves the matches a lot.` : '';
-      const head = half ? `${hzx(st.f)} sits halfway between bins ${lo} and ${hi}, ${spacing} apart. Neither sees the whole tone: ${p0(m[lo])} and ${p0(m[hi])}.`
+      const edge = fb < 1 || fb > N / 2 - 1 ? ` The tone is within one bin of ${fb < 1 ? '0 Hz' : '4,000 Hz'}, where its mirror arrow sits close by, so the mirror chain is long too. It adds on top of the other chain, which can push a match past 100% in a short block, and the start moves the matches a lot.` : '';
+      const whole = Math.max(m[lo] ?? 0, m[hi] ?? 0) < 0.995;
+      const head = half ? `${hzx(st.f)} sits halfway between bins ${lo} and ${hi}, ${spacing} apart. ${whole ? 'Neither sees the whole tone:' : 'The two nearest bins read'} ${p0(m[lo])} and ${p0(m[hi])}.`
         : `${hzx(st.f)} sits ${num(Math.abs(d), 2)} of a bin from bin ${kk}. The nearest bins read ${p0(m[lo] ?? 0)} and ${p0(m[hi] ?? 0)}.`;
-      const over = !edge && Math.max(m[lo] ?? 0, m[hi] ?? 0) > 1.005 ? ' A match can pass 100% in a short block: the mirror chain is long there and adds on top of the long chain.' : '';
-      return `${head} No leftover arrow makes a whole number of turns, so every bin leaks: even the quietest reads ${p1(far)}.${edge}${over}`;
+      const over = !edge && Math.max(m[lo] ?? 0, m[hi] ?? 0) > 1.005 ? ' A match can pass 100% in a short block: the mirror chain is long there and adds on top of the other.' : '';
+      const quiet = m.findIndex((v, k) => k !== lo && k !== hi && v < 0.0005);
+      const rest = quiet < 0 ? `so every bin leaks: even the quietest reads ${p1(far)}.` : `so no chain closes. Bin ${quiet} still reads ${p1(m[quiet])}, only because its chain and its mirror chain happen to cancel at this start.`;
+      return `${head} No leftover arrow makes a whole number of turns, ${rest}${edge}${over}`;
     }
     function chainText() {
       const ch = chains(st.f, st.phi, st.N, st.bin);
-      return `Bin ${st.bin} (${hzx(st.bin * FS / st.N)}): counter-clockwise chain ${p1(ch.la)}, mirror chain ${p1(ch.lb)}, joined end to end ${p1(ch.total)}.`;
+      return `Bin ${st.bin} (${hzx(st.bin * FS / st.N)}): chain ${p1(ch.la)}, mirror chain ${p1(ch.lb)}, joined end to end ${p1(ch.total)}.`;
     }
 
     function fixFeedback(sv) {
@@ -269,10 +272,10 @@
         if (st.win === 'none') return `With no window, ${lname}, while ${fname}. The leak mark sits above the rural mark, so no bar can sit between them.`;
         const tones = [ROWS[L.r], COLS[L.c]], binHz = engine(N, 'hann').bins[L.bin] * FS / N;
         const src = tones.reduce((a, b) => (Math.abs(b - binHz) < Math.abs(a - binHz) ? b : a)), d = Math.abs(src - binHz) / (FS / N);
-        const ratio = CASES[st.caseIx].loud / CASES[st.caseIx].faint;
-        const taller = near(ratio / 10, 2, 1e-6) ? 'twice' : `${num(ratio / 10, 1)} times`;
         const where = d < 1.75 ? 'inside its main lobe, which reaches 2 bins' : 'near the edge of its main lobe';
-        const room = d < 1.75 ? '' : ` That much room was enough when the loud keys were ten times the faint ones. Here they are ${num(ratio, 0)} times, so every leak is ${taller} as tall.`;
+        const louder = CASES[st.caseIx].loud, fainter = 0.1 / CASES[st.caseIx].faint, x = v => (near(v, 2, 1e-6) ? 'twice' : `${num(v, 1)} times`);
+        const changed = [louder > 1 ? `your loud keys are ${x(louder)} as strong, so every leak is ${x(louder)} as tall` : '', fainter > 1 ? `the rural keys arrive ${x(fainter)} fainter, so there is that much less room under them` : ''].filter(Boolean).join(', and ');
+        const room = d < 1.75 ? '' : ` That much room was enough when the loud keys were ten times the faint ones. On this line ${changed}.`;
         return `With Hann at ${N} samples the bins are ${hzx(FS / N)} apart. The bin for ${rowOf(L.bin)} lands at ${hzx(binHz)}, ${hzx(Math.abs(src - binHz))} (${num(d, 2)} bins) from the ${hz(src)} Hz tone, ${where}: ${lname}, above the rural mark.${room}`;
       }
       if (bar <= L.v) return `Your bar, ${num(bar * 100, 1)}%, does not clear every leak: ${lname}, so that press is thrown out.`;
@@ -384,10 +387,11 @@
       } else {
         const e = engine(st.N, st.win), sv = survey(e, CASES[st.caseIx], st.bar);
         st.sv = sv;
+        ['fix-controls', 'stage', 'key2', 'code', 'result', 'why', 'pads-box', 'play-row', 'now'].forEach(k => { $(k).hidden = !st.unlocked; });
         host.querySelectorAll('[data-win]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.win === st.win)); b.disabled = !st.unlocked; });
         Object.assign($('len'), { value: st.N, disabled: !st.unlocked });
         $('len-out').textContent = `${st.N} samples, ${ms(st.N)}${st.N > MAX_N ? ', longer than a press' : ''}`;
-        Object.assign($('bar'), { value: Math.round(st.bar * 200) / 2, disabled: !st.unlocked });
+        Object.assign($('bar'), { value: Math.round(st.bar * 1000) / 10, disabled: !st.unlocked });
         $('bar-out').textContent = `${num(st.bar * 100, 1)}%`;
         $('task-text').textContent = CASES[st.caseIx].text;
         $('play').disabled = !st.unlocked;
@@ -401,7 +405,7 @@
           const fb = fixFeedback(sv);
           const wasSolved = st.solved;
           st.solved = !fb;
-          $('why').textContent = fb || `Fixed. All 32 presses decode at every start. The worst loud leak is ${p1(sv.leak.v)}, the faintest rural key ${p1(sv.faint.v)}, and your bar at ${num(st.bar * 100, 1)}% sits between them, in a ${ms(st.N)} block. ${CASES[st.caseIx].end}`;
+          $('why').textContent = fb || `Fixed. All 32 presses decode at every start. The worst loud leak is ${p1(sv.leak.v)}, the faintest rural key ${p1(sv.faint.v)}, and your bar at ${num(st.bar * 100, 1)}% sits between them, in a ${ms(st.N)} block that starts with its press. ${CASES[st.caseIx].end}`;
           if (st.solved && !wasSolved) document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }));
           const p = sv.presses.find(q => q.who === st.sel.who && q.r === st.sel.r && q.c === st.sel.c);
           $('compare').hidden = false;
@@ -434,11 +438,11 @@
       const q = document.createElement('div');
       $('ask2').append(q);
       K.ask(q, {
-        question: 'Before you touch anything. The figure in "Where the bins land" shows three Hann lengths under 240 that decode the loud customer and the rural line: 208, 216 and 232. The call center\'s keys are twice as strong. Which of the three still work for it?',
+        question: 'One guess first. With Hann, blocks of 208, 216 and 232 samples all decode your loud and rural customers. Their closest neighbor tone lands 1.85, 1.79 and 1.79 bins from the bin you read. The call center\'s keys are twice as strong as the loud customer\'s. Which of the three still work?',
         options: [['all', 'All three'], ['one', 'Only 208'], ['none', 'None of them']], right: 'one',
         hints: { all: 'Something about the line changed. What does it do to every leak?',
-          none: 'Look again at the three marks in the figure.' },
-        explain: 'Only 208. The call center makes every leak twice as tall, and 216 and 232 land closer to their neighbors than 208 does. The controls are yours.',
+          none: 'The curve falls fast here: compare the room each length leaves.' },
+        explain: 'Only 208. The call center makes every leak twice as tall. At 1.79 bins that is over the rural key, and at 1.85 it stays just under. The controls are yours.',
         onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => host.querySelector('[data-win="hann"]'),
       });
     }
@@ -447,8 +451,8 @@
         question: 'Next, the start dial. Put the tone exactly on a bin (the lab moves it to 1,000 Hz) and turn the dial. What happens to the matches?',
         options: [['nothing', 'Nothing moves'], ['others', 'The other bins wobble a little'], ['own', 'Its own bin wobbles; the rest stay at 0%']], right: 'nothing',
         hints: { others: 'On a bin, both arrows make whole turns against every other bin. Does a closed chain open up because it starts somewhere else?',
-          own: 'On its own bin the counter-clockwise arrow piles up straight to 100%, and the mirror arrow\'s chain closes. Does turning the start change the length of a straight pile?' },
-        explain: 'Nothing moves: every chain except the full pile closes, and a new start only turns the whole picture. Now slide the tone off the bin and turn the dial again: every bin breathes.',
+          own: 'On its own bin the arrow’s chain is straight, 100%, and the mirror arrow\'s chain closes. Does turning the start change the length of a straight chain?' },
+        explain: 'Nothing moves: every chain except the straight one closes, and a new start only turns the whole picture. Now slide the tone off the bin and turn the dial again: every bin breathes.',
         reveal: 'Skip: show me', solved: st.dial ? 'right' : null,
         onSolved: () => { st.dial = true; st.f = 1000; st.phi = 0; render(); }, focusAfter: () => $('start'),
       });
@@ -456,7 +460,7 @@
 
     if (!explore) {
       ['explore-controls', 'key1', 'pin', 'pin-note', 'steady', 'jump'].forEach(k => { $(k).hidden = true; });
-      ['fix-controls', 'task', 'key2'].forEach(k => { $(k).hidden = false; });
+      ['fix-controls', 'task', 'key2', 'pads-box'].forEach(k => { $(k).hidden = false; });
       $('title').textContent = 'Lab, act 2: fix the detector';
       $('play').textContent = 'Play this key';
       buildPads();
@@ -477,7 +481,7 @@
       $('stage').addEventListener('click', ev => {
         if (!st.revealed) return;
         const r = $('stage').getBoundingClientRect(), w = r.width, x = ev.clientX - r.left, y = ev.clientY - r.top;
-        const stacked = w < 560, Aw = stacked ? w - 60 : Math.round(w * 0.58) - 60, Ah = stacked ? 170 : r.height - 70;
+        const stacked = w < 560, Aw = stacked ? w - 60 : Math.round(w * 0.58) - 60, Ah = stacked ? 140 : r.height - 70;
         if (x < 44 || x > 44 + Aw || y > 24 + Ah + 20) return;
         st.bin = Math.max(0, Math.min(st.N / 2, Math.round((x - 58) / (Aw - 28) * st.N / 2))); render();
       });
@@ -486,7 +490,7 @@
     } else {
       host.querySelectorAll('[data-win]').forEach(b => b.addEventListener('click', () => { st.win = b.dataset.win; render(); }));
       $('len').addEventListener('input', () => { const v = Math.round(Number($('len').value) / 8) * 8; st.N = Math.max(64, Math.min(512, v)); render(); });
-      $('bar').addEventListener('input', () => { const v = Math.round(Number($('bar').value) * 2) / 200; st.bar = Math.max(0, Math.min(0.2, v)); render(); });
+      $('bar').addEventListener('input', () => { const v = Math.round(Number($('bar').value) * 10) / 1000; st.bar = Math.max(0, Math.min(0.2, v)); render(); });
       $('another').addEventListener('click', () => {
         audio.stop();
         st.caseIx = (st.caseIx + 1) % CASES.length;

@@ -240,10 +240,10 @@ export default k => {
       lab(L.phone ? 20 : 40, 50, 'leftover arrow: 22.5° per sample', 'k-tick', 'start'),
       lab(L.phone ? 20 : 420, L.phone ? 330 : 30, '2,000 Hz tone, 1,000 Hz bin', 'k-name', 'start'),
       lab(L.phone ? 20 : 420, L.phone ? 350 : 50, 'leftover arrow: 45° per sample', 'k-tick', 'start'),
-      line(ox, oy, ox + 8 * a, oy, { cls: 'l-ref' }), lab(ox + 8 * a, oy + 20, 'full pile, 100%', 'k-tick', 'end'),
+      line(ox, oy, ox + 8 * a, oy, { cls: 'l-ref' }), lab(ox + 8 * a, oy + 20, 'full match, 100%', 'k-tick', 'end'),
       ...[0, 1, 2, 3].map(s => step(s + 1, `arrows ${2 * s + 1} and ${2 * s + 2} of each chain, laid tip to tail`,
         g({}, arrows(left, [2 * s, 2 * s + 1])), g({}, arrows(right, [2 * s, 2 * s + 1])))),
-      step(5, `the left chain stops at ${pct(total)} of a full pile; the right one closes into a loop, 0%`,
+      step(5, `the left chain stops at ${pct(total)} of a full match; the right one closes into a loop, 0%`,
         g({ anim: { k: 'in', d: 4.3 } }, line(ox, oy, ex, ey, { cls: 'l-total' }), circle(ox, oy, 4, { cls: 'l-dot-accent' }),
           masked(ox + (ex - ox) / 2 - 12, oy + (ey - oy) / 2 + 4, pct(total), { anchor: 'end', cls: 'k-num-accent', size: 13 }),
           lab(ex + 10, ey - 6, L.phone ? 'end: 157.5°' : 'end: 157.5° from the first arrow', 'k-tick', 'start')),
@@ -258,7 +258,7 @@ export default k => {
     const chainPic = (ox, oy, Lv, Sv, ang, name, totalText, opts = {}) => {
       const lx = ox + Lv * sc, sx = lx + Sv * sc * Math.cos(ang * Math.PI / 180), sy = oy - Sv * sc * Math.sin(ang * Math.PI / 180);
       return { lx, sx, sy,
-        base: g({}, lab(ox, oy - (opts.titleUp || 40), name, 'k-name', 'start'), vec(L.slug, ox, oy, lx, oy, 'ink'), lab(ox + Lv * sc * (opts.lAt || 0.5), oy + 20, `long ${opts.lText || pct(Lv)}`, 'k-num')),
+        base: g({}, lab(ox, oy - (opts.titleUp || 40), name, 'k-name', 'start'), vec(L.slug, ox, oy, lx, oy, 'ink'), lab(ox + Lv * sc * (opts.lAt || 0.5), oy + 20, `chain ${opts.lText || pct(Lv)}`, 'k-num')),
         short: vec(L.slug, lx, oy, sx, sy, 'soft'),
         total: g({}, line(ox, oy, sx, sy, { cls: 'l-total' }), opts.left ? lab(sx - 10, sy - 8, totalText, 'k-num-accent', 'end') : lab(sx + 8, sy - 8, totalText, 'k-num-accent', 'start')) };
     };
@@ -274,12 +274,12 @@ export default k => {
       circle(main.lx + r, my, 4, { cls: 'l-ring' }), lab(main.lx + r + 8, my - 8, 'with: 79%', 'k-tick', 'start'),
       circle(main.lx - r, my, 4, { cls: 'l-ring' }), lab(main.lx - r, my + 20, 'against: 49%', 'k-tick'),
       lab(main.lx + 12, my - r - 8, 'mirror 15%', 'k-num', 'start'),
-      step(1, 'the short mirror chain swings around the end of the long one as the start changes, from with to this start, 112.5 degrees off',
+      step(1, 'the short mirror chain swings around the end of the other as the start changes, from with to this start, 112.5 degrees off',
         g({ anim: { k: 'turn', r0: '112.5deg', steps: 16, d: 0.3, len: 2.4 }, style: `transform-origin:${main.lx}px ${my}px` }, main.short)),
       step(2, 'joined end to end, the two chains reach 60% from this start', g({ anim: { k: 'in', d: 2.8 } }, main.total)),
       step(3, 'the 2,000 Hz bin: 64% and 13%, 67.5 degrees apart, give 70%', g({ anim: { k: 'in', d: 3.6 } }, ins[0].base, ins[0].short, ins[0].total)),
       step(4, 'the 3,000 Hz bin: 22.5% and 13%, 67.5 degrees apart, give 30%', g({ anim: { k: 'in', d: 4.4 } }, ins[1].base, ins[1].short, ins[1].total)),
-      keys(L.slug, L.phone ? 24 : 40, L.phone ? 590 : 336, [['arrow', 'long chain'], ['arrow-mirror', 'mirror chain'], ['total', 'joined: the match']], { dx: L.phone ? 0 : 200, cols: L.phone ? 1 : 3, dy: 22 }),
+      keys(L.slug, L.phone ? 24 : 40, L.phone ? 590 : 336, [['arrow', 'chain'], ['arrow-mirror', 'mirror chain'], ['total', 'joined: the match']], { dx: L.phone ? 0 : 200, cols: L.phone ? 1 : 3, dy: 22 }),
     ];
   };
 
@@ -368,7 +368,7 @@ export default k => {
       lab(L.phone ? 24 : 40, 30, L.phone ? "a loud 4 in the 7's bin" : "a loud 4 in the 7's bin (bin 27), 256 pairs of starts", 'k-name', 'start'),
       L.phone ? lab(24, 50, 'bin 27, 256 pairs of starts', 'k-tick', 'start') : '',
       poly(arc, { cls: 'l-bar' }), lab(arc[0][0] + 4, arc[0][1] + 16, 'bar 12%', 'k-num-input', 'start'),
-      step(1, "the 770 Hz tone's long chain into bin 27: 12.2%", g({ anim: { k: 'in', d: 0 } }, vec(L.slug, ox, oy, ...pA, 'ink'), lab(ox + 6, oy + 22, '770 Hz chain 12.2%', 'k-num', 'start'))),
+      step(1, "the 770 Hz tone's chain into bin 27: 12.2%", g({ anim: { k: 'in', d: 0 } }, vec(L.slug, ox, oy, ...pA, 'ink'), lab(ox + 6, oy + 22, '770 Hz chain 12.2%', 'k-num', 'start'))),
       step(2, 'its mirror chain, 0.6%, and the 1,209 Hz column tone, 2.3%, joined end to end',
         g({ anim: { k: 'in', d: 1 } }, vec(L.slug, ...pA, ...pB, 'soft'), vec(L.slug, ...pB, ...pC, 'col'), vec(L.slug, ...pC, ...pD, 'soft'))),
       step(3, 'each pair of starts puts the end somewhere else: 256 ends, filled where they pass the bar',
@@ -502,11 +502,11 @@ export default k => {
         g({ anim: { k: 'in', d: 1 } }, poly(blk, { cls: 'k-curve-faint' })), g({ anim: { k: 'in', d: 2 } }, poly(win, { cls: 'k-line' }))),
       keys(L.slug, L.phone ? 24 : 60, L.phone ? 374 : 226, [['hann', 'Hann: 0 at the ends'], ['faint', 'plain block'], ['hamming', 'Hamming: 0.08 at the ends'], ['solid', 'windowed block']], { dx: 300, cols: L.phone ? 1 : 2, dy: 22 }),
       lab(c1[0], c1[1] - side / 2 - 18, 'plain chain into bin 27', 'k-name'), lab(c2[0], c2[1] - side / 2 - 18, 'Hann chain into bin 27', 'k-name'),
-      step(3, `the plain chain runs 2.36 turns around one circle and stops ${pct(gp, 1)} of a full pile from the start`,
+      step(3, `the plain chain runs 2.36 turns around one circle and stops ${pct(gp, 1)} of a full match from the start`,
         g({ anim: { k: 'in', d: 3, len: 1.2 } }, poly(pw, { cls: 'k-line' }), ends(pw), below(c1, `gap ${pct(gp, 1)}: full-length end arrows`))),
       step(4, `the Hann chain: short arrows at both ends, so it ends ${pct(gh, 1)} from the start`,
         g({ anim: { k: 'in', d: 4.4, len: 1.2 } }, poly(hw, { cls: 'l-hann' }), ends(hw), below(c2, `gap ${pct(gh, 1)}: short end arrows`))),
-      lab(L.phone ? 180 : 360, L.H - (L.phone ? 40 : 38), L.phone ? 'one scale: both full piles equally long' : 'one scale: Hann\'s middle arrows are drawn longer, so both full piles are equally long', 'k-tick'),
+      lab(L.phone ? 180 : 360, L.H - (L.phone ? 40 : 38), L.phone ? 'one scale: both full matches equally long' : 'one scale: Hann\'s middle arrows are drawn longer, so both full matches are equally long', 'k-tick'),
       lab(L.phone ? 180 : 360, L.H - 12, 'first side lobe: 22% plain, 2.7% Hann', 'k-note'),
     ];
   };
@@ -655,7 +655,7 @@ export default k => {
         g({ anim: { k: 'in', d: 3 } }, lab(P.X(769.53), P.Y(1) - 10, '769.5 Hz: 100%', 'k-num'),
           circle(P.X(843.75), P.Y(S(843.75)), 8, { cls: 'l-ring-accent' }), L.phone ? [lab(P.X(843.75) + 10, P.Y(S(843.75)) - 30, '843.75 Hz: still', 'k-num-accent', 'start'), lab(P.X(843.75) + 10, P.Y(S(843.75)) - 14, '11.6% to 12.8%', 'k-num-accent', 'start')]
             : lab(P.X(843.75) + 12, P.Y(S(843.75)) - 14, '843.75 Hz: still 11.6% to 12.8%', 'k-num-accent', 'start'))),
-      lab(P.x1, P.y0 + 30, 'same curve, more dots', 'k-note', 'end'),
+      lab(P.x1, P.y0 + (L.phone ? 70 : 30), 'same curve,', 'k-note', 'end'), lab(P.x1, P.y0 + (L.phone ? 92 : 52), 'more dots', 'k-note', 'end'),
       keys(L.slug, L.phone ? 24 : 80, P.y1 + 50, [['coarse', '256 bins'], ['padded', '2,048 bins, after padding']], { dx: 200, cols: L.phone ? 1 : 2 }),
     ];
   };
@@ -681,7 +681,7 @@ export default k => {
   const fourWalks = L => {
     const a = L.phone ? 62 : 90, x = [1, Math.SQRT1_2, 0, -Math.SQRT1_2];
     const rows = [['bin 0, 0 Hz', [0, 0, 0, 0], '50%'], ['bin 1, 2,000 Hz', [0, 270, 180, 90], '87%'], ['bin 2, 4,000 Hz', [0, 180, 0, 180], '50%']];
-    const at = L.phone ? [[110, 60], [110, 170], [110, 340]] : [[60, 120], [300, 90], [540, 120]];
+    const at = L.phone ? [[110, 60], [110, 170], [110, 340]] : [[60, 120], [285, 90], [480, 120]];
     return rows.map(([name, turns, total], i) => {
       const [ox, oy] = at[i];
       let px = ox, py = oy;
@@ -703,7 +703,27 @@ export default k => {
     });
   };
 
+  const blocksPic = (L, step64) => {
+    const x0 = L.phone ? 20 : 60, w = L.phone ? 320 : 600, X = n => x0 + w * n / 768;
+    const pressA = 160, pressB = pressA + 320;
+    const block = (s, y, inside) => g({}, rect(X(s) + 1, y, X(s + 256) - X(s) - 2, 20, { cls: inside ? 'l-tint' : 'l-in-bar' }), rect(X(s) + 1, y, X(s + 256) - X(s) - 2, 20, { cls: 'l-in-bar', style: 'fill:none' }), lab((X(s) + X(s + 256)) / 2, y + 15, inside ? 'wholly inside' : 'a part', 'k-tick'));
+    const starts = step64 ? [0, 64, 128, 192, 256, 320, 384] : [0, 256, 512];
+    return [
+      lab(x0, 24, step64 ? 'a new block every 64 samples' : 'a new block every 256 samples', 'k-name', 'start'),
+      rect(X(pressA), 40, X(pressB) - X(pressA), 22, { cls: 'l-shade' }), line(X(pressA), 62, X(pressB), 62, { cls: 'k-line' }),
+      lab((X(pressA) + X(pressB)) / 2, 56, 'one press, 320 samples', 'k-label'),
+      line(X(pressA), 62, X(pressA), 74 + starts.length * 26, { cls: 'l-ref' }), line(X(pressB), 62, X(pressB), 74 + starts.length * 26, { cls: 'l-ref' }),
+      starts.map((s, i) => block(s, 74 + i * 26, s >= pressA && s + 256 <= pressB)),
+    ];
+  };
+
   return [
+    fig('blocks-apart', [170, 170], 'Blocks one after another',
+      'A press of 320 samples starting 160 samples into a block, and blocks of 256 samples starting every 256: no block lies wholly inside the press.',
+      'Here the press is shared between two blocks, and neither holds all of it.', L => blocksPic(L, false)),
+    fig('blocks-overlap', [280, 280], 'Blocks that overlap',
+      'The same press with a new block every 64 samples: one block, starting at sample 192, lies wholly inside it.',
+      'With a new block every 64 samples, one always lies wholly inside, wherever the press begins.', L => blocksPic(L, true)),
     fig('four-walks', [280, 420], 'Three walks over four samples',
       'The 1,000 Hz samples 1, 0.71, 0 and −0.71 walked against three test wheels: the walks end 50%, 87% and 50% of a full match from the start.',
       'The same four samples, three wheels. A full match is 2 steps. Arrows that go back over their own path are drawn a little lower.', fourWalks),
@@ -733,20 +753,20 @@ export default k => {
       "Sample 1: one has turned up and its mirror down, by the same 67.5°.",
       "Sample 2: laid tip to tail, the two end on the horizontal line, at −0.71."]),
     fig('leftover', [350, 630], 'The leftover arrow',
-      'The 8 leftover arrows laid tip to tail: for 1,500 Hz against the 1,000 Hz bin they fan over half a turn and stop at 64% of a full pile; for 2,000 Hz against the 1,000 Hz bin they close into a loop.',
-      'Left: the leftover arrow turns 22.5° per sample, half a turn in all, and the chain reaches 64% as far as a full pile. Right: 45° per sample, one whole turn, and the chain closes.', leftover, [
+      'The 8 leftover arrows laid tip to tail: for 1,500 Hz against the 1,000 Hz bin they fan over half a turn and stop at 64% of a full match; for 2,000 Hz against the 1,000 Hz bin they close into a loop.',
+      'Left: the leftover arrow turns 22.5° per sample, half a turn in all, and the chain reaches 64% of a full match. Right: 45° per sample, one whole turn, and the chain closes.', leftover, [
       "The first two arrows of each chain.",
       "Two more. The left chain bends gently, the right one twice as fast.",
       "Six arrows in. The right chain is coming home.",
       "All eight arrows of each chain.",
-      "The left chain stops at 64% of a full pile. The right one closes, 0%."]),
+      "The left chain stops at 64% of a full match. The right one closes, 0%."]),
     fig('two-chains', [360, 640], 'Two chains per bin',
-      'At the 1,000 Hz bin the long chain, 64%, and the mirror chain, 15%, join end to end; depending on the start the total runs from 49% to 79%, 60% from this start. The 2,000 Hz bin gives 70% and the 3,000 Hz bin 30%.',
+      'At the 1,000 Hz bin the chain, 64%, and the mirror chain, 15%, join end to end; depending on the start the total runs from 49% to 79%, 60% from this start. The 2,000 Hz bin gives 70% and the 3,000 Hz bin 30%.',
       'The mirror chain can point anywhere on the small circle, depending on where the tone starts. From our start it points 112.5° away and pulls the match down to 60%.', twoChains, [
-      "The short mirror chain hangs off the end of the long one, and the start decides where it points.",
+      "The short mirror chain hangs off the end of the other, and the start decides where it points.",
       "From this start, the two laid end to end reach 60%.",
-      "At the 2,000 Hz bin the short chain helps a little: 70%.",
-      "At the 3,000 Hz bin the long chain is only 22.5%, and the two make 30%."]),
+      "At the 2,000 Hz bin the mirror chain helps a little: 70%.",
+      "At the 3,000 Hz bin the chain is only 22.5%, and the two make 30%."]),
     fig('main-lobe', [330, 320], 'The main lobe',
       'The match of a plain block against distance from the tone, −3 to +3 bins: a hump that reaches 0 one bin away on each side, 31.25 Hz for a 256-sample block.',
       'The hump you met in lesson 10, by its usual name. The main lobe falls to zero one bin out on each side, where the leftover arrow makes one whole turn.', mainLobe),
@@ -758,8 +778,8 @@ export default k => {
       'The 7\'s bin (843.75 Hz) sits on the second side lobe of the 770 Hz curve and catches 13%, over the 12% bar.', keypadLeak),
     fig('phase-wobble', [400, 700], 'Why only sometimes',
       'The 7\'s bin as joined chains for a loud 4: the 770 Hz chain, 12.2%, plus its mirror and the 1,209 Hz column tone\'s chains; over 256 pairs of starts the total runs 8.9% to 14.6%, and 144 pass the 12% bar.',
-      'The long chain is fixed. The small chains move with the starts, so the end lands somewhere in a small cloud. Filled dots land past the bar: those presses are thrown out.', phaseWobble, [
-      "The long chain from 770 Hz into bin 27.",
+      'The 770 Hz chain is fixed. The smaller chains move with the starts, so the end lands somewhere in a small cloud. Filled dots land past the bar: this row throws those presses out, and the row of 1 another 60.', phaseWobble, [
+      "The chain from 770 Hz into bin 27.",
       "Three small chains are added to its end.",
       "Each of 256 pairs of starts ends somewhere else. Filled dots are past the bar.",
       "The match runs from 8.9% to 14.6%, and this bin alone throws out 144 of the 256 presses."]),
@@ -777,24 +797,24 @@ export default k => {
       'The unit circle with the points 1 and e^{jx}: the chord between them is 2 sin(x/2), two half-chords split by the line from the center at angle x/2.',
       'The line from the center to the chord\'s midpoint splits the angle x in half and the chord in two halves, each sin(x/2) long.', chord),
     fig('hann-taper', [580, 960], 'Taper the edges',
-      'A 256-sample block of 770 Hz and the same block times the Hann window, then the chains into bin 27: the plain chain stops 12.2% of a full pile from the start, the Hann chain 2.7%.',
+      'A 256-sample block of 770 Hz and the same block times the Hann window, then the chains into bin 27: the plain chain stops 12.2% of a full match from the start, the Hann chain 2.7%.',
       'The window shrinks the arrows near both ends of the block. The plain chain\'s full-length end arrows leave a wide gap; the Hann chain\'s short ones leave it nearly closed.', hannTaper, [
       "The Hann window rises from 0 to 1 and falls back.",
       "Multiplied into the block, it shrinks both ends to nothing.",
-      "The plain chain stops 12.2% of a full pile away from its start.",
+      "The plain chain stops 12.2% of a full match away from its start.",
       "The Hann chain creeps in and out, and ends only 2.7% away."]),
     fig('effective-length', [360, 580], 'Half the block does the work',
       'The Hann window over 128 samples is above one half only from sample 32 to 96; its main lobe reaches 2 bins against the plain block\'s 1.',
       'A Hann-windowed block acts roughly like one half as long, and its main lobe is twice as wide.', effLength),
     fig('hann-three-curves', [490, 600], 'Three plain chains make the Hann curve',
       'Half the plain chain at the tone and a quarter of the plain chains one bin each way, added as arrows: the sum, rescaled, is the Hann curve, zero at every whole bin from 2 bins out.',
-      'Added as arrows, then rescaled so a tone on its bin reads 100%. Each plain curve is zero at every whole bin but its own center, so the sum is zero everywhere except at −1, 0 and +1 bins.', threeCurves),
+      'Added as arrows, then rescaled so a tone on its bin reads 100%. Each plain curve is zero at every whole bin but its own center, so the sum is zero at every whole bin except −1, 0 and +1.', threeCurves),
     fig('window-trade', [370, 620], 'The window\'s trade',
       'Around 697 Hz with 128 samples, the Hann main lobe reaches 125 Hz and the 750 Hz bin reads 61%; with 256 samples it reaches 62.5 Hz and 770 Hz falls outside it.',
       'At 128 samples the Hann main lobe swallows the next row\'s tone. At 256 samples it stops short of it.', windowTrade),
     fig('lobe-vs-length', [380, 420], 'Where the bins land',
       'For every Hann block length from 176 to 336 samples in steps of 8, the closest distance between a keypad tone and the bin read for its neighboring row or column, in bins, marked by whether all 32 presses of the loud and rural customers decode.',
-      'Each mark is one block length. Its height is how close a neighboring tone lands to the bin you read. For loud keys ten times the faint ones, closer than about 1.75 bins is too close: 224 fails, while 208, 216 and 232 just get through. A hotter line makes taller leaks and needs more room. Every block shorter than 176 fails too.', lobeLength),
+      'Each mark is one block length. Its height is how close a neighboring tone lands to the bin you read. For loud keys ten times the faint ones, closer than about 1.75 bins is too close. A hotter line makes taller leaks and needs more room. Every block shorter than 176 fails too.', lobeLength),
     fig('zero-padding', [380, 400], 'Zero padding',
       'The plain 256-sample curve of 770 Hz with its bins 31.25 Hz apart and, after padding to 2,048 samples, bins 3.9 Hz apart on the same curve: 769.5 Hz reads 100%, 843.75 Hz still 11.6% to 12.8%.',
       'The padded bins fall on exactly the same curve. A bin now sits on the tone, but the leak at 843.75 Hz is unchanged.', zeroPad, [

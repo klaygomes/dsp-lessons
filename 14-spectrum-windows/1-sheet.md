@@ -5,9 +5,9 @@ Objective: after this, you can predict how a tone between bins spreads over a DF
 Bug: the live detector from lesson 13 (256-sample blocks, no window, bar 12%, a key counts only when exactly one row tone and one column tone clear the bar) throws out loud presses of 4: the 852 Hz bin (row of 7) clears the bar along with 770 Hz, "4 and 7 at once" (and sometimes the 697 Hz bin, "1 and 4"). A faint rural line (keys a tenth as strong) is never heard: its own bins score 7.7% to 10.2%. Lowering the bar to 6% hears the rural keys but throws out every loud key in the top three rows. No bar works: the loud 4's leak reaches 14.6%, above the faintest key's 7.7%.
 Fix: act 2 of the lab: switch on the Hann window, pick a block length of at most 320 samples whose bins land at least about 1.75 bins from every neighboring tone (256 is the intended answer), then set the bar in the live gap between the worst leak and the weakest faint key. Act 2's first case is a call center twice as strong as the loud customer, so at Hann 256 the gap is 5.4% to 9.2% (the prose's 5% bar fails there).
 
-Key words: block (N samples, lesson 12; not "recording", "frame"), match (lesson 12, a % of a full-strength on-bin tone; not "reading", "level", "magnitude"), test wheel, turn back, bin, bar (lesson 12; not "threshold"), thrown out (a press rejected by the bar rule; not "misread", "confused"), leakage (not "spill" after it is named; "spill" only as the callback to lesson 12), leftover arrow, chain (lesson 12's walk, one per arrow; introduced that way once, then only "chain"), mirror arrow (lesson 6), main lobe (lesson 10's "hump", renamed once), side lobe, window (only the taper w[n]), Hann window, Hamming window (lesson 10), zero padding, multiplications (the cost unit), loud customer / rural (faint) customer.
+Key words: block (N samples, lesson 12; not "recording", "frame"), match (lesson 12, a % of a full-strength on-bin tone; not "reading", "level", "magnitude"), test wheel, turn back, bin, bar (lesson 12; not "threshold"), thrown out (a press rejected by the bar rule; not "misread", "confused"), leakage (not "spill" after it is named; "spill" only as the callback to lesson 12), leftover arrow, chain (lesson 12's walk for the counter-clockwise arrow) and mirror chain (the same for the mirror arrow), "full match" for the 100% (no "full pile", no "long/short chain"), mirror arrow (lesson 6), main lobe (lesson 10's "hump", renamed once), side lobe, window (only the taper w[n]), Hann window, Hamming window (lesson 10), zero padding, multiplications (the cost unit), loud customer / rural (faint) customer.
 
-Terms (exact wording in the prose): leakage; main lobe; side lobe; zero padding, as in the Glossary of series.md. Helper words introduced in the text: chain, full pile, leftover arrow, Hann window.
+Terms (exact wording in the prose): leakage; main lobe; side lobe; zero padding, as in the Glossary of series.md. Helper words introduced in the text: chain, mirror chain, leftover arrow, Hann window.
 
 ## The page, section by section
 
@@ -17,12 +17,13 @@ Terms (exact wording in the prose): leakage; main lobe; side lobe; zero padding,
 | Four samples you can walk yourself | 2,000 Hz is clean; 1,000 Hz reads 50, 87 and 50% | guess, pencil (with the four-walks figure) |
 | The same thing with eight samples | 0, 100, 0, 0, 0 against 25, 60, 70, 30, 25%; leakage; mid-turn | none |
 | The arrow that's left over | Mirror arrow, chains, full pile, leftover arrow, the rule | pencil |
-| The second chain | 64% and 15%, 60% and 70%; lab, act 1 | lab |
+| The mirror chain | 64% and 15%, 60% and 70%, the end bins where both chains are equal; lab, act 1 | lab |
 | One curve behind every bin | Main lobe, side lobes, formula block (0.64), proof in a fold | formula |
 | Back to the loud 4 | 81% and 13%, 8.9% to 14.6%, 204 of 256, no bar fits | folds for the table and the chains |
 | Soften the edges | Hann window, formula block (0.027), 2.7%, bar 5% | formula |
-| Why not half the wait too? | 128 samples: 61%, main lobe doubles | guess |
-| Where the bins land | 224 fails at 1.56 bins; the 1.75-bin rule and its condition | guess, pencil |
+| Why not half the wait too? | 128 samples: 61%, main lobe doubles (all held until the guess) | guess |
+| Where the bins land | 224 fails at 1.56 bins; the 1.75-bin rule and its condition; chart and the plain cut in folds | pencil |
+| Some presses still go missing | Back-to-back blocks lose about a third of loud 40 ms presses; a new block every 64 samples | pencil |
 | Can't you just add zeros? | Zero padding, and the misconception (38% stays) | none |
 | Fix your detector | Lab, act 2 | broccoli |
 | End | Recap, three folded questions, spot the bug (dividing by N/2), three exercises, build `match(x, k)`, teaser | recap |
@@ -31,13 +32,15 @@ Nothing is locked with `working`: the guesses hold their own answers, and no tex
 
 Misconception: "Zero padding improves frequency resolution." Why wrong: the zeros add no sound, so the main lobe and side lobes depend only on the real samples and the window.
 
-Figures: four-walks, spectrum-screen, leakage, mid-turn, two-arrows, leftover, two-chains, main-lobe, side-lobes, chain-gap and chord (in the proof fold), keypad-leak, phase-wobble (fold), bar-seesaw, hann-taper, effective-length, hann-three-curves (fold), window-trade, lobe-vs-length, zero-padding, padding-myth (fold). Stepped figures have one note per step; nothing moves by itself.
+Figures: four-walks, spectrum-screen, leakage, mid-turn, two-arrows, leftover, two-chains, main-lobe, side-lobes, blocks-apart, blocks-overlap, chain-gap and chord (in the proof fold), keypad-leak, phase-wobble (fold), bar-seesaw, hann-taper, effective-length, hann-three-curves (fold), window-trade, lobe-vs-length, zero-padding, padding-myth (fold). Stepped figures have one note per step; nothing moves by itself.
 
 Labs: act 1 (tone, start, block length, chains of one bin) and act 2 (window, block length, bar; three cases). Both show their settings as lines of code.
 
-Files: 5-files/leak-start.py (no window, bar 12%, hears nothing) and leak-finished.py (Hann, bar 5%, hears all eight presses, writes keys.wav).
+Files: 5-files/leak-start.py (no window, bar 12%, hears nothing) and leak-finished.py (Hann, bar 5%, all 16 keys of both lines heard at 16 pairs of starts each, writes keys.wav). Of all block lengths to 320, one plain block passes: 299 samples (leak 8.9%, faint 9.0%), and the text says so.
 
-Derivation (chapter 10 of Oppenheim and Schafer, Discrete-Time Signal Processing, 1989): sum of e^{jΔn}; geometric series; |1 - e^{jx}| = 2|sin(x/2)|; match |sin(πd) / (N sin(πd/N))|; zeros one bin apart; side lobes about 1 ÷ (π d).
+Derivation (chapter 11 of Oppenheim and Schafer, Discrete-Time Signal Processing, 1989): sum of e^{jΔn}; geometric series; |1 - e^{jx}| = 2|sin(x/2)|; match |sin(πd) / (N sin(πd/N))|; zeros one bin apart; side lobes about 1 ÷ (π d).
+
+Overlapping blocks (320-sample press, Hann 256, bar 5%, random starts and offsets, 4,000 presses): a new block every 256 samples misses 1,479 loud presses and no rural one; every 64 samples misses none and reads no wrong key. A scan of blocks covering any part of a press (step 4 samples, 8 x 8 starts) finds no wrong key for loud or rural at 5%. For the call center (2x) a few partial blocks can read a wrong key at bars of 6% and 7% (and 9%), not at 8%. Cost 4 x 4,352 = 17,408 multiplications per 256 samples, of 32,000.
 
 Numbers (computed with python3 and cmath; numpy not installed; exact DFT sums on cosine tones at 8,000 samples/s; match = |X[k]| ÷ (sum of window ÷ 2); Hann periodic; whole keys = row tone + column tone, independent starts on a 16 × 16 grid unless stated):
 - 8,000 ÷ 256 = 31.25 Hz, 256 samples = 32 ms, 320 = 40 ms, 8,000 ÷ 8 = 1,000 Hz, 8,000 ÷ 2,048 = 3.906 Hz, 2,048 − 256 = 1,792. Tone gaps 73, 82, 89 Hz (rows), 127, 141, 156 Hz (columns).
@@ -50,7 +53,7 @@ Numbers (computed with python3 and cmath; numpy not installed; exact DFT sums on
 - Chain angles at the napkin, start 1.00: short vs long chain 112.5° (1,000 Hz bin), 67.5° (2,000 and 3,000 Hz bins); totals 0.5995, 0.6995, 0.2980. 8 arrows at 22.5° span 157.5°.
 - 1,209 Hz into bin 27: 1.82% to 2.72% (long chain 2.27%, mirror 0.45%). Hann arrow response 0.5, 0.170, 0, 0.024, 0, 0 at 1, 1.5, 2, 2.5, 3, 4 bins.
 - Hann 128 tone-alone rows (bins 11, 12, 14, 15 at 687.5, 750, 875, 937.5 Hz): 697 [98.5, 61.4, 0.7, 0.3]; 770 [27.4, 93.6, 8.8, 1.6]; 852 [1.9, 10.7, 91.6, 24.4]; 941 [0.1, 0.2, 45.8, 99.8] %. Hann above 1/2 for 32 < n < 96 (cos(2πn/N) < 0).
-- Plain 320 whole keys: worst leak 10.72%, weakest own 68.5% (faint 6.85%, quoted as 6.9%, which the lab shows).
+- Plain 320 whole keys: worst leak 10.72%, weakest own 68.5% (faint 6.85%, quoted as 6.85%, quoted as 6.8%).
 - First side lobe: plain 0.217 at 1.43 bins; 1 ÷ (π × 1.43) = 0.223; 1 ÷ (π × 10.5) = 0.0303; plain match at exactly 10 bins = 0. Hann first side lobe 0.0267.
 - Identity check: |1 − e^{jx}| = 2 sin(x/2) at x = 1.234 (1.15718 both).
 - 2 × 8,000 ÷ 73 = 219.2 (the tempting rule the prose refutes); Hann main lobe edge 62.5 Hz at 256, 125 Hz at 128.

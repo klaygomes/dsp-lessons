@@ -19,6 +19,7 @@ COLS = (1209, 1336, 1477, 1633)
 KEYS = ("123A", "456B", "789C", "*0#D")
 CALLS = (("loud", 1.0, "4444"),
          ("rural", 0.1, "5839"))
+STARTS = 16  # pairs of starts tried per key
 
 
 def press(key, size, strength, starts):
@@ -68,16 +69,19 @@ def save(name, samples):
 def report():
     random.seed(14)
     sound, good = [], True
-    print(f"window: {WINDOW}, block: {N} samples, bar: {BAR:.0%}")
+    print(f"window: {WINDOW}, block: {N} samples, bar: {BAR:.1%}")
     for who, strength, dialed in CALLS:
-        heard = ""
+        right = 0
+        for key in "".join(KEYS):
+            tries = [[random.uniform(0, 2 * math.pi) for _ in range(2)]
+                     for _ in range(STARTS)]
+            right += all(decode(press(key, N, strength, starts)) == key
+                         for starts in tries)
+        print(f"{who:5}: {right} of 16 keys heard every time")
+        good = good and right == 16
         for key in dialed:
-            starts = [random.uniform(0, 2 * math.pi) for _ in range(2)]
-            heard += decode(press(key, N, strength, starts))
-            tones = press(key, 1600, strength, starts)
+            tones = press(key, 1600, strength, (0.0, 0.0))
             sound += [0.4 * s for s in tones] + [0.0] * 800
-        print(f"{who:5} dialed {dialed}, heard {heard}")
-        good = good and heard == dialed
     if N > 320:
         print("the block is longer than a 40 ms press")
     print("done!" if good and N <= 320 else "still broken")

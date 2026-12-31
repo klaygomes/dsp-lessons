@@ -3,29 +3,6 @@
   <div class="task" data-k="task" hidden><p data-k="task-text"></p></div>
   <div data-k="ask"></div>
   <div data-k="ask2"></div>
-  <canvas data-k="stage" class="stage" role="img"></canvas>
-  <pre class="code" data-k="code"></pre>
-  <div class="key" data-k="key1">
-    <span><i class="k-own"></i>nearest bins</span>
-    <span><i class="k-leak"></i>leakage</span>
-    <span><i class="k-tone"></i>the tone</span>
-    <span><i class="k-long"></i>counter-clockwise chain</span>
-    <span><i class="k-mirror"></i>mirror chain</span>
-    <span><i class="k-total"></i>joined: the match</span>
-    <span data-k="key-pin" hidden><i class="k-pin"></i>pinned</span>
-  </div>
-  <div class="key" data-k="key2" hidden>
-    <span><i class="k-own"></i>the key's own bins</span>
-    <span><i class="k-leak"></i>leakage into other bins</span>
-    <span><i class="k-bar"></i>the bar</span>
-    <span><i class="k-leakmark">&#9660;</i>worst loud leak</span>
-    <span><i class="k-faintmark">&#9632;</i>weakest rural key</span>
-  </div>
-  <div class="readout" aria-live="polite">
-    <div class="result" data-k="result"></div>
-    <p data-k="why"></p>
-    <p class="compare" data-k="compare" hidden></p>
-  </div>
   <div data-k="explore-controls">
     <div class="row" role="group" aria-label="Block length" data-k="lengths">
       <span class="lab-label">Block:</span>
@@ -61,12 +38,37 @@
     </div>
     <div class="control">
       <label data-for="bar">The bar: <output data-k="bar-out"></output></label>
-      <input data-k="bar" type="range" min="0" max="20" step="0.5" value="12" disabled>
+      <input data-k="bar" type="range" min="0" max="20" step="0.1" value="12" disabled>
     </div>
+  </div>
+  <canvas data-k="stage" class="stage" role="img"></canvas>
+  <pre class="code" data-k="code"></pre>
+  <div class="key" data-k="key1">
+    <span><i class="k-own"></i>nearest bins</span>
+    <span><i class="k-leak"></i>leakage</span>
+    <span><i class="k-tone"></i>the tone</span>
+    <span><i class="k-long"></i>chain</span>
+    <span><i class="k-mirror"></i>mirror chain</span>
+    <span><i class="k-total"></i>joined: the match</span>
+    <span data-k="key-pin" hidden><i class="k-pin"></i>pinned</span>
+  </div>
+  <div class="key" data-k="key2" hidden>
+    <span><i class="k-own"></i>the key's own bins</span>
+    <span><i class="k-leak"></i>leakage into other bins</span>
+    <span><i class="k-bar"></i>the bar</span>
+    <span><i class="k-leakmark">&#9660;</i>worst loud leak</span>
+    <span><i class="k-faintmark">&#9632;</i>weakest rural key</span>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="result" data-k="result"></div>
+    <p data-k="why"></p>
+    <p class="compare" data-k="compare" hidden></p>
+  </div>
+  <div data-k="pads-box" hidden>
     <div class="pads" data-k="pads"></div>
     <p class="note">✓ decoded at every start · ✗ thrown out · – never heard · ? read as another key. Pick a key to see its bars at its worst start.</p>
   </div>
-  <div class="row">
+  <div class="row" data-k="play-row">
     <button type="button" data-k="play">Play the block on repeat</button>
     <button type="button" data-k="steady" class="k-toggle" aria-pressed="false">Steady tone instead</button>
     <button type="button" data-k="pin" disabled>Pin this</button>

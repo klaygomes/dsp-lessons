@@ -49,3 +49,5 @@ The films are older than the retold lessons. Fix these together once all texts a
 | 16 | `4-video/vo.txt`, line 10 | “The echo told you its own address” | the page no longer says it |
 | 16 | `4-video/vo.txt`, line 11 | “One click, a wheel that never left…” | the page has a new ending, “The line you built” |
 | 16 | `4-video/storyboard.md`, “Departures” | “the real call”, old sentences | “The partner’s call”, rewritten |
+| 14 | on screen | “full pile: 100%”, “long chain: 64%” | “full match”, “chain” and “mirror chain” |
+| 14 | `4-video/vo.txt`, line 8 | “decodes every press” | only when a block lies inside the press |

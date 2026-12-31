@@ -32,6 +32,7 @@ Every point of the first version, and where it went.
 | What people get wrong | Padding does not improve resolution, 38% | moved | Can’t you just add zeros? The second figure is in a fold |
 | Recap | Seven points | kept | Recap, five points |
 | Next on the line | Tip line, 300 Hz, second voice | changed | Retold to agree with lesson 15’s opening, ends in a question |
+| new | Blocks one after another lose short loud presses; a new block every 64 samples, its cost, two figures | added | Some presses still go missing |
 | new | Four samples by hand (50, 87, 50%) with a figure; a second formula block for the windowed match; four folded guesses and three folded questions; spot the bug; exercises; build it; start and finished files; code lines in both labs; step notes on the figures | added | Through the lesson |
 
 ## Where a newcomer got lost

@@ -1,4 +1,16 @@
 {
+  "blocks-apart": {
+    "title": "Blocks one after another",
+    "caption": "Here the press is shared between two blocks, and neither holds all of it.",
+    "animated": false,
+    "phone": true
+  },
+  "blocks-overlap": {
+    "title": "Blocks that overlap",
+    "caption": "With a new block every 64 samples, one always lies wholly inside, wherever the press begins.",
+    "animated": false,
+    "phone": true
+  },
   "four-walks": {
     "title": "Three walks over four samples",
     "caption": "The same four samples, three wheels. A full match is 2 steps. Arrows that go back over their own path are drawn a little lower.",
@@ -50,7 +62,7 @@
   },
   "leftover": {
     "title": "The leftover arrow",
-    "caption": "Left: the leftover arrow turns 22.5° per sample, half a turn in all, and the chain reaches 64% as far as a full pile. Right: 45° per sample, one whole turn, and the chain closes.",
+    "caption": "Left: the leftover arrow turns 22.5° per sample, half a turn in all, and the chain reaches 64% of a full match. Right: 45° per sample, one whole turn, and the chain closes.",
     "animated": true,
     "phone": true,
     "notes": [
@@ -58,7 +70,7 @@
       "Two more. The left chain bends gently, the right one twice as fast.",
       "Six arrows in. The right chain is coming home.",
       "All eight arrows of each chain.",
-      "The left chain stops at 64% of a full pile. The right one closes, 0%."
+      "The left chain stops at 64% of a full match. The right one closes, 0%."
     ]
   },
   "two-chains": {
@@ -67,10 +79,10 @@
     "animated": true,
     "phone": true,
     "notes": [
-      "The short mirror chain hangs off the end of the long one, and the start decides where it points.",
+      "The short mirror chain hangs off the end of the other, and the start decides where it points.",
       "From this start, the two laid end to end reach 60%.",
-      "At the 2,000 Hz bin the short chain helps a little: 70%.",
-      "At the 3,000 Hz bin the long chain is only 22.5%, and the two make 30%."
+      "At the 2,000 Hz bin the mirror chain helps a little: 70%.",
+      "At the 3,000 Hz bin the chain is only 22.5%, and the two make 30%."
     ]
   },
   "main-lobe": {
@@ -93,11 +105,11 @@
   },
   "phase-wobble": {
     "title": "Why only sometimes",
-    "caption": "The long chain is fixed. The small chains move with the starts, so the end lands somewhere in a small cloud. Filled dots land past the bar: those presses are thrown out.",
+    "caption": "The 770 Hz chain is fixed. The smaller chains move with the starts, so the end lands somewhere in a small cloud. Filled dots land past the bar: this row throws those presses out, and the row of 1 another 60.",
     "animated": true,
     "phone": true,
     "notes": [
-      "The long chain from 770 Hz into bin 27.",
+      "The chain from 770 Hz into bin 27.",
       "Three small chains are added to its end.",
       "Each of 256 pairs of starts ends somewhere else. Filled dots are past the bar.",
       "The match runs from 8.9% to 14.6%, and this bin alone throws out 144 of the 256 presses."
@@ -135,7 +147,7 @@
     "notes": [
       "The Hann window rises from 0 to 1 and falls back.",
       "Multiplied into the block, it shrinks both ends to nothing.",
-      "The plain chain stops 12.2% of a full pile away from its start.",
+      "The plain chain stops 12.2% of a full match away from its start.",
       "The Hann chain creeps in and out, and ends only 2.7% away."
     ]
   },
@@ -147,7 +159,7 @@
   },
   "hann-three-curves": {
     "title": "Three plain chains make the Hann curve",
-    "caption": "Added as arrows, then rescaled so a tone on its bin reads 100%. Each plain curve is zero at every whole bin but its own center, so the sum is zero everywhere except at −1, 0 and +1 bins.",
+    "caption": "Added as arrows, then rescaled so a tone on its bin reads 100%. Each plain curve is zero at every whole bin but its own center, so the sum is zero at every whole bin except −1, 0 and +1.",
     "animated": false,
     "phone": true
   },
@@ -159,7 +171,7 @@
   },
   "lobe-vs-length": {
     "title": "Where the bins land",
-    "caption": "Each mark is one block length. Its height is how close a neighboring tone lands to the bin you read. For loud keys ten times the faint ones, closer than about 1.75 bins is too close: 224 fails, while 208, 216 and 232 just get through. A hotter line makes taller leaks and needs more room. Every block shorter than 176 fails too.",
+    "caption": "Each mark is one block length. Its height is how close a neighboring tone lands to the bin you read. For loud keys ten times the faint ones, closer than about 1.75 bins is too close. A hotter line makes taller leaks and needs more room. Every block shorter than 176 fails too.",
     "animated": false,
     "phone": true
   },
