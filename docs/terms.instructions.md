@@ -72,6 +72,8 @@ A single letter entry is marked only where it is the whole formula (`h_j`, `\mat
 
 `tex` is the formula as written in the lesson, on one line and unquoted. Spaces and a closing comma or full stop do not count.
 
+A formula inside a proof step gets no tip: its “Why” line already explains it.
+
 ### A tip for a piece
 
 `symbol` is matched against the rendered formula, not its TeX. It is one item or a sequence of items separated by spaces:

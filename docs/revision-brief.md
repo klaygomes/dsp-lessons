@@ -28,6 +28,8 @@ You retell lesson {N}, folder `{FOLDER}`, so that it follows `docs/style.md`. Yo
 - Text that leans on a table or figure that may still be locked.
 - A promise in the main path ("one click gives you every gain") whose *how* sits only in a fold. If an exercise needs it, the main path teaches it.
 - Too much locked. Lock only what gives an answer away, never the recap, and read the page once without answering anything: does every sentence still point at something visible?
+- A rule that the rest of the lesson needs, held back by a guess. Hold back only the answer; state the rule after `::: /guess`, where everybody reads it.
+- One word for two things ("the top" of a swing and the top of the wheel).
 - The text right after an unanswered guess giving its answer. End the held part with `::: /guess` after the last sentence that does.
 - A wrong option whose label holds the reason, so that the reply starts in the middle of a thought. Short labels, whole sentences as replies.
 - Code a reader will try that answers in another unit or format than the text says (`atan2` in radians). Run every snippet, even the ones in a sentence.
