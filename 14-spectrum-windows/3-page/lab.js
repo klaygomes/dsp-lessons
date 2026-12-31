@@ -399,7 +399,7 @@
         const loudOk = sv.presses.filter(p => p.who === 'loud' && p.decoded === p.total).length, faintOk = sv.presses.filter(p => p.who === 'faint' && p.decoded === p.total).length;
         if (!st.unlocked) {
           $('result').textContent = `${st.win === 'hann' ? 'Hann' : 'No window'} · ${st.N} samples · bar ${num(st.bar * 100, 1)}%`;
-          $('why').textContent = 'Make your guess above, and the controls are yours.';
+          $('why').textContent = 'Make your guess above first, then the controls open.';
         } else {
           $('result').textContent = `${st.win === 'hann' ? 'Hann' : 'No window'} · ${st.N} samples · bar ${num(st.bar * 100, 1)}% · decoded: loud ${loudOk} of 16, rural ${faintOk} of 16`;
           const fb = fixFeedback(sv);
@@ -442,7 +442,7 @@
         options: [['all', 'All three'], ['one', 'Only 208'], ['none', 'None of them']], right: 'one',
         hints: { all: 'Something about the line changed. What does it do to every leak?',
           none: 'The curve falls fast here: compare the room each length leaves.' },
-        explain: 'Only 208. The call center makes every leak twice as tall. At 1.79 bins that is over the rural key, and at 1.85 it stays just under. The controls are yours.',
+        explain: 'Only 208. The call center makes every leak twice as tall. At 1.79 bins that is over the rural key, and at 1.85 it stays just under. Now try the controls.',
         onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => host.querySelector('[data-win="hann"]'),
       });
     }

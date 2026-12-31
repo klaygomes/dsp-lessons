@@ -423,7 +423,7 @@
         hints: Object.fromEntries([lo, lo + 1, lo + 2, lo + 3].filter(v => v !== need).map(v => [String(v), v < need
           ? `Count it out: with ${say(v)} there’s still too much plain DFT left, and the total does not fit under ${n0(b)}.`
           : `${say(v)} would fit, but check whether fewer would as well.`])),
-        explain: `${say(need)}: ${n0(cost(256, need, 'dft'))} per block, under ${n0(b)}, while ${say(need - 1)} still ${need === 2 ? 'costs' : 'cost'} ${n0(cost(256, need - 1, 'dft'))}. The split button is yours.`,
+        explain: `${say(need)}: ${n0(cost(256, need, 'dft'))} per block, under ${n0(b)}, while ${say(need - 1)} still ${need === 2 ? 'costs' : 'cost'} ${n0(cost(256, need - 1, 'dft'))}. Now press the split button.`,
         onSolved: () => { st.guessed = true; render(); }, focusAfter: () => $('split'),
       });
     }

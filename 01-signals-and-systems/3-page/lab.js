@@ -250,7 +250,7 @@
           question: 'The booster multiplies by 4, then the chip clips to the range. At what caller size does the buzz start?',
           options: [['0.1', 'Above 0.1'], ['0.25', 'Above 0.25'], ['0.5', 'Only at 0.5']], right: '0.25',
           hints: { '0.1': 'At 0.1, ×4 gives 0.40. Is that past the edge at 1?', '0.5': 'The edge is at 1. Which size, times 4, lands exactly on 1?' },
-          explain: 'Times 4, 0.25 lands exactly on 1.00, the edge. Any louder and the top samples cross it. The plot and the slider are yours now.',
+          explain: 'Times 4, 0.25 lands exactly on 1.00, the edge. Any louder and the top samples cross it. Now move the slider and watch the plot.',
           reveal: 'Skip: show me', solved: state.revealed ? 'right' : null,
           onSolved: () => { state.revealed = true; render(); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'predict-clean' })); }, focusAfter: () => $('size'),
         });

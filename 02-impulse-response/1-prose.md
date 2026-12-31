@@ -4,7 +4,7 @@
 
 The buzz is gone. The booster multiplies by 1.6 now instead of 4, the loud callers sound like loud people, and you’re feeling rather good about yourself. Then comes the ticket: “I can hear myself. Every word I say comes back to me, faint, a moment later. It’s like talking in a canyon.”
 
-You ring a test line. “Hello,” you say. And a beat later, right in your own ear, small and a bit blurry: “...hello.” You say, “Who’s there?” It says, “...who’s there?” It’s you, and you’re very unhelpful.
+You ring a test line. “Hello,” you say. And a beat later, right in your own ear, small and a bit blurry: “...hello.” You say, “Who’s there?” It says, “...who’s there?” It’s you, and that isn’t much help.
 
 This isn’t only annoying. Hearing your own voice late trips people up, and some start to stumble over their words. (The effect has a name, [delayed auditory feedback](https://en.wikipedia.org/wiki/Delayed_Auditory_Feedback).) On your recording, the gap is a quarter of a second. At 8,000 samples per second, that’s 0.25 × 8,000 = 2,000 samples. So somewhere far down the line, a part of your voice turns around and comes home, 2,000 samples late.
 

@@ -296,7 +296,7 @@
       none: 'The call still carries its mirror arrows, whichever way you shift. What does −13.5° per sample do to −45°?',
       '400': 'Each copy moves by the shift once, not twice. Follow the mirror arrow: −45° per sample, then 13.5° more clockwise.',
     },
-    explain: 'Take the arrow that turns −300 Hz. It adds 13.5° clockwise per sample to every arrow of the call. The top arrow slows to +31.5°, the wanted copy at 700 Hz. The mirror arrow speeds up to −58.5°, −1,300 Hz, and its shadow sounds at 1,300 Hz: the ghost is now above. The controls are yours.',
+    explain: 'Take the arrow that turns −300 Hz. It adds 13.5° clockwise per sample to every arrow of the call. The top arrow slows to +31.5°, the wanted copy at 700 Hz. The mirror arrow speeds up to −58.5°, −1,300 Hz, and its shadow sounds at 1,300 Hz: the ghost is now above. Now try the controls.',
     onSolved: () => { a1.revealed = true; a1.shift = -300; hold1('go'); a1Render(); stage1.resize(); },
     focusAfter: () => $('a1-shift'),
   });

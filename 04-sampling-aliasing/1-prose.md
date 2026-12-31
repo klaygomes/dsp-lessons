@@ -81,7 +81,7 @@ And that’s no coincidence, because 360° − 225° = 135°. The whistle’s do
 
 [[diagram:mirror]]
 
-Now look at the whistle’s dot with the phone’s eyes. It shows up 135° clockwise from the start, then 135° clockwise again, and again. **A dot that turns more than half a turn per sample, but less than a full one, looks like a slower dot turning backwards.** And backwards gives the same samples as forwards, because the mirror spots read the same. Lesson 3 chose counter-clockwise because samples couldn’t tell the difference, and warned you that the choice would come back to bite. You’ve just been bitten.
+Now look at the whistle’s dot with the phone’s eyes. It shows up 135° clockwise from the start, then 135° clockwise again, and again. **A dot that turns more than half a turn per sample, but less than a full one, looks like a slower dot turning backwards.** And backwards gives the same samples as forwards, because the mirror spots read the same. Lesson 3 chose counter-clockwise because samples couldn’t tell the difference, and warned you that the choice would come back to bite. And here it is.
 
 So the trouble starts where a dot turns more than half a turn. **The limit** is half the sampling rate, here 4,000 Hz; tones safely below it are stored truthfully. The limit itself is a knife edge, and before the day’s over we’ll go and stand on it.
 
@@ -149,28 +149,14 @@ Stuck? Check where the filter is before you touch the cutoff. Then read the two 
 
 ## Why you can’t fix it afterwards
 
-Surely a clever enough program could look at the list, spot the false 3,000, and move it back to 5,000? Let’s ask the two of them.
+Surely a clever enough program could look at the list, spot the false 3,000, and move it back to 5,000?
 
-::: talk
-**A real 3,000 Hz tone:** For the record, I’m genuine.
-
-**The whistle, after sampling:** So am I. Ask anybody.
-
-**A program:** One of you is really at 5,000. I only need to know which. Show me your samples.
-
-**Real 3,000:** 1, −0.71, 0, 0.71, −1.
-
-**The whistle:** 1, −0.71, 0, 0.71, −1.
-
-**The program:** Could one of you at least *look* guilty?
-
-**The whistle:** With what? I left my other 2,000 hertz between the samples.
-:::
+So your program looks at the samples of both. A real 3,000 Hz tone gives it 1, −0.71, 0, 0.71, −1, and the sampled whistle gives it exactly the same five numbers. The whistle did have another 2,000 Hz once, but whatever made it different happened between the samples, and nobody wrote that down.
 
 That’s the end of the software idea, and it isn’t that nobody has found the trick yet. A program gets the list and nothing else. Same list in, same answer out. Unless somebody tells it from outside which tone was really there, **the samples alone can never undo an alias.**
 
 ::: romanesco
-Whatever must not fold has to be gone *before* you sample. Afterwards it’s going by somebody else’s name.
+Whatever must not fold has to be gone *before* you sample. Afterwards you can’t tell it from the tone it’s pretending to be.
 :::
 
 Here’s what was in the list at the clinic, with no filter anywhere.
@@ -357,7 +343,7 @@ The idea reaches much further than sums of a few tones. **Keep everything in a s
 
 Think of a photo with too few pixels. You lose detail, and it looks rough. So taking too few samples should make the whistle rough too, or muddy, or quiet, right? It’s a sensible guess, and it’s completely wrong. A lone tone above the limit doesn’t turn into a worse version of itself. It turns into a different tone, perfectly clean, because its samples *are* the samples of a clean one. (At exactly 4,000 Hz, 8,000, 12,000 and so on, the size can change with the start, as you saw, but it still never turns rough.)
 
-That’s what made this bug so nasty. A broken-sounding whistle would have been reported the first morning. A beautiful wrong one went straight past everybody.
+That’s what made this bug so nasty. A broken-sounding whistle would have been reported the first morning. This one sounded perfectly good, so nobody had a reason to report it.
 
 ## Recap
 

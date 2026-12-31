@@ -335,7 +335,7 @@
           question: 'Lesson 1’s smoother turns 1, −1, 1, −1 into nothing at all, and this route is a smoother of sorts. At 4,000 Hz, how much does it keep?',
           options: [['none', 'Nothing at all'], ['tenth', 'About a tenth'], ['four', 'About four tenths']], right: 'four',
           hints: { none: 'The smoother gives its two samples equal weight, so a flip cancels exactly. Are the weights here equal?', tenth: 'Put 1, −1, 1, −1 through the click rule. The middle sample counts 0.70, each neighbor 0.15.' },
-          explain: '40%. Both neighbors have the opposite sign from the middle, so they fight it and lose: 0.70 − 0.15 − 0.15 = 0.40. The slider is yours now.',
+          explain: '40%. Both neighbors have the opposite sign from the middle, so they fight it and lose: 0.70 − 0.15 − 0.15 = 0.40. Now try the slider.',
           solved: state.revealed ? 'right' : null, onSolved: () => { state.revealed = true; render(); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); }, focusAfter: () => $('tone'),
         });
         return;

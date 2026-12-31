@@ -469,7 +469,7 @@
         nothing: 'Nothing is left only when you subtract exactly as much as the echo holds.',
         twice: 'A wrong strength does leave something small further out. But look first at the delay itself: you took away more than was there.',
       },
-      explain: 'Subtract more echo than the call holds and you leave an echo of the opposite sign, so the peak flips into a dip. If you see a dip at your delay, you have gone too far. The canceller is yours.',
+      explain: 'Subtract more echo than the call holds and you leave an echo of the opposite sign, so the peak flips into a dip. If you see a dip at your delay, you have gone too far. Now set the canceller.',
       onSolved: () => { a2.unlocked = true; stage2.resize(); a2Render(); },
       focusAfter: () => $('a2-delay'),
     });

@@ -299,7 +299,7 @@ So: keep the cheap notch, and repair only its timing?
 
 ## A filter that only makes you wait
 
-That asks for a strange animal: a filter that leaves every tone at exactly 100% and changes nothing but its phase.
+For that you’d need an unusual filter, one that leaves every tone at exactly 100% and changes nothing but its phase.
 
 Lesson 6’s rule says how much of a tone gets out: the distances to the zeros, divided by the distances to the poles, compared with the same number at 0 Hz. So you need a zero and a pole whose distances to a point **keep the same ratio wherever the point goes** around the circle. Then every tone gets out by the same share as 0 Hz does.
 
@@ -327,19 +327,7 @@ Look at the two sides. The input side is 0.4225, −0.764, 1. The bottom of its 
 
 Its poles are inside, so it’s stable: starting at rest, the leftovers of the start die away, and then every tone comes out at exactly its own size.
 
-::: talk
-**The pole:** I boost every tone that comes near me. Enormously.
-
-**The zero:** And I shrink whatever comes near *me*.
-
-**The pole:** But you’re outside the circle. Nobody gets near you.
-
-**The zero:** Near enough. When a tone is close to you, it’s close-ish to me. When it’s far from you, it’s far from me. In the same proportion, everywhere.
-
-**The pole:** So what do we actually *do*, the two of us?
-
-**The zero:** To the sizes? Nothing at all. To the clocks, wait and see.
-:::
+You’d expect these two to fight, since a pole boosts the tones near it and a zero weakens them. But when a tone is close to the pole, it’s also fairly close to the zero outside, and when it’s far from one it’s far from the other, always in the same proportion. So the sizes don’t change at all. What does change is the timing, and that’s next.
 
 ## Where an all-pass holds tones back
 

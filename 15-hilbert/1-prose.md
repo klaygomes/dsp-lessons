@@ -101,7 +101,7 @@ Have a go at this in the lab. It asks one question first, then hands you the shi
 
 ## A voice with no mirror arrows
 
-If the mirror arrows make the ghost, then we want a version of the call that has none. It’s called the **analytic signal**: a version of the signal made only of positive tones, with every mirror arrow removed.
+If the mirror arrows make the ghost, then we want a version of the call that has none: take out every mirror arrow, and keep only the positive tones. What’s left is called the **analytic signal**.
 
 For a single tone, that’s the top arrow alone at full size, which is simply the dot itself. You already store its left-right part, the cosine. What you’re missing is its up-down part, the sine. For a 1,000 Hz tone:
 
@@ -137,7 +137,7 @@ The top arrow was half size, so doubled it’s the full dot, and the mirror arro
 
 ::: /guess
 
-The filter we supposed is the **Hilbert transformer**: an all-pass filter that turns every positive tone back a quarter turn and every negative tone forward a quarter turn. All-pass is lesson 8’s word, so only the phase changes. The two tones at the very ends, 0 and 4,000 Hz, have no direction to tell apart, and the filter gives nothing for them. We’ll write \(\hat x\), “x hat”, for what comes out of it. The analytic signal is then the call plus j times that:
+The filter we just supposed has a name, the **Hilbert transformer**. It turns every positive tone back a quarter turn and every negative one forward a quarter turn, and it leaves their sizes alone, so it’s one of lesson 8’s all-passes. The two tones at the very ends, 0 and 4,000 Hz, have no direction to tell apart, and the filter gives nothing for them. We’ll write \(\hat x\), “x hat”, for what comes out of it. The analytic signal is then the call plus j times that:
 
 \[ x_a[n] = x[n] + j\,\hat x[n] \]
 

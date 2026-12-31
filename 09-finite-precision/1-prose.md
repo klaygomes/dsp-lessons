@@ -319,7 +319,7 @@ print(round(product, 3),
 
 So its multiplier is about **22**. For the poles at 1,900 and 2,100 Hz it’s about 11. A lone pair, with just its mirror 1.96 away, has 0.5. Lesson 6’s pair is 1.8 apart, so 1 ÷ 1.8 = 0.56, and 0.0025 × 0.56 = 0.0014. That’s exactly how far you saw it move.
 
-So a crowd magnifies errors. A pair on its own usually shrinks them, as long as it’s well away from 0 and 4,000 Hz. Close to those, the mirror pole is the crowd: a pair at 200 Hz has a multiplier of about 3.
+So that’s your trouble: when poles stand in a crowd, your rounding errors get magnified. A pair on its own usually shrinks them, as long as it’s well away from 0 and 4,000 Hz. Close to those, the mirror pole is the crowd: a pair at 200 Hz has a multiplier of about 3.
 
 The errors also **push** in particular directions, and the pushes add like arrows, tip to tail. On the middle pole they all point inward, toward the center. On its neighbors, outward.
 

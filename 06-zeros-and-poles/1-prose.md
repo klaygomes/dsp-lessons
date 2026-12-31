@@ -120,7 +120,7 @@ If the distance story is true, this filter has a zero at the top of the circle. 
 
 Think of the number 1 as an arrow from the center of the wheel to the right-hand edge. Now invent a number called **j** that means “a quarter turn counter-clockwise”. 1 times j is the arrow pointing straight up, so the top of the circle is called j. Times j again, another quarter turn, and the arrow points left. That’s −1.
 
-So j × j = −1. No ordinary number does that, which is why mathematicians call it “the imaginary unit” and frighten everybody. Here it’s a quarter turn, and two quarter turns make a flip.
+So j × j = −1. No ordinary number does that, which is why mathematicians call it “the imaginary unit”. That makes it sound much scarier than it is. Here it’s a quarter turn, and two quarter turns make a flip.
 
 [[diagram:j-turn]]
 
@@ -474,7 +474,7 @@ At 1,500 Hz the zero is 0.39 away and the pole 0.38. The pair at the bottom canc
 A filter with this shape, one narrow gap in an otherwise flat response, is called a **notch** ([more about notches](https://en.wikipedia.org/wiki/Band-stop_filter)).
 
 ::: talk
-**The zero:** I remove 2,000 Hz. Completely. It’s a gift.
+**The zero:** I remove 2,000 Hz, all of it.
 
 **The pole:** And I’m standing right behind you, a tenth of the way to the center.
 
@@ -565,7 +565,7 @@ Whine won’t leave? Poles can’t remove anything: move the zeros. Voice still 
 
 Now line two, for real. Zeros at 2,000 Hz, poles at 0.9 right beside them, two lines of code, shipped. The tickets stop.
 
-Except one. A woman on line two whistles to her budgie, a perfect 2,000 Hz, and the budgie hears nothing. That’s not a fault. It’s easy to imagine the filter *hunting* the whine: spotting it, then subtracting it. It does nothing of the kind. It treats every tone by its address on the circle, whoever sent it. Chip or budgie, 2,000 Hz is 2,000 Hz.
+Except one. A woman on line two whistles to her budgie, a perfect 2,000 Hz, and the budgie hears nothing. That’s not a fault. It’s easy to imagine the filter *hunting* the whine: spotting it, then subtracting it. It does nothing of the kind. It treats every tone by its address on the circle, whoever sent it. It can’t tell whether a tone came from your chip or from somebody whistling.
 
 And line one still has that sticky note: “a bit muffled”. Now you can throw it away. Put a zero at −1 and a pole right beside it at −0.9. One of each is enough, because 4,000 Hz is its own mirror.
 

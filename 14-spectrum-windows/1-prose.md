@@ -99,7 +99,7 @@ For our start it points partly backward at the 1,000 Hz bin, and partly forward 
 
 [[diagram:two-chains]]
 
-So at the bins between 0 and 4,000 Hz, the chain sets the size of a leak and the mirror chain nudges it up or down with the start. Close to those two ends the nudge is a big one, and at the end bins themselves the two are equally long, as in your four-sample bin 0.
+So when you look at a bin between 0 and 4,000 Hz, the chain tells you roughly how big the leak is, and the mirror chain pushes it up or down a little, depending on the start. Close to those two ends it’s a big push, and at the end bins themselves the two are equally long, as in your four-sample bin 0.
 
 Now move things yourself: the tone, where it starts, and how long the block is.
 

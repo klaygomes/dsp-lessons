@@ -445,7 +445,7 @@ The slope has an exact name. The **transition band** runs from where the gain fi
 [[diagram:transition-band]]
 
 ::: romanesco
-The window’s **shape** sets how tall the ripples are. Its **length and shape together** set how wide the slope is. Ripples too tall? Change the window, because length won’t shrink the tallest one. Slope too wide? Add length, or, if your budget is used up, take a window with a narrower hump. Its cliff is steeper, but its ripples are taller, so that only works for a job that can live with them.
+The window’s **shape** sets how tall the ripples are. Its **length and shape together** set how wide the slope is. So if your ripples are too tall, change the window, because length won’t shrink the tallest one. If your slope is too wide, add length, or, once your budget is used up, take a window with a narrower hump. Its cliff is steeper, but its ripples are taller, so that only works for a job that can live with them.
 :::
 
 [[diagram:trade]]

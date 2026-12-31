@@ -8,7 +8,7 @@ The tickets started when your line signed a deal with a partner network across t
 
 It gets worse, because calls take different routes through the partner, and every route has its own delay. Your canceller still has the old delay built in. When a call’s echo arrives sooner or later than that, it subtracts at the wrong moment and adds a second ghost of its own.
 
-So all you have is one recording, with voice and echo tangled together, and nobody to tell you how late the copy is. Can the recording tell you that itself? It can. You take the call’s spectrum (how much of each tone is in it, the size of every bin), you take the logarithm of that, and then you take a spectrum of the result. It sounds like somebody stuttered, so let’s get there from something small enough to do with a pencil.
+So all you have is one recording, with voice and echo tangled together, and nobody to tell you how late the copy is. Can the recording tell you that itself? It can. You take the call’s spectrum (how much of each tone is in it, the size of every bin), you take the logarithm of that, and then you take a spectrum of the result. Yes, a spectrum of a spectrum. Let’s get there from something small enough to do with a pencil.
 
 ## An echo small enough for a pencil
 

@@ -526,7 +526,7 @@
           question: 'Lesson 6’s notch has its poles at 0.9. Make the chip’s step coarser and coarser. At which step do the poles first reach the circle, on it or past it?',
           options: [['64', 'At 1/64'], ['16', 'At 1/16'], ['4', 'At 1/4'], ['2', 'At 1/2'], ['never', 'At no step']], right: '2',
           hints: { 64: 'At 1/64, 0.81 × 64 = 51.84, stored as 52. What is 52/64, and its square root?', 16: 'At 1/16, 0.81 × 16 = 12.96, stored as 13. What is 13/16, and its square root?', 4: 'At 1/4, 0.81 × 4 = 3.24 rounds down to 3. Does a smaller number move the poles in or out?', never: 'Rounding can go up as well as down. For each step, which whole number of steps is nearest to 0.81, and where does that put the poles?' },
-          explain: 'Rounding 0.81 to a coarser step mostly lands it on 0.8125 or 0.75, both inside. Only at 1/2 does it round up to 1, and that puts the poles exactly on the circle, on top of the zeros. They never go past it. The step is yours: try every one.',
+          explain: 'Rounding 0.81 to a coarser step mostly lands it on 0.8125 or 0.75, both inside. Only at 1/2 does it round up to 1, and that puts the poles exactly on the circle, on top of the zeros. They never go past it. Now try every step.',
           reveal: 'Skip: show me', solved: st.revealed ? 'right' : null,
           onSolved: () => { st.revealed = true; host.querySelectorAll('[data-k="ask"] button.quiet').forEach(b => { b.disabled = true; }); document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act1' })); render(); }, focusAfter: () => $('step'),
         });

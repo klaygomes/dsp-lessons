@@ -304,7 +304,7 @@
           $('why').textContent = regions(F, f) + (F < 0.5 || Math.abs(F - 3400) < 0.5 ? '' : gainLine(F, f));
         } else {
           $('result').textContent = `F = ${hz(F)} Hz on the ruler → f = ${hz(f)} Hz`;
-          $('why').textContent = 'Answer the question above, and then the mark is yours to drag.';
+          $('why').textContent = 'Answer the question above first, then you can drag the mark.';
         }
         $('compare').hidden = state.pinned === null;
         if (state.pinned === null) $('compare').textContent = '';
@@ -349,7 +349,7 @@
             question: 'So how much of a 3,800 Hz tone does your copy pass?',
             options: [['62', 'About 62%'], ['11', 'About 11%'], ['1', 'About 1%']], right: '1',
             hints: { 62: 'That is the exchange’s gain at analog 3,800 Hz. Your copy at 3,800 Hz copies the exchange at a different frequency: which one?', 11: 'That is the exchange at 10,000 Hz, which lands at 3,365 Hz. 3,800 Hz comes from much further out.' },
-            explain: 'Your copy at 3,800 Hz passes exactly what the exchange passes at 32,356 Hz: 1.1%. The ruler and the presets are yours now.',
+            explain: 'Your copy at 3,800 Hz passes exactly what the exchange passes at 32,356 Hz: 1.1%. Now try the ruler and the presets.',
             reveal: 'Skip: show me', solved: state.revealed ? 'right' : null,
             onSolved: () => { state.revealed = true; render(); }, focusAfter: () => $('F'),
           });

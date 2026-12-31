@@ -54,7 +54,7 @@ The click is long over, and there’s still something coming out. It gets smalle
 
 The leftover has a shape. Start at n = 2 and count every sample, the empty ones too: up, nothing, down, nothing, up. That’s 1, 0, −1, 0, a dot turning a quarter turn per sample, which on your line is 2,000 Hz. There’s your tink.
 
-And the sizes? From n = 4 on, the input side is silent, so each output is −0.81 times the one two samples earlier: 0.172 gives −0.139, and that gives 0.113. Over two samples the ring keeps 0.81, which is 0.9 × 0.9. So over one sample it keeps 0.9, the radius of your poles. Lesson 6 said that a pole’s radius is how much an echo keeps per sample. Here it is, caught in the act.
+And the sizes? From n = 4 on, the input side is silent, so each output is −0.81 times the one two samples earlier: 0.172 gives −0.139, and that gives 0.113. Over two samples the ring keeps 0.81, which is 0.9 × 0.9. So over one sample it keeps 0.9, the radius of your poles. Lesson 6 said that a pole’s radius is how much an echo keeps per sample. And there it is, in your own numbers.
 
 ::: /guess
 
@@ -188,21 +188,7 @@ From n = 2 on, every whine sample is the exact opposite of the one two back, so 
 
 [[diagram:whine-on]]
 
-The two halves of your rule don’t see it the same way.
-
-::: talk
-**The input side:** From n = 2 on, I’ve handed you nothing. A column of zeros. Immaculate work.
-
-**The feedback side:** And I’m still passing round the 0.905 you gave me at the start.
-
-**The input side:** You could drop it.
-
-**The feedback side:** I keep 0.81 of it every two samples. It’s the only thing I know how to do.
-
-**The input side:** So when does the whine stop coming out?
-
-**The feedback side:** When I’ve forgotten how it began. Give me 5.5 milliseconds.
-:::
+From n = 2 on, the input side hands over nothing but zeros. The feedback side is still passing round the 0.905 it got at the start, and it can’t just drop it, because its whole job is to keep 0.81 of it every two samples. So the whine stops coming out only when the loop has forgotten how it began, about 5.5 ms later.
 
 So this is what “once it has settled” was quietly skipping, every time you read it. A notch doesn’t remove its tone from the first sample. It lets the start through and fades it out, over the decay time.
 
@@ -327,9 +313,9 @@ Did you catch it? Arrows don’t subtract like sizes. Far from the whine the rin
 
 [[diagram:click-minus-ring]]
 
-**The ring isn’t a side effect of the notch. The ring is how the notch removes 2,000 Hz.** To bite out a narrow stretch of tones, the loop has to be big at 2,000 Hz and already small a little way off.
+**So the ring is how your notch removes 2,000 Hz in the first place.** To bite out a narrow stretch of tones, the loop has to be big at 2,000 Hz and already small a little way off.
 
-And that’s why the ring is long. What comes out of the loop now is every past input added up, each one weighed by the ring (lesson 2’s convolution). So the ring is the loop’s memory. Now take 2,000 and 2,050 Hz: they stay nearly twins for a while, and need 10 milliseconds to fall half a cycle apart. A loop that forgot everything after half a millisecond would only ever see stretches where the two look alike, so it would have to answer them alike. To treat them differently, it has to remember long enough to notice the difference. Whatever remembers long, rings long.
+And that’s why the ring is long. What comes out of the loop now is every past input added up, each one weighed by the ring (lesson 2’s convolution). So the ring is the loop’s memory. Now take 2,000 and 2,050 Hz: they stay nearly twins for a while, and need 10 milliseconds to fall half a cycle apart. A loop that forgot everything after half a millisecond would only ever see stretches where the two look alike, so it would have to answer them alike. To treat them differently, it has to remember long enough to notice the difference. And a loop that remembers that long also rings that long.
 
 So while a steady whine plays, the ring’s arrow takes away exactly what the click’s arrow lets through, and you hear nothing. Then something sudden happens, a click, or the whine switching on. For a few milliseconds the balance is off, and you hear it.
 
@@ -409,7 +395,7 @@ And it isn’t a quirk of your two lines of code. Here are those twins, 2,000 an
 
 [[diagram:drift]]
 
-With your kind of notch, keeping 2,050 Hz at 90% takes poles at about 0.981, and a ring of 30 ms. Engineers measure this kind of sharpness with a number called the [Q factor](https://en.wikipedia.org/wiki/Q_factor), and the rule of thumb is the same everywhere: the more exactly something picks out one note, the longer it takes to stop sounding it. A good bell is very sure of its note, and in no hurry to finish it. A clap is the opposite: a jumble of pitches, over in an instant.
+With your kind of notch, keeping 2,050 Hz at 90% takes poles at about 0.981, and a ring of 30 ms. Engineers measure this kind of sharpness with a number called the [Q factor](https://en.wikipedia.org/wiki/Q_factor), and the rule of thumb is the same everywhere: the more exactly something picks out one note, the longer it takes to stop sounding it. That’s why a good bell, with its clear note, keeps sounding, while a clap, which is a jumble of pitches, is over at once.
 
 ## Two requests from the support lead
 

@@ -293,7 +293,7 @@
             much: 'The 0 Hz staircase settled toward 1 as pairs were added. But every new pair is a faster wiggle. Does a faster wiggle flatten the cliff’s edge, or just crowd closer to it?',
             little: 'Think about where each new, faster wiggle does its work: near 0 Hz, or right at the cliff?',
           },
-          explain: 'It stays about the same height. The slider is yours now. Drag to 255 and look at the top left corner of the strip: the loudest ghost gets shorter, not weaker.',
+          explain: 'It stays about the same height. Now try the slider. Drag to 255 and look at the top left corner of the strip: the loudest ghost gets shorter, not weaker.',
           reveal: 'Skip: show me', solved: st.unlocked ? 'right' : null,
           onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => slider,
         });
@@ -311,7 +311,7 @@
           both: 'Both keep their ripple under 10%. So what else does this job ask for, and do both windows have it at 31 coefficients?',
           neither: 'The plain cut’s ripple stays near 9% at any length, under this line’s 10%. What else could stop it?',
         },
-        explain: 'Only the plain cut. Its ripple, near 9%, fits under the intercom’s 10%, and at the same length its cliff is steeper than Hamming’s. Now find a length that does it: the window and the length are yours, so watch both bars.',
+        explain: 'Only the plain cut. Its ripple, near 9%, fits under the intercom’s 10%, and at the same length its cliff is steeper than Hamming’s. Now find a length that does it: change the window and the length, and watch both bars.',
         onSolved: () => { st.unlocked = true; render(); }, focusAfter: () => host.querySelector('[data-window="rect"]'),
       });
     }

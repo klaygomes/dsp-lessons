@@ -13,7 +13,7 @@ ok = page.build(
          "note": "What comes next answers the question in the lab with two wheels, just above. Answer it there, or press “Show me the answer”.", **ONE},
         {"section": "give-back-what-the-wall-took", "from": 'id="figure-cascade"', "through": "</table>",
          "note": "The east route’s curve and numbers, up to the top tones. They’d give away the question in the lab with two wheels, so answer that one first.", **ONE},
-        {"section": "you-had-the-answer-all-along", "from": 'class="moment talk"', "through": 'id="figure-arrows"',
+        {"section": "you-had-the-answer-all-along", "from": 'The big arrow is there at every tone', "through": 'id="figure-arrows"',
          "note": "The arrows are about to give away the question in the lab with two wheels. This opens once you’ve answered it.", **ONE},
     ],
 )

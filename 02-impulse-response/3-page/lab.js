@@ -159,14 +159,14 @@
       if (!explore) {
         if (!st.measured) return 'The click button sends a click of 0.1 from your equipment and plots what comes back. h is what comes back divided by the click size.';
         if (st.noisy) return `${st.measured.who === 'far' ? 'The far person was talking' : 'The caller’s own echo was on the line'} when your click came back. The plot shows both piled together, and you can’t tell which part is which. Wait for a quiet moment and click again.`;
-        return 'Got it, clean: silence, two small numbers, silence for good. That’s what a click of 0.1 brought back, not divided by 0.1 yet. The canceller is yours.';
+        return 'Got it, clean: silence, two small numbers, silence for good. That’s what a click of 0.1 brought back, not divided by 0.1 yet. Now set the canceller.';
       }
       if (!st.clicked) return 'The questions below already tell you h. Still, go on, send a click and watch it get measured. Then try other click sizes.';
       const cs = st.clickSize, [a, b] = st.h;
       const moved = !near(a, 0.4) || !near(b, 0.2) ? ` You changed the line with the h sliders below, so this is the new line’s h.` : '';
-      if (near(cs, 0)) return 'A click of size 0 is silence. Silence comes back, and the box keeps its secrets.';
+      if (near(cs, 0)) return 'A click of size 0 is silence. Silence comes back, so you learn nothing about the box.';
       const back = `A click of ${sf(cs)} brings back ${s3(a * cs)} and ${s3(b * cs)} at n = 2,000 and 2,001.`;
-      if (near(cs, 1)) return `${back} A full-size click: what comes back is h itself. Somebody’s ear did not enjoy that pop.${moved}`;
+      if (near(cs, 1)) return `${back} A full-size click: what comes back is h itself. For somebody on the line, that was a loud pop.${moved}`;
       return `${back} The line is linear, so divide by ${sf(cs)}: the plot shows h = ${sf(a)}, ${sf(b)}, whatever the click size.${moved}`;
     }
 
@@ -332,7 +332,7 @@
       const eq = (u, v) => Math.abs(u - v) < 1e-9;
       if (g.d === c.D && eq(g.s1, c.a) && eq(g.s2, c.b)) {
         st.solved = true;
-        const end = st.caseIx === 0 ? 'Your caller hears the far person and nobody else. The canyon is closed!' : 'Another line clean. You’re getting good at this.';
+        const end = st.caseIx === 0 ? 'Your caller hears the far person and nobody else. The echo is gone.' : 'This line is clean, too.';
         return `Fixed. The guess lands on the echo sample for sample, the echo meter reads 0% on every signal, and the far voice’s share of the earpiece is 100%. ${end}`;
       }
       if (st.caseIx === 0 && g.d === 2000 && eq(g.s1, 0.4) && eq(g.s2, 0.2)) return `Those are last week’s numbers, from the text above. This line was rerouted and its box has drifted. ${meter} Ask its own click.`;

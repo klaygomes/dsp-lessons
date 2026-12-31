@@ -69,6 +69,8 @@ A stranger with a cute job says something quotable, short sentences line up for 
 | “Read that again.” “Welcome to the other story.” | The reader’s own reaction: “Wait, 2,000 Hz?” |
 | Every paragraph ends on a punchline | Most paragraphs end by leading into the next |
 
+A dialogue between things stays only where it teaches something that text would teach worse, and not in every lesson. A reader of all sixteen found nine of them, most of them performing; five are left. The same goes for “the slider is yours”, “that’s the whole ...” and “nobody”: check how often the other lessons say it.
+
 Read it aloud to an imagined friend. If you’d feel silly saying it, rewrite it.
 
 ## Make the hard parts easy to enter

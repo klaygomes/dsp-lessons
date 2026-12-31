@@ -38,10 +38,10 @@ So the ghost is real. It sounds thin and far off, yet the meter says it’s as b
 
 ## A zero is a number too
 
-The zeros look like the innocent party, so let’s hear from one.
+The zeros look harmless enough. The phone at the other end sees them differently, though.
 
 ::: talk
-**A zero:** Don’t look at me. I’m a placeholder. I didn’t say a thing.
+**A zero:** I’m only a placeholder. I didn’t say anything.
 
 **The wideband phone:** You said zero.
 
@@ -51,7 +51,7 @@ The zeros look like the innocent party, so let’s hear from one.
 
 **The zero:** And if the voice was really up at 0.9?
 
-**The wideband phone:** Then you told me it dived from 0.9 to the middle and back, thousands of times a second. I played that. It’s haunting.
+**The wideband phone:** Then you told me it dived from 0.9 to the middle and back, thousands of times a second. So that’s what I played.
 :::
 
 The phone has a point. But hang on. Lesson 1 promised that a linear, time-invariant system, once it settles, never adds a tone. Here’s a box that added one. Which of the two promises did it break?
@@ -106,7 +106,7 @@ At m = 1 the halves are 0.5 × cos 22.5° = 0.46 and 0.5 × cos 157.5° = −0.4
 (Row 2 is 0.354 twice, which is 0.707 before rounding.) Now read the sum column: 1, 0, 0.71, 0, 0. That’s your colleague’s samples, 1, 0.71, 0, with a zero after each. The meter was right.
 :::
 
-Sit back for a second, because that’s the whole mystery solved by adding five pairs of numbers. **A tone below your limit, with a zero after every sample, *is* two tones, each at half size.** The zeros were never silence. They’re the places where the two halves wipe each other out.
+So five pairs of numbers were enough to solve the whole mystery. **A tone below your limit, with a zero after every sample, *is* two tones, each at half size.** The zeros were never silence. They’re the places where the two halves wipe each other out.
 
 [[diagram:stems]]
 
@@ -322,7 +322,7 @@ Here’s the bridge as it should be: one low-pass filter each way, in two differ
 Do it the other way round and two things go wrong at once. The hiss has already turned into 2,000 Hz, and nothing can tell it from a real 2,000 Hz tone. And the filter’s cliff has moved with the sampling rate, down to 2,000 Hz. It chops the top off your voice to chase a hiss it can’t catch.
 
 ::: romanesco
-Clean up before you throw anything away. The samples you drop are the only witnesses that the hiss was ever at 6,000 Hz.
+Clean up before you throw anything away. Once the samples are dropped, nothing you have left tells you that the hiss was ever at 6,000 Hz.
 :::
 
 And here’s your 31-weight filter, laid over the spec.
@@ -341,7 +341,7 @@ The sales team has noticed that Mum’s voice now arrives as 16,000 samples a se
 
 It can’t. Nothing above 4,000 Hz was ever in your samples: lesson 4’s filter took it out before the first one was taken, on purpose. Zeros and filters can’t bring it back. All they can put up there is images, and a perfect bridge puts nothing at all. Mum sounds exactly as much like Mum as she did before.
 
-Sales, undeterred, has a follow-up: “And if we went to 24,000?” You can answer that one before they finish the sentence.
+Then sales asks: “And if we went to 24,000?” You already know the answer.
 
 ::: fold What if the bridge put in two zeros?
 Put two zeros after every sample and you have 24,000 a second, with a limit of 12,000 Hz. Your hum becomes 1, 0, 0, 0.71, 0, 0, and so on. There’s more room up there, and it fills up: now there are two ghosts, at 7,000 *and* 9,000 Hz, 8,000 minus the hum and 8,000 plus it. Hum and images each get a third.

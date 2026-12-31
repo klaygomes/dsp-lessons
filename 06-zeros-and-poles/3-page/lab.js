@@ -179,7 +179,7 @@
     const offChart = F => F.stable && F.known && Math.max(F.gain(state.whine), F.voice) > 2;
 
     function fixMessage(F) {
-      if (!state.unlocked) return 'Answer the question above, and the zero pair is yours.';
+      if (!state.unlocked) return 'Answer the question above first, then you can move the zero pair.';
       if (offChart(F)) return `Your zeros weaken 0 Hz a lot, and every tone is measured against 0 Hz. That’s why the shares come out above 100%. Move the zeros toward the whine.${state.heard ? '' : ' Play the call: once you’ve heard it, the frequency meter marks the whine.'}`;
       if (!F.stable) return state.r > 1
         ? `Poles at ${state.r.toFixed(2)}, outside the circle: every echo grows about ${state.r.toFixed(2)} times with each sample. The filter blows up. Pull them back inside.`
@@ -315,7 +315,7 @@
         question: 'Next come the poles, moving from the center out toward the rim, each beside its zero. What does the voice meter do on the way?',
         options: [['rise', 'It rises'], ['fall', 'It falls further'], ['same', 'It stays put']], right: 'rise',
         hints: { fall: 'A pole is on the bottom of the fraction. Does dividing by a short distance make a tone quieter or louder?', same: 'Every tone has a distance to the poles, not only the whine. What happens to the fraction for a tone near the whine?' },
-        explain: 'Near the rim, a pole sits almost on top of its zero. A tone away from the whine finds the two distances nearly equal, and they cancel. The pole radius is yours.',
+        explain: 'Near the rim, a pole sits almost on top of its zero. A tone away from the whine finds the two distances nearly equal, and they cancel. Now move the poles.',
         onSolved: () => { state.poleReady = true; render(); }, focusAfter: () => $('pole'),
       });
     }
@@ -325,7 +325,7 @@
         question: 'Place your bet. A 2,000 Hz tone goes through the average. How much of it passes?',
         options: [['50', 'About 50%'], ['71', 'About 71%'], ['95', 'About 95%']], right: '71',
         hints: { 50: '2,000 is halfway to 4,000, so it’s a fair hunch. But the dots are a quarter turn apart. Is the point between them halfway to the center?', 95: 'The average is gentle with slow tones. At 90° per sample, though, the two dots are far apart. Can the point between them stay near the rim?' },
-        explain: 'The two dots are a quarter turn apart, so the point between them is 0.71 from the center: 71% passes. The slider is yours: sweep from 0 to 4,000 Hz.',
+        explain: 'The two dots are a quarter turn apart, so the point between them is 0.71 from the center: 71% passes. Now sweep the slider from 0 to 4,000 Hz.',
         reveal: 'Skip: show me',
         onSolved: () => { state.revealed = true; render(); }, focusAfter: () => $('tone'),
       });

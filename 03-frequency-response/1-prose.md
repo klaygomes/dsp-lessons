@@ -71,7 +71,7 @@ Look at 1, 0, −1, 0 again. Start the dot at the right: it reads 1. Move it to 
 
 You’ve met the rule already. In lesson 1, a tone’s angle stepped forward by 360° × tone ÷ 8,000 with every sample, and the sample was the cosine of the angle. The cosine is the dot’s left-right position. (Its up-down position is the sine.) Here’s the whole idea, ready to keep:
 
-**Definition.** A **tone as a wheel** is a dot turning counter-clockwise, 360° × tone ÷ 8,000 per sample, whose left-right position is the sample.
+From now on, picture a **tone as a wheel**: a dot turning counter-clockwise, 360° × tone ÷ 8,000 per sample, whose left-right position is the sample.
 
 That’s 45° for every 1,000 Hz. A tone’s size is the radius of its wheel, and the angle where it starts is wherever you put the dot at n = 0. Lesson 1’s two knobs, now with something to hold.
 
@@ -119,7 +119,7 @@ We have a gain and a phase for 2,000 Hz, and for 0 Hz. A voice has lots of other
 
 A gain and a phase, for every tone you care to send: that pair is the most useful thing there is to know about an LTI system. Textbooks call a tone’s pitch in Hz its *frequency*, and that’s where the name comes from.
 
-**Definition.** For a linear, time-invariant system that settles, the **frequency response** is, for every tone, how much the system scales it (the gain) and how far it delays it (the phase).
+Take that pair for every tone, and you have the **frequency response** of a linear, time-invariant system that settles: how much it scales each tone (the gain) and how far it delays it (the phase).
 
 Here’s the east route’s, at a few tones:
 
@@ -313,23 +313,7 @@ What’s the gain at 1,500 Hz? You need one cosine.
 ::::
 :::
 
-::: talk
-**Big arrow:** I’m 0.70. Frankly, I’m the whole show.
-
-**Small arrows:** We’re only 0.15 each, but we take sides.
-
-**Big arrow:** Whose side?
-
-**Small arrows:** Depends on the tone. At 0 Hz we all point the same way, and together it’s 1.00.
-
-**Big arrow:** And if the tone climbs?
-
-**Small arrows:** We spread apart. At 2,000 Hz we point straight at each other, so it’s only you.
-
-**Big arrow:** And at 4,000?
-
-**Small arrows:** Then we both point back at you. 0.70 − 0.30. Sorry.
-:::
+The big arrow is there at every tone, always 0.70 long. What changes is which way the two small ones point. At 0 Hz all three point the same way, and together they make 1.00. As the tone climbs, the small ones spread apart, and at 2,000 Hz they point straight at each other, so you’re left with the big one alone. At 4,000 Hz they both point back against it: 0.70 − 0.30 = 0.40.
 
 Here are the three arrows at five tones. Watch the chain curl up as the tone rises.
 

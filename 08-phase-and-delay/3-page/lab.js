@@ -136,7 +136,7 @@
     function whyText(B) {
       const f = B.f, d1000 = burstAt(1000).late, gap = B.late - d1000;
       if (B.off) return `Notch off, so the ${hz(f)} Hz burst strolls through untouched: shape and wave both 0.00 samples late. Switch the notch back on and watch the shape fall behind.`;
-      if (f <= 1000) return `The bottom of the fax band, the quiet neighborhood. The phase climbs gently here, so the burst is only ${fmt(B.late)} samples late, hardly more than its wave (${fmt(B.wave)}).`;
+      if (f <= 1000) return `You’re at the bottom of the fax band, well away from the notch. The phase climbs gently here, so the burst is only ${fmt(B.late)} samples late, hardly more than its wave (${fmt(B.wave)}).`;
       if (f < 1150) return `Near the bottom of the fax band: the burst is ${fmt(B.late)} samples late, its wave ${fmt(B.wave)}. A 1,000 Hz burst arrives ${gap < 0.005 ? 'at the same moment' : `only ${fmt(gap)} samples earlier`}.`;
       if (f < 1500) return `Still far from the notch: the burst is ${fmt(B.late)} samples late, ${fmt(gap)} after a 1,000 Hz burst. Its wave is ${fmt(B.wave)} late, so the shape has begun to fall behind the wave.`;
       if (f < 1800) return `Now you’re getting close to the notch, and the burst leaves its wave behind: ${fmt(B.late)} against ${fmt(B.wave)}. A 1,000 Hz burst would be ${fmt(gap)} samples ahead of it${gap > 1.5 ? ', already past the fax’s 1.5-sample window' : ', still inside the fax’s 1.5-sample window'}.`;
@@ -180,7 +180,7 @@
     }
     function nowText() {
       if (!audio.playing) return 'Not playing. Play loops bursts at the slider’s tone.';
-      return `Playing ${hz(state.tone)} Hz bursts ${state.notch ? 'through the notch' : 'with the notch off'}. A few samples is well under a millisecond: your ear shrugs, the fax doesn’t.`;
+      return `Playing ${hz(state.tone)} Hz bursts ${state.notch ? 'through the notch' : 'with the notch off'}. A few samples is well under a millisecond: your ear won’t notice, but the fax does.`;
     }
     const audio = K.player({ rate: FS, gain: 0.3, onChange: on => { $('a1-play').textContent = on ? 'Stop' : 'Play'; $('a1-now').textContent = nowText(); } });
 
@@ -208,7 +208,7 @@
           less: 'It does get small, 43.9% of its size. Small isn’t early, though. Look at the trend: 1.65 at 1,650 Hz, 3.24 at 1,800.',
           same: 'From 1,650 to 1,800 Hz the delay went from 1.65 to 3.24. Why would it stop climbing at 1,800?',
         },
-        explain: 'It arrives 4.99 samples late, while its wave is still not one sample behind. The nearer the notch, the later the burst. The slider is yours now: try 1,000 Hz, the bottom of the fax band.',
+        explain: 'It arrives 4.99 samples late, while its wave is still not one sample behind. The nearer the notch, the later the burst. Now try the slider at 1,000 Hz, the bottom of the fax band.',
         solved: state.step >= 2 ? 'right' : null,
         onSolved: () => { state.step = 2; state.tone = 1900; send(true); },
         focusAfter: () => $('a1-tone'),
@@ -352,7 +352,7 @@
       const C = caseNow(), A = analyze(C, state.on, state.r, state.a);
       const nums = `The latest tone is ${hz(A.fmax)} Hz at ${fmt(A.max)} samples, the earliest ${hz(A.fmin)} Hz at ${fmt(A.min)}: a spread of ${fmt(A.spread)}, past the ${fmt(C.win, 1)}-sample window.`;
       state.solved = false;
-      if (!state.unlocked) return 'Answer the question above, and the all-pass is yours.';
+      if (!state.unlocked) return 'Answer the question above first, then you can set the all-pass.';
       if (!state.on) return `Just the notch so far. ${nums} Turn on the all-pass.`;
       if (A.spread <= C.win) {
         state.solved = true;

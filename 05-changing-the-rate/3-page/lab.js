@@ -366,7 +366,7 @@
           question: 'Now your colleague slides the hum up to 4,000 Hz, your line’s limit, with its dot starting at the far right, so it samples as 1, −1, 1, −1. What will the meter show there?',
           options: [['two', 'Two tones, 4,000 and 8,000 Hz, each at half size'], ['one', 'One tone at 4,000 Hz, full size'], ['none', 'Only the hum, at half size: the ghost vanishes']], right: 'one',
           hints: { two: 'The ghost turns the rest of the flip, 180° minus the hum’s turn. On the wideband line the 4,000 Hz hum turns 90° per sample. What is left for the ghost?', none: 'The ghost does not vanish; it always sits somewhere. On the wideband line the hum turns 90° per sample; the ghost turns the rest of 180°. Where does that put it?' },
-          explain: 'On the wideband line the 4,000 Hz hum turns 90° per sample, and the ghost turns the rest of the flip, also 90°: the same tone. The two halves add up to full size. (Start that dot at the top instead and every sample is 0: at the limit the start matters, as lesson 4 showed. The lab’s hum always starts at the far right.) The slider is yours now.',
+          explain: 'On the wideband line the 4,000 Hz hum turns 90° per sample, and the ghost turns the rest of the flip, also 90°: the same tone. The two halves add up to full size. (Start that dot at the top instead and every sample is 0: at the limit the start matters, as lesson 4 showed. The lab’s hum always starts at the far right.) Now move the slider.',
           solved: st.phase === 'free' ? 'right' : null,
           onSolved: () => { st.phase = 'free'; st.f = 4000; render(); }, focusAfter: () => $('hum'),
         });

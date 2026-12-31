@@ -199,9 +199,9 @@
       if (r < 0.8 - 1e-9) return `Gone in ${msText(d)} ms, about ${swings} swings. Hardly a tink at all. The catch is out of sight here: this notch is very wide.`;
       if (r < 0.9 - 1e-9) return `Down to 1% in ${msText(d)} ms, about ${swings} swings of 2,000 Hz. Quicker than your line’s notch, and you pay for it in width.`;
       if (Math.abs(r - 0.9) < 1e-9) return 'This is what’s running on your line: 43.7 samples, 5.5 ms, about 11 swings of 2,000 Hz. That’s your tink, measured.';
-      if (r < 0.98 - 1e-9) return `Closer to the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms, about ${swings} swings. It’s getting comfortable.`;
+      if (r < 0.98 - 1e-9) return `Closer to the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms, about ${swings} swings. The ring is getting long.`;
       if (Math.abs(r - 0.98) < 1e-9) return 'Lesson 6’s free upgrade: 228 samples, 28.5 ms, about 57 swings. Far longer than your tink, after every click.';
-      if (r < 0.995 - 1e-9) return `Nearly on the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms. That’s a bell, not a tink.`;
+      if (r < 0.995 - 1e-9) return `Nearly on the circle: ${samplesText(decayN(r))} samples, ${msText(d)} ms. By now you’d hear it as a bell.`;
       return `The end of the slider: ${samplesText(decayN(r))} samples, ${msText(d)} ms. That’s a long time to hum one note. On the circle itself, at 1, it would never stop.`;
     }
     function pinText() {
@@ -274,7 +274,7 @@
         setMeter(meters.tone, gT, { limit: 0.9, ok: gT >= 0.9, text: pctVs(gT) });
         setMeter(meters.w, 0, { text: '0%, removed', ok: true });
         $('result').textContent = `radius ${fmtR(r)} · decay ${msVs(d, S.limitMs)} ms · bandwidth ${hz(bandwidth(r))} Hz · ${hz(S.tone)} Hz at ${pctVs(gT)}`;
-        $('why').textContent = state.unlocked ? fixMessage() : 'Answer the question above, and the slider is yours.';
+        $('why').textContent = state.unlocked ? fixMessage() : 'Answer the question above first, then the slider opens.';
         $('another').hidden = !state.solved;
         if (state.solved && state.caseIx === 0) document.dispatchEvent(new CustomEvent('k:solved', { detail: 'act2' }));
         $('stage').setAttribute('aria-label', `Notch at radius ${fmtR(r)}: ${hz(S.tone)} Hz passes ${pct(gT)}, and on the bandwidth against decay time curve your notch sits at ${msText(d)} ms, with the request's limits drawn as dotted lines.`);
@@ -311,7 +311,7 @@
           2: 'A narrow notch means a long ring. Bandwidth × decay time stays near 1.46: divide 1.46 by 195 Hz.',
           4: 'A 4 ms ring needs a bandwidth of 1.46 ÷ 0.004 s = 365 Hz. 195 Hz is narrower, so the ring is longer.',
         },
-        explain: '1.46 ÷ 195 Hz is 0.0075 s, 7.5 ms, nearly twice the panel\u2019s limit. Try to meet both anyway: the slider is yours.',
+        explain: '1.46 ÷ 195 Hz is 0.0075 s, 7.5 ms, nearly twice the panel\u2019s limit. Try to meet both anyway.',
         onSolved: () => { state.unlocked = true; render(); }, focusAfter: () => radius,
       });
     }
